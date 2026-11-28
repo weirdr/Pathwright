@@ -29,10 +29,12 @@
 # in the data (Swamp Jaguars, npc 767, are there). The place is not confirmed in game.
 #
 # The route: Stonard (hearthstone); west through Deadwind Pass to Beggar's Haunt for the quest; back
-# east into the Swamp for the Mire Lord in its north-west corner and the Shadow Panthers in the east of
-# the Swamp; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey Village for a
-# Deepstrider tumor (with Ongeku handed in to Uthek the Wise in Gelkis Village, carried from the leveling chain); the hearthstone to Stonard, the ride back to Beggar's Haunt for the serum and the
-# brew, and back to Stonard to hand it in.
+# east into the Swamp for the Mire Lord in its north-west corner, Ongeku in the Fallow Sanctuary (only
+# for players who carry Ongeku from Desolace and have not killed him yet) and the Shadow Panthers in
+# the east of the Swamp; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey
+# Village; Ongeku handed in to Uthek the Wise in Gelkis Village (only for players who bring Ongeku from
+# the leveling chain, with the Draenethyst Shard) and a Deepstrider tumor; the hearthstone to Stonard,
+# the ride back to Beggar's Haunt for the serum and the brew, and back to Stonard to hand it in.
 #
 # Left out:
 # - Every other Duskwood quest from the Night Watch, Darkshire and the farms (The Legend of Stalvan,
@@ -82,6 +84,8 @@ map Swamp of Sorrows
 
 do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of the Swamp for the Mire Lord Fungus"
 tip Coming back through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42, and the fungus drops for one of you per kill: wait for him to come back and kill him again.
+do 1373.1 at 65.1,22.0 mobs 5622 "Kill Ongeku in the Fallow Sanctuary for the Draenethyst Shard (Ongeku, from Desolace)"
+tip Ongeku, a level 37 ogre, stands in the north-east of the Fallow Sanctuary. Only if you took Ongeku from Uthek the Wise in the Desolace (34-36) guide and have not killed him yet: Uthek takes the shard in Desolace.
 do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
 tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
 fly "Grom'gol, Stranglethorn" npc 6026
@@ -100,7 +104,7 @@ tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon 
 map Desolace
 
 turnin 1373
-tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in Ongeku here, the Draenethyst Shard is already in your bags.
+tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in Ongeku here if you hold the Draenethyst Shard. Without it, mark this step done and keep the quest for Desolace & Shen'dralas (43-43).
 
 do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill Deepstrider Giants or Searchers east of Shadowprey Village for a Deepstrider Tumor"
 tip The giants are elite (38-40) and walk in the valley east of Shadowprey: pull one at a time and fight it together. The tumor drops for one of you per kill: kill two.

@@ -2011,6 +2011,45 @@ do
     end
 end
 
+-- Duskwood (42-42): Ongeku (1373, carried from the leveling chain) has its own objective step in the
+-- Swamp, before the Shadow Panthers. It passes by itself for a player without the quest, and the
+-- hand-in to Uthek stops no one: a player without the quest passes it, and its tip does not claim
+-- the shard is in the bags.
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/Duskwood4242.lua"))()
+    FG.Builtin.Register = register
+    local kill, panther, turnin
+    for i, st in ipairs(def.steps) do
+        if st.k == "objective" and st.q == 1373 then kill = i end
+        if st.k == "objective" and st.q == 1383 and st.o == 1 then panther = i end
+        if st.k == "turnin" and st.q == 1373 then turnin = i end
+    end
+    assert(kill and panther and kill < panther, "Duskwood: the Ongeku step comes before the Shadow Panthers")
+    assert(
+        turnin and not def.steps[turnin].nt[1].t:find("already in your bags", 1, true),
+        "Duskwood: honest hand-in tip"
+    )
+    FG.Routes["builtin-duskwood-test"] = {
+        race = 7,
+        class = 8,
+        faction = "Horde",
+        fromLevel = 1,
+        toLevel = 60,
+        time = 1,
+        builtin = true,
+        steps = def.steps,
+    }
+    useRoute("builtin-duskwood-test")
+    assert(FG.Guide:IsDone(def.steps[kill], kill), "Duskwood: no Ongeku step without the quest")
+    assert(FG.Guide:IsDone(def.steps[turnin], turnin), "Duskwood: no hand-in without the quest")
+    onQuest[1373] = true
+    assert(not FG.Guide:IsDone(def.steps[kill], kill), "Duskwood: Ongeku step shown with the quest in the log")
+    onQuest[1373] = nil
+end
+
 -- Hearth steps: passed when the hearthstone is on a long cooldown, kept when it is ready or
 -- nearly so.
 do

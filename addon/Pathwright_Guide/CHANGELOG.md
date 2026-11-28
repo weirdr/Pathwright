@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- Duskwood (42-42): if you still carry Ongeku unfinished, the guide now takes you past Ongeku in the Swamp of Sorrows before the flight to Desolace, and no longer stops at Uthek the Wise.
 - Duskwood (42-42): the Desolace step now hands in Ongeku to Uthek the Wise in Gelkis Village before the Deepstrider Tumor, instead of leaving it in the log.
 - Duskwood (42-42): the Shadow Panther Heart step now leads to the bigger packs in the south-east of the Swamp of Sorrows, with markers for the other spots, including the north-east and the one south-east of Stonard.
 - New setting under Display, Party and Sync: "Wait for the party on quest objectives" (off by default). In a party with a player who runs Pathwright and has the same quest, the guide stays on an objective you finished until they have finished it too, and says who it waits for; the step keeps the party's progress line and its target buttons on the toolstrip. Taking and turning in quests waits for nobody; mark the step done to move on without them.
