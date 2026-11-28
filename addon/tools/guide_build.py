@@ -356,6 +356,16 @@ def parse_opts(n, words, quiet=False):
             i += 1
             while i < len(words) and words[i].isdigit():
                 o["mobs"].append(int(words[i])); i += 1
+        elif w == "spots":
+            # Where the mobs are, by hand: the first is the step's place, the others its spots. For
+            # the objectives whose spawns the data scatters over a zone.
+            o["spots"] = []
+            i += 1
+            while i < len(words) and re.match(r"^\d+(?:\.\d+)?,\d+(?:\.\d+)?$", words[i]):
+                x, y = words[i].split(",")
+                o["spots"].append((float(x), float(y))); i += 1
+            if not o["spots"]:
+                fail(n, "spots x,y ...")
         elif w == "useitem":
             if i + 1 >= len(words) or not words[i + 1].isdigit():
                 fail(n, "useitem <item id>")
@@ -374,7 +384,7 @@ def parse_opts(n, words, quiet=False):
     return o
 
 
-OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "after", "icon", "npc", "mobs", "only", "have", "useitem"}
+OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "after", "icon", "npc", "mobs", "only", "have", "useitem", "spots"}
 
 
 def opts_ok(words):
@@ -758,6 +768,13 @@ for n, text in lines:
                     extra = [{"m": area_map[spots_area], "x": x, "y": y} for x, y, c in spots[1:4] if c >= 3]
                     if extra:
                         step["spots"] = extra
+                if opts.get("spots"):
+                    # By hand: the data's own spots give way.
+                    sm = opts.get("in") or current_map
+                    step["m"], step["x"], step["y"] = sm, *opts["spots"][0]
+                    step.pop("spots", None)
+                    if len(opts["spots"]) > 1:
+                        step["spots"] = [{"m": sm, "x": x, "y": y} for x, y in opts["spots"][1:]]
                 if "m" not in step:
                     fail(n, f"quest {qid} objective {idx}: no place in the data, give it with at x,y")
                 step["_q"] = q
