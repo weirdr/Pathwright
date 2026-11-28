@@ -84,6 +84,8 @@ do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of 
 tip Coming back through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42, and the fungus drops for one of you per kill: wait for him to come back and kill him again.
 do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
 tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
+do 1373.1 at 65.1,22.0 mobs 5622 "Kill Ongeku for the Draenethyst Shard (Ongeku, from Desolace)"
+tip Ongeku, a level 37 ogre, stands in the north-east of the Fallow Sanctuary. Only if you took Ongeku from Uthek the Wise in the Desolace (34-36) guide and have not killed him yet: skip this step otherwise.
 fly "Grom'gol, Stranglethorn" npc 6026
 
 # Grom'gol, Orgrimmar and Desolace --------------------------------------------------------------------
@@ -100,7 +102,7 @@ tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon 
 map Desolace
 
 turnin 1373
-tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in Ongeku here, the Draenethyst Shard is already in your bags.
+tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in Ongeku here only if you hold the Draenethyst Shard. If you have not killed Ongeku yet, mark this step done and keep the quest for Desolace & Shen'dralas (43-43).
 
 do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill Deepstrider Giants or Searchers east of Shadowprey Village for a Deepstrider Tumor"
 tip The giants are elite (38-40) and walk in the valley east of Shadowprey: pull one at a time and fight it together. The tumor drops for one of you per kill: kill two.
