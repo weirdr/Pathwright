@@ -50,6 +50,9 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
 
 Options after a step, in any order:
 
+    spots <x>,<y>...  by hand, the places of an objective ("do"): the first is the step's place, the
+                    others its markers; the map is "in" or the current map. Not with "at"; any other
+                    step stops the build
     at <x>,<y>      the place (else the data's: the NPC, the main group of its mobs)
     in <uiMap>      the map of "at" for this step only
     useitem <id>    an item to use on this step: the toolstrip offers it as a button
@@ -303,6 +306,8 @@ def parse_opts(n, words, quiet=False):
         if w in ("at", "in", "r", "icon", "npc") and i + 1 >= len(words):
             fail(n, w + " needs a value")
         if w == "at":
+            if o.get("spots"):
+                fail(n, "spots and at together: spots gives the place (its first point); use one")
             m = re.match(r"^(\d+(?:\.\d+)?),(\d+(?:\.\d+)?)$", words[i + 1])
             if not m:
                 fail(n, "at x,y expected")
@@ -366,6 +371,8 @@ def parse_opts(n, words, quiet=False):
                 o["spots"].append((float(x), float(y))); i += 1
             if not o["spots"]:
                 fail(n, "spots x,y ...")
+            if o.get("at"):
+                fail(n, "spots and at together: spots gives the place (its first point); use one")
         elif w == "useitem":
             if i + 1 >= len(words) or not words[i + 1].isdigit():
                 fail(n, "useitem <item id>")
@@ -559,6 +566,8 @@ for n, text in lines:
                     said, optwords = " ".join(words_t[:k]), words_t[k:]
                     break
         opts = parse_opts(n, optwords)
+        if opts.get("spots"):
+            fail(n, f"spots only applies to a do step with an objective from the data, not to {word}")
         filt = who(opts["only"])
         if word == "tip":
             prev = steps[-1]
@@ -589,6 +598,8 @@ for n, text in lines:
             fail(n, "fly <node name> npc <flight master>")
         node_name, optwords = m.group(1).strip(), m.group(2).split()
         opts = parse_opts(n, optwords)
+        if opts.get("spots"):
+            fail(n, "spots only applies to a do step with an objective from the data, not to fly")
         # Several nodes share a name (one per faction): the one of the guide's faction (its mount).
         nodes = rows("select ID, Name_lang, MountCreatureID_0, MountCreatureID_1 from client_taxinodes where Name_lang=?",
                      node_name) or rows("""select ID, Name_lang, MountCreatureID_0, MountCreatureID_1 from client_taxinodes
@@ -613,6 +624,8 @@ for n, text in lines:
     while words and re.match(r"^\d+(\.\d+)?$", words[0]):
         ids.append(words.pop(0))
     opts = parse_opts(n, words)
+    if opts.get("spots") and word != "do":
+        fail(n, f"spots only applies to a do step with an objective from the data, not to {word}")
     filt = who(opts["only"])
 
     if word in ("accept", "turnin"):
@@ -678,6 +691,8 @@ for n, text in lines:
                 objs = [o for o in objs if o[0] == int(only_o)]
             if not objs:
                 # No objective in the data: the quest's text, at the place given.
+                if opts.get("spots"):
+                    fail(n, f"quest {qid}: spots only applies to an objective from the data; give its place with at x,y")
                 if not opts.get("at"):
                     fail(n, f"quest {qid}: no objective in the data, give its place with at x,y")
                 step = {"k": "objective", "q": q["id"], "o": int(only_o or 1), "t": q["text"] or q["name"], "ic": "text"}

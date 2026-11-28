@@ -22,6 +22,12 @@
 # 1372: a player who skipped it talks to Zraedus first (a tip says so; the quest itself stays with the
 # 41-43 guide).
 #
+# The Shadow Panther step (1383, the hearts): its place and markers are set by hand with "spots", from
+# m_spawn for npc 768 in data/forever.sqlite (Questie rows, some also Wowhead): the south-east corner
+# of the Swamp (84, 75.5) is the step's place, the markers are the north shore, the north-east pack
+# (86.6, 28.1), and the spot south-east of Stonard. The 13.9, 61.4 reported in #92 has no Shadow Panther
+# in the data (Swamp Jaguars, npc 767, are there). The place is not confirmed in game.
+#
 # The route: Stonard (hearthstone); west through Deadwind Pass to Beggar's Haunt for the quest; back
 # east into the Swamp for the Mire Lord in its north-west corner and the Shadow Panthers in the east of
 # the Swamp; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey Village for a
@@ -76,7 +82,7 @@ map Swamp of Sorrows
 
 do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of the Swamp for the Mire Lord Fungus"
 tip Coming back through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42, and the fungus drops for one of you per kill: wait for him to come back and kill him again.
-do 1383.1 spots 84.0,75.5 70.0,10.5 85.5,60.5 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
+do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
 tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
 fly "Grom'gol, Stranglethorn" npc 6026
 
