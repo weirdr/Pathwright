@@ -10,6 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Guides
 
+- Duskwood (42-42): the Desolace step now hands in Ongeku to Uthek the Wise in Gelkis Village before the Deepstrider Tumor, instead of leaving it in the log.
 - Duskwood (42-42): the Shadow Panther Heart step now leads to the bigger packs in the south-east of the Swamp of Sorrows, with markers for the other spots, including the north-east and the one south-east of Stonard.
 - Swamp of Sorrows (47-47): Lack of Surplus now starts with Dar in Stonard (8 Unprepared Sawtooth Flanks, handed in at Tok'Kar), and Tok'Kar's part follows, instead of a step sending you to Tok'Kar for a quest he does not give first.
 - Bind steps in guides the app writes now name the inn at the capitals and at most towns, so a hearthstone already set there passes the step.
