@@ -23,8 +23,8 @@
 # 41-43 guide).
 #
 # The route: Stonard (hearthstone); west through Deadwind Pass to Beggar's Haunt for the quest; back
-# east into the Swamp for the Mire Lord in its north-west corner and the Shadow Panthers south-east of
-# Stonard; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey Village for a
+# east into the Swamp for the Mire Lord in its north-west corner and the Shadow Panthers in the east of
+# the Swamp; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey Village for a
 # Deepstrider tumor; the hearthstone to Stonard, the ride back to Beggar's Haunt for the serum and the
 # brew, and back to Stonard to hand it in.
 #
@@ -75,8 +75,8 @@ map Swamp of Sorrows
 
 do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of the Swamp for the Mire Lord Fungus"
 tip Coming back through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42, and the fungus drops for one of you per kill: wait for him to come back and kill him again.
-do 1383.1 at 65.0,66.0 mobs 768 "Kill Shadow Panthers south-east of Stonard for 5 Shadow Panther Hearts each"
-tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. More panthers prowl the east and north-east of the Swamp.
+do 1383.1 spots 84.0,75.5 70.0,10.5 85.5,60.5 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
+tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
 fly "Grom'gol, Stranglethorn" npc 6026
 
 # Grom'gol, Orgrimmar and Desolace --------------------------------------------------------------------
