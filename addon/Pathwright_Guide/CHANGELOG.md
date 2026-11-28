@@ -6,7 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
-- Duskwood (42-42): the Shadow Panther Heart step now points to where the panthers are, the east side of the Swamp of Sorrows (84, 75.5; 70, 10.5; 85.5, 60.5), instead of south-east of Stonard.
+- Duskwood (42-42): the Shadow Panther Heart step now leads to the bigger packs in the south-east of the Swamp of Sorrows, with markers for the other spots, including the north-east and the one south-east of Stonard.
 - New setting under Display, Party and Sync: "Wait for the party on quest objectives" (off by default). In a party with a player who runs Pathwright and has the same quest, the guide stays on an objective you finished until they have finished it too, and says who it waits for; the step keeps the party's progress line and its target buttons on the toolstrip. Taking and turning in quests waits for nobody; mark the step done to move on without them.
 - The party settings (sharing progress, with Questie players too, and sharing the quests you take) moved from "World map and group" to the new Party and Sync section; the section they left is now "World map".
 - Swamp of Sorrows (47-47): Lack of Surplus now starts with Dar in Stonard (8 Unprepared Sawtooth Flanks, handed in at Tok'Kar), and Tok'Kar's part follows, instead of a step sending you to Tok'Kar for a quest he does not give first.
