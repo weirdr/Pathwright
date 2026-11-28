@@ -25,7 +25,7 @@
 # The route: Stonard (hearthstone); west through Deadwind Pass to Beggar's Haunt for the quest; back
 # east into the Swamp for the Mire Lord in its north-west corner and the Shadow Panthers in the east of
 # the Swamp; a flight to Grom'gol, the zeppelin to Orgrimmar and a flight to Shadowprey Village for a
-# Deepstrider tumor; the hearthstone to Stonard, the ride back to Beggar's Haunt for the serum and the
+# Deepstrider tumor (with Ongeku handed in to Uthek the Wise in Gelkis Village, carried from the leveling chain); the hearthstone to Stonard, the ride back to Beggar's Haunt for the serum and the
 # brew, and back to Stonard to hand it in.
 #
 # Left out:
@@ -49,6 +49,7 @@
 guide Duskwood (42-42)
 faction horde
 levels 42 42
+carry 1373
 
 # Stonard ---------------------------------------------------------------------------------------------
 
@@ -91,6 +92,9 @@ fly "Shadowprey Village, Desolace" npc 3310
 tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon Mountains and ride south-west into Desolace.
 
 map Desolace
+
+turnin 1373
+tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in Ongeku here, the Draenethyst Shard is already in your bags.
 
 do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill Deepstrider Giants or Searchers east of Shadowprey Village for a Deepstrider Tumor"
 tip The giants are elite (38-40) and walk in the valley east of Shadowprey: pull one at a time and fight it together. The tumor drops for one of you per kill: kill two.
