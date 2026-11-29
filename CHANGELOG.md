@@ -10,6 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Guides
 - Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
+- Undead Starter (1-13), Ashenvale (21-22) and Ashenvale (26-28): the steps that ask an NPC for a report or hand one in (Dillinger, Kristof, the Warsong Runner, Scout and Outrider) now have a button that targets them.
 - Duskwood (42-42): if you still carry Ongeku unfinished, the guide now takes you past Ongeku in the Swamp of Sorrows before the flight to Desolace, and no longer stops at Uthek the Wise.
 
 - Duskwood (42-42): the Desolace step now hands in Ongeku to Uthek the Wise in Gelkis Village before the Deepstrider Tumor, instead of leaving it in the log.

@@ -18,12 +18,13 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 - Tauren Starter (1-13): the Broken Tools step now offers the Bael'dun Digger as its first target button, and a button to use the Prospector's Pick once you carry one.
 - Tauren Starter (1-13): the Broken Tools step now also offers the Bael'dun Appraiser as a target button after the Digger, and the Prospector's Pick button follows the quest item button setting.
 - Tauren Starter (1-13): the steps with Morin Cloudstalker now point to where he stands (50.4, 62.8).
-- Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
 - Tauren Starter (1-13): the steps at Krang Stonehoof, the warrior trainer in Bloodhoof Village, now point to where he stands (48.3, 63.6) instead of a spot north of him.
 - An accept step for a quest above your level now says "Level 3 needed to take this quest, you are 2: do the next steps and come back" instead of looking available. The Tauren Starter guide now takes Break Sharptusk! on the second visit to Camp Narache, when a level 2 character has reached level 3.
 - The toolstrip's icons (quest item, swords, speech bubbles) can also show inside the guide window, and are pressed there as on the toolstrip. Two settings under Toolstrip, both off by default: "Toolstrip icons beside the guide's steps" puts each left or right of the step it belongs to, and "Toolstrip icons at the top of the guide" lines them up under the header. Not in minimal mode.
 - The danger alerts (elite or much higher target, low health) are now only given in the open world, never in a dungeon, a raid, a battleground or any other instanced content.
 - The dots of the path can be made larger or smaller: "Minimap path dot size" and "World map path dot size" under Path. Larger dots are spaced further apart, so the path stays dotted.
+- Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
+- Undead Starter (1-13), Ashenvale (21-22) and Ashenvale (26-28): the steps that ask an NPC for a report or hand one in (Dillinger, Kristof, the Warsong Runner, Scout and Outrider) now have a button that targets them.
 - Undead Starter (1-13): the Samuel Fipps step now completes by itself once you have looted his remains.
 - A bind step is passed when your hearthstone is already set to that inn, instead of asking you to talk to the innkeeper again.
 - Undead Starter (1-13): the Samuel Fipps step now completes by itself once you have looted his remains. It stays done after you bury them or hand in Marla's Last Wish.

@@ -168,7 +168,7 @@ turnin 97957
 tip Herbalists: Faruza stands beside Apothecary Johaan's house.
 turnin 5651
 accept 5650
-do 99141.1 icon talk "Ask Deathguard Dillinger for his report"
+do 99141.1 npc 1496 icon talk "Ask Deathguard Dillinger for his report"
 accept 358
 accept 398
 tip The WANTED poster stands beside Executor Zygand.
@@ -178,7 +178,7 @@ tip Any Deathguard in or around Brill counts, the ones at the gates included.
 
 # East: the Undercity road --------------------------------------------------------------------------
 
-do 99141.2 icon talk "Ask Deathguard Kristof for his report"
+do 99141.2 npc 251001 icon talk "Ask Deathguard Kristof for his report"
 tip Deathguard Kristof stands at Deathguard Linnea's camp, by the road to Undercity, south-east of Brill.
 accept 356
 tip Deathguard Linnea's patrol is for later, in Venomweb Vale: keep it.
