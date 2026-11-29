@@ -62,9 +62,8 @@ tip Talk to your Eye of Kilrogg on the road to hand it in.
 
 # Zoram'gar Outpost and the Zoram Strand ------------------------------------------------------------
 
-goto "Go west past the Ruins of Stardust and along the western hills to Zoram'gar Outpost, on the Zoram Strand" at 12.2,33.8 r 30
-tip Keep well south and west of Astranaar, the night elf town on the lake in the middle of the zone: its Sentinels are level 40. Go round the Ruins of Stardust, then north-west through the hills to the coast.
 fpath 11901
+tip Astranaar, the night elf town on the lake in the middle of the zone, is guarded by level 40 Sentinels: keep well clear of it on the way to the outpost.
 do 6543.2 at 12.2,34.2 npc 12863 icon talk "Give the Warsong Runner his report"
 tip For The Warsong Reports (from Kadrak): the Warsong Runner waits at the edge of the outpost. Keep his update.
 turnin 6562
@@ -77,8 +76,6 @@ turnin 6442
 
 # Thunder Bluff ---------------------------------------------------------------------------------------
 
-fly "Thunder Bluff, Mulgore" npc 11901
-tip The flight goes by the Crossroads. Your hearthstone is set in Thunder Bluff? Use it instead.
 map Thunder Bluff
 turnin 1063
 accept 1064
@@ -92,21 +89,17 @@ accept 5642
 tip Troll priests only: Miles Welsh, in the Pools of Vision, sends you to Ur'kyo in Orgrimmar.
 accept 5644
 tip Undead priests only: keep it, Hillsbrad Foothills (22-24) hands it in at Undercity.
-fly "Orgrimmar, Durotar" npc 2995 only warrior paladin hunter rogue priest shaman mage druid
-fly "Camp Taurajo, The Barrens" npc 2995 only warlock
-tip Warlocks only: Dogran's quests take you through the Barrens before Orgrimmar.
 
 # Warlocks: Camp Taurajo, Dogran and the Crossroads ------------------------------------------------------
 
 map The Barrens
 turnin 1511
+tip Warlocks only: Dogran's quests take you through the Barrens before Orgrimmar.
 accept 1515
 tip Warlocks only: Grunt Logmar is at Camp Taurajo, by the flight master.
 turnin 1515
 accept 1512
 tip Dogran is held in one of a pair of huts in a Bristleback quilboar camp, north of Camp Taurajo. Its hunters and geomancers are level 17-20, and Swinegart Spearhide, a level 22 rare elite, can walk there: clear it together, one group at a time.
-fly "Orgrimmar, Durotar" npc 3615 only warlock
-tip Walk north-east along the road to the Crossroads to take the flight.
 
 # Orgrimmar -------------------------------------------------------------------------------------------
 
@@ -130,7 +123,6 @@ tip Rogues only: set your hearthstone here, at the inn of the Valley of Strength
 
 # Rogues: the Venture Co. tower ------------------------------------------------------------------------
 
-fly "Crossroads, The Barrens" npc 3310 only rogue
 map The Barrens
 turnin 2458
 tip Run north from the Crossroads along the road to Mor'shan Rampart; the tower stands east of the road, north of the Sludge Fen. In sight of it, fire the Flare Gun twice, then walk up to Taskmaster Fizzule and /salute him.
@@ -145,8 +137,6 @@ do 2478.4
 tip Grand Foreman Puzik Gallywix waits at the top of the tower. He is an elite: rest first and fight him together.
 do 2478.6 at 54.8,5.6 icon get "Pick the lock of Gallywix's Lockbox and take the Cache of Zanzil's Altered Mixture"
 tip The lockbox sits by Gallywix at the top of the tower: use Pick Lock on it.
-hearth npc 6929 only rogue
-tip Hearthstone not ready? Walk back to the Crossroads and fly to Orgrimmar.
 map Orgrimmar
 turnin 2478
 tip Back to Shenthul in the Cleft of Shadow. Leave Hinott's Assistance he offers next: Hillsbrad Foothills (22-24) takes it.
@@ -155,4 +145,3 @@ tip Back to Shenthul in the Cleft of Shadow. Leave Hinott's Assistance he offers
 
 turnin 93739
 tip Windshaper Skyborne: back to Thrall in Grommash Hold with Exploring the Horde.
-goto "Go to the wind rider tower in the Valley of Strength, for the next guide" at 45.1,63.9 r 15

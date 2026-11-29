@@ -58,7 +58,6 @@ ah 3761.1 npc 8673
 tip Un'Goro Soil: 5 for Alchemist Pestlezugg and 20 for Thunder Bluff, so 25 in all. It also comes from the dirt piles all over the crater.
 accept 95283
 tip Optional, for Alcaz Prison, a dungeon off Dustwallow Marsh: Eitrigg, in Grommash Hold, has lost a Kor'kron squad there. The guide goes on the way, between Ratchet and Gadgetzan. Not going? Right-click this step: the whole chain goes with it.
-fly "Ratchet, The Barrens" npc 3310
 
 # Ratchet -------------------------------------------------------------------------------------------
 
@@ -70,10 +69,9 @@ tip Cleansed Water Returns to Felwood is handed in by a later guide.
 
 # Alcaz Island and Alcaz Prison (optional, a dungeon) ------------------------------------------------
 
-note "Optional, for Alcaz Prison: take the flight from Ratchet to Brackenwall Village, Dustwallow Marsh" npc 16227
-tip Not doing Alcaz Prison? Click this step and the note after the prison to pass them; the quests between pass themselves.
 map Dustwallow Marsh
 turnin 95283
+tip Not doing Alcaz Prison? Right-click the steps of this section to pass them: the quests between pass themselves.
 tip Nazeer Bloodpike stands in Brackenwall Village.
 accept 95284
 turnin 95284
@@ -111,11 +109,6 @@ do 96334 at 70.3,18.9
 tip Short of bandanas? Any of the human guards still drops them.
 turnin 96332
 tip Sergeant Ulka is outside the door. Blood Red Bandanas goes to Eitrigg, Thrall Needs to Know to Thrall: both in Orgrimmar, at the end of this guide.
-note "Swim back to the shore, ride west to Brackenwall Village and take the flight to Gadgetzan" npc 11899
-tip Click this step once you are on your way: taking off passes the flight step after it.
-map The Barrens
-fly "Gadgetzan, Tanaris" npc 16227
-tip Skipped Alcaz Prison? Fly from Ratchet to Gadgetzan.
 
 # Gadgetzan ------------------------------------------------------------------------------------------
 
@@ -254,7 +247,6 @@ turnin 4245
 turnin 4301
 grind 54 at 69.0,72.0
 tip The New Frontier in Thunder Bluff needs level 54. Most duos are there by now; if not, the ravasaurs around Torwa are a quick finish.
-hearth npc 7733
 turnin 4496
 accept 4507
 tip Pestlezugg's next task hands you a Gorishi Queen Lure. Optional and hard: the queen comes out only after three waves of Gorishi. Skipping it? Right-click this step: its other steps go with it.
@@ -265,21 +257,18 @@ map Un'Goro Crater
 do 4507 at 43.9,81.4
 tip Ride back down into the crater and deep into the Gorishi hive in the south. By the tall crystal in its last chamber, use the Gorishi Queen Lure: three waves of Gorishi come first (step back into the room outside to rest between them), then the Gorishi Hive Queen, level 56. Loot her brain.
 map Tanaris
-goto "Ride back up the slope out of the crater and north to Gadgetzan" at 52.0,27.5 r 30
 turnin 4507
 accept 4509
 tip Pestlezugg sends a report to Zilzibin Drumlore in Orgrimmar, at the end of this guide.
 
 # Camp Mojache --------------------------------------------------------------------------------------
 
-fly "Camp Mojache, Feralas" npc 7824
 map Feralas
 turnin 4120
 tip Talo Thornhoof stands inside the big tent.
 
 # Thunder Bluff -------------------------------------------------------------------------------------
 
-fly "Thunder Bluff, Mulgore" npc 8020
 map Thunder Bluff
 accept 3762
 tip If you took this errand from the innkeeper of Orgrimmar instead, skip this step.
@@ -299,10 +288,8 @@ tip Druids and paladins train here; the other classes train in Orgrimmar.
 
 # Ratchet and Orgrimmar ------------------------------------------------------------------------------
 
-fly "Ratchet, The Barrens" npc 2995
 map The Barrens
 turnin 4147 4502
-fly "Orgrimmar, Durotar" npc 16227
 map Orgrimmar
 turnin 96334
 tip Eitrigg is in Grommash Hold.
@@ -314,4 +301,3 @@ accept 4511
 turnin 4511
 tip Karus, the banker of the Valley of Strength, takes the last report.
 train 3353 3352 3401 6014 3344 5882 3326
-note "The next guide, Azshara: from Doras, fly to Valormok" npc 3310

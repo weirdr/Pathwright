@@ -40,7 +40,6 @@ next Feralas & Un'Goro Crater (49-50)
 # Undercity -----------------------------------------------------------------------------------------
 
 map Undercity
-goto "Fly to Undercity: from Rog'mar in Riverglades, by way of Hammerfall and Tarren Mill" at 63.2,48.6 r 30
 ah 7842.1 npc 8672
 accept 3568
 tip Seeping Corruption is done much later, in Azshara and Felwood & Winterspring (54-56): keep its empty vials.
@@ -49,7 +48,6 @@ turnin 864
 tip Apothecary Zinge works in the Apothecarium.
 accept 2995
 tip Oran Snakewrithe stands in the Magic Quarter.
-fly "Tarren Mill, Hillsbrad" npc 4551
 
 # Into the Hinterlands --------------------------------------------------------------------------------
 
@@ -60,7 +58,6 @@ accept 77
 
 # Revantusk Village -----------------------------------------------------------------------------------
 
-goto "Ride east across the Hinterlands to Revantusk Village, the troll village on the east coast" at 80.9,80.3 r 30
 fpath 4314
 bind 14731
 accept 7850 7845
@@ -136,7 +133,6 @@ tip The Violet Tragan is a mushroom at the bottom of Valorwind Lake (around 40,6
 do 7844.2
 tip The Altar of Zul is full of Soothsayers and Scalpers. The Scalpers have Execute: keep your health above 20%. Stay around the base: two level 50 elites stand at the top. Spawn points change kind, so kill everything; the river forts at Shaol'watha have more.
 do 7844.1 at 46.4,66.6
-hearth npc 14731
 
 # Revantusk Village -----------------------------------------------------------------------------------
 
@@ -156,7 +152,6 @@ tip The Call to Arms! board stands in the middle of the village.
 
 # Tarren Mill and Aerie Peak ----------------------------------------------------------------------------
 
-fly "Tarren Mill, Hillsbrad" npc 4314
 map Hillsbrad Foothills
 turnin 2933
 accept 2934
@@ -178,11 +173,9 @@ tip Only about one Witherbark Broodguard in seven drops an Undamaged Venom Sac; 
 # Tarren Mill, before the venom sacs spoil ------------------------------------------------------------
 
 map Hillsbrad Foothills
-goto "Ride west out of the Hinterlands to Tarren Mill" at 61.4,19.1 r 20
 turnin 2934
 accept 2935
 tip Consult Master Gadrin goes to Sen'jin Village at the end of the guide.
-fly "Revantusk Village, The Hinterlands" npc 2389
 map The Hinterlands
 
 # Jintha'Alor -----------------------------------------------------------------------------------------
@@ -213,7 +206,6 @@ accept 7847
 
 # Revantusk Village -----------------------------------------------------------------------------------
 
-goto "Ride back to Revantusk Village" at 79.0,79.5 r 30
 turnin 7843
 turnin 7849
 turnin 7850
@@ -234,8 +226,6 @@ accept 2782
 
 # Undercity ----------------------------------------------------------------------------------------
 
-goto "Ride back to Revantusk Village" at 81.7,81.8 r 20
-fly "Undercity, Tirisfal" npc 4314
 map Undercity
 turnin 2995
 turnin 2782
@@ -246,23 +236,19 @@ tip Hunters and shamans train in Orgrimmar later in this guide; druids in Thunde
 
 # Booty Bay -----------------------------------------------------------------------------------------
 
-note "Take the zeppelin from the tower outside Undercity to Grom'gol, in Stranglethorn Vale" at 61.0,58.9 in Tirisfal_Glades
-tip Without Rescue OOX-09/HL, take the zeppelin to Orgrimmar instead, and fly from there to Ratchet for Marvon's chest.
 map Stranglethorn Vale
-fly "Booty Bay, Stranglethorn" npc 1387
 turnin 836
 tip Oglethorpe Obnoticus is in the hut right above First Mate Crazz on the main dock of Booty Bay: take the ramp up.
-note "Take the boat from the Booty Bay docks to Ratchet" at 25.9,73.1
+tip Without Rescue OOX-09/HL there is nothing to hand in here: skip this stop and carry on to Ratchet for Marvon's chest.
 
 # Ratchet, Orgrimmar and Sen'jin --------------------------------------------------------------------
 
 map The Barrens
 do 3444
 tip Marvon's Chest stands outside his workshop in Ratchet; The Stone Circle is handed in at Gadgetzan by the next guide.
-fly "Orgrimmar, Durotar" npc 16227
 map Orgrimmar
 train 3352 3344
 map Durotar
 turnin 2935
 tip Master Gadrin is in Sen'jin Village, south of Orgrimmar.
-note "Ride back north to Orgrimmar: the next guide, Feralas & Un'Goro Crater (49-50), starts there. Keep the Violet Tragan for Sprinkle in Gadgetzan" at 45.6,12.1
+tip Keep the Violet Tragan for Sprinkle in Gadgetzan.

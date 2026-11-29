@@ -47,9 +47,6 @@ levels 17 24
 
 # The Sepulcher -------------------------------------------------------------------------------------
 
-map Undercity
-fly "The Sepulcher, Silverpine Forest" npc 4551
-tip Start in Undercity: Michael Garrett, the bat master, is in the Trade Quarter. No flight path to the Sepulcher? Walk out of Undercity and south along the road through Tirisfal Glades into Silverpine Forest.
 map Silverpine Forest
 bind 6739
 tip Set your hearthstone here: it brings you back from Undercity in the middle of the guide.
@@ -85,15 +82,12 @@ turnin 480
 
 # Undercity -----------------------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2226
 map Undercity
 turnin 451
 tip Master Apothecary Faranell is in the Apothecarium, in the south-west of the city.
 turnin 444
 accept 446
 tip Bethor Iceshard is in the Magic Quarter, in the east of the city. Keep his scroll for Renferrel.
-hearth npc 6739
-tip Hearthstone not ready? Fly back to the Sepulcher from the bat master.
 
 # The Sepulcher -------------------------------------------------------------------------------------
 
@@ -122,8 +116,7 @@ tip Thule Ravenclaw (an elite of level 24) is inside Fenris Keep. Heal up, clear
 
 turnin 442
 tip High Executor Hadrec, downstairs in the crypt.
-fly "Undercity, Tirisfal" npc 2226
-tip Skipped Alaric's quests? Then you are done here: no need to fly.
 map Undercity
 turnin 491
 tip Bethor Iceshard is in the Magic Quarter, in the east of the city.
+tip Skipped Alaric's quests? Then you are done here.

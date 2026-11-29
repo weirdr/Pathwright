@@ -33,7 +33,6 @@ map Swamp of Sorrows
 
 # Stonard ------------------------------------------------------------------------------------------
 
-goto "Fly or ride to Stonard, the Horde town in the middle of the Swamp of Sorrows" at 46.1,54.8 r 30
 fpath 6026
 accept 1429
 tip Fel'zerul stands upstairs in the big building, next to Dispatch Commander Ruag. The bundle is for the Atal'ai Exile in the Hinterlands: a later guide hands it in.
@@ -93,17 +92,12 @@ turnin 1428
 
 # Booty Bay ----------------------------------------------------------------------------------------
 
-goto "Ride back to Stonard" at 46.1,54.8 r 30
-fly "Booty Bay, Stranglethorn" npc 6026
-tip Is your hearthstone set in Booty Bay? Use it from the Tok'Kar camp instead.
 map Stranglethorn Vale
 accept 1119
 tip The Fool's Stout spoils two hours after you take it, and the quest's timer keeps running while you are logged out: the next guide hands it in at the Shimmering Flats, so don't stop for the night before then.
 
 # Orgrimmar ----------------------------------------------------------------------------------------
 
-fly "Grom'gol, Stranglethorn" npc 2858
-note "Take the zeppelin to Orgrimmar from the tower at Grom'gol" at 31.2,29.5
 map Orgrimmar
 accept 3122
 tip Neeru Fireblade stands in the Cleft of Shadow.
@@ -112,9 +106,7 @@ tip Paladins and druids have no trainer here: paladins train in Undercity or Thu
 
 # Camp Mojache, Feralas ----------------------------------------------------------------------------
 
-fly "Camp Mojache, Feralas" npc 3310
 map Feralas
 turnin 3122
 accept 3123 3380
 tip Testing the Vessel is for the Hinterlands' wildkin, The Sunken Temple for Marvon Rivetseeker in Tanaris: later guides do them.
-note "For the next guide, fly from Camp Mojache to Gadgetzan in Tanaris, or to Freewind Post in Thousand Needles to bring the Fool's Stout to the Shimmering Flats first" npc 8020

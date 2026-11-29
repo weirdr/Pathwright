@@ -57,7 +57,6 @@ tip Warriors only: Sorek, the warrior trainer in the Valley of Honor, sends you 
 # Nesingwary's camp ---------------------------------------------------------------------------------
 
 map Stranglethorn Vale
-goto "Take the zeppelin from the towers outside Orgrimmar's gate to Grom'gol Base Camp" at 31.5,29.4 r 30
 turnin 2932
 tip Nimboya stands in Grom'gol, a few steps from the zeppelin tower.
 accept 197
@@ -72,7 +71,6 @@ turnin 208
 
 # Booty Bay -----------------------------------------------------------------------------------------
 
-fly "Booty Bay, Stranglethorn" npc 1387
 turnin 2874
 tip "Sea Wolf" MacKinley is inside the inn.
 turnin 1122
@@ -126,7 +124,6 @@ turnin 8554
 
 # Stonard -------------------------------------------------------------------------------------------
 
-fly "Stonard, Swamp of Sorrows" npc 2858
 map Swamp of Sorrows
 turnin 1444
 tip Fel'zerul is upstairs in the great hall.
@@ -152,8 +149,6 @@ accept 625
 
 # Orgrimmar -----------------------------------------------------------------------------------------
 
-fly "Grom'gol, Stranglethorn" npc 6026
-note "Take the zeppelin at Grom'gol to Orgrimmar" at 31.5,29.4 in Stranglethorn_Vale
 map Orgrimmar
 train 3353 3352 3327 6018 3344 5885 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
@@ -163,7 +158,6 @@ ah 2601.1 npc 8673 "Buy 11 Basilisk Brains at the auction house, for the Blasted
 ah 3501.1 npc 8673
 ah 4449.2 npc 8673 "Buy 15 Silk Cloth at the auction house, for the Searing Gorge (optional)"
 tip The outhouse prisoner in the Searing Gorge guide wants 15 Silk Cloth from each of you, and silk drops slowly there. Silk you already carry counts: take any from your bank.
-fly "Brackenwall Village, Dustwallow Marsh" npc 3310
 
 # Brackenwall Village and the riddle cave -----------------------------------------------------------
 
@@ -176,7 +170,3 @@ tip Draz'Zilb is in the small cave at the south end of the village.
 turnin 625
 tip The Musty Scroll lies on a rock inside a small cave in the south-west of the marsh. Mobs respawn fast there: be quick.
 
-# Back to Stonard -----------------------------------------------------------------------------------
-
-hearth npc 6930
-note "Ride south out of Stonard along the road into the Blasted Lands for the next guide" npc 6930

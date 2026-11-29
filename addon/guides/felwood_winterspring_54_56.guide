@@ -96,7 +96,6 @@ do 3783 at 67.0,42.3
 tip The Ice Thistle yetis crowd the hills east of Everlook; every kind drops the fur.
 turnin 3783
 turnin 5054
-fly "Gadgetzan, Tanaris" npc 11139
 
 # Gadgetzan: the graveyard -----------------------------------------------------------------------
 
@@ -110,7 +109,6 @@ note "Go back to your body and resurrect" at 54.0,28.8
 turnin 3913
 tip The conspicuous gravestone stands in the graveyard itself.
 accept 3914
-fly "Marshal's Refuge, Un'Goro Crater" npc 7824
 
 # Marshal's Refuge -------------------------------------------------------------------------------
 
@@ -122,10 +120,8 @@ accept 3942
 tip J.D. Collie is inside the cave at the back of Marshal's Refuge. Listen to him and Linken talk before you leave.
 do 4504 at 45.5,18.5
 tip Every tar elemental drops the tar: the Lurkers and Lords pool just south of the refuge.
-fly "Gadgetzan, Tanaris" npc 10583
 map Tanaris
 turnin 4504
-fly "Bloodvenom Post, Felwood" npc 7824
 
 # Bloodvenom Post and Winna's kitten -------------------------------------------------------------
 
@@ -201,8 +197,6 @@ tip The Angerclaw Grizzlies and Felpaw Ravagers east of the woods finish the cla
 # Mount Hyjal: Velician and the Curious Crow ---------------------------------------------------------
 
 map Mount Hyjal
-goto "Ride back south and turn east off the Felwood road, level with Bloodvenom Post, into Mount Hyjal" at 12.0,52.0
-goto "Follow the western slopes south to the foothills" at 22.0,72.0
 accept 96321
 tip Velician, a dying Wild God, lies in the foothills. Take the Faintly Glowing Staff he leaves.
 turnin 96321
@@ -247,17 +241,15 @@ tip Only if you aren't 56 yet: Sebelia's Mending Communications needs it. The Hy
 accept 93197
 tip Sebelia keeps the inn of the summit camp.
 fpath 41861
-fly "Everlook, Winterspring" npc 41861
 
 # Everlook, Moonglade and back to Hyjal -------------------------------------------------------------
 
 map Winterspring
 turnin 92008
 accept 92009
-tip The crate must reach Kaylaena within two hours: fly to Moonglade and on to Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
+tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
 turnin 93197
 accept 93406
-fly "Moonglade" npc 11139
 map Moonglade
 turnin 92612
 accept 96209
@@ -266,7 +258,6 @@ accept 95006
 tip Orokai, an ancient, stands south-west of Nighthaven.
 turnin 95006
 accept 93773
-fly "Tainted Foothills, Mount Hyjal" npc 12740
 map Mount Hyjal
 turnin 93773
 accept 96930 92171
@@ -275,7 +266,6 @@ turnin 92171
 tip Skylord Omnuron waits at the Shrine of Aviana.
 do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
 turnin 92009
-fly "Everlook, Winterspring" npc 41861
 
 # Winterspring: the owlbeasts, the mail and Darkwhisper Gorge -----------------------------------------
 
@@ -310,7 +300,6 @@ turnin 4521
 turnin 86612
 turnin 4084
 turnin 5242
-fly "Valormok, Azshara" npc 11900
 
 # Azshara: the Legashi Stronghold ------------------------------------------------------------------
 
@@ -319,15 +308,12 @@ do 86814
 tip Plant the Timbermaw War Banner in Prince Halanox's summoning circle to draw him out. He is an elite: fight him together.
 turnin 86814
 tip Gatekeeper Rageroar stands at Ursolan.
-fly "Orgrimmar, Durotar" npc 8610
 
 # Orgrimmar and Undercity --------------------------------------------------------------------------
 
 map Orgrimmar
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity, druids in Thunder Bluff or Moonglade.
-map Durotar
-note "Take the zeppelin from the tower outside Orgrimmar to Undercity" at 50.6,12.6
 map Undercity
 turnin 3568
 accept 3569
@@ -338,4 +324,3 @@ tip Chemist Cuely and Thersa Windsong work in the Apothecarium.
 turnin 3542
 accept 3564
 tip Andron's Payment is handed in by the next guide.
-note "The next guide starts here in Undercity: the Plaguelands are north and east of Tirisfal Glades" at 66.0,44.0

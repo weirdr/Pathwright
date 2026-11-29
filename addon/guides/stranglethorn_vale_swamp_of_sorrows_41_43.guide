@@ -39,7 +39,6 @@ map Stranglethorn Vale
 
 # Grom'gol Base Camp --------------------------------------------------------------------------------
 
-goto "Ride the zeppelin from Tirisfal Glades to Grom'gol Base Camp" at 31.5,29.4 r 30
 fpath 1387
 turnin 1240
 accept 1261
@@ -97,7 +96,6 @@ accept 585
 
 # Booty Bay: its quests and the hearthstone ---------------------------------------------------------
 
-fly "Booty Bay, Stranglethorn" npc 1387
 turnin 95295
 tip I Know a Guy, from Friz Frazzlespark at Powderfuse Port. Its follow-up is for Stranglethorn Vale (46-47).
 accept 1181
@@ -113,7 +111,6 @@ bind 6807
 accept 2872
 accept 577
 tip Drizzlik is on the upper level of the docks.
-fly "Grom'gol, Stranglethorn" npc 2858
 
 # North: Nesingwary's camp, the Kurzen compound, the Venture Co. camp --------------------------------
 
@@ -136,8 +133,6 @@ do 577 bg
 do 570 at 48.7,22.2
 tip The fang drops rarely from the Stranglethorn Tigresses: kill every tigress you see.
 do 577
-fly "Grom'gol, Stranglethorn" npc 1387
-tip Or ride back: the panthers are only a few minutes from the camp.
 turnin 570
 accept 572
 
@@ -174,16 +169,14 @@ turnin 196
 
 map Duskwood
 
-goto "Ride north into Duskwood and east along the road to Beggar's Haunt, around Darkshire" at 87.0,36.0 r 30
-tip The guards of Darkshire attack the Horde: leave the road before the town.
 accept 1372
+tip Beggar's Haunt is off the road around Darkshire: the guards of Darkshire attack the Horde, so leave the road before the town.
 turnin 1372
 
 # Swamp of Sorrows: the Harborage and the Fallow Sanctuary ------------------------------------------
 
 map Swamp of Sorrows
 
-goto "Ride east through Deadwind Pass into the Swamp of Sorrows" at 6.0,60.0 r 40
 do 1116 bg at 13.4,61.0 mobs 741 740
 tip The whelps at the western entrance of the swamp drop the dust; the dragonkin of the east drop it too.
 accept 1389
@@ -235,7 +228,6 @@ turnin 93429
 
 map Stranglethorn Vale
 
-hearth npc 6807
 turnin 1116
 accept 1117
 turnin 209
@@ -245,14 +237,12 @@ accept 1183
 turnin 97048
 turnin 95384
 turnin 577
-note "Take the boat from the Booty Bay pier to Ratchet, on Kalimdor" at 25.9,73.1
 
 # Ratchet and Orgrimmar ----------------------------------------------------------------------------
 
 map The Barrens
 
 turnin 1270
-fly "Orgrimmar, Durotar" npc 16227
 
 map Orgrimmar
 
@@ -267,4 +257,3 @@ do 2283 at 59.5,36.6 icon text "Have the Shattered Necklace in your bags"
 turnin 2283
 accept 7068
 tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, wants ten Shadowshard Fragments from the elementals outside Maraudon, in Desolace: the next guide gets them, Dustwallow Marsh (43-44) brings them back.
-note "You are in Orgrimmar for the next guide, in Desolace: fly to Shadowprey Village if you know it, otherwise to Sun Rock Retreat in the Stonetalon Mountains and ride south-west into Desolace"

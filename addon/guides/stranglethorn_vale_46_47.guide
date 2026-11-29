@@ -38,7 +38,6 @@ next Swamp of Sorrows (47-47)
 # Orgrimmar: the auction house and training -----------------------------------------------------------
 
 map Orgrimmar
-note "Come to Orgrimmar: the zeppelin to Stranglethorn Vale leaves from the tower outside its gates" at 55.9,62.7
 ah 339.1 npc 8673
 tip Barnil Stonepot at Nesingwary's camp collects the 15 pages of The Green Hills of Stranglethorn. They drop rarely, from all over the jungle; the auction house sells them for a few silver each. Only the 15 page numbers listed here exist (1, 4, 6, 8, 10, 11, 14, 16, 18, 20, 21, 24, 25, 26 and 27).
 ah 339.2 npc 8673
@@ -58,9 +57,6 @@ ah 342.3 npc 8673
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity, druids in Thunder Bluff.
 
-map Durotar
-note "Take the zeppelin to Grom'gol Base Camp in Stranglethorn Vale" npc 12136
-tip The zeppelin tower stands in Durotar, a short ride from the gate of Orgrimmar; Snurk Bucksquick at the top knows which zeppelin goes to Grom'gol.
 
 # Grom'gol Base Camp ------------------------------------------------------------------------------------
 
@@ -87,7 +83,6 @@ do 586.3
 
 # Grom'gol ------------------------------------------------------------------------------------------------
 
-goto "Ride back west to Grom'gol Base Camp" at 32.3,28.5 r 30
 turnin 586
 accept 588
 turnin 588
@@ -96,7 +91,6 @@ tip Keep the shards for later: the basilisks are on the way back from the Zanzil
 
 # Booty Bay ------------------------------------------------------------------------------------------------
 
-fly "Booty Bay, Stranglethorn" npc 1387
 accept 580
 tip Whiskey Slim's Lost Grog: its bottles are on the Hinterlands beaches (a later guide), and it is handed in back here in the Stranglethorn Vale & Swamp of Sorrows (50-50) guide.
 accept 95322
@@ -145,7 +139,6 @@ tip Gorlash is a level 47 elite sea giant who walks the shore; fight him togethe
 
 # Booty Bay ----------------------------------------------------------------------------------------------------
 
-goto "Go back to Booty Bay" at 27.4,74.6 r 30
 turnin 95322
 accept 95325
 turnin 597
@@ -181,7 +174,6 @@ do 576
 
 # Booty Bay ----------------------------------------------------------------------------------------------------
 
-goto "Go back to Booty Bay" at 27.4,74.6 r 30
 turnin 604
 tip Leave the next Bloodsail quest for now: a later guide does it.
 turnin 587
@@ -203,14 +195,12 @@ tip Only the Ironjaw Basilisks inside the Crystalvein Mine drop the shards, and 
 
 # Booty Bay ----------------------------------------------------------------------------------------------------
 
-goto "Go back to Booty Bay" at 27.4,74.6 r 30
 turnin 609
 accept 613
 turnin 621
 
 # Grom'gol -----------------------------------------------------------------------------------------------------
 
-fly "Grom'gol, Stranglethorn" npc 2858
 turnin 571
 accept 573
 turnin 589
@@ -239,7 +229,6 @@ tip Mai'Zoth, a level 47 elite ogre, waits in the last room of the cave at the b
 
 # Nesingwary's camp ----------------------------------------------------------------------------------------------
 
-goto "Ride back west to Nesingwary's camp" at 35.6,10.6 r 20
 turnin 193
 turnin 339 340 341 342
 do 338 at 35.66,10.53 icon get
@@ -248,13 +237,11 @@ turnin 338
 
 # Grom'gol -------------------------------------------------------------------------------------------------------
 
-goto "Ride south to Grom'gol Base Camp" at 32.3,28.5 r 30
 turnin 591
 accept 592
 
 # Booty Bay and the south coast ---------------------------------------------------------------------------------
 
-fly "Booty Bay, Stranglethorn" npc 1387
 turnin 613
 turnin 628
 turnin 95326
@@ -268,17 +255,10 @@ tip Yenniku stands inside the first corridor of the Ruins of Aboraz (around 39,5
 
 # Grom'gol -------------------------------------------------------------------------------------------------------
 
-hearth npc 5814
-tip If your hearthstone is not ready, ride north to Grom'gol.
 turnin 573
 turnin 592
 
 # Powderfuse Port, in the Riverglades -----------------------------------------------------------------------------
 
-fly "Rog'mar, Riverglades" npc 1387
 map Riverglades
-goto "Ride east to Powderfuse Port on the coast" at 76.9,52.6 r 20
 turnin 95327
-goto "Ride back west to Rog'mar" at 59.6,45.1 r 20
-fly "Stonard, Swamp of Sorrows" npc 255993
-tip The next guide starts in Stonard.

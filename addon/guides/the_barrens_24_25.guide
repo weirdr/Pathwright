@@ -68,13 +68,10 @@ next Stonetalon Mountains (25-26)
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
-goto "Off the zeppelin from Undercity, walk into Orgrimmar by its front gate" at 49.5,93.0 r 15
 train 3328 3324
 tip Thunder Bluff has no rogue or warlock trainer, so both train here, in the Cleft of Shadow: Ormok for rogues, Grol'dar further in for warlocks.
 accept 1823
 tip Warriors only: Sorek, the warrior trainer in the Valley of Honor, sends you to Ruga Ragetotem at Camp Taurajo.
-fly "Crossroads" npc 3310
-tip Doras is at the top of the tower in the Valley of Strength.
 
 # The Crossroads ------------------------------------------------------------------------------------
 
@@ -83,8 +80,6 @@ accept 868
 tip Keep the Digging Claw Korran gives you: it goes back to him with the eggs, which come from the Field of Giants in the south.
 accept 6541
 tip Thork stands a few steps from Korran. Keep it for Ashenvale (26-28). Whoever took the other Report to Kadrak in Stonetalon, in The Barrens & Stonetalon Mountain (15-21), is not offered this one: the step skips itself.
-fly "Thunder Bluff" npc 3615
-tip No flight path to Thunder Bluff? Fly to Camp Taurajo and ride west into Mulgore along the road, then take a lift up the bluff.
 
 # Thunder Bluff -------------------------------------------------------------------------------------
 
@@ -100,8 +95,6 @@ tip Zangen Stonehoof is on the central rise, near Tah. The phial is filled at a 
 train 3047 3044 3030 246344 3033 3043 3040
 note "Buy the twelve Shredder Operating Manual pages for The Lost Pages (6504) in Ashenvale (26-28)" npc 8674
 tip Optional. The naga of the Zoram Strand drop the pages only very rarely, so buying them here saves a long farm. Each of you needs a full set, pages 1 to 12. Too dear? Skip it.
-fly "Camp Taurajo" npc 2995
-tip No flight path to Camp Taurajo? Ride down a lift and east along the road out of Mulgore: the camp is just past the gate into the Barrens.
 
 # Camp Taurajo --------------------------------------------------------------------------------------
 
@@ -185,8 +178,6 @@ turnin 849
 do 98093
 tip Finish the hyenas and lizards around Sulhasa's tree.
 turnin 98093
-hearth npc 7714
-tip Hearthstone not ready? Follow the road north to Camp Taurajo.
 turnin 893
 turnin 884 885 897
 tip Jorn Skyseer stands in the middle of the camp. Each turn-in shows only for those who looted the item that starts it.
@@ -195,7 +186,6 @@ accept 906
 tip Keep Lok's Skull: Thork at the Crossroads wants it.
 turnin 1824
 tip Warriors only: back to Ruga in her hut. Leave her next task, Speak with Thun'grim: it opens a longer warrior chain that no guide follows.
-fly "Crossroads" npc 10378
 
 # The Crossroads and Mor'shan Rampart ---------------------------------------------------------------
 
@@ -206,13 +196,9 @@ tip Only for those who found the Runed Scroll: Kadrak keeps the northern guard t
 
 # Ratchet, Mahren Skyseer and Isha Awak -------------------------------------------------------------
 
-fly "Ratchet" npc 3615
-tip No flight path to Ratchet? Ride east along the road from the Crossroads to the coast.
 turnin 874
 tip Mahren Skyseer camps on the beach south of Ratchet.
 accept 873
 do 873
 tip Isha Awak (level 27) swims in the sea south of Mahren, off the beach. He hits hard: fight him together, close to the shore if you can. If his heart drops for only one of you, he is back in about seven minutes.
 turnin 873
-fly "Crossroads" npc 16227
-note "Stonetalon Mountains (25-26) starts here at the Crossroads: its road leads west into the mountains" at 51.5,30.3

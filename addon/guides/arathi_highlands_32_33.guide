@@ -45,19 +45,15 @@ accept 676
 
 # Undercity -------------------------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2389
 map Undercity
 accept 1164
 tip Genavie Callow stands a few steps from the flight master.
 turnin 550
 tip Varimathras stands beside the Dark Lady in the Royal Quarter.
-fly "Tarren Mill, Hillsbrad" npc 4551
-tip Already have the Hammerfall flight path? Fly there instead and do the Boulderfist Outpost and the Dabyrie Farmstead from Hammerfall.
 
 # Thoradin's Wall, the Boulderfist Outpost and the Dabyrie Farmstead -----------------------------------
 
 map Arathi Highlands
-goto "Ride east from Tarren Mill and through the gate of Thoradin's Wall into the Arathi Highlands" at 21.0,30.5 r 40
 do 676.1
 tip The Boulderfist Outpost lies north-east of Stromgarde: the Boulderfist Ogres stand around the mound.
 do 676.2
@@ -94,7 +90,6 @@ tip The Goliath, a level 35 elite, stands in the south of Witherbark Village: fi
 do 92707
 turnin 95663
 tip Optional, a detour: ride west to the Thandol Span, cross the bridge south into the Wetlands and follow the road south to the Angerfang Encampment, the Dragonmaw camp in the middle of the marsh. The Deathstalker Agent waits near the entrance of the Excavation Site; leave the next task, which is done inside the dungeon. Skipping it? Right-click this step.
-goto "Return to Hammerfall" at 73.8,34.0 r 20
 turnin 677
 turnin 92707
 
@@ -108,7 +103,6 @@ do 97539 at 42.5,31.9
 tip The Giant Plains Creepers spin their webs east of Northfold Manor.
 grind 33 at 38.0,34.0
 tip Not quite 33 yet? The Highland Thrashers and the Giant Plains Creepers here finish the level.
-hearth npc 9501
 
 # Hammerfall ------------------------------------------------------------------------------------------
 
@@ -122,11 +116,7 @@ turnin 97539
 
 # Undercity and the zeppelin ---------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2851
 map Undercity
 turnin 1164
 train 4593 260093 4582 4606 4566 4563
 tip Hunters, shamans and druids have no trainer here: train in Orgrimmar, where the next guide starts.
-map Tirisfal Glades
-note "Take the zeppelin from the tower outside Undercity to Durotar, for the next guide" npc 9566
-tip The tower stands just outside the ruins of Lordaeron, a short walk north of the way out of Undercity. Zapetta sends the zeppelin to Orgrimmar.

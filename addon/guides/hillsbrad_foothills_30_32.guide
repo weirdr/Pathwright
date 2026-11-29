@@ -50,8 +50,6 @@ next Arathi Highlands (32-33)
 
 # Undercity -------------------------------------------------------------------------------------------
 
-map Durotar
-note "From Kalimdor, take the zeppelin from the tower outside Orgrimmar to Tirisfal Glades, then walk into Undercity" at 50.8,13.4
 map Undercity
 ah 7321.1 npc 8672
 tip Cooks only: Christoph Jeffcoat in Tarren Mill wants 10 Turtle Meat from each of you. Buy it here: in this game the snapjaws around Tarren Mill hardly ever drop it.
@@ -62,7 +60,6 @@ tip Hunters, shamans and druids have no trainer here: train at your next visit t
 
 # Tarren Mill -----------------------------------------------------------------------------------------
 
-fly "Tarren Mill, Hillsbrad" npc 4551
 map Hillsbrad Foothills
 route off
 accept 509
@@ -125,7 +122,6 @@ do 567.2
 tip Citizen Wilkes walks the road between the town hall and the smithy. These named humans take about half an hour to respawn: if someone got there first, do the rest and check again.
 do 567.4
 tip Farmer Kalaba works among the trees of the orchard by the road, on the east side of the fields.
-hearth npc 2388
 
 # Tarren Mill -----------------------------------------------------------------------------------------
 
@@ -163,7 +159,6 @@ accept 513
 
 # Undercity and back --------------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2389
 map Undercity
 turnin 513
 accept 515
@@ -171,11 +166,9 @@ tip Master Apothecary Faranell is in the Apothecarium.
 ah 515.1 npc 8672
 tip Faranell's quest text asks for a Strong Troll's Blood Elixir, but in this game the item is called Lesser Troll's Blood Elixir: one each, brewed by alchemists, nothing drops it. Buy them here (or ask an alchemist).
 train 4593 260093 4582 4606 4566 4563
-fly "Tarren Mill, Hillsbrad" npc 4551 only warrior paladin hunter rogue priest mage warlock druid
 
 # Silverpine Forest: the Call of Water (shamans) ------------------------------------------------------
 
-fly "The Sepulcher, Silverpine Forest" npc 4551 only shaman
 map Silverpine Forest
 goto "Climb into the hills behind the Sepulcher's inn and cross them west to the shrine of Everfount" at 41.8,41.2 r 15 only shaman
 tip A tall tree stands against the rocks behind the inn: jump up the rocks beside it, then head west over the ridge and drop down to the coast (the falls hurt a little). The shrine is a big standing stone by a ring-shaped pool.
@@ -188,8 +181,6 @@ turnin 100 only shaman
 tip The Minor Manifestation of Water appears on the islet in the middle of the pool a few seconds later. It wanders off if you wait too long, and comes back after a few minutes.
 accept 96 only shaman
 tip Keep the Shard of Water: Thousand Needles (33-34) takes it to Islen Waterseer.
-hearth npc 2388 only shaman
-tip There is no short way back to the Sepulcher: your hearthstone takes you to Tarren Mill. Not ready yet? Walk north around the mountains and back to the Sepulcher, and fly to Tarren Mill.
 
 # Azurelode Mine, the Torn Fin murlocs, the Daggerspine naga --------------------------------------
 
@@ -231,4 +222,3 @@ turnin 517
 accept 524
 turnin 524
 tip The Dusty Rug lies upstairs in the inn, to the left, on the floor between the three Captured Farmers: click it to set the Tainted Keg down.
-note "Stay in Tarren Mill: the next guide starts here" at 62.0,20.0

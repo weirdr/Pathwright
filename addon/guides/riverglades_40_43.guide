@@ -54,7 +54,6 @@ map Riverglades
 
 # Rog'mar -------------------------------------------------------------------------------------------
 
-goto "Ride down the pass from the Badlands into the Riverglades and east along the road to Rog'mar, the Horde outpost" at 59.0,45.6 r 40
 turnin 95143
 tip Tan'jani stands indoors.
 accept 95951
@@ -74,7 +73,6 @@ fpath 255993
 
 # Undercity: the start of Armory of Sunnyglade, the auction house, training -------------------------
 
-fly "Undercity, Tirisfal" npc 255993
 map Undercity
 accept 97884
 tip Mirelle Tremayne is a heavy armor merchant.
@@ -82,7 +80,6 @@ ah 96026.1 npc 8672
 tip The ogre Hamur in Bolder'ok wants them later. Blacksmiths make them too.
 train 4593 260093 4582 4606 4566 4563
 tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
-hearth npc 256675
 
 # The plains south-east of Rog'mar ------------------------------------------------------------------
 
@@ -138,7 +135,6 @@ do 94533
 tip Snargl, a level 40 elite, walks through the western gnoll camp.
 do 94532
 do 94535
-hearth npc 256675
 
 # Rog'mar ---------------------------------------------------------------------------------------------
 
@@ -238,7 +234,6 @@ turnin 95428
 tip Ride south to Rog'mar: Krom'rosh takes Clugfist's Decree.
 accept 94744
 tip The Wayward Warrior is Da'grosh, far to the west: the guide goes to him near its end.
-fly "Undercity, Tirisfal" npc 255993
 map Undercity
 turnin 97884
 tip Mirelle Tremayne, the heavy armor merchant, takes the tome of the Sunnyglade armory.
@@ -246,12 +241,10 @@ train 4593 260093 4582 4606 4566 4563
 tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
 ah 95982.1 npc 8672
 tip Jasper Geartoggle at Powderfuse Port wants 10 Briny Seafood Stew. Cooks can make them later instead (Cooking 200).
-fly "Rog'mar, Riverglades" npc 4551
 map Riverglades
 
 # Powderfuse Port, the goblin docks ---------------------------------------------------------------------
 
-goto "Ride east from Rog'mar along the road to Powderfuse Port, the goblin docks on the coast" at 77.0,52.8 r 30
 turnin 93976
 accept 95062
 tip Frazzlespark's Crate goes to Rog'mar: the guide hands it in when it next passes there.
@@ -403,8 +396,6 @@ accept 95278
 
 # Rog'mar and Bolder'ok ------------------------------------------------------------------------------
 
-hearth npc 256675
-tip Hearthstone not ready? Ride back east along the road to Rog'mar.
 turnin 95278
 do 94734.2 at 59.0,40.0
 tip Riverweed grows in the river between Rog'mar and Bolder'ok.
@@ -426,9 +417,6 @@ turnin 95063 95433
 
 # Rog'mar, Undercity and the zeppelin ------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 255993
-tip Ride south from Bolder'ok to Rog'mar: Grakna, the wind rider master, stands in the outpost.
 map Undercity
 train 4593 260093 4582 4606 4566 4563
 tip Only if you gained a level since your last visit. Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
-note "Take the zeppelin from the tower outside Undercity to Grom'gol, in Stranglethorn Vale, for the next guide" at 61.0,58.9 in Tirisfal_Glades

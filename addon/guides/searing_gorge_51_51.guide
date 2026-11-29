@@ -32,10 +32,6 @@ next Burning Steppes & Azshara (51-52)
 
 # Stonard and Kargath ------------------------------------------------------------------------------
 
-map Swamp of Sorrows
-fly "Kargath, Badlands" npc 6026
-tip Even if you know Thorium Point, fly to Kargath: Dreadmaul Rock starts there.
-
 map Badlands
 accept 3821
 tip Thal'trak Proudtusk paces the road at the west end of Kargath and only offers the quest when he stops. Its hand-in is in the Burning Steppes, in the next guide.
@@ -54,8 +50,6 @@ tip Click the discs again. Leave the task after it, Return to Thunder Bluff: no 
 # Into the Gorge and Thorium Point -----------------------------------------------------------------
 
 map Searing Gorge
-goto "Ride north from Kargath to the gate of Searing Gorge" at 78.7,17.2 r 25
-tip The gate only opens from the inside or with the Key to Searing Gorge. If it is shut, climb the rocks beside it and drop down into the Gorge.
 fpath 3305
 tip Grisha keeps the wind riders on the ledge at the south-west end of Thorium Point.
 accept 7728 7729 7701
@@ -88,7 +82,6 @@ do 7728.2 bg
 tip Every Dark Iron dwarf and Slave Worker can drop the daggers; the Lookouts with the spyglass stand by the sentry towers on the Cauldron's rim.
 do 7728.1
 tip The Steamsmiths work by the steamery at about 39,50, up on the rim south of Velarok, before the lift down into the Cauldron; only five or six of them. One in four drops the Tuyere, and each of you needs one. The Lookouts by the towers drop the spyglass about one time in seven.
-goto "Enter the Slag Pit, the mine under the north side of the Cauldron" at 49.6,45.5 r 15
 do 7727
 tip Drop down from the bridge inside to the cave's lower level, where the Incendosaurs live by the lava pools.
 do 7701
@@ -153,5 +146,3 @@ turnin 3463
 accept 3481
 turnin 3481
 tip Keep the Black Dragonflight Molt from the hoard: the next guide's A Taste of Flame needs it.
-note "Ride south across the Cauldron into Blackrock Mountain, follow the path through to the far doorway and down into the Burning Steppes for the next guide" at 34.8,84.0
-tip Flame Crest, the Horde camp in the Burning Steppes, is in the east: learn its flight path when you get there.

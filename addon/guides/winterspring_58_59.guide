@@ -41,9 +41,6 @@ next Silithus (59-60)
 
 # Orgrimmar ----------------------------------------------------------------------------------------
 
-map Azshara
-fly "Orgrimmar, Durotar" npc 8610
-tip The last guide ends at Valormok in Azshara.
 map Orgrimmar
 bind 6929
 tip The hearthstone brings you back here from the Burning Steppes near the end of the guide.
@@ -58,7 +55,6 @@ ah 7820.1 npc 8673
 ah 7821.1 npc 8673
 ah 7822.1 npc 8673
 tip Rumstag Proudstrider in Thunder Bluff takes 60 Wool, 60 Silk and 60 Mageweave Cloth at the end of the guide. Nothing in Winterspring drops them: buy them here or bring your own.
-fly "Bloodvenom Post, Felwood" npc 3310
 
 # Bloodvenom Post, Timbermaw Hold, Moonglade ---------------------------------------------------------
 
@@ -76,7 +72,6 @@ tip Both are for Silithus, the next guide: keep them.
 
 # West Winterspring --------------------------------------------------------------------------------
 
-goto "Walk back through the Timbermaw tunnel to Winterspring" at 28.0,34.6 in Winterspring r 40
 map Winterspring
 accept 8464
 tip Salfa waits just outside the tunnel.
@@ -98,11 +93,8 @@ do 84399 icon pickup "Loot Ka-Boom! from the Book"
 
 # Mount Hyjal: the mail ----------------------------------------------------------------------------
 
-fly "Summit of Eternity, Mount Hyjal" npc 11139
-tip You learned the summit's flight path when you first met Sebelia, who gave you the mail run.
 map Mount Hyjal
 turnin 93269
-fly "Everlook, Winterspring" npc 41861
 
 # East of Everlook: the Winterfall village, the yetis, the owlbeasts ---------------------------------
 
@@ -145,12 +137,9 @@ turnin 8471
 tip Kernda is in Timbermaw Hold, by Meilosh. The Timbermaw speak to you only at Neutral or better.
 turnin 6031
 tip Short of Runecloth? The Winterfall Pathfinders and Totemics in the camps just east of the tunnel drop it too.
-map Moonglade
-fly "Bloodvenom Post, Felwood" npc 12740
 map Felwood
 turnin 4741
 accept 4721
-fly "Everlook, Winterspring" npc 11900
 
 # South of Everlook: Brumeran, Hailspite, the Frostmaul giants -------------------------------------
 
@@ -201,7 +190,6 @@ turnin 5057
 turnin 4809
 accept 4810
 turnin 92859
-fly "Bloodvenom Post, Felwood" npc 11139
 
 # Bloodvenom Post and the Emerald Sanctuary ---------------------------------------------------------
 
@@ -212,29 +200,21 @@ turnin 5128
 tip Ride south down the road to the Emerald Sanctuary.
 accept 4005
 tip Open Eridan's Supplies: the Book of Aquor, the Silvery Claws and the Irontree Heart are inside. Keep them for Tanaris.
-map Ashenvale
-fly "Orgrimmar, Durotar" npc 12616
-tip Ride on south into Ashenvale and east to Splintertree Post.
 
 # Undercity and the Burning Steppes -----------------------------------------------------------------
 
-map Durotar
-note "Take the zeppelin from the tower outside Orgrimmar to Undercity" at 50.8,13.5
-tip Optional: this trip to the Eastern Kingdoms takes about 15 minutes and is only for two quests, Ka-Boom! (Undercity) and Return to Tinkee (Flame Crest). They are safe to skip: right-click Ka-Boom! and Return to Tinkee to drop them from the guide, skip the hearthstone, and go on from Orgrimmar with the flight to Thunder Bluff.
 map Undercity
 turnin 84399
 tip Oran Snakewrithe stands in the Magic Quarter.
-fly "Flame Crest, Burning Steppes" npc 4551
+tip Optional: the Eastern Kingdoms trip takes about 15 minutes and is only for two quests, Ka-Boom! (Undercity) and Return to Tinkee (Flame Crest). They are safe to skip: right-click Ka-Boom! and Return to Tinkee to drop them from the guide.
 map Burning Steppes
 turnin 4810
 tip Tinkee Steamboil stands by the wind rider master at Flame Crest.
-hearth npc 6929
 
 # Orgrimmar and Thunder Bluff ----------------------------------------------------------------------
 
 map Orgrimmar
 train 3353 3352 3401 6014 3344 5882 3326
-fly "Thunder Bluff, Mulgore" npc 3310
 map Thunder Bluff
 turnin 4883 4987
 tip Nara Wildmane is in the Hall of Elders on Elder Rise.
@@ -247,20 +227,17 @@ turnin 7820 7821 7822
 accept 7823
 do 7823 at 43.0,42.7 icon get "Bring 60 Runecloth"
 turnin 7823
-fly "Camp Mojache, Feralas" npc 2995
 
 # Camp Mojache, Gadgetzan, Lost Rigger Cove ---------------------------------------------------------
 
 map Feralas
 turnin 7492
 tip Talo Thornhoof stands in the big tent.
-fly "Gadgetzan, Tanaris" npc 8020
 map Tanaris
 do 5163.2 icon use "Use the Mechanical Yeti on Sprinkle"
 tip Sprinkle is in Gadgetzan.
 do 4005
 tip Ride east to Lost Rigger Cove. Stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
-fly "Marshal's Refuge, Un'Goro Crater" npc 7824
 
 # Marshal's Refuge ---------------------------------------------------------------------------------
 
@@ -278,4 +255,3 @@ tip Blazerunner, a level 56 elite, roams the top of Fire Plume Ridge in the midd
 do 3962.2 at 50.3,50.0 icon pickup "Take the Golden Flame from the Ornate Chest by Blazerunner's lair"
 turnin 3962
 tip Linken, back at Marshal's Refuge, gives Linken's Boomerang and a choice of Linken's Sword of Mastery or the Spirit of Aquementas.
-note "Silithus is next: ride west out of the crater through the pass in the north-west, then on to Valor's Rest. Or fly to Cenarion Hold if you know it" npc 10583

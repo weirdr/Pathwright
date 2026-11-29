@@ -54,8 +54,6 @@ tip Nothing in Desolace drops them; an enchanter or a tailor can make them inste
 # Shadowprey Village ----------------------------------------------------------------------------------
 
 map Desolace
-goto "Fly to Shadowprey Village, on the west coast of Desolace" at 21.6,74.1 r 30
-tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon Mountains and ride south-west into Desolace, then on to the coast.
 fpath 6726
 accept 6142
 tip Mai'Lahii sells fishing supplies inside a hut of the village.
@@ -69,7 +67,6 @@ accept 97265
 
 # Ghost Walker Post and the Kodo Graveyard ---------------------------------------------------------
 
-goto "Ride east on the road to Ghost Walker Post, in the middle of Desolace" at 52.6,54.4 r 20
 turnin 1432
 accept 1433 1434
 turnin 1433
@@ -195,10 +192,8 @@ accept 1484
 turnin 1484
 turnin 5386
 turnin 1366
-hearth npc 11106
 turnin 6143
 turnin 6142
-fly "Orgrimmar, Durotar" npc 6726
 map Orgrimmar
 turnin 1436
 tip Keldran walks around on the far west side of the city.

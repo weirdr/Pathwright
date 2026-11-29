@@ -43,19 +43,11 @@ next Riverglades (40-43)
 
 # Into the Badlands ---------------------------------------------------------------------------------
 
-map Undercity
-fly "Hammerfall, Arathi" npc 4551
-tip Already in the Arathi Highlands? Skip the flight and make for Hammerfall, or straight for Thandol Span if Tor'gan has nothing for you.
 map Arathi Highlands
 accept 95143
 tip Tor'gan's brother went south through the Badlands to the Riverglades: you will find him at the start of the next guide.
-goto "Ride west from Hammerfall and take the road south past Refuge Pointe to Thandol Span, the great bridge into the Wetlands" at 45.5,89.0 r 30
-tip Refuge Pointe is an Alliance camp: keep to the road and give it room.
-map Wetlands
-goto "Cross Thandol Span and follow the road south through the Wetlands to Dun Algaz" at 53.0,71.0 r 40
+tip Refuge Pointe, on the road south, is an Alliance camp, and Thelsamar further on is a dwarf town: keep to the road and give them room.
 map Badlands
-goto "Go through Dun Algaz into Loch Modan, follow the road south past Thelsamar, then the trail south over the mountains into the Badlands" at 47.5,16.0 r 40
-tip Thelsamar is a dwarf town: ride around it. The trail comes down near the Shadowforge dig site in the north; you will be back there later.
 
 # Rigglefuzz, Lotwil and Kargath --------------------------------------------------------------------
 
@@ -94,7 +86,6 @@ turnin 97663
 
 # Undercity and Thunder Bluff ------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2861
 map Undercity
 ah 713.1 npc 8672
 tip Lotwil and Lucien want five crafted things: Frost Oil, a Gyrochronatom, a Healing Potion, a Lesser Invisibility Potion and Patterned Bronze Bracers. Nothing in the Badlands drops them: buy them here, or bring your own if you are an alchemist, engineer or blacksmith.
@@ -105,16 +96,11 @@ ah 715.2 npc 8672
 ah 716.1 npc 8672
 ah 705.1 npc 8672
 tip Rigglefuzz's 9 Blue Pearls come from the clams of the Vile Reef in Stranglethorn Vale. Buy them here, or skip Pearl Diving.
-map Durotar
-note "Take the zeppelin from the tower outside Undercity to Durotar" at 50.8,13.4
-map Orgrimmar
-fly "Thunder Bluff, Mulgore" npc 3310
 map Thunder Bluff
 turnin 1276
 tip Mosarn must see the Blackened Iron Shield: take it out of the bank first if you stored it there.
 turnin 1136
 tip Melor Stonehoof is on Hunter Rise.
-hearth npc 9356
 
 # Lotwil's camp -------------------------------------------------------------------------------------
 
@@ -179,10 +165,5 @@ accept 777
 accept 716
 turnin 716
 turnin 777
+tip The way on to the Riverglades runs down the pass at the southern edge of the Badlands; a Twilight camp (levels 42-45) sits by the road at the foot of the pass: keep riding.
 tip Lotwil's next quest is a level 45 fight: leave it.
-
-# On to the Riverglades ------------------------------------------------------------------------------
-
-goto "Ride south-east past the rock elementals and Theldurin to the pass at the southern edge of the Badlands" at 54.0,86.0 r 30
-note "The next guide starts at Rog'mar: ride down the pass into the Riverglades and follow the road east to Rog'mar" at 54.0,86.0
-tip A Twilight camp (levels 42-45) sits by the road at the foot of the pass: keep riding.

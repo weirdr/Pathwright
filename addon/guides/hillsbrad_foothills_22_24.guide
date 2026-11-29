@@ -57,20 +57,13 @@ next The Barrens (24-25)
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
-goto "Start at the wind rider tower in the Valley of Strength, Orgrimmar" at 45.1,63.9 r 15
 accept 2479
 tip Rogues only: Shenthul, the rogue trainer in the Cleft of Shadow, gives it to those who finished his Mission: Possible But Not Probable (2478). Keep the sample for Serge Hinott in Tarren Mill.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Druids have no trainer here: train at your next visit to Thunder Bluff, or use Teleport: Moonglade.
 
-map Durotar
-note "Leave Orgrimmar by the front gate and take the zeppelin to Tirisfal Glades from the tower" npc 9564
-tip The two zeppelin towers stand just east of the gate. Frezza, on top of the tower, sends the zeppelin to Tirisfal Glades.
-
 # Undercity -----------------------------------------------------------------------------------------
 
-map Tirisfal Glades
-goto "Off the zeppelin, walk into Undercity through the ruins of Lordaeron" at 61.8,65.0 r 15
 map Undercity
 turnin 5644
 tip Undead priests only: Aelthalyste is in the War Quarter, with the priest trainers.
@@ -80,8 +73,6 @@ turnin 5679
 tip She teaches Devouring Plague as its reward.
 accept 530
 tip Raleigh Andrean, the ex-chef, is in the Trade Quarter. He offers this to those who brought him Deliah's Ring in Silverpine Forest (13-15). Valdred Moray is at the Greymane Wall, on your way.
-fly "The Sepulcher, Silverpine Forest" npc 4551
-tip No flight path to the Sepulcher? Walk out of Undercity and south along the road through Tirisfal into Silverpine Forest.
 
 # The Sepulcher -------------------------------------------------------------------------------------
 
@@ -251,16 +242,10 @@ tip Back to Masoj on his hill north of Nethander Stead.
 
 # The Sepulcher, Undercity and the zeppelin ---------------------------------------------------------
 
-hearth npc 6739
-tip Hearthstone not ready? Walk back to Tarren Mill and fly to the Sepulcher.
 map Silverpine Forest
 turnin 516 95981
 turnin 98299
 tip Dalar Dawnweaver walks around outside the crypt.
-fly "Undercity, Tirisfal" npc 2226
 map Undercity
 turnin 530
 tip Raleigh Andrean is in the Trade Quarter, near the bat master.
-map Tirisfal Glades
-note "Take the zeppelin from the tower outside Undercity to Durotar, for the next guide" npc 9566
-tip Walk out of Undercity: the tower stands just outside the ruins of Lordaeron. Zapetta sends the zeppelin to Orgrimmar.

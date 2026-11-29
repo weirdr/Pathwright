@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- The built-in guides no longer have steps that only tell you to travel: "Fly to...", "Use your hearthstone", "Take the zeppelin..." and "Ride east to..." are gone from all 48. The guide's own journey planning leads you to the next step from where you stand, so you are no longer sent somewhere with nothing left to do there.
 - The leaderboard window (/pw board) has a search box above a player's quests: type part of a quest name to list only the quests that match.
 - Duskwood (42-42): if you still carry Ongeku unfinished, the guide now takes you past Ongeku in the Swamp of Sorrows before the flight to Desolace, and no longer stops at Uthek the Wise.
 - Duskwood (42-42): the Desolace step now hands in Ongeku to Uthek the Wise in Gelkis Village before the Deepstrider Tumor, instead of leaving it in the log.

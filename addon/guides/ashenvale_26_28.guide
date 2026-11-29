@@ -55,8 +55,6 @@ next Thousand Needles (28-30)
 # Zoram'gar Outpost and the Zoram Strand ------------------------------------------------------------
 
 map Ashenvale
-goto "Fly to Zoram'gar Outpost, on the Zoram Strand in the north-west of Ashenvale" at 12.2,33.8 r 30
-tip No flight path there? Walk the Talondeep Path from Stonetalon Mountains into Ashenvale, then go north-west past the Ruins of Stardust and along the western hills, well clear of Astranaar.
 fpath 11901
 accept 216
 accept 6462
@@ -72,7 +70,6 @@ tip The Warsong Runner stands at the edge of the outpost.
 
 do 216 bg
 tip The Thistlefur camps start east of the Zoram Strand, along the road. Avengers and Shamans both count; the shamans heal, kill them first.
-goto "Enter Thistlefur Hold, the furbolgs' cave at the north-east end of Thistlefur Village" at 38.7,30.6 r 8
 do 6462
 tip The Troll Chests are small wooden boxes on the ground inside the cave, most of them on its upper level. Each of you needs eight.
 accept 6482
@@ -88,7 +85,6 @@ turnin 216
 accept 6621
 tip Karang gives you his banner for the Foulweald, in the middle of Ashenvale: keep it, the guide goes there later.
 turnin 6462
-fly "Splintertree Post" npc 11901
 
 # Splintertree Post ---------------------------------------------------------------------------------
 
@@ -162,8 +158,6 @@ accept 23 at 42.3,66.2 icon kill "Kill Ursangous, loot his paw and use it: it st
 tip Ursangous, a bear of level 25, roams the woods west of Mystral Lake.
 do 1534 only shaman icon use
 tip The Ruins of Stardust lie against the mountains, west of Ursangous's woods. The small fountain is in the middle of their lake, under the gazebo: use the Empty Blue Waterskin there, and keep the filled one for Brine (Thousand Needles, 28-30).
-hearth npc 12196
-tip Hearthstone not ready? Ride back east: Splintertree Post is about four minutes away.
 
 # Splintertree Post ---------------------------------------------------------------------------------
 
@@ -175,15 +169,12 @@ tip Keep the globe: Je'neu Sancrea is in Zoram'gar Outpost.
 turnin 24 23
 accept 247
 turnin 247
-fly "Zoram'gar Outpost" npc 12616
 
 # Zoram'gar Outpost and Thunder Bluff ---------------------------------------------------------------
 
 turnin 824
 tip Je'neu Sancrea is inside the big hut.
 turnin 6621
-fly "Thunder Bluff" npc 11901
-tip The flight goes by the Crossroads.
 map Thunder Bluff
 turnin 1195
 tip Zangen Stonehoof stands on the central rise. Leave his next quest for now: Thousand Needles (28-30) takes it here.

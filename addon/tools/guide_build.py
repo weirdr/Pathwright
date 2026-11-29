@@ -101,7 +101,9 @@ variants (`only`): a step whose walk does is given the most common one (`wp`) an
 Builtin.Expand resolves. The walks are worked out by the app's planner, once per faction:
 `fg --db <db> guide-walks -` (`--fg <binary>` or $FG_BIN, else `cargo run --release -p fg`);
 `--no-walks` leaves them out (quicker, while writing the script). scripts/build-builtin-guides.sh
-rebuilds every guide with them.
+rebuilds every guide with them. A walk over LONG_WALK yards is left out: the script does not spell
+out flights, boats or the hearthstone (the addon plans the journey from where the character stands,
+Journey.lua), so a step far from the one before is not walked to.
 """
 import argparse, atexit, json, math, os, re, shlex, sqlite3, subprocess, sys, tempfile, time
 
@@ -1232,6 +1234,9 @@ for w in WARNINGS:
 TRAVEL = re.compile(r"\b(fly|flights?|zeppelins?|boats?|ship|teleport|portal|hearthstone)\b", re.I)
 
 
+LONG_WALK = 4000
+
+
 def walk_legs(vi):
     """The walks of variant `vi`: {step index: (start, place, level)}, the places as the
     guide-walks command takes them ({m, x, y} or {taxi})."""
@@ -1270,7 +1275,12 @@ def guide_walks(faction, legs):
         sys.exit(f"{args.script}: guide-walks gave no walks: {p.stdout[:200]!r}")
     if len(walks) != len(legs):
         sys.exit(f"{args.script}: guide-walks gave {len(walks)} walks for {len(legs)} legs")
-    return [tuple(int(round(c)) for c in w) for w in walks]
+    # A walk longer than LONG_WALK yards is left out: the step before is far away (another zone,
+    # the other end of a flight or of the hearthstone the script does not spell out), and the
+    # addon plans that journey itself from where the character stands.
+    def yards(w):
+        return sum(math.hypot(w[i + 2] - w[i], w[i + 3] - w[i + 1]) for i in range(0, len(w) - 3, 2))
+    return [tuple(int(round(c)) for c in w) if yards(w) <= LONG_WALK else () for w in walks]
 
 
 walk_count, leg_count = 0, 0

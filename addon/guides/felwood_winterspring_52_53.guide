@@ -38,16 +38,12 @@ next Un'Goro Crater (53-54)
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
-hearth npc 6929
-tip The last guide set your hearthstone in Orgrimmar. Already in Orgrimmar? Skip it.
 turnin 3541
 tip Jes'rimon stands in the Cleft of Shadow.
 accept 3563
 tip Keep his note: Jediga gets it in a later Azshara guide.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
-fly "Splintertree Post, Ashenvale" npc 3310
-tip Ride west along the road, then take the road north into Felwood: the Emerald Sanctuary is just past the border. If you already know Bloodvenom Post, fly there and ride south down the road instead.
 
 # The Emerald Sanctuary ------------------------------------------------------------------------------
 
@@ -108,8 +104,6 @@ tip Nafien guards the mouth of Timbermaw Hold at the north end of the road. Leav
 
 # Winterspring ----------------------------------------------------------------------------------------
 
-goto "Walk through the Timbermaw Hold tunnel to Winterspring" at 28.0,34.6 in Winterspring r 40
-tip Keep to the main path: the branch to Moonglade leaves halfway through.
 map Winterspring
 turnin 3908
 accept 3909
@@ -134,7 +128,6 @@ accept 5084
 turnin 4808
 tip Felnok Steelspring is upstairs in the inn. Leave his next task, Chillwind Horns, for a later guide.
 fpath 11139
-fly "Bloodvenom Post, Felwood" npc 11139
 
 # The Emerald Sanctuary, then on to Un'Goro Crater -------------------------------------------------
 
@@ -144,5 +137,3 @@ turnin 4102
 turnin 5157
 accept 5158
 tip Keep the water: a later guide takes it to Islen Waterseer in the Barrens.
-fly "Orgrimmar, Durotar" npc 11900
-tip Ride back up the road to Bloodvenom Post for the flight. The Un'Goro Crater guide starts in Orgrimmar (the auction house), then Ratchet and Gadgetzan.

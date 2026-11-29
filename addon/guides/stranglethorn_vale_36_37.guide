@@ -38,7 +38,6 @@ map Stranglethorn Vale
 
 # Grom'gol Base Camp --------------------------------------------------------------------------------
 
-goto "Ride the zeppelin from the tower outside Orgrimmar to Grom'gol Base Camp" at 31.5,29.5 r 30
 fpath 1387
 accept 568
 tip Commander Aggro'gosh paces around the middle of the camp.
@@ -49,10 +48,9 @@ tip Nimboya stands in the north part of the camp. Trollbane only sends you to Ze
 
 # Booty Bay -------------------------------------------------------------------------------------------
 
-goto "Follow the road south through the jungle to Booty Bay, at the southern tip of Stranglethorn" at 28.1,74.4 r 25
-tip Keep to the road: the trolls, ogres and raptors away from it are higher level than you.
 accept 201
 tip Krazek and Kebok stand on the top floor of the inn; Crank Fizzlebub is on its ground floor.
+tip Keep to the road on the way here: the trolls, ogres and raptors away from it are higher level than you.
 accept 189 213
 accept 605
 bind 6807
@@ -60,7 +58,6 @@ accept 575
 tip Drizzlik has a shop on the upper walkway on the far side of the bay.
 fpath 2858
 tip Gringer keeps his bats on the balcony at the top of the inn.
-fly "Grom'gol, Stranglethorn" npc 2858
 
 # Nesingwary's camp -----------------------------------------------------------------------------------
 
@@ -140,7 +137,6 @@ turnin 195
 
 # Booty Bay and Grom'gol ------------------------------------------------------------------------------
 
-hearth npc 6807
 turnin 201
 turnin 189 213
 turnin 605
@@ -150,9 +146,7 @@ tip Wharfmaster Lozgil stands on the docks at the north of the bay.
 turnin 97331
 accept 97332
 tip Lozgil hands you a package for Wharfmaster Whizzbuzz at Powderfuse Port, in the Riverglades: keep it, Riverglades (40-43) delivers it.
-fly "Grom'gol, Stranglethorn" npc 2858
 turnin 568
 turnin 581
 do 1712.2 only warrior
 tip Warriors only: now gather Bath'rah's 30 Bloodscalp Tusks from the Bloodscalp trolls, the nearest north-west of Grom'gol. Handing in Hunt for Yenniku first keeps them safe.
-note "Take the zeppelin from the Grom'gol tower to Orgrimmar: the next guide starts there" at 31.5,29.5

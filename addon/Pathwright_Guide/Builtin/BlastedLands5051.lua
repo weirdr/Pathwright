@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795639424,
+    created = 1795924568,
     next = "Searing Gorge (51-51)",
     carry = { 3568, 3908, 4120, 8423 },
     variants = {
@@ -42,8 +42,7 @@ Pathwright.Builtin.Register({
         { race = 96, class = 11, faction = "Horde" },
     },
     steps = {
-        { k = "goto", t = "Ride south-west from Stonard to the road into the Blasted Lands", m = 1435, x = 34.3, y = 66.1, r = 40, nt = { { l = 2, t = "The road passes the Fallen Hero of the Horde and climbs south through a long pass." } }, lvl = 50 },
-        { k = "accept", t = "Accept Snickerfang Jowls from Bloodmage Drazial", q = 2581, n = "Bloodmage Drazial", e = "npc", id = 7505, m = 1419, x = 50.55, y = 14.2, min = 45, lvl = 50, wp = { -10632, -3010, -10654, -2988, -10813, -2988, -10821, -2979, -10846, -2979 } },
+        { k = "accept", t = "Accept Snickerfang Jowls from Bloodmage Drazial", q = 2581, n = "Bloodmage Drazial", e = "npc", id = 7505, m = 1419, x = 50.55, y = 14.2, min = 45, lvl = 50 },
         { k = "accept", t = "Accept A Boar's Vitality from Bloodmage Drazial", q = 2583, n = "Bloodmage Drazial", e = "npc", id = 7505, m = 1419, x = 50.55, y = 14.2, min = 45, lvl = 50 },
         { k = "accept", t = "Accept The Decisive Striker from Bloodmage Drazial", q = 2585, n = "Bloodmage Drazial", e = "npc", id = 7505, m = 1419, x = 50.55, y = 14.2, min = 45, nt = { { l = 2, t = "Bloodmage Drazial and Bloodmage Lynnore stand side by side, south of the pass from the Swamp of Sorrows." } }, lvl = 50 },
         { k = "accept", t = "Accept The Basilisk's Bite from Bloodmage Lynnore", q = 2601, n = "Bloodmage Lynnore", e = "npc", id = 7506, m = 1419, x = 50.64, y = 14.3, min = 45, lvl = 50 },
@@ -74,8 +73,6 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Kill Shadowsworn Cultist x10", q = 8424, o = 2, ic = "kill", n = "Shadowsworn Cultist", e = "npc", id = 6004, m = 1419, x = 63.6, y = 39.2, spots = { { m = 1419, x = 62.81, y = 41.74 } }, mobs = { "Shadowsworn Cultist" }, mi = { 6004 }, lvl = 50, only = { 1, 7, 13, 17, 24 } },
         { k = "objective", t = "Kill Shadowsworn Thug x20", q = 8424, o = 3, ic = "kill", n = "Shadowsworn Thug", e = "npc", id = 6005, m = 1419, x = 63.6, y = 39.2, spots = { { m = 1419, x = 63.38, y = 40.42 }, { m = 1419, x = 63.53, y = 46.23 } }, mobs = { "Shadowsworn Thug" }, mi = { 6005 }, nt = { { l = 2, t = "Warriors only: the Shadowsworn camp lies east of Kum'isha. Pull a few at a time: the camp is crowded." } }, lvl = 50, only = { 1, 7, 13, 17, 24 } },
         { k = "turnin", t = "Turn in War on the Shadowsworn to Fallen Hero of the Horde", q = 8424, n = "Fallen Hero of the Horde", e = "npc", id = 7572, m = 1435, x = 34.29, y = 66.14, nt = { { l = 2, t = "Warriors only: the Fallen Hero again, on the way north to Stonard. Leave his next task, Voodoo Feathers: its trolls are inside the Temple of Atal'Hakkar." } }, lvl = 50, only = { 1, 7, 13, 17, 24 }, wp = { -11442, -3372, -11429, -3354, -11313, -3354, -11254, -3296, -11196, -3296, -11104, -3204, -11046, -3204, -10879, -3029, -10829, -2988, -10788, -2988, -10738, -2971, -10663, -2971 } },
-        { k = "goto", t = "Ride north out of the Blasted Lands to Stonard", m = 1435, x = 46.5, y = 55, r = 30, nt = { { l = 2, t = "If your hearthstone is set in Stonard, use it instead." } }, lvl = 50, wp = { -10861, -2669, -10871, -2663, -10946, -2738, -10946, -2788, -10879, -2863, -10854, -2913, -10854, -2971, -10829, -2996, -10663, -2996, -10579, -3079, -10554, -3096, -10538, -3096, -10463, -3171 }, wv = { { { 1, 7, 13, 17, 24 }, { -10632, -3009, -10463, -3171 } } } },
-        { k = "turnin", t = "Turn in Memories of Rockard to Dispatch Commander Ruag", q = 87451, n = "Dispatch Commander Ruag", e = "npc", id = 7623, m = 1435, x = 47.79, y = 54.94, nt = { { l = 2, t = "Dispatch Commander Ruag stands in the middle of Stonard." } }, lvl = 50 },
-        { k = "note", t = "The next guide, Searing Gorge (51-51), starts here at the Stonard wind rider master with a flight to Kargath", n = "Breyk", e = "npc", id = 6026, m = 1435, x = 46.07, y = 54.83, lvl = 50 },
+        { k = "turnin", t = "Turn in Memories of Rockard to Dispatch Commander Ruag", q = 87451, n = "Dispatch Commander Ruag", e = "npc", id = 7623, m = 1435, x = 47.79, y = 54.94, nt = { { l = 2, t = "Dispatch Commander Ruag stands in the middle of Stonard." } }, lvl = 50, wp = { -10861, -2669, -10871, -2663, -10946, -2738, -10946, -2788, -10879, -2863, -10854, -2913, -10854, -2971, -10829, -2996, -10663, -2996, -10579, -3079, -10554, -3096, -10538, -3096, -10463, -3171, -10463, -3213, -10446, -3229, -10446, -3288 }, wv = { { { 1, 7, 13, 17, 24 }, { -10632, -3009, -10463, -3171, -10463, -3213, -10446, -3229, -10446, -3288 } } } },
     },
 })

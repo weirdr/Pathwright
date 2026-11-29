@@ -41,8 +41,7 @@ tip Jes'rimon waits on a balcony above the Drag.
 ah 4284.1 npc 8673
 ah 4284.2 npc 8673
 tip J.D. Collie in Un'Goro Crater wants 7 Power Crystals of each color. Red and yellow are the slow ones to find; green and blue are cheap here too if you see them.
-fly "Camp Mojache, Feralas" npc 3310
-tip Marvon's chest in Ratchet (The Stone Circle) was opened on the way here by the Hinterlands guide. Not yet? Fly to Ratchet first and open it outside his workshop.
+tip Marvon's chest in Ratchet (The Stone Circle) was opened on the way by the Hinterlands guide. Not yet? Open it outside his workshop in Ratchet before you go on.
 
 # Camp Mojache -------------------------------------------------------------------------------------
 
@@ -113,7 +112,6 @@ accept 7725
 do 7725 mobs 5361 5359 5360 14638 14603 14639 at 46.0,58.0
 tip Zap the striders wading along the shore south of the dock: shrunk, they drop the residue.
 turnin 7725
-hearth npc 7737
 
 # Camp Mojache --------------------------------------------------------------------------------------
 
@@ -123,7 +121,6 @@ turnin 3127 3128
 accept 3129
 turnin 3129
 tip Uzer'i takes a moment to make the weapons: wait by him and talk to him again.
-fly "Gadgetzan, Tanaris" npc 8020
 
 # Gadgetzan ----------------------------------------------------------------------------------------
 
@@ -180,9 +177,7 @@ turnin 4284
 
 # Orgrimmar ----------------------------------------------------------------------------------------
 
-fly "Orgrimmar, Durotar" npc 10583
 map Orgrimmar
 turnin 4300
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
-note "Stay in Orgrimmar: the next guide starts at its auction house, then takes the zeppelin to Grom'gol" npc 8673

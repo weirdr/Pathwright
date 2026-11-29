@@ -32,12 +32,6 @@ carry 3568 3908 4120 8423
 leave 3568 3908 4120
 next Searing Gorge (51-51)
 
-# Stonard to the Blasted Lands ----------------------------------------------------------------------
-
-map Swamp of Sorrows
-goto "Ride south-west from Stonard to the road into the Blasted Lands" at 34.3,66.1 r 40
-tip The road passes the Fallen Hero of the Horde and climbs south through a long pass.
-
 # The Bloodmages ------------------------------------------------------------------------------------
 
 map Blasted Lands
@@ -106,8 +100,5 @@ tip Warriors only: the Fallen Hero again, on the way north to Stonard. Leave his
 # Stonard, and on to Searing Gorge ---------------------------------------------------------------------
 
 map Swamp of Sorrows
-goto "Ride north out of the Blasted Lands to Stonard" at 46.5,55.0 r 30
-tip If your hearthstone is set in Stonard, use it instead.
 turnin 87451
 tip Dispatch Commander Ruag stands in the middle of Stonard.
-note "The next guide, Searing Gorge (51-51), starts here at the Stonard wind rider master with a flight to Kargath" npc 6026

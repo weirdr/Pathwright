@@ -115,7 +115,6 @@ turnin 1087
 
 # The Pocket Litter and the Charred Vale ------------------------------------------------------------
 
-goto "Take the dirt path that climbs north-west out of Sun Rock Retreat, then step down the slope into the Charred Vale" at 39.5,53.5 r 15
 do 6393 bg
 tip Every fire elemental of the vale can drop Incendrites: the Rogue Flame Spirits at its north end, the Burning Ravagers and Destroyers further south.
 do 86576 bg
@@ -150,8 +149,3 @@ turnin 1058
 tip Follow the Webwinder Path back south-east to Malaka'jin.
 map The Barrens
 turnin 1068
-map Stonetalon Mountains
-hearth npc 7731
-tip Hearthstone not ready? Walk back up the Webwinder Path to Sun Rock Retreat, or go east to the Crossroads and fly to Zoram'gar from there.
-fly "Zoram'gar Outpost" npc 4312
-tip No flight path to Zoram'gar? Walk the Talondeep Path, the tunnel from the north-east of Stonetalon into Ashenvale, then head north-west past the Ruins of Stardust to the Zoram Strand.

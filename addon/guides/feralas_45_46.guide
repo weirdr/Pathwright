@@ -35,28 +35,22 @@ map Orgrimmar
 note "You are in Orgrimmar, where Tanaris (44-44) ended" at 45.1,63.9
 accept 2981
 tip Belgrom Rockmaul stands in the Valley of Honor.
-fly "Thunder Bluff, Mulgore" npc 3310
 
 # Thunder Bluff and Dustwallow Marsh: Deadmire -------------------------------------------------------
 
 map Thunder Bluff
 accept 1205
 tip Melor Stonehoof is on Hunter Rise.
-fly "Brackenwall Village" npc 2995
 map Dustwallow Marsh
 do 1205
 tip Deadmire, a big pale-white crocolisk (level 45), patrols the river running north-east from Stonemaul Ruins, between about 47,56 and 47,61: follow the river until you spot him.
-fly "Thunder Bluff, Mulgore" npc 11899
 map Thunder Bluff
 turnin 1205
 accept 97378
 
 # To Camp Mojache -----------------------------------------------------------------------------------
 
-fly "Freewind Post" npc 2995
-tip If you already know Camp Mojache, fly straight there. Without Freewind Post, fly to Camp Taurajo and ride south into Thousand Needles.
 map Feralas
-goto "Ride west out of Thousand Needles along the road into Feralas, to Camp Mojache" at 75.5,44.4 r 30
 fpath 8020
 turnin 95033
 accept 3121
@@ -97,7 +91,6 @@ tip They shrug off most spells except Holy: melee or a wand works best.
 
 # Camp Mojache --------------------------------------------------------------------------------------
 
-goto "Return to Camp Mojache" at 75.0,43.8 r 20
 turnin 2862
 accept 2863
 tip Alpha Strike has a one-hour timer: go for the alphas soon.
@@ -169,7 +162,6 @@ do 3520 bg mobs 5308 at 46.9,48.3
 tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears (only if you have the quest). One bramble counts for everyone nearby in the party, so the two of you need only three spirits in all. More screechers fly north of the Feathermoon dock, around 45,40.
 do 97378
 tip Mirrorscale, a level 48 wind serpent, spawns under the bridge just west of Dire Maul (about 49,46), roughly every 3 minutes.
-hearth npc 7737
 
 # Camp Mojache --------------------------------------------------------------------------------------
 
@@ -182,12 +174,10 @@ accept 3002 at 75.8,43.6
 
 # Thunder Bluff and Orgrimmar ------------------------------------------------------------------------
 
-fly "Thunder Bluff, Mulgore" npc 8020
 map Thunder Bluff
 turnin 97378
 train 3033 246344
 tip Only druids and paladins train here; the others train in Orgrimmar.
-fly "Orgrimmar, Durotar" npc 2995
 map Orgrimmar
 turnin 3002
 tip Uthel'nay is with the mage trainers in the Darkbriar Lodge, in the Valley of Spirits.
@@ -204,10 +194,6 @@ train 3353 3352
 
 # Stranglethorn Vale --------------------------------------------------------------------------------
 
-map Durotar
-note "Take the zeppelin to Grom'gol, in Stranglethorn Vale, from the tower outside Orgrimmar" at 50.6,12.6
 map Stranglethorn Vale
-fly "Booty Bay" npc 1387
 turnin 2767
 tip Oglethorpe Obnoticus is in the hut right above First Mate Crazz on the main dock of Booty Bay: take the ramp up.
-note "The next guide, Stranglethorn Vale (46-47), starts at Orgrimmar's auction house: fly to Grom'gol from Gringer and take the zeppelin to Durotar" npc 2858

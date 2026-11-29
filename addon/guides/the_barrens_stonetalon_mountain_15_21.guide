@@ -67,7 +67,6 @@ next Ashenvale (21-22)
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
-goto "Off the zeppelin from Undercity, walk into Orgrimmar by its front gate" at 49.5,93.0 r 15
 accept 1061
 tip Zor Lonetree stands in the Valley of Wisdom, in the west of the city.
 accept 809 only orc troll
@@ -142,7 +141,6 @@ tip Any zhevra (striped horse) drops hooves: kill them on the way south.
 
 # Ratchet -----------------------------------------------------------------------------------------------
 
-goto "Ride south-east down to Ratchet, on the coast" at 62.5,37.0 r 30
 fpath 16227
 accept 97253
 accept 887
@@ -178,7 +176,6 @@ accept 892
 turnin 892
 accept 888
 tip Stolen Booty is done on your next trip south, with Northwatch Hold close by.
-fly "Crossroads" npc 16227
 
 # The west of the Barrens: the Forgotten Pools, Barak and the harpies ----------------------------------
 
@@ -245,7 +242,6 @@ accept 881
 tip Keep the Horn of Echeyakee: you blow it at his lair.
 turnin 869
 accept 3281
-fly "Ratchet" npc 3615
 
 # Ratchet, then the far north ---------------------------------------------------------------------------
 
@@ -273,13 +269,10 @@ accept 3923
 tip Keep the Broken and Battered Samophlange for Orgrimmar.
 do 875
 tip The Harpy Lieutenant Rings drop from the Witchwing Slayers, in the west of the harpy hills. Stay clear of Serena Bloodfeather for now.
-hearth npc 3934
-tip Hearthstone not ready? Ride south-east to the Crossroads.
 turnin 881
 accept 905
 turnin 875
 accept 876
-fly "Orgrimmar" npc 3615
 
 # Orgrimmar -------------------------------------------------------------------------------------------
 
@@ -304,13 +297,11 @@ turnin 2379
 accept 2382
 train 3353 3352 3328 6014 3344 5882 3326
 tip Druids and paladins: your trainers are in Thunder Bluff, later in the guide.
-fly "Crossroads" npc 3310
 
 # Ratchet, the pirates again, the raptors and the Stagnant Oasis --------------------------------------
 
 map The Barrens
 turnin 6386
-fly "Ratchet" npc 3615
 turnin 863
 turnin 2382
 accept 2381
@@ -337,7 +328,6 @@ bind 7714
 tip Set your hearthstone here: it brings you back from Stonetalon Mountains.
 accept 878
 tip Mangletooth is held in a cage. His Bristleback hunt waits until you come back from Stonetalon.
-fly "Crossroads" npc 10378
 
 # The Crossroads, Regthar and Serena --------------------------------------------------------------------
 
@@ -417,7 +407,6 @@ accept 1094
 
 # Camp Taurajo and its quilboars ------------------------------------------------------------------------
 
-hearth npc 7714
 map The Barrens
 turnin 3261
 accept 882
@@ -470,7 +459,6 @@ tip Kadrak is in the tower of Mor'shan Rampart, at the end of the road north.
 accept 6543
 tip Keep the Bundle of Reports: its three Warsong scouts are in Ashenvale. Ashenvale (21-22) meets the first at Zoram'gar Outpost, Ashenvale (26-28) the other two, and brings the updates back to Kadrak.
 turnin 97003
-fly "Orgrimmar" npc 3615
 
 # Orgrimmar at level 20 ----------------------------------------------------------------------------------
 
@@ -486,7 +474,6 @@ accept 1509
 tip Zankaja is in the Valley of Spirits.
 accept 1528
 tip Shamans only: Searn Firewarder is with the shaman trainers in the Valley of Wisdom.
-fly "Ratchet" npc 3310
 
 # Ratchet, Northwatch Hold and Bruuz --------------------------------------------------------------------
 
@@ -510,14 +497,12 @@ turnin 92706 891 898
 
 # Thunder Bluff --------------------------------------------------------------------------------------
 
-fly "Crossroads" npc 16227
 turnin 1509
 accept 1510
 tip Warlocks only: Gazrog stands in the middle of the Crossroads.
 turnin 848
 accept 853
-tip The Rendered Spores spoil after 45 minutes: fly to Thunder Bluff at once.
-fly "Thunder Bluff" npc 3615
+tip The Rendered Spores spoil after 45 minutes: hand them in at Thunder Bluff at once.
 map Thunder Bluff
 turnin 853
 tip Apothecary Zamah is in the Pools of Vision, the cave under the Spirit Rise.
@@ -530,7 +515,6 @@ turnin 1490
 do 93739.3
 tip Windshaper Skyborne: Cairne Bloodhoof is in the Great Hall on the central rise, for Exploring the Horde.
 train 246344 3033
-fly "Camp Taurajo" npc 2995
 
 # Camp Taurajo: Jorn's hunts and Brine ------------------------------------------------------------------
 
@@ -552,8 +536,6 @@ tip Fill the Empty Brown Waterskin at the quilboar watering hole below Brine's h
 turnin 1535
 accept 1536
 tip Keep it: the red waterskin is filled at Tarren Mill in Hillsbrad Foothills (22-24).
-fly "Crossroads" npc 10378
-tip Shamans: ride back north to Camp Taurajo first.
 
 # Stonetalon Mountains: the last trip --------------------------------------------------------------
 
@@ -578,8 +560,3 @@ accept 6562 late
 tip Tsunaman stands next to Mor'rogal. Keep it for Ashenvale (21-22).
 turnin 1095
 tip Leave Gerenzo Wrenchwhistle, the quest Ziz offers next: Stonetalon Mountains (25-26) takes it.
-
-# The end: the Talondeep Path -----------------------------------------------------------------------
-
-goto "Go to the mouth of the Talondeep Path, the tunnel into Ashenvale, for the next guide" at 78.5,42.6 r 20
-tip Ride north-east across Windshear Crag. The tunnel opens just north of Braug Dimspirit's camp.

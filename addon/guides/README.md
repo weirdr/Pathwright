@@ -30,6 +30,15 @@ without walks.
 
 `scripts/addon-test.sh` checks that every shipped guide has its walks.
 
+## Travel
+
+A guide does not spell out how to get somewhere: no `fly`, `hearth`, or `goto` and `note` lines
+that only say to fly, ride, or take a zeppelin or boat. The addon plans the journey to the next
+step from where the character stands (`Journey.lua`: flight paths, boats, zeppelins, the
+hearthstone, then the walk), so such a step would only send players to a place where nothing is
+left to do. `bind` and `fpath` stay: they change what the journey can use. A walk over 4,000 yards
+is left out of the built guide for the same reason.
+
 ## Writing a guide
 
 1. List the zone's quests from the game data (`m_quest` by `zone_or_sort`, plus the quests whose

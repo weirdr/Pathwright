@@ -317,7 +317,6 @@ do 5930
 tip The Great Bear Spirit is in the woods north-west of Nighthaven.
 turnin 5930
 accept 5932
-hearth npc 6746 only druid
 map Thunder Bluff
 turnin 5932
 accept 6002
@@ -357,7 +356,6 @@ fpath 3615
 accept 6361
 turnin 6361
 accept 6362
-fly "Thunder Bluff" npc 3615
 
 # Thunder Bluff again
 
@@ -391,7 +389,6 @@ turnin 744
 turnin 76156
 train 3030
 tip Shamans train on Spirit Rise, west of the central mesa.
-fly "Crossroads" npc 2995
 
 # The Crossroads
 
@@ -428,7 +425,6 @@ tip Doras's tower is in the Valley of Strength, just inside the front gate.
 
 # Shamans: the rest of Call of Fire
 
-fly "Crossroads" npc 3310 only shaman
 map The Barrens
 do 1525.1 at 54.8,26.2 mobs 3267 3268
 tip The Razormane Water Seekers and Thornweavers in the quilboar camp north-east of the Crossroads drop the Fire Tar.
@@ -441,12 +437,3 @@ turnin 1526
 accept 1527
 map The Barrens
 turnin 1527
-fly "Orgrimmar" npc 3615 only shaman
-
-# The zeppelin to Undercity
-
-map Durotar
-goto "Take the zeppelin to Tirisfal Glades from the tower outside Orgrimmar" at 50.8,13.5 r 15
-tip Frezza is the zeppelin master for Undercity; Snurk Bucksquick's zeppelin goes to Stranglethorn.
-map Tirisfal Glades
-goto "Step off at the zeppelin tower outside Undercity" at 60.7,58.9 r 20

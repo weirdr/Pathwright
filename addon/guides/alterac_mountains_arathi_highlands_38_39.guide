@@ -50,7 +50,6 @@ ah 1712.1 npc 8672
 tip Warriors on Cyclonian need 8 Liferoot. Herbalists find it along streams; everyone else can buy it here.
 train 4593 260093 4582 4606 4566 4563
 tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
-fly "Hammerfall, Arathi" npc 4551
 
 # Hammerfall ------------------------------------------------------------------------------------------
 
@@ -127,7 +126,6 @@ do 652 at 34.2,57.7
 tip Fozruk, a level 42 elite giant, walks a long path across the middle of the highlands and passes by this circle: wait for him here.
 turnin 652
 accept 688
-hearth npc 9501
 
 # Hammerfall ------------------------------------------------------------------------------------------
 
@@ -141,7 +139,6 @@ tip Zaruk sends you to Theldurin, in the Badlands: the next guide takes you ther
 
 # Tarren Mill and the gryphons ----------------------------------------------------------------------
 
-fly "Tarren Mill, Hillsbrad" npc 2851
 map Hillsbrad Foothills
 accept 545 557
 tip Magus Voidglare and Keeper Bel'varil stand indoors, side by side.
@@ -225,7 +222,6 @@ turnin 545 557
 turnin 508
 turnin 519
 tip Melisara's last order, Mug'thol himself (level 43 elite, deep among his Warmongers), is too much for two at this level: leave it.
-fly "Hammerfall, Arathi" npc 2389
 
 # Stromgarde and Faldir's Cove ----------------------------------------------------------------------
 
@@ -260,7 +256,6 @@ tip Shakes sends a gem to Booty Bay: a later guide takes it there.
 turnin 79677
 accept 79678
 turnin 79678
-hearth npc 9501
 
 # Hammerfall ------------------------------------------------------------------------------------------
 
@@ -273,17 +268,13 @@ accept 643
 
 do 643
 tip Lieutenant Valorcall, a level 38 elite, walks between Stromgarde and the Circle of Inner Binding.
-goto "Return to Hammerfall" at 73.8,34.0 r 20
 turnin 643
 accept 644
 do 644
 tip Prince Galen Trollbane, a level 44 elite, holds the keep of Stromgarde, near Trollbane's Tomb.
-hearth npc 9501
-tip Hearthstone not ready yet? Walk back east along the road.
 turnin 644
 accept 645
 turnin 645
 tip Trollbane's Tomb is in the keep of Stromgarde.
 accept 646
-goto "Return to Hammerfall" at 73.8,34.0 r 20
 turnin 646

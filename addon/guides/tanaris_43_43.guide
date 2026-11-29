@@ -25,16 +25,9 @@ leave 1118 1261 7068 95033
 next Dustwallow Marsh (43-44)
 # Marg Speaks (1261): taken in Stranglethorn (guide 2), handed in at Brackenwall (guide 5).
 
-# Desolace to Thousand Needles ------------------------------------------------------------------------
-
-map Desolace
-fly "Freewind Post, Thousand Needles" npc 6726
-tip The flight crosses Thunder Bluff. Already know Gadgetzan? Fly there instead and do the Shimmering Flats at the end, riding north out of Tanaris.
-
 # The Shimmering Flats: the Mirage Raceway ---------------------------------------------------------
 
 map Thousand Needles
-goto "Ride east from Freewind Post down to the salt flats and the Mirage Raceway, in the middle of the Shimmering Flats" at 78.6,76.8 r 40
 turnin 1117
 accept 1118
 tip Back to Booty Bay is handed in by the Stranglethorn Vale (46-47) guide: keep it.
@@ -55,7 +48,6 @@ tip The Indurium Ore quest that follows is not in these guides.
 # Gadgetzan ----------------------------------------------------------------------------------------
 
 map Tanaris
-goto "Ride south out of the Shimmering Flats on the road into Tanaris and on to Gadgetzan" at 52.0,27.5 r 30
 fpath 7824 at 51.6,25.4
 tip Bulkrek Ragefist, the wind rider master, stands at the north edge of town.
 turnin 2864
@@ -88,4 +80,3 @@ tip Loot the garbage piles south of Gadgetzan on the way back.
 turnin 97534 at 51.1,27.9
 turnin 379 1690
 turnin 1707
-note "For the next guide, take the flight to Brackenwall Village in Dustwallow Marsh if you know it" npc 7824 at 51.6,25.4

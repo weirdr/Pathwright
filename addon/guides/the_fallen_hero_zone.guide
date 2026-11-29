@@ -51,8 +51,6 @@ levels 55 60
 
 map Swamp of Sorrows
 
-goto "Fly to Stonard in the Swamp of Sorrows: this guide starts there, as the Fallen Hero of the Horde stands a short ride south-west of it" at 46.1,54.8 r 30
-tip No flight path to Stonard yet? Fly to Grom'gol in Stranglethorn and take the wind rider from there.
 fpath 6026
 accept 2681
 tip The Fallen Hero stands alone by the road to the Blasted Lands. If he has nothing for you, listen to his tale first (A Tale of Sorrow, from the Stranglethorn & Swamp of Sorrows guide).
@@ -99,20 +97,13 @@ map Swamp of Sorrows
 
 turnin 2743
 accept 2744
-fly "Grom'gol, Stranglethorn" npc 6026
 
 # Grom'gol and Orgrimmar -----------------------------------------------------------------------------
-
-map Stranglethorn Vale
-
-note "Take the zeppelin to Orgrimmar from the tower at Grom'gol" npc 12137
 
 map Orgrimmar
 
 bind 6929
 tip Set your hearthstone in Orgrimmar: it brings you back from the far end of Azshara later.
-fly "Valormok, Azshara" npc 3310
-tip No flight path to Valormok yet? Ride east out of Orgrimmar through the Ashenvale road and north-east into Azshara.
 
 # Loramus Thalipedes -------------------------------------------------------------------------------
 
@@ -150,14 +141,8 @@ tip Use the Felhound Tracker Kit as soon as you reach the formations: the felhou
 tip The cliff giants here are elites (Cliff Breakers, Thunderers and Walkers): give them room. Azuregos, a level 63 world dragon, walks the same valley: keep away from him.
 turnin 3602
 accept 3621
-hearth npc 6929
 
 # Galvan the Ancient ---------------------------------------------------------------------------------
-
-map Durotar
-
-note "Take the zeppelin to Grom'gol in Stranglethorn Vale from the tower outside Orgrimmar" npc 12136
-tip Snurk Bucksquick at the top of the tower, a short ride from the gate of Orgrimmar, knows which zeppelin goes to Grom'gol.
 
 map Stranglethorn Vale
 
@@ -168,8 +153,6 @@ do 3625 icon text "Wait for Galvan to forge your weapon"
 turnin 3625
 tip Choose the sword, the dagger or the staff: each carries the Felcurse that the triad needs.
 accept 3626
-fly "Stonard, Swamp of Sorrows" npc 1387
-tip Ride back west to Grom'gol for the wind rider.
 
 # The triad ------------------------------------------------------------------------------------------
 

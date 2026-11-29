@@ -66,7 +66,6 @@ next The Barrens & Stonetalon Mountain (15-21)
 # Tirisfal Glades and Undercity ---------------------------------------------------------------------
 
 map Tirisfal Glades
-goto "Start at the zeppelin tower outside Undercity, in Tirisfal Glades" at 60.7,58.9 r 20
 accept 445
 tip Apothecary Johaan is in the building next to Brill's inn, a short walk north of the tower.
 map Undercity
@@ -166,7 +165,6 @@ accept 440
 
 # Undercity and Brill ---------------------------------------------------------------------------------
 
-fly "Undercity, Tirisfal" npc 2226
 map Undercity
 turnin 6323
 tip Undead only: Gordon Wendham sells weapons in the Trade Quarter, where the bat lands.
@@ -200,7 +198,6 @@ accept 441
 map Undercity
 turnin 441
 tip Raleigh Andrean is in the Trade Quarter.
-fly "The Sepulcher, Silverpine Forest" npc 4551
 map Silverpine Forest
 turnin 6324
 tip Undead only.
@@ -258,12 +255,4 @@ map Moonglade
 turnin 94913
 tip Windshaper Skyborne druids only, if Turak Runetotem gave you Moonglade in Thunder Bluff: cast Teleport: Moonglade, hand it in to Dendrite Starblaze, upstairs in her building in Nighthaven, then use your hearthstone with the others.
 map Silverpine Forest
-hearth npc 6739
 turnin 98298
-
-# Undercity and the zeppelin ---------------------------------------------------------------------------
-
-fly "Undercity, Tirisfal" npc 2226
-map Tirisfal Glades
-note "Take the zeppelin from the tower outside Undercity to Orgrimmar, for the next guide" npc 9566
-tip Leave Undercity by an elevator: the tower stands a short walk north. Zapetta sends the zeppelin to Orgrimmar.

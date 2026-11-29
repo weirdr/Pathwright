@@ -63,8 +63,6 @@ carry 1373
 
 map Swamp of Sorrows
 
-goto "Fly to Stonard in the Swamp of Sorrows: this guide starts there, not at Grom'gol, as Beggar's Haunt is a short ride west through Deadwind Pass" at 46.1,54.8 r 30
-tip No flight path to Stonard yet? Fly to Grom'gol and take the wind rider from there, or ride east from Duskwood's Deadwind road.
 fpath 6026
 bind 6930
 tip Set your hearthstone here: it brings you back from Desolace later.
@@ -73,9 +71,8 @@ tip Set your hearthstone here: it brings you back from Desolace later.
 
 map Duskwood
 
-goto "Ride west out of Stonard and through Deadwind Pass into Duskwood, to Beggar's Haunt, the ruined house north of the road" at 87.4,35.6 r 25
-tip The Night Watch of Darkshire attacks the Horde: Beggar's Haunt is east of the town, so stay away from the road further west.
 accept 1383
+tip The Night Watch of Darkshire attacks the Horde: stay away from the road further west of Beggar's Haunt, which is east of the town.
 tip Faustin offers it only after the first Nothing But The Truth: if he has nothing for you, talk to Deathstalker Zraedus beside him and hand that one in to Faustin first.
 
 # The Swamp of Sorrows: the Mire Lord and the Shadow Panthers ----------------------------------------
@@ -88,18 +85,8 @@ do 1373.1 at 65.1,22.0 mobs 5622 "Kill Ongeku in the Fallow Sanctuary for the Dr
 tip Ongeku, a level 37 ogre, stands in the north-east of the Fallow Sanctuary. Only if you took Ongeku from Uthek the Wise in the Desolace (34-36) guide and have not killed him yet: Uthek takes the shard in Desolace.
 do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts each"
 tip Not every panther has a heart, and each heart drops for one of you: count on about two dozen kills between you. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
-fly "Grom'gol, Stranglethorn" npc 6026
 
-# Grom'gol, Orgrimmar and Desolace --------------------------------------------------------------------
-
-map Stranglethorn Vale
-
-note "Take the zeppelin to Orgrimmar from the tower at Grom'gol" at 31.2,29.5
-
-map Orgrimmar
-
-fly "Shadowprey Village, Desolace" npc 3310
-tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon Mountains and ride south-west into Desolace.
+# Desolace ----------------------------------------------------------------------------------------
 
 map Desolace
 
@@ -108,13 +95,11 @@ tip Uthek the Wise stands in Gelkis Village, next to the giants' valley: hand in
 
 do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill Deepstrider Giants or Searchers east of Shadowprey Village for a Deepstrider Tumor"
 tip The giants are elite (38-40) and walk in the valley east of Shadowprey: pull one at a time and fight it together. The tumor drops for one of you per kill: kill two.
-hearth npc 6930
 
 # Back to Beggar's Haunt and Stonard ------------------------------------------------------------------
 
 map Duskwood
 
-goto "Ride west from Stonard through Deadwind Pass to Beggar's Haunt again" at 87.4,35.6 r 25
 turnin 1383
 accept 1388
 turnin 1388

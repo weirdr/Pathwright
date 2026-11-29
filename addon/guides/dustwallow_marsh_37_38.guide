@@ -38,16 +38,11 @@ next Alterac Mountains & Arathi Highlands (38-39)
 
 # Orgrimmar ------------------------------------------------------------------------------------------
 
-map Durotar
-note "From Stranglethorn Vale, take the zeppelin from Grom'gol to the tower outside Orgrimmar, then walk into the city" at 50.8,13.4
-tip Came by boat to Ratchet instead? Fly from Ratchet to Orgrimmar: the sword and the spices for Jarl are here.
 map Orgrimmar
 ah 1203.1 npc 8673
 tip "Swamp Eye" Jarl in the marsh wants a Moonsteel Broadsword. Nothing drops it: buy one each here, or have a blacksmith make it.
 note "Buy 3 Soothing Spices each from Xen'to, the cooking supplier, for Jarl" npc 3400
 tip Keep the spices: no Horde vendor in Dustwallow Marsh sells them.
-fly "Camp Taurajo, The Barrens" npc 3310
-tip Already have the flight path to Brackenwall Village? Fly there instead, and take the Shady Rest Inn on your first ride south.
 
 # Razorfen Downs (optional, a dungeon) ---------------------------------------------------------------
 
@@ -60,7 +55,6 @@ tip Hand it straight back to Belnistrasz. Take Extinguishing the Idol, the next 
 # The Shady Rest Inn ------------------------------------------------------------------------------
 
 map Dustwallow Marsh
-goto "Ride east from Camp Taurajo on the road into Dustwallow Marsh, to the burned Shady Rest Inn" at 29.7,47.6 r 25
 accept 1268
 tip Hoofprints, badge and shield are all on the ground at the inn, a few steps apart.
 accept 1269
@@ -108,7 +102,6 @@ do 1322 at 39.6,26.3
 
 # Brackenwall Village --------------------------------------------------------------------------------
 
-goto "Ride back to Brackenwall Village" at 36.0,31.0 r 25
 turnin 1201
 accept 1202
 turnin 1238
@@ -129,7 +122,6 @@ accept 1239
 tip Dig in the Loose Dirt again.
 do 1202
 tip The footlocker lies underwater beside the docks of Theramore. Swim in from the sea and keep clear of the guards on the piers.
-goto "Ride back west on the road toward the Shady Rest Inn, then north" at 35.1,38.3 r 25
 turnin 1177
 
 # Brackenwall Village ----------------------------------------------------------------------------------
@@ -143,12 +135,9 @@ tip Zinge in Undercity will only talk to you at level 38. Still short? The Darkm
 
 # Orgrimmar and Undercity ------------------------------------------------------------------------------
 
-fly "Orgrimmar, Durotar" npc 11899
 map Orgrimmar
 train 3352 3344
 tip Hunters and shamans train here: Undercity has no trainer for them. Everyone else trains in Undercity at the start of the next guide.
-map Durotar
-note "Take the zeppelin from the tower outside Orgrimmar to Tirisfal Glades, then walk into Undercity" at 50.8,13.4
 map Undercity
 accept 232
 tip Apothecary Zinge works in the Apothecarium.

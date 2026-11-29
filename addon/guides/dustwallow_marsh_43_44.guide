@@ -23,12 +23,6 @@ carry 1118 1261 7068 95033
 leave 1118 95033
 next Tanaris (44-44)
 
-# Gadgetzan -----------------------------------------------------------------------------------------
-
-map Tanaris
-fly "Brackenwall Village" npc 7824
-tip If Brackenwall is not on your flight map yet, fly to Camp Taurajo and ride east into the marsh.
-
 # Brackenwall Village -------------------------------------------------------------------------------
 
 map Dustwallow Marsh
@@ -42,7 +36,6 @@ tip Draz'Zilb stands in the small cave at the south end of the village.
 
 # The Wyrmbog: the goblin camp ----------------------------------------------------------------------
 
-goto "Ride south into the Wyrmbog, to the goblin camp among the whelps" at 41.0,75.2 r 30
 accept 98205 98215
 accept 98231
 tip Drazzit and Gizzix stand by their pack kodo, Miss Melly.
@@ -86,7 +79,6 @@ tip Every Muckshell can drop the pendant, but only about one in twenty does: eac
 
 # Brackenwall Village ---------------------------------------------------------------------------------
 
-goto "Ride back north to Brackenwall Village" at 36.4,31.5 r 30
 turnin 1166
 turnin 1168
 turnin 98192
@@ -101,7 +93,6 @@ accept 1262
 
 # Orgrimmar -----------------------------------------------------------------------------------------
 
-fly "Orgrimmar, Durotar" npc 11899
 map Orgrimmar
 turnin 1262
 tip Zor Lonetree stands in the Valley of Wisdom.
@@ -111,5 +102,3 @@ turnin 7068
 tip Uthel'nay is in the Darkbriar Lodge, in the Valley of Spirits.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
-hearth npc 7733
-tip The next guide starts in Gadgetzan. If your hearthstone is not set there, take a wind rider from Doras, on the tower by the Valley of Strength.

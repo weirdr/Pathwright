@@ -310,7 +310,6 @@ do 6135 at 25.8,58.7
 tip Duskwing, a level 60 white bat, flies a wide circle north and east of Marris Stead.
 do 9665.1 at 34.1,64.1 icon use "Capture Crown Guard Tower: stand by its banner until it turns to the Horde"
 turnin 6135 at 22.4,63.8
-hearth npc 6741
 
 # Undercity -----------------------------------------------------------------------------------------
 
@@ -413,7 +412,6 @@ turnin 6144
 accept 6145
 turnin 84395 84398 84400 84401 84402
 tip Oran Snakewrithe stands in the Apothecarium.
-fly "Light's Hope Chapel, Eastern Plaguelands" npc 4551
 
 # Light's Hope and the Noxious Glade ---------------------------------------------------------------
 
@@ -466,7 +464,6 @@ turnin 5721
 accept 5942
 turnin 5942
 tip Joseph's Chest stands behind Pamela's house.
-hearth npc 6741
 
 # Undercity ----------------------------------------------------------------------------------------
 
@@ -488,8 +485,6 @@ tip Ralston Farnsley stands in the Rogues' Quarter.
 
 # Orgrimmar ----------------------------------------------------------------------------------------
 
-map Tirisfal Glades
-note "Take the zeppelin to Orgrimmar from the tower west of Undercity" at 61.0,58.9
 map Orgrimmar
 turnin 97988
 tip Corswyn Aseril stands in the Valley of Wisdom.
@@ -518,10 +513,8 @@ accept 8276
 tip Taking Back Silithus is handed in at Cenarion Hold, in the Silithus guide.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
-fly "Valormok, Azshara" npc 3310
 
 # Azshara ------------------------------------------------------------------------------------------
 
 map Azshara
 turnin 3564
-note "The Plaguelands are done: the next guide starts with a flight from here to Orgrimmar" npc 8610

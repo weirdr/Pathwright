@@ -180,8 +180,6 @@ turnin 92329
 turnin 92317 92500 92335
 accept 90647
 tip Ketharas gives you the Staff of the Mountain for Tiala Whitemane at the summit.
-fly "Summit of Eternity, Mount Hyjal" npc 260626
-tip Ride west to Bluebell at the outpost for the flight up.
 
 # The Summit of Eternity -----------------------------------------------------------------------------
 
@@ -244,7 +242,6 @@ accept 96301 late
 do 96301 at 72.8,38.4
 tip Take the Venom-dripping Heart into the Well of Eternity.
 turnin 96301
-fly "Tainted Foothills, Mount Hyjal" npc 41861
 
 # Ketharas, Jereman, the Barkskin Burrow ----------------------------------------------------------------
 
@@ -298,26 +295,18 @@ turnin 96998
 accept 96999
 turnin 91794
 accept 92101 93510
-tip The veteran waits at the overlook north-west of the camp. The next quest takes Orcs, Tauren and Trolls to Thousand Needles and the Undead to the Redridge Mountains; your hearthstone (set in Elderwild) brings you back.
-map Felwood
-goto "Ride back west into Felwood, to Bloodvenom Post" at 34.4,54.0
-fly "Orgrimmar, Durotar" npc 11900
+tip The veteran waits at the overlook north-west of the camp. The next quest takes Orcs, Tauren and Trolls to Thousand Needles and the Undead to the Redridge Mountains.
 
 # The veteran's journey: Orcs, Tauren and Trolls --------------------------------------------------------
 
-map Orgrimmar
-fly "Freewind Post, Thousand Needles" npc 3310 only orc tauren troll
 map Thousand Needles
 do 92101 at 31.9,24.0
 tip Ride north-west from Freewind Post to the top of the Great Lift and find the veteran's carving there.
 turnin 92101
 accept 92102 only orc tauren troll
-hearth npc 244512 only orc tauren troll
 
 # The veteran's journey: the Undead ------------------------------------------------------------------
 
-map Durotar
-note "Take the zeppelin from the tower outside Orgrimmar to Undercity" at 50.8,13.5 only undead
 map Undercity
 turnin 97001 only undead
 accept 97006 only undead
@@ -325,13 +314,11 @@ tip Abigail Sawyer is in the War Quarter; Royal Overseer Bauhaus in the Trade Qu
 turnin 97006 only undead
 accept 97007 only undead
 turnin 97007 only undead
-fly "Flame Crest, Burning Steppes" npc 4551 only undead
 map Redridge Mountains
 do 93510 at 30.3,56.3
 tip Ride east out of the Burning Steppes into the Redridge Mountains, then north to Lake Everstill. The anchor lies on the shore south of Lakeshire: keep clear of its guards.
 turnin 93510
 accept 93551 only undead
-hearth npc 244512 only undead
 
 # Mourning's Rest: the veteran's last wishes --------------------------------------------------------
 
@@ -350,16 +337,12 @@ accept 96561 only orc tauren troll undead "Read the Fishing Trip letter the Batt
 do 96561 at 35.7,45.2 only orc tauren troll undead icon get "Take the Fishing Trip letter to the fishing pond by the ruined lumbermill"
 tip The pond lies by the destroyed Alliance lumbermill in the Cradle of Tranquility; the Broken Fishing Basket sits on its shore.
 turnin 96561 only orc tauren troll undead
-map Felwood
-goto "Ride back west into Felwood, to Bloodvenom Post" at 34.4,54.0 only orc tauren troll undead
-fly "Orgrimmar, Durotar" npc 11900 only orc tauren troll undead
 
 # Sen'jin Village and Undercity ----------------------------------------------------------------------
 
 map Durotar
 turnin 96999
 tip Tai'tasi stands in Sen'jin Village, south of Orgrimmar.
-note "Take the zeppelin from the tower outside Orgrimmar to Undercity" at 50.8,13.5 only orc tauren troll windshaper
 map Undercity
 turnin 97001 only orc tauren troll windshaper
 accept 97006 only orc tauren troll windshaper

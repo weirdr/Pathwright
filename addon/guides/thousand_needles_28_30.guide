@@ -58,8 +58,6 @@ tip Set your hearthstone here: it brings you back from the far west of Thousand 
 # Skywatcher Plateau and Gloomrise, north of Thunder Bluff -------------------------------------------
 
 map Mulgore
-goto "Ride down a lift and round the bluffs to the foot of the path north of Thunder Bluff" at 40.2,17.3 r 8
-tip The path starts among the Windfury harpies at the foot of the cliffs and winds up west onto Skywatcher Plateau, where the Earthen Ring camp is.
 accept 96259
 tip Muln Earthfury stands at the south end of the camp.
 accept 96241
@@ -86,10 +84,6 @@ turnin 96261
 turnin 96294
 tip Back to Muln Earthfury at the camp.
 
-map Thunder Bluff
-fly "Camp Taurajo" npc 2995
-tip Walk down the path and take a lift back up into Thunder Bluff. No flight path to Camp Taurajo? Ride east out of Mulgore instead: the camp is just past the gate into the Barrens.
-
 # Camp Taurajo and the south of the Barrens ----------------------------------------------------------
 
 map The Barrens
@@ -110,9 +104,8 @@ tip Brave Moonhorn stands beside him. Take the lift down; don't step off before 
 # Freewind Post ---------------------------------------------------------------------------------------
 
 map Thousand Needles
-goto "Follow the road south-east to the mesa of Freewind Post and take the lift up" at 46.7,48.3 r 10
-tip The lifts are on the north side of the mesa. The Galak centaur camps you pass on the way are for later: don't fight your way through them yet.
 fpath 4317
+tip The Galak centaur camps on the way up to the mesa are for later: don't fight your way through them yet.
 turnin 4542
 accept 4841
 accept 5147
@@ -129,7 +122,6 @@ tip Jandia stands next to Rau Cliffrunner.
 
 do 4841 bg
 tip The Galak camps spread over the plain north of Freewind Post and around Splithoof Crag. Scouts are the fewest: kill every one you see.
-goto "Enter Splithoof Crag, the centaurs' cave, and follow it up into Splithoof Hold" at 44.1,37.3 r 10
 do 1197
 tip The Ancient Brazier stands at the back of Splithoof Hold, guarded by two level 30 centaurs: pull them away from it one at a time. Then each of you uses the Filled Etched Phial on the brazier to douse its flame and takes the Cloven Hoof from it.
 do 4841
@@ -190,7 +182,6 @@ turnin 4966
 route on
 do 5062
 tip The Incendia Agave grows around the Boiling Pool, north-east of Whitereach Post, some of it under the water. The Boiling and Scalding Elementals there burn hard: pull them out of the plants. Watch out for level 38 elites that may roam between the pool and Freewind Post (Ailgrha Splittusk, the Ravaging Tempest and its elementals): keep well away from them.
-hearth npc 6746
 
 # Thunder Bluff and Camp Taurajo ----------------------------------------------------------------------
 
@@ -200,11 +191,9 @@ tip Melor also offers Frostmaw: leave it for now, Thousand Needles (33-34) takes
 turnin 5062
 accept 5088
 tip Magatha Grimtotem stands on Elder Rise. Keep the Incendia Powder she gives you.
-fly "Camp Taurajo" npc 2995
 map The Barrens
 turnin 97250
 turnin 1153
-fly "Freewind Post" npc 10378
 
 # Freewind Post ---------------------------------------------------------------------------------------
 
@@ -218,9 +207,8 @@ accept 1151
 
 # Darkcloud Pinnacle, Rok'Alim, the panther, Whitereach Post -----------------------------------------
 
-goto "Climb onto Darkcloud Pinnacle from its south-west foot" at 31.5,36.7 r 10
-tip The Grimtotem are tauren of level 28-30, often two or three together, with casters among them.
 do 5064.1
+tip The Grimtotem on the pinnacle are tauren of level 28-30, often two or three together, with casters among them.
 tip Secret Note #1: the chest out in the open on top of the pinnacle.
 do 5064.2
 tip Secret Note #2: the chest inside the big tent.
@@ -241,8 +229,6 @@ do 5151
 tip The wrecked caravan is just north of Whitereach Post. Open the cage with Wizlo's key: the Enraged Panther inside is an elite of level 30. Rest before you open it.
 turnin 5088
 turnin 5151
-hearth npc 11116
-tip Hearthstone not ready? Ride east along the road: Freewind Post is about four minutes away.
 
 # Freewind Post and Dorn -----------------------------------------------------------------------------
 
@@ -258,23 +244,16 @@ tip Kravel Koalbeard has his errand only for level 30. Not there yet? Kill the h
 accept 1111
 tip Ride east, down onto the Shimmering Flats: Kravel stands in the camp of the Mirage Raceway, in the south of the flats.
 map Tanaris
-goto "Ride south out of the Shimmering Flats along the road to Gadgetzan" at 51.5,26.0 r 20
-tip Stay on the road: the beasts of Tanaris are level 40 and over.
 fpath 7824
 
 # The Crossroads, Ratchet and Orgrimmar ---------------------------------------------------------------
 
-fly "Thunder Bluff" npc 7824 only warrior
 map Thunder Bluff
 accept 1718 only warrior
 tip Torm Ragetotem is in the warriors' lodge on Hunter Rise.
-fly "Crossroads" npc 2995 only warrior
-map Tanaris
-fly "Crossroads" npc 7824 only paladin hunter rogue priest shaman mage warlock druid
 map The Barrens
 accept 1145
 tip Korran stands at the north gate of the Crossroads.
-fly "Ratchet" npc 3615
 turnin 1111
 accept 1112
 tip Wharfmaster Dizzywig is on the docks. Keep the parts: Thousand Needles (33-34) takes them to Kravel.
@@ -289,7 +268,6 @@ tip Step on the grate in the middle of the crowd behind Klannoc: challengers com
 turnin 1719 only warrior
 accept 1791 only warrior
 tip Keep it: Bath'rah is in the Alterac Mountains, Hillsbrad Foothills (30-32) hands it in.
-fly "Orgrimmar" npc 16227
 map Orgrimmar
 turnin 1145
 tip Belgrom Rockmaul stands outside the warriors' building in the Valley of Honor. Leave his next quest for now: Thousand Needles (33-34) takes it.
@@ -298,4 +276,3 @@ accept 1431
 tip Craven Drok walks around the Cleft of Shadow.
 turnin 1431
 tip Keldran walks around his hut in the Valley of Spirits, by the west gate. Leave his next quest for now: Thousand Needles (33-34) takes it.
-note "Walk back to the front gate of Orgrimmar: Hillsbrad Foothills (30-32) starts at the zeppelin tower just outside it" at 49.5,93.0

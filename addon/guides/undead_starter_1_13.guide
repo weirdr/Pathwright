@@ -218,7 +218,6 @@ accept 99144
 tip Paladins: this quest may not be offered to you (the sources disagree on who can take it): if Bareth doesn't offer it, right-click the step to skip it. Bareth Dawnstone is held at the top of the tower, past Scarlets that come back quickly. If he isn't there, someone is escorting him: he is back within ten minutes.
 do 99144 at 32.0,46.4 icon talk "Escort Bareth Dawnstone out of Crusader's Outpost"
 tip If you are both paladins, both take the quest before either starts the escort. Keep the Scarlets off him until he is clear of the outpost.
-hearth npc 5688
 
 # Brill ----------------------------------------------------------------------------------------------
 
@@ -442,8 +441,6 @@ train 2131 2130 2129 2128 2127 246152
 
 # Bandarion Keep and the Shadowvale crypt ---------------------------------------------------------
 
-goto "Walk west to Bandarion Keep" at 22.3,45.6 r 15
-tip Follow the road west past Crusader's Outpost to the keep.
 turnin 96899
 tip Leonid Barthalomew stands upstairs in the keep.
 accept 96896
@@ -482,7 +479,6 @@ turnin 99153
 turnin 91316
 turnin 91317
 accept 95803
-hearth npc 5688
 
 # Brill, then Undercity a last time -----------------------------------------------------------------
 
@@ -505,9 +501,6 @@ train 4593 260093 4582 4606 4566 4563
 
 # Orgrimmar and back -------------------------------------------------------------------------------
 
-map Tirisfal Glades
-note "Take the zeppelin to Orgrimmar" npc 9566
-tip Leave Undercity by an elevator: the zeppelin tower stands a short walk north. Zapetta sends the zeppelin to Durotar.
 map Durotar
 accept 834
 tip Off the zeppelin, walk to the road south of Orgrimmar's gate: Rezlak, a goblin, stands by it.
@@ -535,8 +528,3 @@ tip Migi and Thra sit behind Grommash Hold.
 do 97326
 tip The Smooth Boulders lie on the ground east and south-east of Thra.
 turnin 97326
-map Durotar
-note "Take the zeppelin back to Tirisfal Glades" npc 9564
-tip Leave Orgrimmar by the main gate. Frezza sends the zeppelin to Tirisfal Glades from the tower east of the gate.
-map Tirisfal Glades
-goto "Off the zeppelin, at the tower outside Undercity: Silverpine Forest (13-15) starts here" at 60.7,58.9 r 20

@@ -41,7 +41,6 @@ carry 1124 5163 5527 8276
 # Valor's Rest and Southwind Village ---------------------------------------------------------------
 
 map Silithus
-note "Ride from Marshal's Refuge out of Un'Goro Crater by the pass on its western rim: the road comes out in Silithus at Valor's Rest" at 81.9,18.9
 turnin 1124
 tip Layo Starstrike stands among the graves of Valor's Rest.
 accept 1125
@@ -223,23 +222,19 @@ turnin 8348
 
 # The Caverns of Time -------------------------------------------------------------------------------
 
-fly "Gadgetzan, Tanaris" npc 15178
 map Tanaris
 do 8286.1
 tip Anachronos waits on the ridge outside the Caverns of Time, east of Gadgetzan.
 do 8286.2 at 64.6,50.4 icon text "Find the Brood of Nozdormu by Anachronos"
-hearth npc 15174
 map Silithus
 turnin 8286
 
 # Moonglade -----------------------------------------------------------------------------------------
 
-fly "Moonglade" npc 15178
 map Moonglade
 turnin 5527
 turnin 6844
 tip Umber, the Cenarion Circle's archivist, is in Nighthaven.
-note "Every quest of the Horde 40-60 guides is done but Are We There, Yeti?: if you have it, take a flight to Everlook to hand it in" at 51.7,45.1
 map Winterspring
 turnin 5163
 tip Only if you scared the three goblins with the Mechanical Yeti in Winterspring (58-59): Umi Rumplesnicker stands in Everlook. Without the quest, this step passes and the sequence is complete.

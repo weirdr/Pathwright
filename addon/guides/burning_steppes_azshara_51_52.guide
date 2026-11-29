@@ -89,7 +89,6 @@ tip The broodlings fly in small groups along the eastern cliffs, around Cyrus' c
 turnin 4726
 accept 4808
 tip Felnok is in Everlook: the next guide hands this in.
-fly "Kargath, Badlands" npc 13177
 map Badlands
 turnin 3822
 accept 4061
@@ -97,7 +96,6 @@ turnin 3906
 tip Thunderheart patrols around Kargath. Leave his next task, Disharmony of Fire: Lord Incendius is deep inside Blackrock Depths.
 accept 3981
 tip Galamav the Marksman, near Thunderheart, sends you to Commander Gor'shak, a prisoner inside Blackrock Depths: optional, for a group, after the reavers.
-fly "Flame Crest, Burning Steppes" npc 2861
 
 # The reavers and the Ruins of Thaurissan ---------------------------------------------------------------
 
@@ -115,12 +113,8 @@ tip Blackrock Depths is a dungeon for five players of about level 52-60, its por
 
 # Kargath, Grom'gol and Orgrimmar --------------------------------------------------------------------
 
-fly "Kargath, Badlands" npc 13177
 map Badlands
 turnin 4061
-fly "Grom'gol, Stranglethorn" npc 2861
-map Stranglethorn Vale
-note "Take the zeppelin from the Grom'gol tower to Orgrimmar" at 31.5,29.5
 map Orgrimmar
 bind 6929
 ah 91610.1 npc 8673
@@ -140,8 +134,6 @@ ah 8256.1 npc 8673
 tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if it's cheap; without it, skip The Ichor of Undeath when Ogtinc offers it.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
-fly "Splintertree Post, Ashenvale" npc 3310
-tip Ride east from Splintertree Post along the road into Azshara. With the Valormok flight path, fly there instead and take Loh'atu's quests at the end.
 
 # Into Azshara: Loh'atu, Shadowsong Shrine and the Haldarr ------------------------------------------------
 
@@ -267,4 +259,3 @@ turnin 86746
 turnin 3565
 turnin 91569
 turnin 5535 5536
-note "Azshara is done: the next guide starts with your hearthstone to Orgrimmar" npc 11548

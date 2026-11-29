@@ -63,11 +63,8 @@ next Tanaris (43-43)
 # Orgrimmar: the auction house ------------------------------------------------------------------------
 
 map Orgrimmar
-goto "Take the zeppelin to Orgrimmar and go into the city" at 50.0,60.0 r 60
 note "Buy a Barbaric Harness at the auction house, for Talra of the Gelkis later (leatherworkers can make one)" npc 8673
 tip It is cheap and rarely farmed; a Gelkis leatherworker asks for it in Desolace.
-fly "Shadowprey Village, Desolace" npc 3310
-tip No flight path to Shadowprey yet? Fly to Sun Rock Retreat in the Stonetalon Mountains and ride south-west into Desolace.
 
 # Shadowprey Village ----------------------------------------------------------------------------------
 
@@ -156,8 +153,6 @@ accept 96010
 
 # Back across Desolace: the pylon pieces, the hand-ins, the Gelkis ------------------------------------
 
-goto "Take the path north out of Shen'dralas, up into the Valley of Bones" at 36.3,13.6 r 15
-tip Mordent stands on a ledge: drop down carefully to the east, then follow the path up north.
 map Desolace
 do 96010.1
 tip The fragment sits among the Magram tents, guarded.
@@ -165,7 +160,6 @@ turnin 6134
 turnin 1488
 turnin 5501
 turnin 93465
-hearth npc 11106
 turnin 5581
 turnin 93041
 accept 93045 after 93041
@@ -250,5 +244,3 @@ map Desolace
 do 93128 at 66.0,80.4 mobs 5601 "Kill Khan Jehn in the Magram Village"
 tip Khan Jehn is in the middle of the Magram Village; the Magram are hostile to you, so clear a path to him.
 turnin 93128
-hearth npc 11106
-note "Fly on toward Tanaris: Gadgetzan if you have its flight path, else Thunder Bluff or Orgrimmar first" npc 6726

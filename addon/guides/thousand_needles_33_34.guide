@@ -37,15 +37,11 @@ next Desolace (34-36)
 
 # Orgrimmar -------------------------------------------------------------------------------------------
 
-map Durotar
-note "From the Eastern Kingdoms, take the zeppelin to the tower outside Orgrimmar, then walk into the city" at 50.8,13.4
 map Orgrimmar
 accept 1146 1361
 tip Belgrom Rockmaul stands in the Valley of Honor; he has The Swarm Grows for those who brought him Korran's report on the silithid, and sends you to Regthar Deathgate in the Barrens.
 accept 1531
 tip Searn Firewarder, in the Valley of Wisdom, sends shamans on to Thousand Needles.
-fly "Freewind Post, Thousand Needles" npc 3310
-tip No flight path to Freewind Post yet? Fly to Camp Taurajo, ride south through the Great Lift and follow the road to the mesa of Freewind Post.
 
 # Freewind Post ---------------------------------------------------------------------------------------
 
@@ -116,8 +112,6 @@ accept 1178
 turnin 1175
 turnin 1147
 tip Moktar Krin is on your way back west.
-fly "Ratchet, The Barrens" npc 4317
-tip Ride back west to Freewind Post for the flight.
 
 # Ratchet, the Crossroads and Orgrimmar ----------------------------------------------------------------
 
@@ -127,14 +121,12 @@ accept 1180
 tip Gazlowe is upstairs in the big house in the middle of Ratchet.
 turnin 96
 tip Islen Waterseer stands on the shore south-east of Ratchet.
-fly "Crossroads, The Barrens" npc 16227
 turnin 1148
 accept 1184
 turnin 1361
 tip Regthar Deathgate stands at the watch post west of the Crossroads, a short ride along the road toward Stonetalon.
 accept 1362
 tip Keep it: Desolace (34-36) takes it to Felgur Twocuts at Ghost Walker Post.
-fly "Orgrimmar, Durotar" npc 3615
 map Orgrimmar
 turnin 1184
 accept 2842
@@ -144,9 +136,6 @@ tip Keldran walks around in the Valley of Spirits, on the far west side of the c
 note "Buy an Elixir of Water Breathing or two at the auction house, for the Vile Reef (optional)" npc 8673
 tip The Saltscale murlocs live under the sea: without a way to breathe you must keep coming up for air.
 train 3353 3352 3401 6014 3344 5882 3326
-map Durotar
-note "Take the zeppelin to Grom'gol Base Camp in Stranglethorn Vale" npc 12136
-tip The zeppelin tower stands in Durotar, a short ride from the gate of Orgrimmar.
 
 # Stranglethorn Vale: the Vile Reef and Booty Bay ------------------------------------------------------
 
@@ -154,8 +143,6 @@ map Stranglethorn Vale
 fpath 1387
 do 1107
 tip The Vile Reef lies under the sea just west of Grom'gol. The Saltscale murlocs are elite: fight them together, and watch your breath.
-goto "Follow the road south through the jungle to Booty Bay" at 28.1,74.4 r 25
-tip Keep to the road: the trolls and raptors away from it are higher level than you.
 fpath 2858
 tip Gringer keeps his bats on the balcony at the top of the inn.
 turnin 1180
@@ -171,22 +158,19 @@ tip The transponder on Scooty's pad now takes you to the entrance of Gnomeregan,
 # Gnomeregan (optional, a dungeon) ---------------------------------------------------------------------
 
 note "Optional, with a group: step onto the Goblin Transponder to teleport to the entrance of Gnomeregan" at 27.6,77.4
-tip Gnomeregan is a dungeon for five players of about level 29-38. Not going? Right-click this step and the three after it, then use your hearthstone.
+tip Gnomeregan is a dungeon for five players of about level 29-38. Not going? Right-click this step and the three after it.
 accept 2951 at 24.3,39.8 in Dun_Morogh
 tip The Sparklematic 5200 is a cleaning machine in the Clean Zone, inside Gnomeregan, south-west of the round hall near the start: keep to the ramps rather than jumping down. Take its quest when you reach it.
 do 2951 at 24.3,39.8 in Dun_Morogh "Inside Gnomeregan, kill the troggs and Leper Gnomes until one drops a Grime-Encrusted Object"
 tip The Caverndeep troggs and the irradiated invaders on the way in drop the most: the one you loot on the way down is enough. Each of you needs one.
 turnin 2951 at 24.3,39.8 in Dun_Morogh
 tip It costs 3 copper per wash and gives a random item for the object you put in.
-hearth npc 11116
 
 # Freewind Post, the raceway and Thunder Bluff --------------------------------------------------------
 
 map Thousand Needles
 turnin 1107
 tip Ride east from Freewind Post back to the raceway on the Shimmering Flats.
-fly "Thunder Bluff, Mulgore" npc 4317
-tip Ride back to Freewind Post for the flight.
 map Thunder Bluff
 accept 1136
 tip Melor Stonehoof is on Hunter Rise. Frostmaw lives in the Alterac Mountains: keep it, later guides kill him and hand it in.

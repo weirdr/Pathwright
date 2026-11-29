@@ -64,12 +64,9 @@ ah 95769.1 npc 8673
 tip Kal'tinzan wants 6 Bolts of Runecloth.
 ah 97119.1 npc 8673
 tip Ortak Lomgok wants 6 Savory Stag Sliders.
-fly "Bloodvenom Post, Felwood" npc 3310
 
 # Elderwild ------------------------------------------------------------------------------------------
 
-map Felwood
-goto "Ride south out of Bloodvenom Post and take the road east into Mount Hyjal" at 12.0,52.0 in Mount_Hyjal r 40
 map Mount Hyjal
 accept 92609 95026 92592
 tip Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild.
@@ -95,7 +92,6 @@ do 93952 at 34.9,73.6
 tip The Deadwood Den Guardians stand in the furbolg camps east of the burrow.
 turnin 93952
 accept 92111
-goto "Enter the Barkskin Burrow" at 20.7,77.6 r 3
 turnin 92111
 accept 93831
 do 93831
@@ -250,7 +246,6 @@ fpath 41861
 tip Ride up to the Summit of Eternity, north-east of the workshop, for its flight path.
 accept 93197
 tip Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2.
-fly "Everlook, Winterspring" npc 41861
 
 # Everlook -------------------------------------------------------------------------------------------
 
@@ -269,7 +264,6 @@ tip Sebelia takes it at the summit in Mount Hyjal 2.
 turnin 92008
 accept 92009
 tip Take Nami's crate last: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
-fly "Moonglade" npc 11139
 
 # Moonglade ------------------------------------------------------------------------------------------
 
@@ -282,8 +276,6 @@ accept 95006
 tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
 turnin 95006
 accept 93773
-fly "Tainted Foothills, Mount Hyjal" npc 12740
-tip Faustron, the wind rider master, waits on the west side of the lake.
 
 # The outpost, Kaylaena, Ketharas and the Curious Crow ------------------------------------------------
 
