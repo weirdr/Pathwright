@@ -138,7 +138,6 @@ tip Kreenig Snarlsnout's camp is further east, at the foot of the hills. Kreenig
 do 5041
 tip The Crossroads' Supply Crates are brown boxes stacked in the same camp.
 turnin 924 only orc troll
-tip From Kreenig's camp ride north-east to Far Watch Post.
 do 845 bg
 tip Any zhevra (striped horse) drops hooves: kill them on the way south.
 

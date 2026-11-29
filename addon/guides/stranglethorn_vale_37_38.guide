@@ -151,7 +151,7 @@ tip It costs 3 copper per wash and gives a random item for the object you put in
 
 # Nesingwary's camp -----------------------------------------------------------------------------------
 
-do 201 at 35.7,10.6 icon text "Ride north on the road from Grom'gol to Nesingwary's camp, by the river"
+do 201 at 35.7,10.6 icon text "Find Nesingwary's camp, by the river north of Grom'gol"
 turnin 5762
 turnin 5763
 accept 583
@@ -303,6 +303,6 @@ tip Leave The Offense of Grom'gol, the Commander's next task: Stranglethorn Vale
 turnin 582
 turnin 95748
 turnin 577
-tip Fly to Booty Bay with the skins: Drizzlik, on the upper walkway. Leave Excelsior, his next quest, for Stranglethorn Vale & Swamp of Sorrows (41-43), and fly back to Grom'gol for the zeppelin.
+tip Drizzlik stands on the upper walkway of Booty Bay. Leave Excelsior, his next quest, for Stranglethorn Vale & Swamp of Sorrows (41-43).
 grind 38 at 32.0,23.6
 tip Apothecary Zinge in Undercity, the first stop of Arathi Highlands, Alterac Mountains & Badlands (38-40), will only talk to you at level 38. Still short? The Lashtail Raptors just north of Grom'gol are the closest good hunting.

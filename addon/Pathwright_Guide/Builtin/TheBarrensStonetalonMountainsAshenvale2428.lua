@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990069,
+    created = 1795991558,
     next = "Thousand Needles (28-30)",
     carry = { 529, 546, 567, 1067, 1536, 6543 },
     variants = {
@@ -154,7 +154,7 @@ Pathwright.Builtin.Register({
         { k = "sell", t = "Sell your loot to Grawnal", n = "Grawnal", e = "npc", id = 4082, m = 1442, x = 45.88, y = 58.66, lvl = 25, wp = { 1016, 928, 988, 954 } },
         { k = "objective", t = "Bloodfury Ripper's Remains", q = 6283, o = 1, ic = "get", n = "Bloodfury Ripper's Remains", e = "item", id = 16190, c = 1, m = 1442, x = 30.75, y = 61.91, mobs = { "Bloodfury Ripper" }, mi = { 12579 }, nt = { { l = 2, t = "Bloodfury Ripper, a level 26 elite, keeps to the harpy nests on the western hills of the vale. Clear the harpies around her first and pull her alone." } }, lvl = 25, wp = { 1007, 1005, 979, 979, 896, 1071, 863, 1071, 821, 1113, 788, 1129, 754, 1163, 754, 1188, 721, 1221, 671, 1221, 621, 1246, 646, 1279, 654, 1329, 904, 1579 } },
         { k = "turnin", t = "Turn in Bloodfury Bloodline to Maggran Earthbinder", q = 6283, n = "Maggran Earthbinder", e = "npc", id = 11860, m = 1442, x = 47.2, y = 61.16, lvl = 25, wp = { 901, 1744, 704, 1538, 704, 1404, 638, 1321, 638, 1304, 621, 1279, 621, 1246, 654, 1213, 704, 1213, 721, 1196, 746, 1196, 779, 1163, 779, 1138, 846, 1063, 904, 1063, 921, 1046, 929, 1013 } },
-        { k = "turnin", t = "Turn in Shredding Machines to Seereth Stonebreak", q = 1068, n = "Seereth Stonebreak", e = "npc", id = 4049, m = 1413, x = 35.26, y = 27.88, nt = { { l = 2, t = "Seereth Stonebreak camps where the road comes down into the Barrens, a short way east of Malaka'jin. Then use your hearthstone to Sun Rock Retreat and fly to Zoram'gar Outpost." } }, lvl = 25, wp = { 925, 941, 929, 763, 921, 738, 863, 671, 863, 629, 821, 579, 813, 554, 754, 471, 629, 346, 529, 346, 471, 288, 379, 279, 304, 238, 288, 238, 271, 221, 246, 221, 104, 71, 96, -4, 21, -79, 4, -104, 4, -121, -38, -154, -38, -321, -63, -346, -63, -379, -88, -421, -138, -471, -138, -554, -221, -646, -221, -788, -212, -822 } },
+        { k = "turnin", t = "Turn in Shredding Machines to Seereth Stonebreak", q = 1068, n = "Seereth Stonebreak", e = "npc", id = 4049, m = 1413, x = 35.26, y = 27.88, nt = { { l = 2, t = "Seereth Stonebreak camps where the road comes down into the Barrens, a short way east of Malaka'jin." } }, lvl = 25, wp = { 925, 941, 929, 763, 921, 738, 863, 671, 863, 629, 821, 579, 813, 554, 754, 471, 629, 346, 529, 346, 471, 288, 379, 279, 304, 238, 288, 238, 271, 221, 246, 221, 104, 71, 96, -4, 21, -79, 4, -104, 4, -121, -38, -154, -38, -321, -63, -346, -63, -379, -88, -421, -138, -471, -138, -554, -221, -646, -221, -788, -212, -822 } },
         { k = "accept", t = "Accept Troll Charm from Mitsuwa", q = 6462, n = "Mitsuwa", e = "npc", id = 12721, m = 1440, x = 11.65, y = 34.85, min = 19, nt = { { l = 2, t = "Mitsuwa is inside the big hut." } }, lvl = 26 },
         { k = "accept", t = "Accept Between a Rock and a Thistlefur from Karang Amakkar", q = 216, n = "Karang Amakkar", e = "npc", id = 12757, m = 1440, x = 11.9, y = 34.54, min = 21, lvl = 26 },
         { k = "accept", t = "Accept Vorsha the Lasher from Muglash", q = 6641, n = "Muglash", e = "npc", id = 12717, m = 1440, x = 12.06, y = 34.63, min = 20, nt = { { l = 2, t = "Muglash waits by Karang Amakkar. Both of you accept before he sets off." } }, lvl = 26 },

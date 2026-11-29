@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1795991558,
     next = "Ashenvale (21-22)",
     carry = { 1358, 93739, 98024 },
     variants = {
@@ -85,7 +85,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Kill Razormane Defender x8", q = 872, o = 2, ic = "kill", n = "Razormane Defender", e = "npc", id = 3266, m = 1413, x = 58.53, y = 25.53, mobs = { "Razormane Defender" }, mi = { 3266 }, lvl = 15 },
         { k = "objective", t = "Kreenig Snarlsnout's Tusk", q = 872, o = 3, ic = "get", n = "Kreenig Snarlsnout's Tusk", e = "item", id = 5063, c = 1, m = 1413, x = 58.52, y = 27.04, mobs = { "Kreenig Snarlsnout" }, mi = { 3438 }, nt = { { l = 2, t = "Kreenig Snarlsnout's camp is further east, at the foot of the hills. Kreenig walks between the huts: pull his Defenders away before you fight him." } }, lvl = 15 },
         { k = "objective", t = "Crossroads' Supply Crates", q = 5041, o = 1, ic = "pickup", n = "Crossroads' Supply Crates", e = "item", id = 12708, c = 1, m = 1413, x = 58.96, y = 25.78, nt = { { l = 1, t = "Loot them from Crossroads' Supply Crates." }, { l = 2, t = "The Crossroads' Supply Crates are brown boxes stacked in the same camp." } }, lvl = 15 },
-        { k = "turnin", t = "Turn in The Demon Seed to Ak'Zeloth", q = 924, n = "Ak'Zeloth", e = "npc", id = 3521, m = 1413, x = 62.34, y = 20.07, nt = { { l = 2, t = "From Kreenig's camp ride north-east to Far Watch Post." } }, lvl = 15, only = { 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22, 23 }, wp = { -129, -3352, -21, -3454, -21, -3504, 171, -3696 } },
+        { k = "turnin", t = "Turn in The Demon Seed to Ak'Zeloth", q = 924, n = "Ak'Zeloth", e = "npc", id = 3521, m = 1413, x = 62.34, y = 20.07, lvl = 15, only = { 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22, 23 }, wp = { -129, -3352, -21, -3454, -21, -3504, 171, -3696 } },
         { k = "objective", t = "Zhevra Hooves x4", q = 845, o = 1, ic = "get", n = "Zhevra Hooves", e = "item", id = 5086, c = 4, m = 1413, x = 51.14, y = 37.03, spots = { { m = 1413, x = 44.65, y = 26.87 }, { m = 1413, x = 56.29, y = 20.27 }, { m = 1413, x = 52.1, y = 15.35 } }, mobs = { "Zhevra Runner", "Zhevra Charger", "Zhevra Courser", "Swiftmane" }, mi = { 3242, 3426, 3466, 5831 }, bg = true, nt = { { l = 2, t = "Any zhevra (striped horse) drops hooves: kill them on the way south." } }, lvl = 15 },
         { k = "accept", t = "Accept Southsea Freebooters from Gazlowe", q = 887, n = "Gazlowe", e = "npc", id = 3391, m = 1413, x = 62.68, y = 36.24, min = 9, lvl = 15, wp = { -129, -3352, -371, -3588, -413, -3588, -454, -3629, -479, -3638, -771, -3646, -796, -3671, -813, -3671, -863, -3721, -863, -3746, -854, -3754 }, wv = { { { 1, 2, 3, 4, 5, 6, 17, 18, 19, 20, 21, 22, 23 }, { 257, -3694, -4, -3688, -21, -3704, -363, -3704, -371, -3696, -404, -3696, -429, -3654, -496, -3638, -529, -3671, -546, -3671, -604, -3729, -663, -3729, -729, -3804, -779, -3804, -821, -3763, -846, -3763, -854, -3754 } } } },
         { k = "accept", t = "Accept Parts and Pieces from Wrenix the Wretched", q = 97253, n = "Wrenix the Wretched", e = "npc", id = 7161, m = 1413, x = 63.07, y = 36.32, min = 9, lvl = 15 },

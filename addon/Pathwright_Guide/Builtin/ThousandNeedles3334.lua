@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1795991558,
     next = "Desolace (34-36)",
     carry = { 96, 1112, 1136, 1146, 1361, 1432, 1712, 1714, 79007 },
     variants = {
@@ -111,6 +111,6 @@ Pathwright.Builtin.Register({
         { k = "train", t = "Train with Zevrost", n = "Zevrost", e = "npc", id = 3326, m = 1454, x = 48.47, y = 45.43, lvl = 33, only = { 6, 12, 23 }, wp = { 1687, -4465, 1671, -4446, 1679, -4404, 1704, -4396, 1738, -4429, 1738, -4471, 1779, -4521, 1829, -4504, 1888, -4454, 1888, -4429, 1838, -4379 } },
         { k = "flight_master", t = "Get the flight path from Thysta", n = "Thysta", e = "npc", id = 1387, m = 1434, x = 32.47, y = 29.28, lvl = 33 },
         { k = "objective", t = "Encrusted Tail Fin x10", q = 1107, o = 1, ic = "get", n = "Encrusted Tail Fin", e = "item", id = 5796, c = 10, m = 1434, x = 25.17, y = 26.84, spots = { { m = 1434, x = 27.08, y = 22.4 } }, mobs = { "Saltscale Forager", "Saltscale Warrior", "Saltscale Hunter", "Saltscale Oracle" }, mi = { 877, 871, 879, 873 }, nt = { { l = 2, t = "The Vile Reef lies under the sea just west of Grom'gol, where the zeppelin from Orgrimmar lands. The Saltscale murlocs are elite: fight them together, and watch your breath." } }, lvl = 33, wp = { -12414, 149, -12379, 179, -12379, 238, -12313, 304 } },
-        { k = "turnin", t = "Turn in Encrusted Tail Fins to Wizzle Brassbolts", q = 1107, n = "Wizzle Brassbolts", e = "npc", id = 4453, m = 1441, x = 78.17, y = 77.14, nt = { { l = 2, t = "Use your hearthstone to Freewind Post and ride east to the raceway: Wizzle Brassbolts takes the fins." } }, lvl = 33 },
+        { k = "turnin", t = "Turn in Encrusted Tail Fins to Wizzle Brassbolts", q = 1107, n = "Wizzle Brassbolts", e = "npc", id = 4453, m = 1441, x = 78.17, y = 77.14, nt = { { l = 2, t = "Wizzle Brassbolts, at the raceway, takes the fins." } }, lvl = 33 },
     },
 })
