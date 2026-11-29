@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- The leaderboard window (/pw board) has a search box above a player's quests: type part of a quest name to list only the quests that match.
 - Duskwood (42-42): if you still carry Ongeku unfinished, the guide now takes you past Ongeku in the Swamp of Sorrows before the flight to Desolace, and no longer stops at Uthek the Wise.
 - Duskwood (42-42): the Desolace step now hands in Ongeku to Uthek the Wise in Gelkis Village before the Deepstrider Tumor, instead of leaving it in the log.
 - Duskwood (42-42): the Shadow Panther Heart step now leads to the bigger packs in the south-east of the Swamp of Sorrows, with markers for the other spots, including the north-east and the one south-east of Stonard.

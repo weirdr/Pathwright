@@ -2807,6 +2807,17 @@ do
     assert(S.selected == board.rows[1].full and S.selected ~= "me", "a click on a player shows their detail")
     board.rows[1]:GetScript("OnClick")(board.rows[1])
     assert(S.selected == board.rows[1].full and board.pane.content:IsShown(), "the detail stays open")
+    -- The search box: quests are listed by part of their name, whatever the case or the characters.
+    local search = board.pane.search
+    search:SetText("zzz(%")
+    search:GetScript("OnTextChanged")(search)
+    assert(
+        board.pane.empty._shown == true and not board.pane.rows[1]:IsShown() and S.questSearch == "zzz(%",
+        "no quest matches: the empty message"
+    )
+    search:SetText("")
+    search:GetScript("OnTextChanged")(search)
+    assert(board.pane.empty._shown == false and board.pane.rows[1]:IsShown(), "a cleared search lists the quests again")
     PathwrightDB.stats.boardRows, PathwrightDB.stats.boardList, PathwrightDB.stats.boardPane = 5, 600, 100
     S:FillBoard()
     assert(not (board.rows[6] and board.rows[6]:IsShown()), "fewer rows when the window is made shorter")
