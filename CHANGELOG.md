@@ -31,6 +31,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Addon
 
+- The leaderboard's quest search box (/pw board) and its "no quest matches" message are now translated into every language the addon supports.
 - The leaderboard window (/pw board) has a search box above a player's quests: type part of a quest name to list only the quests that match.
 - New setting under Display, Party and Sync: "Wait for the party on quest objectives" (off by default). In a party with a player who runs Pathwright and has the same quest, the guide stays on an objective you finished until they have finished it too, and says who it waits for; the step keeps the party's progress line and its target buttons on the toolstrip. Taking and turning in quests waits for nobody; mark the step done to move on without them.
 - The party settings (sharing progress, with Questie players too, and sharing the quests you take) moved from "World map and group" to the new Party and Sync section; the section they left is now "World map".
