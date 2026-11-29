@@ -449,7 +449,9 @@ function Stats:Escort(questID, objectives, first, now)
     end
     rec.x = 1
     if objectives.failed then
-        if not rec.failed then rec.failed, rec.f = true, (rec.f or 0) + 1 end
+        if not rec.failed then
+            rec.failed, rec.f = true, (rec.f or 0) + 1
+        end
     else
         rec.failed = nil
     end
@@ -900,7 +902,9 @@ function Stats.Points(f, rate, drops, out)
         local k, o, it = f.k or 0, f.o or 0, f.it or 0
         local n = k + o + it
         if n <= 0 then
-            if out then out.base, out.speed, out.luck, out.lost, out.rated = 0, 0, 0, 0, false end
+            if out then
+                out.base, out.speed, out.luck, out.lost, out.rated = 0, 0, 0, 0, false
+            end
             return 0
         end
         local bought = (f.ob or 0) + (drops and (f.ou or 0) or 0)
@@ -1142,7 +1146,6 @@ local function Full(name, realm)
     if not name:find("-", 1, true) then name = name .. "-" .. (realm or GetNormalizedRealmName() or "") end
     return (name:gsub("%s", ""))
 end
-
 
 local guild -- the guild's members, { [full name] = { class, level } }; nil: to read again
 local classTokens -- the game's class names in this language -> their tokens ("Voleur" -> "ROGUE")
@@ -1426,7 +1429,9 @@ function Stats:Receive(text, sender, friends, channel, raw)
             if h and h:match("^%u+$") then peer.class = h end
             if tonumber(i) and tonumber(i) > 0 then peer.level = math.min(100, math.floor(tonumber(i))) end
             -- What they scored before these rules: as they first said it.
-            if not peer.lt then peer.lt, peer.lc = tonumber(f) or 0, tonumber(g) or 0 end
+            if not peer.lt then
+                peer.lt, peer.lc = tonumber(f) or 0, tonumber(g) or 0
+            end
             local mark, records = tonumber(d) or 0, tonumber(e) or 0
             local have, mine = Held(peer)
             if records == have and mark ~= mine then
@@ -1544,7 +1549,7 @@ local LIST_MIN, LIST_MAX, PANE_MIN, PANE_MAX = 400, 760, 270, 640
 local TITLE_H, TABS_H, HEAD_H, ROW_H, LEGEND_H, NOTE_H, QUEST_H = 28, 23, 20, 24, 22, 20, 18
 local MIN_ROWS, MAX_ROWS, DEFAULT_ROWS = 4, 30, 19
 --- What the detail holds above its quests, and under them.
-local PANE_TOP, PANE_BOTTOM = 148, 8
+local PANE_TOP, PANE_BOTTOM = 172, 8
 --- The bar of an average quest: where it starts in a row, its width in a list of LIST_W, and
 --- the points it holds when full.
 local BAR_LEFT, BAR_W, BAR_POINTS = 308, 140, 186
@@ -1580,6 +1585,8 @@ local B = {
     refused = T("%s: records refused, not counted"),
     difficulty = T("Quest difficulty"),
     recent = T("Recent quests"),
+    search = T("Search quests"),
+    noMatch = T("No quest matches the search."),
     time = T("Time"),
     points = T("Pts"),
     escort = T("escort"),
@@ -1987,6 +1994,17 @@ local function FillPane(board, entry, questRows, paneW)
         end
     end
     local history = Stats:History(entry)
+    local wanted = Stats.questSearch
+    if wanted and wanted ~= "" then
+        -- A plain find on lowered text: what the player types is never read as a Lua pattern.
+        wanted = wanted:lower()
+        local kept = {}
+        for _, h in ipairs(history) do
+            if QuestName(h.q):lower():find(wanted, 1, true) then kept[#kept + 1] = h end
+        end
+        history = kept
+    end
+    pane.empty:SetShown(#history == 0 and wanted ~= nil and wanted ~= "")
     local last = math.max(0, #history - questRows)
     Stats.questOffset = Clamp(Stats.questOffset or 0, 0, last)
     for i = 1, questRows do
@@ -2387,7 +2405,25 @@ local function BuildBoard()
         piece:SetHeight(6)
         pane.strip.pieces[i] = piece
     end
-    local qtop = -124
+    local qtop = -148
+    pane.search = CreateFrame("EditBox", nil, content, "InputBoxTemplate")
+    pane.search:SetSize(160, 20)
+    pane.search:SetPoint("TOPLEFT", 16, -122)
+    pane.search:SetAutoFocus(false)
+    pane.search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
+    pane.search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)
+    pane.search:SetScript("OnTextChanged", function(self)
+        Stats.questSearch = self:GetText()
+        Stats.questOffset = 0
+        Stats:FillBoard()
+    end)
+    pane.searchLabel = Text(content, 10, "muted")
+    pane.searchLabel:SetPoint("LEFT", pane.search, "RIGHT", 8, 0)
+    pane.searchLabel:SetText(B.search)
+    pane.empty = Text(content, 11, "muted")
+    pane.empty:SetPoint("TOPLEFT", 14, -PANE_TOP - 6)
+    pane.empty:SetText(B.noMatch)
+    pane.empty:Hide()
     pane.recent = Text(content, 10, "muted")
     pane.recent:SetPoint("TOPLEFT", 10, qtop)
     pane.recent:SetText(B.recent)
