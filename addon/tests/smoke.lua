@@ -3483,7 +3483,7 @@ end
 assert(sold == 1, "one grey item sold, got " .. sold)
 print("merchant ok")
 
--- The toolstrip's trash can: grey items only, the cheapest stack first; a plain click (or a key)
+-- The toolstrip's trash can: grey items without TSM, the cheapest stack first; a plain click (or a key)
 -- destroys nothing, Shift-click destroys that stack, right-click keeps it for good.
 do
     local bag = {
@@ -3535,6 +3535,59 @@ do
     trash.OnClick(trash, "RightButton")
     assert(Ids() == "204" and #deleted == 1, "right-click kept the next one: " .. Ids())
     assert(FG.Guide:State().keptJunk[201], "kept for this character")
+    -- Each unit vendors for 5 copper. Use the exact item variant and compare full stacks.
+    local oldTSM, oldKeep = TSM_API, FG.Guide.ItemsToKeep
+    local quote = 10
+    TSM_API = {
+        ToItemString = function(link) return link == "white variant" and "i:203:42" or nil end,
+        GetCustomPriceValue = function(source, item)
+            assert(source == "DBMarket")
+            if item == "i:203:42" then return quote end
+            if item == "i:208" then error("TSM still loading") end
+            return 10
+        end,
+    }
+    FG.Guide.ItemsToKeep = function() return { { id = 206 } } end
+    bag = {
+        { itemID = 203, quality = 1, hyperlink = "white variant", stackCount = 2 },
+        { itemID = 204, quality = 0, stackCount = 6 },
+        { itemID = 205, quality = 1 }, -- quest class
+        { itemID = 206, quality = 1 }, -- reserved by guide
+        { itemID = 207, quality = 1 }, -- bag marks this as a quest item
+        { itemID = 208, quality = 1 }, -- API error
+        { itemID = 209, quality = 2 },
+    }
+    for _, id in ipairs({ 203, 206, 207, 208, 209 }) do
+        itemClasses[id] = 7
+    end
+    C_Container.GetContainerItemQuestInfo = function(_, slot) return { isQuestItem = slot == 5 } end
+    assert(Ids() == "203,204", "white at twice vendor qualifies")
+    local j = FG.Toolstrip.Junk()[1]
+    assert(j.market == 20 and j.vendor == 10 and j.value == 20, "whole stack prices")
+    quote = 2
+    assert(FG.Toolstrip.Junk()[1].value == 10, "rank by vendor when it pays more")
+    trash.OnEnter(trash)
+    quote = 11
+    IsShiftKeyDown = function() return true end
+    trash.OnClick(trash, "LeftButton")
+    assert(#deleted == 1 and Ids() == "204", "rising price removes white without deleting a different stack")
+    quote = nil
+    assert(Ids() == "204", "missing quote excludes white")
+    quote = 0
+    assert(Ids() == "204", "zero quote excludes white")
+    quote = 10
+    trash.OnEnter(trash)
+    trash.OnClick(trash, "RightButton")
+    assert(Ids() == "204", "kept white excluded")
+    FG.Guide:State().keptJunk[203] = nil
+    trash.OnEnter(trash)
+    trash.OnClick(trash, "LeftButton")
+    assert(#deleted == 2 and deleted[2] == 203, "shift-click destroys eligible white stack")
+    IsShiftKeyDown = function() return false end
+    TSM_API, FG.Guide.ItemsToKeep = oldTSM, oldKeep
+    for _, id in ipairs({ 203, 206, 207, 208, 209 }) do
+        itemClasses[id] = nil
+    end
     FG.Guide:State().keptJunk = nil
     C_Container, CursorHasItem, DeleteCursorItem = realContainer, nil, nil
 end
@@ -8895,9 +8948,9 @@ local function SuiteFontTest()
     print("suite font ok")
 end
 SuiteFontTest()
-
 -- Imported routes may omit the current planned level, even when a later step has one.
-;(function()
+;
+(function()
     local function route(current, upcoming)
         return { steps = {
             { k = "accept", t = "First", q = 991001, m = 1426, x = 10, y = 10, lvl = current },

@@ -1,5 +1,5 @@
 -- Toolstrip: a floating bar of buttons for the current steps. First the trash can (Shift-click
--- destroys the cheapest grey item of the bags, right-click keeps that item: no longer offered),
+-- destroys the cheapest eligible stack, right-click keeps that item: no longer offered),
 -- a separator, then the quest item to use, a sword for each mob to kill (one press targets one
 -- not tagged by another player, see Aiming; with "Mark the target with a skull", a skull on it too) and a speech bubble for the NPC to talk
 -- to. Those five first buttons after the separator have key bindings (the game's key bindings,
@@ -44,7 +44,7 @@ local ICONS = { kill = MEDIA .. "Kill", talk = MEDIA .. "Talk" }
 local TRASH_ICON = MEDIA .. "Trash"
 local BOOSTED_RESTED = 1229451
 local DEFAULT_POINT = { "BOTTOM", "UIParent", "BOTTOM", 0, 170 }
---- Bags searched for grey items: the backpack and the four bags.
+--- Bags searched for junk: the backpack and the four bags.
 local BAGS = 4
 
 local Toolstrip = { actions = {}, steps = {}, signature = nil, pending = false, item = nil }
@@ -588,7 +588,7 @@ local function Signature(actions)
     return table.concat(parts, "\n")
 end
 
--- Grey items ------------------------------------------------------------------------------------
+-- Trash can ------------------------------------------------------------------------------------
 
 --- Items kept at the player's request (right-click), per character: itemID -> true.
 local sessionKept = {}
@@ -599,25 +599,62 @@ local function Kept()
     return state.keptJunk
 end
 
---- The grey items of the bags not kept, cheapest stack first: { bag, slot, id, name, count, value }.
+-- TSM prices one item in copper. Comparing unit prices gives the same ratio for any stack size.
+local function WhiteMarketValue(info, bag, slot, vendor)
+    if not vendor or vendor <= 0 or info.hasNoValue or info.isBound then return nil end
+    local _, _, _, _, _, classID = FG.ItemInfoInstant(info.itemID)
+    if not classID or classID == 12 then return nil end
+    local quest = C_Container.GetContainerItemQuestInfo and C_Container.GetContainerItemQuestInfo(bag, slot)
+    if quest and (quest.isQuestItem or (quest.questID or 0) > 0) then return nil end
+    local item = "i:" .. info.itemID
+    if info.hyperlink then
+        local ok, variant = pcall(TSM_API.ToItemString, info.hyperlink)
+        if not ok or not variant then return nil end
+        item = variant
+    end
+    local ok, price = pcall(TSM_API.GetCustomPriceValue, "DBMarket", item)
+    if ok and type(price) == "number" and price > 0 and price <= 2 * vendor then return price end
+end
+
+--- Cheapest stack first, using the higher of its vendor and known market values.
 function Toolstrip.Junk()
     local list = {}
     if not (C_Container and C_Container.GetContainerNumSlots and C_Container.GetContainerItemInfo) then return list end
     local kept = Kept()
+    local hasTSM = TSM_API and type(TSM_API.GetCustomPriceValue) == "function"
+    local guideItems
     for bag = 0, BAGS do
         for slot = 1, C_Container.GetContainerNumSlots(bag) or 0 do
             local info = C_Container.GetContainerItemInfo(bag, slot)
-            if info and info.quality == 0 and info.itemID and not kept[info.itemID] then
+            if
+                info
+                and info.itemID
+                and not kept[info.itemID]
+                and not info.isLocked
+                and (info.quality == 0 or (info.quality == 1 and hasTSM))
+            then
                 local count = info.stackCount or 1
-                local name, _, _, _, _, _, _, _, _, _, price = FG.ItemInfo(info.itemID)
-                table.insert(list, {
-                    bag = bag,
-                    slot = slot,
-                    id = info.itemID,
-                    name = name or info.hyperlink or ("item:" .. info.itemID),
-                    count = count,
-                    value = (price or 0) * count,
-                })
+                local name, _, _, _, _, _, _, _, _, _, price = FG.ItemInfo(info.hyperlink or info.itemID)
+                local market = info.quality == 1 and WhiteMarketValue(info, bag, slot, price)
+                if market and not guideItems then
+                    guideItems = {}
+                    for _, item in ipairs(FG.Guide:ItemsToKeep()) do
+                        guideItems[item.id] = true
+                    end
+                end
+                if info.quality == 0 or (market and not guideItems[info.itemID]) then
+                    table.insert(list, {
+                        bag = bag,
+                        slot = slot,
+                        id = info.itemID,
+                        link = info.hyperlink,
+                        name = name or info.hyperlink or ("item:" .. info.itemID),
+                        count = count,
+                        value = math.max(price or 0, market or 0) * count,
+                        market = market and market * count,
+                        vendor = (price or 0) * count,
+                    })
+                end
             end
         end
     end
@@ -635,22 +672,41 @@ local function Money(copper)
     return formatCoins and formatCoins(copper) or tostring(copper)
 end
 
---- Destroy the cheapest grey item (the trash can's Shift-click). Checks the slot still holds it.
-function Toolstrip:Destroy()
+-- Price and bag updates can change the offer between hovering and clicking.
+local function SuggestedStack(expected)
     local junk = Toolstrip.Junk()[1]
+    if not junk then return nil end
+    if
+        expected ~= nil
+        and (
+            not expected
+            or expected.bag ~= junk.bag
+            or expected.slot ~= junk.slot
+            or expected.id ~= junk.id
+            or expected.link ~= junk.link
+            or expected.count ~= junk.count
+        )
+    then
+        return nil
+    end
+    return junk
+end
+
+function Toolstrip:Destroy(expected)
+    local junk = SuggestedStack(expected)
     if not junk or not C_Container or not DeleteCursorItem then return end
     if CursorHasItem and CursorHasItem() then return end
     local info = C_Container.GetContainerItemInfo(junk.bag, junk.slot)
-    if not info or info.itemID ~= junk.id then return end
+    if not info or info.isLocked or info.itemID ~= junk.id or (info.stackCount or 1) ~= junk.count then return end
     C_Container.PickupContainerItem(junk.bag, junk.slot)
     if CursorHasItem and not CursorHasItem() then return end
     DeleteCursorItem()
     FG:Print(T("destroyed: %dx %s"), junk.count, junk.name)
 end
 
---- Keep the cheapest grey item (the trash can's right-click): no longer offered.
-function Toolstrip:Keep()
-    local junk = Toolstrip.Junk()[1]
+--- Keep the suggested item (the trash can's right-click): no longer offered.
+function Toolstrip:Keep(expected)
+    local junk = SuggestedStack(expected)
     if not junk then return end
     Kept()[junk.id] = true
     FG:Print(T("kept: %s (no longer offered to the trash can)"), junk.name)
@@ -694,42 +750,30 @@ local function Tooltip(self)
     GameTooltip:Show()
 end
 
+local trashOffer
 local function TrashTooltip(self)
     local junk = Toolstrip.Junk()
+    trashOffer = junk[1] or false
     GameTooltip:SetOwner(self, "ANCHOR_TOP")
     if not junk[1] then
-        GameTooltip:SetText(T("No grey item to destroy"))
+        GameTooltip:SetText(T("No eligible junk"))
         GameTooltip:Show()
         return
     end
-    local first = junk[1]
+    local function addStack(j)
+        local value = Money(j.vendor)
+        if j.market then value = "TSM " .. Money(j.market) .. "  /  " .. (SELL_PRICE or "Vendor") .. " " .. value end
+        local shade = j.market and 1 or 0.62
+        GameTooltip:AddDoubleLine(string.format("%dx %s", j.count, j.name), value, shade, shade, shade, 1, 1, 1)
+    end
     GameTooltip:SetText(T("Shift-click to destroy:"))
-    GameTooltip:AddDoubleLine(
-        string.format("%dx %s", first.count, first.name),
-        Money(first.value),
-        0.62,
-        0.62,
-        0.62,
-        1,
-        1,
-        1
-    )
+    addStack(junk[1])
     GameTooltip:AddLine(T("Right-click to keep this item"), 0.6, 0.6, 0.6)
     if junk[2] then
         GameTooltip:AddLine(" ")
-        GameTooltip:AddLine(T("More grey items:"))
+        GameTooltip:AddLine(T("Items"))
         for i = 2, math.min(#junk, 8) do
-            local j = junk[i]
-            GameTooltip:AddDoubleLine(
-                string.format("%dx %s", j.count, j.name),
-                Money(j.value),
-                0.62,
-                0.62,
-                0.62,
-                1,
-                1,
-                1
-            )
+            addStack(junk[i])
         end
     end
     GameTooltip:Show()
@@ -970,14 +1014,17 @@ local function Create()
         trash.columnWidth = Dress(trash, BAG_FILTER_JUNK or "Junk", Layout())
         trash:SetScript("OnClick", function(self, mouse)
             if mouse == "RightButton" then
-                Toolstrip:Keep()
+                Toolstrip:Keep(trashOffer)
             elseif IsShiftKeyDown() then
-                Toolstrip:Destroy()
+                Toolstrip:Destroy(trashOffer)
             end
             if GameTooltip:IsOwned(self) then TrashTooltip(self) end
         end)
         trash:SetScript("OnEnter", TrashTooltip)
-        trash:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        trash:SetScript("OnLeave", function()
+            trashOffer = nil
+            GameTooltip:Hide()
+        end)
     end
     if FG.Edition == "forever" and not rested then
         rested = CreateFrame("Frame", "PathwrightRestedXP", strip)
@@ -1064,7 +1111,7 @@ local function Arm(b, a)
     b:Show()
 end
 
---- The trash can: dimmed when there is no grey item to offer.
+--- The trash can is dimmed when there is no eligible stack.
 function Toolstrip:RefreshTrash()
     if not trash then return end
     local has = Toolstrip.Junk()[1] ~= nil
