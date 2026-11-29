@@ -1247,12 +1247,42 @@ do
         strip.TalkMacro("Marshal McBride") == "/cleartarget\n/targetexact Marshal McBride",
         "nothing after the talk target"
     )
-    -- Gordo's Report (Undead Starter): the step is Gordo's, so the strip targets him by name.
-    local gordo = strip.Actions({ { k = "objective", ic = "talk", n = "Gordo", e = "npc", id = 10666 } })
-    assert(
-        #gordo == 1 and gordo[1].kind == "talk" and gordo[1].macro:find("/targetexact Gordo", 1, true),
-        "a talk step of Gordo gives a macro that targets him"
-    )
+    -- The "ask for a report" steps as the built guides have them (#106, #110): each is the NPC's own
+    -- step, so the strip targets the NPC by name. A script that lost its "npc" would build an item step.
+    do
+        local function builtSteps(file)
+            local def
+            local register = FG.Builtin.Register
+            FG.Builtin.Register = function(d) def = d end
+            assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file))()
+            FG.Builtin.Register = register
+            return def.steps
+        end
+        local function reportStep(steps, q, o)
+            for _, st in ipairs(steps) do
+                if st.q == q and st.o == o and st.k == "objective" then return st end
+            end
+        end
+        local undead = builtSteps("UndeadStarter113.lua")
+        local ashenvale = builtSteps("Ashenvale2628.lua")
+        local cases = {
+            { reportStep(undead, 99141, 3), "Gordo", 10666 },
+            { reportStep(undead, 99141, 1), "Deathguard Dillinger", 1496 },
+            { reportStep(ashenvale, 6543, 3), "Warsong Outrider", 12864 },
+        }
+        for _, case in ipairs(cases) do
+            local step, name, id = case[1], case[2], case[3]
+            assert(
+                step and step.e == "npc" and step.n == name and step.id == id,
+                name .. "'s report step is an NPC step"
+            )
+            local actions = strip.Actions({ step })
+            assert(
+                #actions == 1 and actions[1].kind == "talk" and actions[1].macro:find("/targetexact " .. name, 1, true),
+                "the built report step of " .. name .. " gives a macro that targets them"
+            )
+        end
+    end
     FG:Save("targetPing", nil)
     SLASH_PING1 = nil
     FG.Edition = "classic"

@@ -72,7 +72,9 @@ Options after a step, in any order:
                     a quest (the one the item is used for), it stays done once that quest's
                     objectives are complete or it is turned in, after the item is used up. Being
                     on the quest alone does not count
-    npc <npc>       the NPC of a note, or who takes a quest handed in (its name and place)
+    npc <npc>       the NPC of a note, or who takes a quest handed in (its name and place); on a
+                    "do ... icon talk" objective, the NPC to talk to: the step is then that NPC's, so
+                    the toolstrip can target them by name
     "<text>"        the step's text (tip, note and goto take the rest of the line)
 
 Routing: a run of visits in one place (accepts, turn-ins, trainers, vendors, the innkeeper, the
