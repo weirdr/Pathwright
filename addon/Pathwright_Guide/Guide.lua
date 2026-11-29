@@ -455,6 +455,103 @@ local function BoundHere(step)
     return d ~= nil and d <= BIND_RADIUS
 end
 
+--- Where the hearthstone takes the character, when it is bound to the inn of one of the guide's
+--- bind steps: continent, north, west (the innkeeper's place); nil when none is.
+function Guide:BoundPlace()
+    if not route or not FG.Compass then return nil end
+    for _, step in ipairs(route.steps) do
+        if step.k == "bind" and step.m and step.x and BoundHere(step) then
+            return FG.Compass.World(step.m, step.x / 100, step.y / 100)
+        end
+    end
+    return nil
+end
+
+-- A flight point of the travel data this close (yards) to a flight master step is that step's.
+local FLIGHT_NEAR = 150
+-- A sell step is passed with this share of the bag slots free, and at least this many.
+local BAGS_FREE, BAGS_FREE_SLOTS = 0.5, 8
+
+local function OwnProfile()
+    local profile = PathwrightDB and PathwrightDB.profiles and PathwrightDB.profiles[FG:CharacterKey()]
+    return type(profile) == "table" and profile or nil
+end
+
+--- Whether the character knows the flight path of a flight master step already: one of the
+--- flight points the profile saw on a flight master's map stands where the step does.
+local function FlightKnown(step)
+    local profile, data = OwnProfile(), FG.TravelData
+    if not (profile and type(profile.flights) == "table" and data and data.nodes) then return false end
+    if not (FG.Compass and step.m and step.x) then return false end
+    local continent, north, west = FG.Compass.World(step.m, step.x / 100, step.y / 100)
+    if not continent then return false end
+    for id in pairs(profile.flights) do
+        local point = data.nodes[id]
+        if point and point[2] == continent then
+            local dn, dw = point[3] - north, point[4] - west
+            if dn * dn + dw * dw <= FLIGHT_NEAR * FLIGHT_NEAR then return true end
+        end
+    end
+    return false
+end
+
+-- The last visit to a class trainer: the level it was made at, and how many spells were left
+-- to learn when its window was last seen (kept in the profile when there is one).
+local trained
+
+local function Trained()
+    local profile = OwnProfile()
+    return profile and profile.trained or trained
+end
+
+--- Remember what the trainer's window shows: called when it opens and when it changes.
+local function SeeTrainer()
+    if IsTradeskillTrainer and IsTradeskillTrainer() then return end
+    local left = 0
+    if GetNumTrainerServices and GetTrainerServiceInfo then
+        for i = 1, GetNumTrainerServices() or 0 do
+            for _, value in ipairs({ GetTrainerServiceInfo(i) }) do
+                if value == "available" then left = left + 1 end
+            end
+        end
+    end
+    local seen = { level = UnitLevel("player"), left = left }
+    local profile = OwnProfile()
+    if profile then
+        profile.trained = seen
+    else
+        trained = seen
+    end
+end
+
+--- Whether a trainer was seen at this level already with nothing left to learn there.
+local function NothingToTrain()
+    local seen = Trained()
+    return type(seen) == "table" and seen.level == UnitLevel("player") and seen.left == 0
+end
+
+--- Whether the bags are roomy enough to leave the merchant for later.
+local function BagsRoomy()
+    local slots = C_Container and C_Container.GetContainerNumSlots or GetContainerNumSlots
+    local free = C_Container and C_Container.GetContainerNumFreeSlots or GetContainerNumFreeSlots
+    if not slots or not free then return false end
+    local all, empty = 0, 0
+    for bag = 0, 4 do
+        all = all + (slots(bag) or 0)
+        empty = empty + (free(bag) or 0)
+    end
+    return all > 0 and empty >= BAGS_FREE_SLOTS and empty >= all * BAGS_FREE
+end
+
+--- Whether a visit has nothing for the character: a flight path known already, a class trainer
+--- seen at this level with nothing left to learn, a merchant while the bags are half empty.
+local function NothingToDo(step)
+    if step.k == "flight_master" then return FlightKnown(step) end
+    if step.k == "train" then return NothingToTrain() end
+    if step.k == "sell" then return BagsRoomy() end
+    return false
+end
+
 --- Whether the way home is closed for long: the hearthstone is on a cooldown above
 --- Guide.HEARTH_WAIT, and no Astral Recall is ready instead. A cooldown that has just started is
 --- the hearthstone the player took, not a block. Without a hearthstone (or an API to ask),
@@ -562,7 +659,10 @@ function IsDone(step, index)
         -- Done by talking to the innkeeper, or already bound to that inn.
         return state.marks[index or state.step] or BoundHere(step)
     elseif step.k == "flight_master" or step.k == "train" or step.k == "sell" or step.k == "profession" then
-        return state.marks[index or state.step] or false
+        if state.marks[index or state.step] then return true end
+        -- Nothing to do there: passed, which says nothing of where the character went.
+        if NothingToDo(step) then return true, true end
+        return false
     elseif step.k == "dungeon" then
         -- Followed by the quests done inside (steps of their own): done on entering the dungeon.
         -- Guides made before: once back out of it.
@@ -1460,6 +1560,17 @@ function Guide:Refresh()
         if nextTurnIn then Point(route.steps[nextTurnIn], nextTurnIn) end
         FG.Compass:SetPoints(points)
     end
+    -- The hearthstone when it is the fastest way to the place pointed at (Pathing.lua): said on
+    -- the step gone to.
+    local home = FG.Pathing and FG.Pathing.HearthText and FG.Pathing:HearthText()
+    if home then
+        for _, v in ipairs(view.tasks) do
+            if not v.done and v.kind ~= "farm" then
+                Chip(v, home, "lightBlue")
+                break
+            end
+        end
+    end
     self.view = view
     -- The toolstrip's actions before the card is drawn: it makes room for those it shows itself.
     if FG.Toolstrip then view.actions = FG.Toolstrip.Actions(todo) end
@@ -1958,7 +2069,11 @@ local function Mark(kind)
     end
 end
 FG:On("TAXIMAP_OPENED", function() Mark("flight_master") end)
-FG:On("TRAINER_SHOW", function() Mark(IsTradeskillTrainer() and "profession" or "train") end)
+FG:On("TRAINER_SHOW", function()
+    Mark(IsTradeskillTrainer() and "profession" or "train")
+    SeeTrainer()
+end)
+FG:On("TRAINER_UPDATE", SeeTrainer)
 FG:On("HEARTHSTONE_BOUND", function() Mark("bind") end)
 FG:On("MERCHANT_SHOW", function() Mark("sell") end)
 FG:On("QUEST_TURNED_IN", function(questID)

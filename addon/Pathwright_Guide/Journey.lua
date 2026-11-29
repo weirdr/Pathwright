@@ -64,8 +64,8 @@ local function Apart(a, b) return sqrt((a.north - b.north) ^ 2 + (a.west - b.wes
 ---   ground said of a walk, the keys of its ends; "start" for `from`),
 ---   keep (the key of the stop being gone to, favoured).
 --- Returns { seconds, stops = { { kind ("fly", "link", "hearth"), text, key, continent, north,
---- west (where it is done; none for the hearthstone), to = { continent, north, west, name, id
---- (a flight's: the flight point flown to) } },
+--- west (where it is done; none for the hearthstone), wait (the hearthstone's: seconds until it
+--- is ready), to = { continent, north, west, name, id (a flight's: the flight point flown to) } },
 --- ... } (none: a walk), walks = { { from = node, to = node }, ... } (its walks, to look for on
 --- the ground) }; nil when nothing leads there.
 function Journey.Plan(from, to, who)
@@ -220,6 +220,7 @@ function Journey.Plan(from, to, who)
                 kind = "hearth",
                 text = text,
                 key = "hearth",
+                wait = edge.wait or 0,
                 to = { continent = step.to.continent, north = step.to.north, west = step.to.west, name = edge.name },
             }
         elseif edge.kind == "board" then
@@ -276,7 +277,8 @@ end
 function Journey.Hearth()
     local name = GetBindLocation and FG.Readable(GetBindLocation())
     if type(name) ~= "string" or name == "" then return nil end
-    local count = GetItemCount and tonumber(FG.Readable(GetItemCount(HEARTHSTONE))) or 0
+    local counted = GetItemCount or FG.ItemCount
+    local count = counted and tonumber(FG.Readable(counted(HEARTHSTONE))) or 0
     if count < 1 then return nil end
     local wait = 0
     local cooldown = C_Container and C_Container.GetItemCooldown or GetItemCooldown
@@ -296,6 +298,10 @@ function Journey.Hearth()
     local seen = Arrivals()[name]
     if not continent and seen then
         continent, north, west = seen[1], seen[2], seen[3]
+    end
+    -- The inn of a guide's step it is bound to (the innkeeper's place).
+    if not continent and FG.Guide and FG.Guide.BoundPlace then
+        continent, north, west = FG.Guide:BoundPlace()
     end
     -- The inn of that name.
     if not continent and FG.TravelData then
@@ -481,6 +487,14 @@ function Journey:Update(continent, north, west, place)
             and stop.kind == "fly"
             and { kind = "fly", text = stop.text, key = stop.key .. ":air", to = stop.to }
         or nil
+    -- The hearthstone: how much sooner it gets there than the fastest way without it (nil: no
+    -- other way), for what the guide says of it.
+    if stop and stop.kind == "hearth" then
+        who.hearth, who.keep = nil, nil
+        local other = Journey.Plan(here, place, who)
+        stop.saves = other and math.max(0, other.seconds - plan.seconds) or nil
+        stop.only = other == nil or nil
+    end
     if plan then Look(plan) end
     return stop
 end

@@ -44,6 +44,9 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Addon
 
+- When your hearthstone is the fastest way to the next step, the guide now says so on the step itself ("Use your hearthstone (Gadgetzan): about 4 min faster") and the toolstrip offers a hearthstone button, besides the arrow and the compass. It is also said while Shortest Path Forever leads the way, when it saves at least a minute.
+- The journey planning knows where your hearthstone takes you at any inn a guide has a bind step for, not only at the inns it had a list of.
+- Guide steps that send you to a flight master, a class trainer or a merchant are now passed when there is nothing for you there: you already know that flight path, a trainer had nothing left to teach you at your level, or at least half your bag slots (and eight of them) are free.
 - The leaderboard's quest search box (/pw board) and its "no quest matches" message are now translated into every language the addon supports.
 - The leaderboard window (/pw board) has a search box above a player's quests: type part of a quest name to list only the quests that match.
 - New setting under Display, Party and Sync: "Wait for the party on quest objectives" (off by default). In a party with a player who runs Pathwright and has the same quest, the guide stays on an objective you finished until they have finished it too, and says who it waits for; the step keeps the party's progress line and its target buttons on the toolstrip. Taking and turning in quests waits for nobody; mark the step done to move on without them.

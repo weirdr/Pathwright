@@ -19,6 +19,7 @@ local Skin = FG.Skin
 --- Buttons with a key binding (PWStrip1..PWStrip5), then unnamed ones up to MAX.
 local BOUND = 5
 local MAX = 10
+local HEARTHSTONE = 6948
 --- The icons' size and the names' length (characters) unless the settings say otherwise, and
 --- what the settings may ask for.
 local SIZE, MIN_SIZE, MAX_SIZE = 24, 12, 48
@@ -511,6 +512,22 @@ function Toolstrip.Actions(steps)
         elseif step.e == "npc" then
             add("talk", step.n, step)
         end
+    end
+    -- The hearthstone when it is the fastest way to the place and ready (Pathing.lua): last, so
+    -- that the quest item keeps its place and its key. It takes the last button's when all are
+    -- taken.
+    local home = FG.Pathing and FG.Pathing.Hearth and FG.Pathing:Hearth()
+    if home and (home.wait or 0) <= 0 then
+        local ok, name, ilink, _, _, _, _, _, _, _, tex = pcall(FG.ItemInfo, HEARTHSTONE)
+        if not ok then
+            name, ilink, tex = nil, nil, nil
+        end
+        list[math.min(#list + 1, MAX)] = {
+            kind = "item",
+            link = type(ilink) == "string" and ilink or ("item:" .. HEARTHSTONE),
+            texture = tex or (GetItemIcon and GetItemIcon(HEARTHSTONE)) or "Interface\\Icons\\INV_Misc_Rune_01",
+            name = name or "Hearthstone",
+        }
     end
     return list
 end

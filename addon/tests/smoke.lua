@@ -8776,6 +8776,9 @@ JourneyTest = function()
     local printed = {}
     local print0 = FG.Print
     FG.Print = function(_, fmt, ...) printed[#printed + 1] = string.format(fmt, ...) end
+    -- The guide is drawn again when the hearthstone is told: counted, its own place left out.
+    local refresh, drawn = FG.Guide.Refresh, 0
+    FG.Guide.Refresh = function() drawn = drawn + 1 end
     ShortestPathForever = nil
     FG:Save("spfLink", nil)
     FG:Save("pathMode", "on")
@@ -8811,11 +8814,60 @@ JourneyTest = function()
     GetItemCount = function(id) return id == 6948 and 1 or 0 end
     local hearth = Journey.Hearth()
     assert(hearth and hearth.continent == 0 and hearth.name == "Undercity" and hearth.wait == 0, "the inn of that name")
+    local drawnBefore = drawn
     now = now + 10
     n = Pathing:Aim(1, 1600, -4400)
     stop = Pathing:Stop()
     assert(stop and stop.kind == "hearth" and n == nil, "the hearthstone: nowhere to go to")
     assert(Pathing:Remaining(1, 1600, -4400) == nil, "and nothing drawn")
+    -- The guide says so on the step gone to, with what it saves, and the toolstrip offers it.
+    local home = Pathing:Hearth()
+    assert(home and home.to.name == "Undercity" and home.saves and home.saves > 60, "the hearthstone, told")
+    assert(Pathing:HearthText():find("Undercity", 1, true) and Pathing:HearthText():find("%d+ min"), "what it saves")
+    local offered = FG.Toolstrip.Actions({})
+    assert(#offered == 1 and offered[1].kind == "item" and offered[1].link:find("6948", 1, true), "its button")
+    assert(drawn == drawnBefore + 1, "the guide drawn again with it: " .. drawn - drawnBefore)
+    -- While Shortest Path Forever guides: its way stays, the hearthstone is still told (once).
+    local sentTo
+    ShortestPathForever = {
+        API = {
+            NavigateRoute = function(_, stops)
+                sentTo = stops[1]
+                return true
+            end,
+            CurrentStop = function() return sentTo end,
+            Cancel = function() sentTo = nil end,
+        },
+    }
+    FG:Save("pathMode", nil)
+    local other = { m = 1426, x = 41, y = 71.2 }
+    Pathing:SetTarget(other, other, { title = "The place", kind = "objective" })
+    assert(Pathing:Guiding() and Pathing:Hearth() == nil, "it guides; nothing told before the plan")
+    local before = #printed
+    now = now + 10
+    Pathing:Aim(1, 1600, -4400)
+    assert(Pathing:Stop() == nil, "its journey, not ours")
+    home = Pathing:Hearth()
+    assert(home and home.to.name == "Undercity", "the hearthstone told while it guides")
+    assert(#printed == before + 1 and printed[#printed]:find("hearthstone", 1, true), "said in the chat")
+    now = now + 10
+    Pathing:Aim(1, 1600, -4400)
+    assert(#printed == before + 1, "once")
+    -- Not ready for long: not told, no button.
+    local cooldown = GetItemCooldown
+    local container = C_Container
+    C_Container = nil
+    GetItemCooldown = function() return now - 10, 3600 end
+    now = now + 10
+    Pathing:Aim(1, 1600, -4400)
+    assert(Pathing:Hearth() == nil and #FG.Toolstrip.Actions({}) == 0, "on a long cooldown: not told")
+    GetItemCooldown, C_Container = cooldown, container
+    Pathing:SetTarget(nil)
+    ShortestPathForever = nil
+    FG:Save("pathMode", "on")
+    Pathing:SetTarget(place, place, { title = "The place", kind = "objective" })
+    now = now + 10
+    Pathing:Aim(1, 1600, -4400)
     -- In the air: nothing to go to either. Turned off: no journey.
     GetItemCount = function() return 0 end
     assert(Journey.Hearth() == nil, "no hearthstone, none")
@@ -8862,6 +8914,7 @@ JourneyTest = function()
 
     UnitFactionGroup, GetBindLocation, GetItemCount, GetTime = faction, bound, count, clock
     FG.Print = print0
+    FG.Guide.Refresh = refresh
     FG:Save("pathMode", nil)
     Journey:Reset()
     Pathing:SetTarget(nil)
@@ -9126,4 +9179,70 @@ SuiteFontTest()
     assert(card.level:GetText():find(FG.Skin.Hex("green"), 1, true) == 1, "numeric color restored")
     FG.Card.Render = render
     print("optional planned level ok")
+end)()
+
+-- Visits with nothing to do are passed: a flight path known already, a class trainer seen at this
+-- level with nothing left to learn, a merchant while the bags are half empty.
+;(function()
+    FG.Routes["errand-test"] = { steps = {
+        { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
+        { k = "train", t = "Train", e = "npc", id = 992, m = 1426, x = 50, y = 50 },
+        { k = "sell", t = "Sell your loot", e = "npc", id = 993, m = 1426, x = 50, y = 50 },
+        { k = "accept", t = "After", q = 991003, m = 1426, x = 60, y = 60 },
+    } }
+    local profile = PathwrightDB.profiles[FG:CharacterKey()]
+    local flights, wasTrained, container = profile.flights, profile.trained, C_Container
+    local services, numServices, serviceInfo = {}, GetNumTrainerServices, GetTrainerServiceInfo
+    local free = 0
+    profile.flights, profile.trained = {}, nil
+    C_Container = {
+        GetContainerNumSlots = function(bag) return bag == 0 and 16 or 0 end,
+        GetContainerNumFreeSlots = function(bag) return bag == 0 and free or 0 end,
+    }
+    GetNumTrainerServices = function() return #services end
+    GetTrainerServiceInfo = function(i) return "Spell " .. i, "Rank 1", services[i] end
+    useRoute("errand-test")
+    local steps = FG.Routes["errand-test"].steps
+    local function done(i) return FG.Guide:IsDone(steps[i], i) end
+    assert(char.guide.step == 1 and not done(1) and not done(2) and not done(3), "all three visits wanted")
+
+    -- The flight point of the travel data that stands at the step, once the character knows it.
+    FG.TravelData.nodes[99001] = { "Far Test", 0, 5000, 5000 }
+    FG.TravelData.nodes[99002] = { "Near Test", 0, 500, 560 }
+    profile.flights[99001] = true
+    assert(not done(1), "another flight path known says nothing")
+    profile.flights[99002] = true
+    local isDone, passed = done(1)
+    assert(isDone and passed, "flight path known already: passed")
+
+    -- A trainer with a spell left (not enough money) is still wanted; with none left, not at
+    -- this level any more, and again at the next.
+    services = { "used", "available", "unavailable" }
+    fire("TRAINER_SHOW")
+    assert(profile.trained.left == 1 and profile.trained.level == playerLevel, "trainer seen, one spell left")
+    char.guide.marks = {}
+    assert(not done(2), "a spell left to learn: the trainer is still wanted")
+    services = { "used", "used", "unavailable" }
+    fire("TRAINER_UPDATE")
+    isDone, passed = done(2)
+    assert(isDone and passed, "nothing left to learn at this level: passed")
+    playerLevel = playerLevel + 1
+    assert(not done(2), "a level later the trainer is wanted again")
+    playerLevel = playerLevel - 1
+
+    -- The merchant: only with the bags half empty.
+    free = 7
+    assert(not done(3), "bags filling: the merchant is wanted")
+    free = 8
+    isDone, passed = done(3)
+    assert(isDone and passed, "bags half empty: passed")
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the guide moves past the three, step " .. char.guide.step)
+
+    FG.TravelData.nodes[99001], FG.TravelData.nodes[99002] = nil, nil
+    profile.flights, profile.trained, C_Container = flights, wasTrained, container
+    GetNumTrainerServices, GetTrainerServiceInfo = numServices, serviceInfo
+    FG.Routes["errand-test"] = nil
+    useRoute(nil)
+    print("errands with nothing to do ok")
 end)()

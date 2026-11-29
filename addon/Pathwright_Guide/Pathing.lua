@@ -78,7 +78,11 @@ local planned, plannedWp
 -- ({ continent, north, west, key }), the journey's next stop (Journey.lua; nil: none, the way is
 -- a walk) and when it was last asked for.
 local base, goal, stop, travelAt, said
-local TRAVEL_EVERY = 0.5
+-- The hearthstone when it is the fastest way to the place (a journey's stop of that kind), also
+-- while Shortest Path Forever guides: it is then said only when it gets there HEARTH_SAVES
+-- seconds sooner than the fastest way our own plan knows without it (its plan may know better).
+local hearth
+local TRAVEL_EVERY, HEARTH_SAVES = 0.5, 60
 
 -- The way from here: found again when the character is more than OFF yards off it (at most
 -- every AGAIN seconds); after a search that found none, when the character has moved MOVED
@@ -119,7 +123,7 @@ local function SetWalk(place, step)
         return
     end
     walk, walkPlace, reached, planned, plannedWp = nil, place, 1, nil, wp
-    base, goal, stop, travelAt = nil, nil, nil, nil
+    base, goal, stop, travelAt, hearth = nil, nil, nil, nil, nil
     ForgetLive()
     if not place or not place.m or not place.x then return end
     local continent, north, west = FG.Compass.World(place.m, place.x / 100, place.y / 100)
@@ -160,16 +164,31 @@ end
 
 --- Ask for the journey's next stop for a character at (`north`, `west`) of `continent`, every
 --- TRAVEL_EVERY seconds: the way shown leads to it, or to the place again once none is left.
-function Pathing:Travel(continent, north, west)
+local function Travel(self, continent, north, west)
     if not goal then return end
     local now = GetTime and GetTime() or 0
     if travelAt and now - travelAt < TRAVEL_EVERY and now >= travelAt then return end
     travelAt = now
-    local next = self:JourneyWanted() and FG.Journey:Update(continent, north, west, goal) or nil
+    local guiding = self:Guiding()
+    local wanted = FG:Get("pathJourney") == true and FG.Journey ~= nil and (guiding or self:PathShown())
+    local found = wanted and FG.Journey:Update(continent, north, west, goal) or nil
+    local next = not guiding and found or nil
+    -- The hearthstone, said by the guide and offered on the toolstrip.
+    local home = found and found.kind == "hearth" and found or nil
+    if home and guiding and not home.only and (home.saves or 0) < HEARTH_SAVES then home = nil end
+    local changed = (home and home.to.name or nil) ~= (hearth and hearth.to.name or nil)
+        or (home and home.wait > 0) ~= (hearth and hearth.wait > 0)
+    hearth = home
+    if changed then
+        if home and guiding and said ~= goal.key .. ">hearth" then
+            said = goal.key .. ">hearth"
+            FG:Print(FG.T("way: %s"), self:HearthText())
+        end
+    end
     if (next and next.key or nil) == (stop and stop.key or nil) then
         -- The same stop: what it says may have changed (the flight's end, the hearthstone's wait).
         stop = next
-        return
+        return changed
     end
     stop = next
     ForgetLive()
@@ -194,6 +213,25 @@ function Pathing:Travel(continent, north, west)
     end
     walk = planned
     if FG.PathLines then FG.PathLines:Refresh() end
+    return changed
+end
+
+function Pathing:Travel(continent, north, west)
+    -- The guide is drawn again once the journey is settled (it may point elsewhere).
+    if Travel(self, continent, north, west) and FG.Guide then FG.Guide:Refresh() end
+end
+
+--- The hearthstone when it is the fastest way to the place now: the journey's stop ({ text, wait
+--- (seconds until it is ready), saves (seconds sooner than without it; nil: not known), only (no
+--- other way), to = { name } }); nil when it is not, or nothing is planned.
+function Pathing:Hearth() return hearth end
+
+--- What the guide says of it: "Use your hearthstone (Gadgetzan): about 4 min faster".
+function Pathing:HearthText()
+    if not hearth then return nil end
+    local minutes = hearth.saves and math.floor(hearth.saves / 60 + 0.5) or 0
+    if minutes < 1 then return hearth.text end
+    return string.format(FG.T("%s: about %d min faster"), hearth.text, minutes)
 end
 
 --- The journey's next stop: { kind ("fly", "link", "hearth"), text (what to do there),
@@ -356,12 +394,13 @@ end
 --- (straight to the place). Second value: true when the character is beside the walk, going
 --- back to it. While Shortest Path Forever guides: the next point of its way (see Pathing:Way).
 function Pathing:Aim(continent, north, west)
+    -- Before Shortest Path Forever's way: the hearthstone is looked at while it guides too.
+    self:Travel(continent, north, west)
     local way = self:Way()
     if way then
         if way.continent ~= continent then return nil end
         return way.north, way.west, false
     end
-    self:Travel(continent, north, west)
     if not walk or walk.continent ~= continent or not self:PathShown() then return nil end
     self:Live(continent, north, west)
     local points = walk.points
