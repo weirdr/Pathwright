@@ -153,8 +153,8 @@ do 8310.3
 do 8323 at 21.6,80.9
 tip The Twilight Prophets here always drop a text.
 do 8310.2 bg at 23.6,64.1
-do 8309.2 at 37.3,62.5 icon use "Use the Geologist's Transcription Kit at the Hive'Zora Glyphed Crystal"
 do 8310.2 at 23.6,64.1
+do 8309.2 at 37.3,62.5 icon use "Use the Geologist's Transcription Kit at the Hive'Zora Glyphed Crystal"
 
 # Hive'Ashi -----------------------------------------------------------------------------------------
 

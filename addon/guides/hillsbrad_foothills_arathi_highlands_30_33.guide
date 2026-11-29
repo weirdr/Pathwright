@@ -1,56 +1,85 @@
-# Hillsbrad Foothills (30-32): the second visit to Tarren Mill (the Battle of Hillsbrad, the Elixir
-# of Agony, Helcular's Revenge, the Dalaran internment camp and the Syndicate), with Bath'rah the
-# Windwatcher in the Alterac Mountains for warriors and the Call of Water in Silverpine Forest for
-# shamans, for a Horde duo.
+# Hillsbrad Foothills & Arathi Highlands (30-33): the second visit to Tarren Mill (the Battle of
+# Hillsbrad, the Elixir of Agony, Helcular's Revenge, the Dalaran internment camp and the Syndicate),
+# with Bath'rah the Windwatcher in the Alterac Mountains for warriors and the Call of Water in
+# Silverpine Forest for shamans, then the road east to Hammerfall (Drum Fel, Tor'gan and Gor'mul,
+# Doctor Gregory Victor, the Dabyrie brothers), for a Horde duo.
 #
 # Built into the addon with:
-#   python3 addon/tools/guide_build.py addon/guides/hillsbrad_foothills_30_32.guide --db data/forever.sqlite
+#   python3 addon/tools/guide_build.py addon/guides/hillsbrad_foothills_arathi_highlands_30_33.guide --db data/forever.sqlite
+#
+# This guide is the former Hillsbrad Foothills (30-32) and Arathi Highlands (32-33) in one: the
+# second started in Tarren Mill, where the first ended, and flew to Undercity and back before the
+# road to Arathi for one pick-up and one hand-in. Their quest lists are sections 12 and 13 of
+# addon/guides/horde_1_40_allocation.md, plus Elixir of Agony (509, 513), done whole in the
+# Hillsbrad part.
+# Moved, so that flight to Undercity and back is gone:
+# - To Steal From Thieves (1164, Genavie Callow): taken at the first visit to Undercity, where the
+#   guide starts (she offers it from level 27), instead of on a trip from Tarren Mill.
+# - Battle of Hillsbrad (550, the commendation for Varimathras): taken in Tarren Mill as before,
+#   handed in at the last visit to Undercity, with To Steal From Thieves, on the way to the zeppelin.
+# The Hammer May Fall (676, Tallow) is taken with the other quests of Tarren Mill at the start.
 #
 # Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
 # from the game data (data/forever.sqlite), checked against outof.games (Hillsbrad Foothills, area
-# 267; Alterac Mountains, area 36) and the Wowhead WoW Forever comments; RestedXP's and Zygor's
-# routes as a check. The quest list is section 12 of addon/guides/horde_1_40_allocation.md, plus
-# Elixir of Agony (509, 513), moved here from Arathi Highlands (32-33) so the whole chain is done in
-# one guide.
+# 267; Alterac Mountains, area 36; Arathi Highlands, area 45) and the Wowhead WoW Forever comments;
+# RestedXP's and Zygor's routes as a check.
 #
 # Carried in (skipped by those who lack them): Battle of Hillsbrad (529), Souvenirs of Death (546)
 #   and Dangerous! (567), from Tarren Mill on the first visit (Hillsbrad Foothills 22-24); for
 #   warriors The Windwatcher (1791, Klannoc Macleod in the Barrens); for shamans Call of Water (63,
 #   Islen Waterseer in the Barrens).
+# Passing through, for Thousand Needles (33-34) and the guides after it: Parts for Kravel (1112),
+#   Frostmaw (1136), The Swarm Grows (1146), Regthar Deathgate (1361), Alliance Relations (1432) and
+#   ... and that note you found (79007), all taken in Thousand Needles (28-30) or before.
 # Left to later guides: for warriors Cyclonian (1712) and Essence of the Exile (1714), taken from
 #   Bath'rah and his cauldron here: the Bloodscalp Tusks come from Stranglethorn Vale (36-37) and
 #   Alterac Mountains & Arathi Highlands (38-39) hands both in. For shamans Call of Water (96), the
 #   Shard of Water for Islen Waterseer, handed in by Thousand Needles (33-34).
+# The rest of Hammerfall's quests (Call to Arms 678, Guile of the Raptor 701, The Princess Trapped
+#   642...) are in Alterac Mountains & Arathi Highlands (38-39).
 # Left out:
-#   Regthar Deathgate (1361): a breadcrumb to Regthar Deathgate in the Barrens, which this guide
-#     never visits (Nazgrel and Belgrom Rockmaul give it in Orgrimmar too).
 #   Blood in the Streets (92434): it follows Dalaran Patrols (545), done in Alterac Mountains &
 #     Arathi Highlands (38-39). Shrewd Negotiations (97287) follows Heart of Disruption (96984),
 #     whose Arcane Mote is inside Dalaran, a dungeon.
 #   Conquering Arathi Basin (8370) and Battle of Warsong Gulch (8426): they want battleground Marks
 #     of Honor, won in PvP battlegrounds, not by questing.
+#   Final Passage (1394): Parqual Fintallas offers it only after his Test of Lore, whose last
+#     steps need a book from the Dor'danil Barrow Den and one from Scarlet Monastery; no guide does it.
+#   This Must Be The Place (79976): it follows Eagle's Fist (79975), found at the
+#     Stonewrought Dam in Loch Modan after Wet Job (79974) in Stonetalon, and no guide takes those.
+#   Defiler's Basic Care Package (8263): it needs Friendly with the Defilers, earned in Arathi Basin.
+#   The Battle for Arathi Basin! (8170): its objectives are inside the Arathi Basin battleground.
+#   Crystal in the Mountains (635): it starts from the Pendant of Myzrael, a very rare world drop.
+# Dragonmaw Rumors (95663, Zaruk in Hammerfall): its Deathstalker Agent stands outside the
+#   Excavation Site dungeon in the Wetlands, an optional detour south over the Thandol Span. The
+#   agent's next task (95682) is done inside the dungeon and is left out.
 # Bought, not farmed: Turtle Meat for cooks (the snapjaws hardly ever drop it in this game), in
 #   Undercity at the start; the Troll's Blood elixir of Elixir of Agony (item 3388, called Lesser
 #   Troll's Blood Elixir in this game; alchemists brew it, nothing drops it), in Undercity halfway.
 #
 # The route: Undercity and a flight to Tarren Mill; a loop north and west (Bath'rah for warriors,
 # Valik in Sofera's Naze, the Foothill Caverns, the Lordamere Internment Camp, Hillsbrad Fields) and
-# the hearthstone back; a second loop (Growless Cave, the Foothill Caverns again, the town hall of
-# Hillsbrad Fields, Helcular's grave at Southshore, Nethander Stead); a flight to Undercity, where
-# shamans fly on to the Sepulcher for the Call of Water and hearth back; a loop south-west (Azurelode
-# Mine, the Torn Fin murlocs, the Daggerspine naga); a last loop to Dun Garok; the end in Tarren
-# Mill, where Arathi Highlands (32-33) starts.
+# back to Tarren Mill; a second loop (Growless Cave, the Foothill Caverns again, the town hall of
+# Hillsbrad Fields, Helcular's grave at Southshore, Nethander Stead); a flight to Undercity for the
+# Elixir of Agony and training, where shamans fly on to the Sepulcher for the Call of Water; a loop
+# south-west (Azurelode Mine, the Torn Fin murlocs, the Daggerspine naga); a last loop to Dun Garok
+# and Tarren Mill. Then the road east through Thoradin's Wall, the Boulderfist Outpost and the
+# Dabyrie Farmstead on the way to Hammerfall; one loop south to the Witherbark trolls and west to
+# Northfold Manor; the hearthstone back to Hammerfall and a flight to Undercity, where the zeppelin
+# to Orgrimmar leaves for Thousand Needles (33-34).
 
-guide Hillsbrad Foothills (30-32)
+guide Hillsbrad Foothills & Arathi Highlands (30-33)
 faction horde
-levels 30 32
-carry 63 529 546 567 1112 1791 79007
-leave 96 1112 1712 1714 79007
-next Arathi Highlands (32-33)
+levels 30 33
+carry 63 529 546 567 1112 1136 1146 1361 1432 1791 79007
+leave 96 1112 1136 1146 1361 1432 1712 1714 79007
+next Thousand Needles (33-34)
 
 # Undercity -------------------------------------------------------------------------------------------
 
 map Undercity
+accept 1164
+tip Genavie Callow stands a few steps from the bat master. Her Dabyrie brothers are in Arathi Highlands, the second half of this guide.
 ah 7321.1 npc 8672
 tip Cooks only: Christoph Jeffcoat in Tarren Mill wants 10 Turtle Meat from each of you. Buy it here: in this game the snapjaws around Tarren Mill hardly ever drop it.
 note "Optional: learn Cooking from Eunice Burch if you want the Soothing Turtle Bisque quest in Tarren Mill" npc 4552
@@ -79,6 +108,8 @@ accept 547
 accept 556
 tip Keeper Bel'varil and Magus Wordeen Voidglare stand indoors, side by side.
 accept 544 93680
+accept 676
+tip Tallow, in Tarren Mill, sends you to Hammerfall in Arathi Highlands, the second half of this guide: keep it.
 route on
 
 # North and west: Bath'rah, the Syndicate, the yetis, Dalaran's camp, Hillsbrad Fields ------------------
@@ -88,7 +119,7 @@ turnin 1791 only warrior
 tip Bath'rah camps by the ruins on the east bank of the river, north-east of Tarren Mill.
 accept 1712 only warrior
 accept 1714 only warrior
-tip Keep both: Bath'rah's cauldron takes the Exiles' charms for the Essence of the Exile, and the Bloodscalp Tusks of Cyclonian come from Stranglethorn Vale. Alterac Mountains & Arathi Highlands (38-39) finishes them.
+tip Keep both: Bath'rah's cauldron takes the Exiles' charms for the Essence of the Exile, and the Bloodscalp Tusks of Cyclonian come from Stranglethorn Vale. Arathi Highlands, Alterac Mountains & Badlands (38-40) finishes them.
 accept 535
 tip Henchman Valik lies wounded in Sofera's Naze, the Syndicate camp just north of Tarren Mill in the Alterac Mountains. Walk past the patrols to him; he is not hostile. He only talks to those on Krusk's Infiltration.
 do 535
@@ -222,3 +253,81 @@ turnin 517
 accept 524
 turnin 524
 tip The Dusty Rug lies upstairs in the inn, to the left, on the floor between the three Captured Farmers: click it to set the Tainted Keg down.
+accept 550
+tip High Executor Darthalia gives this commendation once you have finished the Battle of Hillsbrad. Not offered? Skip this step. Keep it: Varimathras takes it in Undercity at the end of the guide.
+
+
+# Thoradin's Wall, the Boulderfist Outpost and the Dabyrie Farmstead -----------------------------------
+
+map Arathi Highlands
+do 676.1
+tip The Boulderfist Outpost lies north-east of Stromgarde: the Boulderfist Ogres stand around the mound.
+do 676.2
+tip The Enforcers are inside the cave of the outpost.
+do 1164
+tip The Dabyrie Farmstead is on the way east to Hammerfall. Kenata and Marcel are inside the buildings; Fardel walks around the farm.
+
+# Hammerfall -----------------------------------------------------------------------------------------
+
+fpath 2851
+bind 9501
+turnin 676
+accept 677
+accept 655
+turnin 655
+accept 672
+accept 671
+accept 97539
+tip Doctor Gregory Victor is inside the longhouse.
+accept 95663
+tip Zaruk sends you to a Deathstalker Agent outside the Excavation Site in the Wetlands, a dungeon. Handed in on a detour after the Witherbark trolls; skip it if you won't go.
+
+# South: the Witherbark trolls ------------------------------------------------------------------------
+
+do 672 bg
+tip The Highland raptors roam all over the highlands: kill every one you pass for their eyes.
+do 97539 bg
+tip Plains Creepers and Giant Plains Creepers are spread over the plains too.
+do 677.1
+tip The Witherbark trolls camp in the hills south of Hammerfall: Axe Throwers and Witch Doctors in the northern camps, Headhunters around Witherbark Village further south.
+do 677.3
+do 677.2
+accept 92707 at 68.5,79.6 icon kill "Kill the Witherbark Goliath for its Goliath's Wristguards, then use them: they start a quest"
+tip The Goliath, a level 35 elite, stands in the south of Witherbark Village: fight it together.
+do 92707
+tip Keep Call to Arms and The Giant in the Den for Drum Fel: you go west from here, and Hammerfall comes after Northfold Manor.
+turnin 95663
+tip Optional, a detour: ride west to the Thandol Span, cross the bridge south into the Wetlands and follow the road south to the Angerfang Encampment, the Dragonmaw camp in the middle of the marsh. The Deathstalker Agent waits near the entrance of the Excavation Site; leave the next task, which is done inside the dungeon. Skipping it? Right-click this step.
+
+# West: Northfold Manor --------------------------------------------------------------------------------
+
+do 671
+tip The Syndicate hold Northfold Manor, in the north-west near Thoradin's Wall: ride there straight from the Witherbark hills (or from the Thandol Span), without going back to Hammerfall. Pathstalkers hide in stealth around the ruins.
+do 672 at 38.2,35.5
+tip Highland Thrashers prowl the hills between the manor and the middle of the highlands.
+do 97539 at 42.5,31.9
+tip The Giant Plains Creepers spin their webs east of Northfold Manor.
+grind 33 at 38.0,34.0
+tip Not quite 33 yet? The Highland Thrashers and the Giant Plains Creepers here finish the level.
+
+# Hammerfall ------------------------------------------------------------------------------------------
+
+turnin 677
+turnin 92707
+turnin 671
+turnin 672
+accept 674
+turnin 674
+accept 675
+turnin 675
+turnin 97539
+
+# Undercity and the zeppelin ---------------------------------------------------------------------------
+
+map Undercity
+turnin 1164
+tip Genavie Callow stands a few steps from the bat master.
+turnin 550
+tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+train 4593 260093 4582 4606 4566 4563
+tip Hunters, shamans and druids have no trainer here: train in Orgrimmar, where the zeppelin takes you next.

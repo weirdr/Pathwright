@@ -111,6 +111,10 @@ accept 381
 
 note "Kill Samuel Fipps and loot his remains" npc 1919 at 36.7,61.6 have 16333 6395
 tip Samuel Fipps, a zombie, shambles about the fields east of Deathknell, on your way to the Scarlet camp.
+accept 8
+tip Calvin Montague waits north-east of Deathknell, by the road to Brill.
+accept 365
+tip Deathguard Simmer guards the road a little further east.
 do 381
 tip The Scarlet Converts and Initiates fill the camp south-east of Deathknell. Meven Korgal is there too: leave him for now.
 do 6395 icon use "Bury Samuel's Remains at Marla's Grave"
@@ -129,10 +133,6 @@ train 2119 2122 2123 2124 2126 244808
 
 # The road to Brill ---------------------------------------------------------------------------------
 
-accept 8
-tip Calvin Montague waits north-east of Deathknell, by the road to Brill.
-accept 365
-tip Deathguard Simmer guards the road a little further east.
 accept 5481 at 42.0,54.8
 tip Gordo, an abomination, walks the road between Deathknell and Brill and stops to pick plants: look for him along it.
 do 5481

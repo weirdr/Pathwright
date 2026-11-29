@@ -47,14 +47,14 @@ tip Touch the Crow Effigy on the bridge railing above the Cradle of Tranquility:
 accept 96939 96964 96978
 accept 96979
 tip Galvinquam Leafsyre camps south-west of the bridge.
+accept 93615
+tip Shalla'kal, the mother cat, lies at the edge of Mourning's Rest.
 turnin 96978
 accept 93617
 tip Kala'th, a Wild God, stands at the north-west end of the Cradle.
 turnin 97000
 accept 97001
 tip The Old Wardrobe stands in the burned buildings of the Cradle. Keep the Sawyer Family Ledger for Undercity, at the end of the guide.
-accept 93615
-tip Shalla'kal, the mother cat, lies at the edge of Mourning's Rest.
 turnin 96939
 accept 92317 96957
 tip Marrosis, a Wild God, stands among the ruins of Mourning's Rest.
@@ -137,16 +137,16 @@ tip The Defiling Hounds drop the essences and spikes. They burn mana and dispel 
 do 95793 bg
 do 91794.2 bg
 tip The Felguard Sentinels count for Witherbeard and drop the Scraps of Horde Heraldry.
-do 96959.1 at 49.0,36.2 "Light the south bonfire"
-do 96959.2 at 55.0,40.1 "Light the south-east bonfire"
 do 92335
 tip Loot a pinch of ashes from Azgalor's Remains, in the western ruins.
+do 96959.1 at 49.0,36.2 "Light the south bonfire"
+do 96971
+do 96959.2 at 55.0,40.1 "Light the south-east bonfire"
+do 95793
+do 92960
 do 91794.1
 tip A fallen Horde Flag lies on the ground among the ruins.
-do 92960
-do 95793
 do 92011
-do 96971
 turnin 92960
 accept 96003
 turnin 95793
@@ -198,13 +198,16 @@ do 93407 bg
 tip The Thorn Seeds come from the Thorn Bushes in the forests east of the camp.
 do 92017 bg
 tip Mountain Squallclimbers drop the feathers and Wildbreath Chimaeroks the hair; both roam the whole summit.
+do 93407
 do 92169 at 78.0,31.0 "Use the Staff of the Mountain on Blackthorne Cultists and Adepts to break their wards, then kill them"
-do 93584
-do 92533
 tip The Blackthorne cultists camp north-east of the druids. The Outrunners and Priests are elites: pull the plain cultists one at a time.
+do 93584.1
+do 92533.1
+tip The Cultists and Outrunners drop the kris, the Adepts and Priests the staff.
 do 93422
 tip The Blackthorne Courier, a level 60 elite, travels between the cult's camps with an escort. Kill the escort first, then her.
-do 93407
+do 93584.2
+do 92533.2
 do 92017
 turnin 92533
 turnin 92017
@@ -277,10 +280,10 @@ do 95108 at 29.0,59.7
 tip Kill two Death Mystics and break two of their cauldrons in the den.
 do 95273
 tip Pour the Barkskin Purification Tonic into the pool deep in the den; the Murkborn Elemental there is a level 59 elite.
-do 93832
-tip The Eternal Sentries stand still among the ruins of Mourning's Rest until you get close.
 do 93833 at 36.0,68.7
 tip The Hyjal Owls nest in the woods around the eastern Deadwood camps.
+do 93832
+tip The Eternal Sentries stand still among the ruins of Mourning's Rest until you get close.
 turnin 91696
 turnin 93828 93830 95273 93834
 turnin 93832 95107 95108 93833

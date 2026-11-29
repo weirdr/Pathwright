@@ -22,7 +22,13 @@
 # Carried in from Felwood & Winterspring (54-56): Andron's Payment to Jediga (3564, from Andron Gant
 # in Undercity), The Everlook Report (6029), Duke Nicholas Zverenhoff (6030) and Sister Pamela (5601),
 # from Everlook.
+# Carried in too: Ka-Boom! (84399, the Book in the Everlook tavern), handed in to Oran Snakewrithe
+# with the books of the Plaguelands, and Blackmaw Counter-Offensive (86814, from Gorn One Eye in
+# Timbermaw Hold): Prince Halanox and Gatekeeper Rageroar are in Azshara, where this guide ends for
+# Andron's Payment to Jediga, so the two make one trip (Felwood & Winterspring (54-56) used to make
+# another for it).
 # Left to later guides: Glyphed Oaken Branch (4987, Thunder Bluff) and Taking Back Silithus (8276).
+# Passed through: Beneath Nordrassil (92346), for Thunder Bluff in Winterspring (58-59).
 # The Champion of the Banshee Queen (5961): Sylvanas' errand to Nathanos, taken in Undercity at the
 #   start and handed in at Marris Stead.
 # Optional, for a group: The Archivist (5251, Duke Nicholas Zverenhoff at Light's Hope) and The Truth
@@ -45,8 +51,8 @@
 guide Western & Eastern Plaguelands (56-58)
 faction horde
 levels 56 58
-carry 1123 3564 5601 6029 6030
-leave 1123 4987 8276
+carry 1123 3564 5601 6029 6030 84399 86814 92346
+leave 1123 4987 8276 92346
 next Winterspring (58-59)
 
 # Undercity -----------------------------------------------------------------------------------------
@@ -283,10 +289,10 @@ do 6041 at 27.4,23.9 icon use "Use Smokey's Special Compound at the Mark of Deto
 tip Plant the bomb and run out of the building before it blows.
 accept 84401 at 26.4,15.1
 do 84401
-do 9665.4 at 18.2,25.1 icon use "Capture Plaguewood Tower: stand by its banner until it turns to the Horde"
-do 5901 at 23.0,28.4 icon use "Gather 100 Plagueland Termites with the Empty Termite Jar"
-do 6042.2 at 27.0,33.0
 do 5542.3 at 28.3,32.8
+do 6042.2 at 27.0,33.0
+do 5901 at 23.0,28.4 icon use "Gather 100 Plagueland Termites with the Empty Termite Jar"
+do 9665.4 at 18.2,25.1 icon use "Capture Plaguewood Tower: stand by its banner until it turns to the Horde"
 accept 6164 at 11.4,26.4
 tip Augustus the Touched hides in a hut in Terrordale. He sells to you once he has his book back.
 do 6164
@@ -306,9 +312,9 @@ do 6021 at 23.1,72.6
 tip Zaeldarr the Outcast walks inside the Undercroft.
 do 5781 at 23.9,74.2
 tip Mercutio Filthgorger isn't in the crypt: stand right on the Loose Dirt Mound by the Undercroft and click it, and he (level 57) rises with three Crypt Robbers. Stay on the mound until you loot his hammer, or the quest fails. Kill Mercutio first and loot him; the robbers are slow to reset and come back if you try to split them.
+do 9665.1 at 34.1,64.1 icon use "Capture Crown Guard Tower: stand by its banner until it turns to the Horde"
 do 6135 at 25.8,58.7
 tip Duskwing, a level 60 white bat, flies a wide circle north and east of Marris Stead.
-do 9665.1 at 34.1,64.1 icon use "Capture Crown Guard Tower: stand by its banner until it turns to the Horde"
 turnin 6135 at 22.4,63.8
 
 # Undercity -----------------------------------------------------------------------------------------
@@ -370,10 +376,10 @@ turnin 5210
 accept 5181 5168
 do 5845
 tip The Symbol of Lost Honor lies in the ruined church of Northdale.
-do 6136 at 48.7,25.3
-tip Borelgore, a level 61 elite abomination, roams the wastes between Northdale and Plaguewood.
 do 6024 at 61.9,11.3
 tip Infiltrator Hameya walks the road north-east of Northdale, towards Zul'Mashar.
+do 6136 at 48.7,25.3
+tip Borelgore, a level 61 elite abomination, roams the wastes between Northdale and Plaguewood.
 do 5181.1
 tip Horgus' skull sits on a pike by the shore west of Blackwood Lake.
 do 5181.2
@@ -412,6 +418,9 @@ turnin 6144
 accept 6145
 turnin 84395 84398 84400 84401 84402
 tip Oran Snakewrithe stands in the Apothecarium.
+turnin 84399
+tip Ka-Boom!, the book from the Everlook tavern, goes to Oran too.
+accept 7813 7814 7817
 
 # Light's Hope and the Noxious Glade ---------------------------------------------------------------
 
@@ -429,8 +438,8 @@ do 5251.1 at 26.5,10.4 "Inside Stratholme, kill Archivist Galford"
 tip Stratholme is a dungeon for five players of level 58-60, through the main gate at the north end of the Plaguewood. Galford keeps the Scarlet archive in the living half of the city.
 do 5251.2 at 26.5,10.4 icon use "Set the Scarlet Archive on fire"
 tip The archive burns right where Galford falls.
-accept 5262 at 26.5,10.4 "Kill Balnazzar at the end of the living half and loot the Head of Balnazzar: it starts a quest"
-tip Balnazzar shows himself when Grand Crusader Dathrohan, the last boss of the living half, is beaten.
+note "Kill Balnazzar at the end of the living half and loot the Head of Balnazzar" at 26.5,10.4 have 13250 5262
+tip Balnazzar shows himself when Grand Crusader Dathrohan, the last boss of the living half, is beaten. Keep the head: it only starts its quest once The Archivist is handed in.
 
 # Nathanos' Scarlet missions -----------------------------------------------------------------------
 
@@ -444,6 +453,7 @@ tip Eat the Rotten Apple at the gate of Tyr's Hand: the guise lets you walk to C
 accept 6147 at 75.2,71.2
 turnin 5251
 tip Only if you went into Stratholme.
+accept 5262 at 71.63,50.09 icon use "Use the Head of Balnazzar: it starts a quest"
 turnin 5262
 tip Leave his next task, Above and Beyond: it is for a later, harder trip into Stratholme.
 turnin 6147 at 22.4,63.8
@@ -473,7 +483,6 @@ ah 7814.1 npc 8672
 ah 7817.1 npc 8672
 ah 7818.1 npc 8672
 tip The cloth quartermasters of Undercity and Orgrimmar take 60 of each cloth: buy what your bags lack.
-accept 7813 7814 7817
 do 7813 at 71.7,29.2 icon get "Bring 60 Wool Cloth"
 do 7814 at 71.7,29.2 icon get "Bring 60 Silk Cloth"
 do 7817 at 71.7,29.2 icon get "Bring 60 Mageweave Cloth"
@@ -518,3 +527,8 @@ tip Paladins and druids have no trainer here: paladins train in Undercity or Thu
 
 map Azshara
 turnin 3564
+tip Jediga is at Valormok.
+do 86814
+tip Only if you took Blackmaw Counter-Offensive from Gorn One Eye in Timbermaw Hold. Plant the Timbermaw War Banner in Prince Halanox's summoning circle, in the Legashi Stronghold in the north of Azshara, to draw him out. He is an elite: fight him together.
+turnin 86814
+tip Gatekeeper Rageroar stands at Ursolan.

@@ -1,0 +1,196 @@
+# Dustwallow Marsh & Tanaris (43-44): Brackenwall Village and the dragon marsh, then the Shimmering
+# Flats and every Tanaris quest of these levels in one visit, for a Horde duo.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/dustwallow_marsh_tanaris_43_44.guide --db data/forever.sqlite
+#
+# This guide is the former Tanaris (43-43), Dustwallow Marsh (43-44) and Tanaris (44-44) in one: the
+# three sent the player to Tanaris, away to Dustwallow and Orgrimmar, and back to Tanaris. Their
+# quest lists are sections 4, 5 and 6 of addon/guides/horde_40_60_allocation.md.
+#
+# The route: Brackenwall and the marsh (the lower quests first), Orgrimmar for the hand-ins and
+# training; then the Shimmering Flats and Gadgetzan, where everything is taken at once. East
+# (Wastewander, Lost Rigger Cove, Steamwheedle Port), back to Gadgetzan (Tanaris Field Sampling
+# only opens after Slake That Thirst, and runs on a two-hour timer), south and west for the
+# samples and the water survey, and Gadgetzan a last time.
+# Marg Speaks (1261): taken in Stranglethorn (41-43), handed in at Brackenwall here.
+# Left out: Overseas Delivery (95144, Innkeeper Fizzgrimble in Gadgetzan): it is handed in at
+#   Powderfuse Port in the Riverglades (290 XP), and nothing else of this guide goes there.
+
+guide Dustwallow Marsh & Tanaris (43-44)
+faction horde
+levels 43 44
+carry 243 1117 1137 1183 1261 2864 2872 7068 95033 95296
+leave 1118 2741 3520 95033
+next Feralas (45-46)
+
+# Brackenwall Village -------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+fpath 11899
+accept 1166
+tip The ogre overlord sits on his throne in the middle of the village.
+accept 98192
+accept 1168
+accept 1169
+tip Draz'Zilb stands in the small cave at the south end of the village.
+
+# The Wyrmbog: the goblin camp ----------------------------------------------------------------------
+
+accept 98205 98215
+accept 98231
+tip Drazzit and Gizzix stand by their pack kodo, Miss Melly.
+
+# Stonemaul Ruins, the Den of Flame and the Bloodfen raptors ---------------------------------------------
+
+do 98215 bg
+tip Black Shed Dark Dragonscales lie on the ground everywhere in the Wyrmbog; the dragonkin drop them too.
+do 1169 bg
+do 98205 bg
+do 1168.1 bg
+do 1168.2 bg
+do 1168.2
+do 1166.1
+tip The snuff sits in Stonemaul Ruins, the old ogre village north of the goblins, now full of Firemane dragonkin.
+do 1168.1
+do 1166.2
+tip The grog is by the mouth of the Den of Flame, the cave west of Stonemaul Ruins.
+do 1168.3
+tip The Firemane Scalebanes guard the Den of Flame: pull them one at a time.
+do 1166.3
+tip The strongbox is at the back of the Den of Flame.
+do 98192
+tip The red Bloodfen raptors roam the Dragonmurk, just west of the Den of Flame.
+
+# The whelp hills south of the goblins ---------------------------------------------------------------
+
+do 98231
+tip Wyrmtail is a small plant growing among the whelps, most of it east of the goblin camp.
+do 1169
+tip Tongues and hearts drop from both the hatchlings and the whelps.
+do 98215
+do 98205
+turnin 98205 98215
+turnin 98231
+
+# The Muckshell coast ---------------------------------------------------------------------------------
+
+do 1261 mobs 4405 4404 4403 4401 4402 14236 at 56.0,63.5
+tip Every Muckshell can drop the pendant, but only about one in twenty does: each of you needs one, so keep killing.
+
+# Brackenwall Village ---------------------------------------------------------------------------------
+
+turnin 1166
+turnin 1168
+turnin 98192
+turnin 1169
+accept 1170
+turnin 1170
+accept 1171
+turnin 1171
+tip Leave the next Brood of Onyxia quest for later: a later guide does it.
+turnin 1261
+accept 1262
+
+# Orgrimmar -----------------------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 1262
+tip Zor Lonetree stands in the Valley of Wisdom.
+accept 7541
+turnin 7541
+turnin 7068
+tip Uthel'nay is in the Darkbriar Lodge, in the Valley of Spirits.
+train 3353 3352 3401 6014 3344 5882 3326
+tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
+
+# The Shimmering Flats: the Mirage Raceway ---------------------------------------------------------
+
+map Thousand Needles
+turnin 1117
+accept 1118
+tip Back to Booty Bay is handed in by the Stranglethorn Vale & Swamp of Sorrows (46-47) guide: keep it.
+tip Kravel's next errand, Back to Booty Bay, belongs to a later guide: leave it for now.
+turnin 1137
+turnin 1183
+accept 1186 1190
+turnin 1186
+tip Leave Razzeric's Tweaking: no guide does it.
+note "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look" npc 4709 at 79.8,76.9
+tip Zamek offers the distraction as a short quest of its own; take it and he does the rest.
+turnin 1190
+tip While Rizzle is away, his plans lie unguarded in the Brassbolts' workshop. If he is back, ask Zamek again.
+accept 1194
+turnin 1194
+tip The Indurium Ore quest that follows is not in these guides.
+
+# Gadgetzan ----------------------------------------------------------------------------------------
+
+map Tanaris
+fpath 7824 at 51.6,25.4
+tip Bulkrek Ragefist, the wind rider master, stands at the north edge of town.
+turnin 2864
+tip Tran'rek's Scarab Shells is for a later guide.
+accept 97534 at 51.1,27.9
+turnin 243
+accept 379 1690
+accept 1707
+bind 7733
+tip The innkeeper stands inside the inn.
+
+accept 992
+accept 2741
+tip The Super Egg-O-Matic is the machine in Gadgetzan; its Hippogryph Egg is found in Feralas in a later guide, so keep the quest.
+
+# East of Gadgetzan: the Wastewander camps ---------------------------------------------------------
+
+do 97534 bg
+tip The Gnomish Garbage piles lie all over the sand around Gadgetzan: loot them whenever you pass one.
+do 379 bg at 64.4,32.8
+do 1690
+tip The bandits and thieves fill the camp east of Gadgetzan, south of Steamwheedle Port. The shadow mages and assassins further south-west hit harder and are not needed.
+do 1707 at 64.4,32.8 "Collect 10 Wastewander Water Pouches: Slake That Thirst and Water Pouch Bounty each take 5"
+tip Every Wastewander drops pouches. The quest log counts only 5, so keep killing until the bags hold 10, and don't sell them.
+
+# Lost Rigger Cove and Steamwheedle Port ------------------------------------------------------------
+
+accept 2876 at 73.6,46.6 "Kill Southsea pirates until a Pirate's Footlocker drops, open it, and use the Ship Schedule inside"
+tip Not every footlocker holds a schedule, and each of you needs one. Kregg Keelhaul, a level 47 rare in the cove, drops footlockers too.
+turnin 2876
+tip Security Chief Bilgewhizzle stands in Steamwheedle Port, up the coast to the north.
+turnin 2872
+tip Stoley is inside the building. His shipment quest is for a later guide.
+turnin 95296
+tip Shipping and Handling, from Friz Frazzlespark at Powderfuse Port. Its follow-up is for Tanaris & Dustwallow Marsh (47-48).
+accept 3520
+tip Screecher Spirits is done in Feralas in a later guide: keep Yeh'kinya's Bramble.
+do 97534
+tip Loot the garbage piles south of Gadgetzan on the way back.
+
+# Gadgetzan ----------------------------------------------------------------------------------------
+
+turnin 97534 at 51.1,27.9
+turnin 379 1690
+turnin 1707
+
+accept 654 at 53.2,31.2 "Just south of Gadgetzan, use the Model 4711-FTZ Power Source to start Tanaris Field Sampling"
+tip Using the Power Source starts a two-hour timer: use it only once outside the town, ready to hunt. Each of you needs your own Power Source and Field Testing Kit (the kit from Into the Field).
+
+# South and west of Gadgetzan: the samples, Sandsorrow Watch ---------------------------------------
+
+do 654.3 bg mobs 5422 5423 at 53.9,33.8 icon get
+do 654.2 bg mobs 5425 5426 8208 at 52.3,33.5 icon get
+tip Use each Untested Sample you loot: the Field Testing Kit turns it into an Acceptable one.
+do 654.1 mobs 5419 5420 at 50.0,37.5 icon get
+tip The Glasshide basilisks also graze west toward Sandsorrow Watch.
+do 992 at 39.0,29.0 icon use "Use the Untapped Dowsing Widget at the pool by Sandsorrow Watch"
+tip The Sandfury trolls around the pool are level 42-44 elites: clear the nearest ones together, or tap the water and run.
+do 654.2 mobs 5425 5426 8208 at 44.7,26.2 icon get
+do 654.3 mobs 5422 5423 at 48.7,28.9 icon get
+
+map Tanaris
+# Gadgetzan ------------------------------------------------------------------------------------------
+
+turnin 654
+tip Hand it in before the two hours run out, or the samples are lost.
+turnin 992

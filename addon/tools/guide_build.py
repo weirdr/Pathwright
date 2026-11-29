@@ -1178,8 +1178,12 @@ if errors:
     sys.exit(f"{len(seen)} error(s)")
 
 
-# Warnings: a quest taken at a giver met before in the guide, while it could already be taken (the
-# quests of a hub are taken at once); a quest taken whose objectives no step does.
+# Warnings: a quest taken at a hub visited before in the guide, while it could already be taken (the
+# quests of a hub are taken at once: any giver within HUB of a step done there, not only the same
+# giver); a quest taken whose objectives no step does.
+HUB = 5.0  # map units: givers this close stand in the same hub
+
+
 def near(a, b, d=2.5):
     return a.get("m") and b.get("m") and a["m"] == b["m"] and math.hypot(a["x"] - b["x"], a["y"] - b["y"]) < d
 
@@ -1195,7 +1199,7 @@ for i, s in enumerate(steps):
     q = s["_q"]
     for j in range(i):
         e = steps[j]
-        same = (e.get("e") == s["e"] and e.get("id") == s["id"]) or (e["k"] != "objective" and near(e, s, 0.6))
+        same = (e.get("e") == s["e"] and e.get("id") == s["id"]) or (e["k"] != "objective" and near(e, s, HUB))
         # A step only some characters play (a profession's quest) is no visit.
         if not same or not set(e["_in"]) & set(s["_in"]) or e.get("line") or (e["k"] == "turnin" and e["_q"]["name"].startswith("Camping 101")):
             continue
@@ -1206,9 +1210,9 @@ for i, s in enumerate(steps):
             ok = ok and any(done_at.get(p, 1e9) < j for p in q["pa"])
         ok = ok and (e.get("lvl") or 0) >= (q["min"] or 1)
         # Left the giver in between (not the same visit).
-        away = any(not near(steps[k], s, 3) for k in range(j + 1, i) if steps[k].get("m"))
+        away = any(not near(steps[k], s, HUB + 1) for k in range(j + 1, i) if steps[k].get("m"))
         if ok and away:
-            warn(s["_line"], f"{q['name']} ({q['id']}) could be taken at line {e['_line']}, at the same giver")
+            warn(s["_line"], f"{q['name']} ({q['id']}) could be taken at line {e['_line']}, in the same hub ({e.get('n') or e['k']})")
         break
 for qid in sorted({s["q"] for s in steps if s["k"] == "accept"} - left):
     # Objectives other than speaking to whoever takes the quest (done at its turn-in).

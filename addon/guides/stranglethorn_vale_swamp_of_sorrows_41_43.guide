@@ -7,31 +7,53 @@
 # Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
 # from the game data (data/forever.sqlite), checked against outof.games (Stranglethorn Vale, area
 # 33; Swamp of Sorrows, area 8). The quest list is section 2 of addon/guides/horde_40_60_allocation.md.
-# Several quests here follow 30-40 Stranglethorn quests (Hunt for Yenniku, Singing Blue Shards,
-# Bloodscalp Ears, the first Mastery quests...) that an earlier guide does.
+# Several quests here follow Stranglethorn quests (Headhunting, The Vile Reef, the second Defense of
+# Grom'gol, Singing Blue Shards, Bloodscalp Ears, the first Mastery quests, Some Assembly
+# Required...) that Stranglethorn Vale (37-38) does.
+# Each Stranglethorn quest is done by the guide where it still pays in full. The quests of level 35
+# to 38 that were here (Tiger and Panther Mastery, Headhunting, The Vile Reef, Weed Whacked, the
+# cook of the Kurzen compound, the Booty Bay end of Goblin Sponsorship...) moved to Stranglethorn
+# Vale (37-38). The level 39 to 43 quests that Stranglethorn Vale & Swamp of Sorrows (46-47) did
+# too late moved here: the Bloodsail Buccaneers up to the Wild Shore (595, 597, 599, 604), Up to
+# Snuff (587), Keep An Eye Out (576), Torn Mystical Scroll (95385), Scaring Shaky and Return to
+# MacKinley (606, 607), Akiris by the Bundle (617), Excelsior (628), Bhag'thera's Panther Mastery
+# (193), Get the Goods, We've Been Robbed! and The Big Payback (95322, 95325, 95326), and in the
+# swamp the second Lack of Surplus (699).
 # Left out:
 #   The Drowned City (95775), The Only Good Brinescale... (95776), Shady Saltseers (95789) and
 #   The Saltseer Captain (95791): inside the Drowned City, a dungeon. A Tale Spun Around the Fire
 #   (96078) follows The Drowned City.
 #   Sunken Treasure (670): handed in in the Arathi Highlands.
 #   Trollbane (638), Twice Misplaced Trust (97332) and Grim Message (2932) are done by other guides:
-#   Stranglethorn Vale (36-37) and (46-47) take them.
+#   Stranglethorn Vale (37-38) and Stranglethorn Vale & Swamp of Sorrows (46-47) take them.
 #
-# The route: Grom'gol and three short trips west (the Vile Reef, the Bloodscalp ruins); Booty Bay
-# to take its quests; a loop north (Nesingwary's camp, the Kurzen compound, the Venture Co. camp,
-# the panthers); a loop east (the jungle stalkers, Lake Nazferiti, the Skullsplitter ruins, the
-# Mosh'Ogg mound); north through Duskwood to the Swamp of Sorrows; the hearthstone to Booty Bay;
-# the boat to Ratchet and a flight to Orgrimmar.
+# The route: Grom'gol and one loop west (the Vile Reef, the Bloodscalp chiefs); a flight to Booty
+# Bay for its quests; a loop north of the town (the trunk on the hill, the pirates' cove, the naga,
+# the gorillas); the Wild Shore south of it; a flight to Grom'gol and one big loop (the elder
+# crocolisks, Nesingwary's camp, the Venture Co. camp, Bhag'thera, the Mosh'Ogg mound, the
+# Skullsplitter ruins, the Venture Co. site by the Crystalvein Mine, the jungle stalkers) back to
+# Grom'gol; Nesingwary's camp on the way north through Duskwood to the Swamp of Sorrows; the
+# hearthstone to Booty Bay; the boat to Ratchet, a flight to Thunder Bluff and one to Orgrimmar.
+# Thunder Bluff: The Black Shield (1276, from Dustwallow Marsh) and Frostmaw (1136, the mane from the
+# Alterac Mountains) are handed in here, on the way from Ratchet to Orgrimmar. Badlands (39-40) used
+# to leave the Badlands in its middle for them (a flight to Undercity, the zeppelin, a flight to
+# Thunder Bluff and the hearthstone back).
 
-# Carried from earlier guides (skipped by those who lack them): The Troll Witchdoctor, Sunken
-# Treasure, Report to Helgrum, Stinky's Escape, and from Riverglades (40-43) I Know a Guy (95295,
+# Carried from earlier guides (skipped by those who lack them): Sunken
+# Treasure, Report to Helgrum, Stinky's Escape, The Black Shield, Frostmaw, and from Riverglades (40-43) I Know a Guy (95295,
 # handed in at Booty Bay), Shipping and Handling (95296) and On the Other Side (95033), passing through. Left to later guides: The Visiting Mage, Rumors for
-# Kravel, Goblin Sponsorship (1183), Tran'rek, Stoley's Debt, Marg Speaks.
+# Kravel, Goblin Sponsorship (1183), Tran'rek, Stoley's Debt, Marg Speaks. Left for Stranglethorn
+# Vale & Swamp of Sorrows (46-47) at their givers: the
+# Bloodsail captains (608, Seahorn), Voodoo Dues (609, MacKinley), Speaking with Gan'zulah (586), the last Raptor Mastery (197) and Threat From
+# the Sea (1422, Tok'Kar).
+
+# Left out for their drop rates: Bloody Bone Necklaces (596) and Split Bone Necklace (598) each want
+# 25 necklaces that about one troll in six drops, some 140 kills a character, and lead to nothing more.
 
 guide Stranglethorn Vale & Swamp of Sorrows (41-43)
 faction horde
 levels 41 43
-carry 243 669 1137 1240 1270 1373 1420 95033 95295 95296
+carry 243 669 1136 1137 1270 1276 1373 1420 95033 95295 95296
 leave 243 1117 1137 1183 1261 1373 2864 2872 7068 93464 95033 95296
 next Desolace & Shen'dralas (43-43)
 
@@ -40,132 +62,146 @@ map Stranglethorn Vale
 # Grom'gol Base Camp --------------------------------------------------------------------------------
 
 fpath 1387
-turnin 1240
 accept 1261
-tip Marg Speaks comes from the Bubbling Cauldron next to Kin'weelay, only after The Troll Witchdoctor; a later guide finishes it.
-accept 596 629
-accept 582
-accept 569
-accept 570
-accept 97453
-tip Gemmil is a child standing inside the camp.
-
-# Around the camp: the weeds and the ogres ----------------------------------------------------------
-
-do 97453
-do 569
-tip The ogres camp on the hill just east of Grom'gol.
-turnin 97453
-turnin 569
-accept 97386
-
-# West: the Vile Reef -------------------------------------------------------------------------------
-
-do 629
-tip The tablet lies on the sea floor among the sunken ruins. Elite murlocs guard it: pull them one at a time and watch your breath.
-turnin 629
-accept 95748
-
-# West: the Bloodscalp ruins ------------------------------------------------------------------------
-
-do 582 bg
-do 596 bg
-do 95748
-tip Use the hide and charcoal on the tablet in the ruins on the hill.
-do 582
-do 596
-turnin 582
+tip Marg Speaks comes from the Bubbling Cauldron next to Kin'weelay; a later guide finishes it.
 accept 584
-turnin 596
-accept 598
-turnin 95748
 accept 95770
 accept 95773
+accept 97386
+tip Commander Aggro'gosh paces around the middle of the camp. The Offense of Grom'gol is for the big loop later in this guide.
+accept 572
+tip Far Seer Mok'thardin wants Jungle Stalker feathers: the big loop ends with them.
 
-# West again: the reef and the Bloodscalp chiefs -----------------------------------------------------
+# West: the Vile Reef and the Bloodscalp chiefs ------------------------------------------------------
 
 do 95773 bg
 do 95770 at 22.4,27.2 icon text "Swim west of the Vile Reef to the cavern entrance of the Drowned City"
 do 95773
+tip The Brinescale murlocs swim around the Vile Reef, west of Grom'gol.
 do 584
-tip Gan'zulah and Nezzliok are in the upper ruins of the Bloodscalp camp, among many trolls: clear a path first.
+tip Gan'zulah and Nezzliok are in the upper ruins of the Bloodscalp camp, Zul'Kunda, north of the reef, among many trolls: clear a path first.
 turnin 95773
 turnin 95770
 turnin 584
 accept 585
+tip The Bubbling Cauldron offers two quests: take Speaking with Nezzliok only. Speaking with Gan'zulah is for Stranglethorn Vale & Swamp of Sorrows (46-47).
 
 # Booty Bay: its quests and the hearthstone ---------------------------------------------------------
 
 turnin 95295
-tip I Know a Guy, from Friz Frazzlespark at Powderfuse Port. Its follow-up is for Stranglethorn Vale (46-47).
-accept 1181
-tip Wharfmaster Lozgil is on the docks at the north of the bay.
-turnin 1181
-accept 1182
-tip Baron Revilgaz is on the top floor of the inn.
+tip I Know a Guy, from Friz Frazzlespark at Powderfuse Port: Caravaneer Ruzzgot stands by the docks.
+accept 95322
+accept 1183
+tip Baron Revilgaz is on the top floor of the inn. This last Goblin Sponsorship goes back to the Shimmering Flats: keep it, a later guide hands it in.
 turnin 669
 accept 209
 accept 1116 2864
 accept 600
 bind 6807
-accept 2872
-accept 577
+accept 2872 606
+tip "Sea Wolf" MacKinley is on the top floor of the house under the big hanging shark.
+accept 617
+tip Privateer Bloads walks around the docks.
+accept 595
+tip First Mate Crazz stands on the main dock.
+accept 628
 tip Drizzlik is on the upper level of the docks.
 
-# North: Nesingwary's camp, the Kurzen compound, the Venture Co. camp --------------------------------
+# The hill, the cove, the naga and the gorillas north of Booty Bay ------------------------------------
 
-accept 188
-accept 192
+do 95322 at 29.9,71.0 icon use "Open the Bloodsail Trunk on the hill just outside Booty Bay"
+tip The trunk looks like a treasure chest, behind a tree on the hill right outside the Booty Bay tunnel. Two level 36 pirates jump you when you open it.
+turnin 595
+tip The letter lies on top of a barrel in the middle of the pirate camp, in the cove north of Booty Bay.
+accept 597
+do 617
+tip The naga explorers hunt along the beach north of the cove.
+do 606
+tip The Elder Mistvale Gorillas live in the jungle east of the cove, across the road, and more of them just west of the road.
+
+# Booty Bay ----------------------------------------------------------------------------------------------------
+
+turnin 95322
+accept 95325
+tip The ledger Ruzzgot sends you to is in the Venture Co. camp by Lake Nazferiti, far to the north: the big loop passes it.
+turnin 597
+accept 599
+turnin 599
+accept 604
+tip Fleet Master Seahorn stands on the balcony upstairs.
+accept 587
+tip Deeg is upstairs in the inn.
+accept 576
+turnin 606
+tip "Shaky" Phillipe waits on the dock where the boats land.
+accept 607
+turnin 607
+tip Leave MacKinley's next quest, Voodoo Dues: Stranglethorn Vale & Swamp of Sorrows (46-47) takes it.
+turnin 617
+
+# The Wild Shore: the Bloodsail pirates south of Booty Bay ---------------------------------------------------
+
+do 604.1 bg
+do 587 bg
+do 576 bg
+accept 95385 at 29.4,81.3 "Loot a Torn Mystical Scroll from a Bloodsail Warlock and read it"
+tip The warlocks fight in the pirate camps on the Wild Shore.
+do 604.2
+do 604.3
+tip The charts and the orders each lie at one of three spots: the big pirate camp on the peninsula (around 26,82: on a crutch by the tailoring trainer, or on the northern pile of crates by a tent), the little rowboat beside it (27,83), or the tent of the small camp (29,80).
+do 604.1
+do 587
+do 576
+
+# Booty Bay ----------------------------------------------------------------------------------------------------
+
+turnin 604
+tip Leave Seahorn's next Bloodsail quest, the three captains on their ships: Stranglethorn Vale & Swamp of Sorrows (46-47) does it.
+turnin 587
+turnin 576
+turnin 95385
+
+# The big loop: the elder crocolisks, Nesingwary's camp, the Venture Co. camp, Bhag'thera, the
+# Mosh'Ogg mound, the Skullsplitter ruins, the jungle stalkers ----------------------------------------
+
+do 628
+tip Fly to Grom'gol. The Elder Saltwater Crocolisks are level 38 elites on the beach north of it (around 29,24). They share spawn points with the plain Saltwater Crocolisks: if no elder is up, kill plain ones along the beach until one appears.
+accept 193
 accept 196
-do 188
-tip Sin'Dall, a rare silver tigress, prowls the top of the hill south-west of the camp.
-turnin 188
-do 192 bg at 48.7,21.9
-accept 97047
-tip Wendel is locked in a cage at the edge of the Kurzen compound.
-do 97047
-tip The key drops from the Kurzen soldiers; the uniform is in a supply crate inside the compound.
-turnin 97047
-accept 97048
-do 1182
-tip Kill Foreman Cozzle in his house in the Venture Co. camp for his key, then open the footlocker beside him.
-do 577 bg
-do 570 at 48.7,22.2
-tip The fang drops rarely from the Stranglethorn Tigresses: kill every tigress you see.
-do 577
-turnin 570
-accept 572
-
-# East: the jungle stalkers, Lake Nazferiti, the Skullsplitter ruins, the Mosh'Ogg mound -------------
-
-do 572 bg
-do 196
-do 572
-do 600
-tip The Venture Co. goblins work the mine and the shore of Lake Nazferiti.
-do 209 bg
-do 598 bg
-do 192 bg
-accept 95384 at 45.4,35.6 "Kill Skullsplitter Mystics until one drops the Partial Mystical Notes, and read them to start the quest"
-do 95384
-do 585.2
-tip The three trophy skull piles stand in three different Skullsplitter ruins.
-do 585.3
-do 585.1
-do 209
-do 598
-do 192
+tip Sir S. J. Erlgadin and Hemet Nesingwary stand together in the hunters' camp.
+turnin 95325
+tip The ledger is upstairs in the Venture Co. building by the lake.
+accept 95326
+do 95326
+tip The agent waits inside the building but respawns only every 7-10 minutes. If he is dead, kill Bhag'thera first and come back for him.
+do 193
+tip Bhag'thera, a level 40 elite panther, spawns at about 48,20 or 48,28 and prowls the hills between them. The target button finds her from afar.
 do 97386
 tip The Mosh'Ogg of the mound are level 43-44: fight them together and one at a time.
-turnin 97386
+do 209 bg
+accept 95384 at 45.4,35.6 "Kill Skullsplitter Mystics until one drops the Partial Mystical Notes, and read them to start the quest"
+do 95384
+do 585.1
+tip The three trophy skull piles stand in three different Skullsplitter ruins.
+do 585.3
+do 585.2
+do 209
+do 600
+tip The Venture Co. miners, tinkerers and surveyors work the big site south of the Skullsplitter ruins, by the Crystalvein Mine.
+do 572 bg
+do 196
+tip The Jungle Stalkers hunt west of the road, north-west of the Gurubashi Arena.
+do 572
 turnin 572
-turnin 598
+tip Leave Mok'thardin's next task, the gorilla sinew: it is a very rare drop and no guide does it.
+turnin 97386
 turnin 585
 
 # North to Nesingwary's camp and Duskwood -----------------------------------------------------------
 
-turnin 192
+turnin 193
 turnin 196
+tip Leave Hemet's last Raptor Mastery: Stranglethorn Vale & Swamp of Sorrows (46-47) takes it.
 
 map Duskwood
 
@@ -213,6 +249,11 @@ do 1430
 do 698
 turnin 698
 tip Tok'Kar camps on the south-eastern shore.
+accept 699
+do 699
+tip The second Lack of Surplus wants claws: the Sawtooth Snappers lie along the shore north of the camp, where the flanks came from; about one in four drops a claw. More of them swim along the south coast, around 89,95.
+turnin 699
+tip Leave Tok'Kar's next quest, Threat From the Sea: Stranglethorn Vale & Swamp of Sorrows (46-47) takes it.
 turnin 1424
 turnin 1430
 
@@ -232,17 +273,23 @@ turnin 1116
 accept 1117
 turnin 209
 turnin 600
-turnin 1182
-accept 1183
-turnin 97048
+turnin 95326
+tip Leave Ruzzgot's last errand, All's Well That Ends Well: no guide does it.
 turnin 95384
-turnin 577
+turnin 628
 
-# Ratchet and Orgrimmar ----------------------------------------------------------------------------
+# Ratchet, Thunder Bluff and Orgrimmar -------------------------------------------------------------
 
 map The Barrens
 
 turnin 1270
+
+map Thunder Bluff
+
+turnin 1276
+tip The Black Shield, from Krog in Dustwallow Marsh. Mosarn must see the Blackened Iron Shield: take it out of the bank first if you stored it there.
+turnin 1136
+tip Frostmaw's Mane, from the Alterac Mountains. Melor Stonehoof is on Hunter Rise.
 
 map Orgrimmar
 
@@ -255,5 +302,5 @@ accept 2283
 tip Only if a Shadowforge dwarf in the Badlands dropped you a Shattered Necklace: Dran Droffers takes it at once. No necklace? Right-click this step and the two after it. Leave his next task, Necklace Recovery, Take 2: it is done inside Uldaman.
 do 2283 at 59.5,36.6 icon text "Have the Shattered Necklace in your bags"
 turnin 2283
-accept 7068
-tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, wants ten Shadowshard Fragments from the elementals outside Maraudon, in Desolace: the next guide gets them, Dustwallow Marsh (43-44) brings them back.
+accept 7068 late
+tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, wants ten Shadowshard Fragments from the elementals outside Maraudon, in Desolace: the next guide gets them, Dustwallow Marsh & Tanaris (43-44) brings them back.

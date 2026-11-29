@@ -1,6 +1,6 @@
 # Felwood & Winterspring (54-56): the second Horde visit of Felwood and Winterspring, with the
 # Linken chain through Tanaris and Un'Goro Crater, Ketharas and the Wild God on Mount Hyjal, and the
-# road home through Azshara, Orgrimmar and Undercity, for a Horde duo.
+# road home through Orgrimmar and Undercity, for a Horde duo.
 #
 # Built into the addon with:
 #   python3 addon/tools/guide_build.py addon/guides/felwood_winterspring_54_56.guide --db data/forever.sqlite
@@ -16,6 +16,24 @@
 # Left to later guides: The Everlook Report (6029), Duke Nicholas Zverenhoff (6030), Sister Pamela
 # (5601) and Andron's Payment to Jediga (3564), for the Plaguelands. Wild Guardians (4741) and
 # Aquementas (4005) are taken by Winterspring (58-59) itself.
+# Passed through: Beneath Nordrassil (92346, from Jediga in Azshara), for Thunder Bluff in
+# Winterspring (58-59).
+# Moved, so that no far place is visited for one quest:
+#   The Videre Elixir's objective (the elixir, from Gregan Brewspewer in northern Feralas) -> Un'Goro
+#     Crater (53-54), which is in Feralas; this guide asked for it at Donova's camp in Winterspring.
+#   Blackmaw Counter-Offensive (86814), its fight and hand-in in Azshara -> the end of Western &
+#     Eastern Plaguelands (56-58), which goes to Azshara for Andron's Payment to Jediga: one trip to
+#     Azshara instead of two. It is still taken here, from Gorn One Eye.
+#   Ka-Boom! (84399, the Book in the Everlook tavern) <- Winterspring (58-59), which sailed to
+#     Undercity for it alone: taken on this guide's first visit of Everlook, it is handed in with the
+#     other books of Oran Snakewrithe in the Plaguelands guide.
+#   Top of the Post (93269, Innkeeper Vizzie to Sebelia on Mount Hyjal) <- Winterspring (58-59),
+#     which went to Mount Hyjal for it alone: Unfrozen Deliveries (the mail of the yetis, just
+#     outside Everlook) is now done before the second trip to Hyjal, which carries the post up.
+#     Nami's two-hour crate is taken last, after the mail.
+# Left as it is: the trip from Everlook to Gadgetzan and Marshal's Refuge for Linken's chain (Meet
+# at the Grave to Linken's Memory, with Super Sticky). The chain goes Winterspring, Tanaris, Un'Goro,
+# Felwood, and Donova gives its start only once she has the elixir, so no other guide can do it.
 # Left out: Cortello's Riddle (626), handed in in the Hinterlands, which this guide does not visit
 # (Gammerita, Mon! 7816 is done in The Hinterlands (48-49)); Betrayed (3507), which can no longer be taken (Betrayed 3506 is gone);
 # Feathers for Nafien (8467), not in the game client; The Staff of the Mountain (90647), which needs
@@ -28,15 +46,15 @@
 # The route: Timbermaw Hold (where the Azshara guide ends) and the Deadwood of Felpaw Village;
 # through the tunnel to Winterspring (Salfa, Donova Snowden) and Everlook; a flight south for
 # Gaeriyan in Tanaris and Linken in Un'Goro Crater; Bloodvenom Post, the Emerald Sanctuary and
-# Jaedenar; the Irontree Woods; east into Mount Hyjal to Ketharas and up to the summit; Everlook,
-# Moonglade and back to Hyjal; the last of Winterspring and Donova; Felwood's hand-ins; Azshara's
-# Legashi Stronghold; Orgrimmar and the zeppelin to Undercity.
+# Jaedenar (the sanctuary's hunting is handed in after Jaedenar's first trip); the Irontree Woods; east into Mount Hyjal to Ketharas and up to the summit; Everlook,
+# the mail of the yetis, Moonglade and back to Hyjal; the last of Winterspring and Donova; Felwood's
+# hand-ins; Orgrimmar and the zeppelin to Undercity.
 
 guide Felwood & Winterspring (54-56)
 faction horde
 levels 54 56
-carry 980 1123 3542 3568 3909 5084 5159
-leave 1123 3564 5601 6029 6030
+carry 980 1123 3542 3568 3909 5084 5159 92346
+leave 1123 3564 5601 6029 6030 84399 86814 92346
 next Western & Eastern Plaguelands (56-58)
 
 # Timbermaw Hold and Felpaw Village ----------------------------------------------------------------
@@ -61,18 +79,17 @@ turnin 8461
 accept 8465
 turnin 87346
 accept 86814
-tip Keep the Timbermaw War Banner: this one is done in Azshara at the end of the guide.
+tip Keep the Timbermaw War Banner: this one is done in Azshara, at the end of Western & Eastern Plaguelands (56-58).
 
 # Winterspring: Salfa and Donova Snowden ------------------------------------------------------------
 
 map Winterspring
 turnin 8465
 tip Salfa stands guard just outside the Winterspring end of the Timbermaw tunnel.
-do 3909 "Have the Videre Elixir from Gregan Brewspewer in northern Feralas"
-tip The Un'Goro guide gets the elixir. Without it, Gregan (Feralas 45.1,25.6) makes one from an Evoroot.
 turnin 980
 accept 4842
 turnin 3909
+tip Donova takes the Videre Elixir you got from Gregan Brewspewer in Un'Goro Crater (53-54). Without it, Gregan (Feralas 45.1,25.6) makes one from an Evoroot.
 accept 3912
 tip Do not drink the Videre Elixir yet: it kills you (or leaves you near death), and only in the Gadgetzan graveyard is that useful. Eat or bandage before you leave the graveyard afterwards.
 turnin 5085
@@ -89,6 +106,9 @@ accept 6605
 accept 6029 6030
 accept 5601
 tip These three lead to the Plaguelands; the next guide hands them in.
+accept 84399
+tip The Book lies in the tavern. Looting it gives you Ka-Boom!, for the librarian in Undercity: the next guide hands it in with the other books.
+do 84399 icon pickup "Loot Ka-Boom! from the Book"
 do 3783 bg
 do 5054
 tip Ursius, a level 56 elite bear, prowls the hills north of Everlook. Too much? Pull him to the Everlook guards, as long as the two of you do most of the damage.
@@ -158,16 +178,11 @@ turnin 3942
 accept 4084
 tip The Emerald Sanctuary is the night elf camp at the south end of Felwood; Horde are welcome.
 do 4084.1 bg
-do 86577.1 at 46.5,74.3
 do 86577.2 at 49.5,81.1
 tip The Felpaw wolves and Angerclaw bears roam all around the sanctuary; both also drop Silvery Claws.
+do 86577.1 at 46.5,74.3
 do 5887 mobs 7086 7097 7099 at 40.0,71.2
-tip The Cursed Oozes pool west of the road; the Ironbeak owls in the trees drop the shards too.
-turnin 86577
-turnin 5887
-grind 55 at 49.5,81.1
-tip Only if you aren't 55 yet: Greta's The Source of the Corruption needs it. The wolves and bears just west of the sanctuary are quick kills.
-accept 91952
+tip The Cursed Oozes pool west of the road, on the way to Jaedenar; the Ironbeak owls in the trees drop the shards too. Do not walk back to the sanctuary: go on to Jaedenar and hand everything in together afterwards.
 
 # Jaedenar: the braziers and Rakaiah ---------------------------------------------------------------
 
@@ -177,16 +192,21 @@ do 5204
 tip Rakaiah, a succubus, stands among the satyrs north of the cave mouth.
 turnin 5204
 accept 5385
+accept 86612
+tip The Statue of Malorne stands on the rise east of Jaedenar; take the bauble at its feet. Winna wants it, at the end of the guide.
+turnin 86577
+turnin 5887
 turnin 5165
 accept 5242
 turnin 5385
+grind 55 at 49.5,81.1
+tip Only if you aren't 55 yet: Greta's The Source of the Corruption needs it. The wolves and bears just west of the sanctuary are quick kills.
+accept 91952
 
 # Jaedenar's masters, the statue, the Irontree Woods -------------------------------------------------
 
 do 5242
 tip Shadow Lord Fel'dan stands with Moora and Salia at the north end of Jaedenar. Pull the two felhounds first, then the warlock. Wait out of his line of sight by the doorway so his Shadow Bolts fail and he comes to you.
-accept 86612
-tip The Statue of Malorne stands on the rise east of Jaedenar; take the bauble at its feet. Winna wants it, at the end of the guide.
 do 5086 bg
 do 4084.2
 tip Irontree Stompers walk the dead woods of the north; the Toxic Horrors pool among them and drop their droplets rarely.
@@ -242,14 +262,23 @@ accept 93197
 tip Sebelia keeps the inn of the summit camp.
 fpath 41861
 
-# Everlook, Moonglade and back to Hyjal -------------------------------------------------------------
+# Everlook, the mail and the owlbeasts, Moonglade and back to Hyjal ------------------------------------------------
 
 map Winterspring
 turnin 92008
-accept 92009
-tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
+tip Leave Nami's next task, the crate, until the mail is done: it is on a two-hour timer.
 turnin 93197
 accept 93406
+do 93406 bg
+do 4521.1
+tip The Raging Owlbeasts roam the hills north of Everlook.
+do 93406 at 67.0,42.3
+tip Only the plain Ice Thistle Yetis carry the Missing Mail, not the Rogue ones, Matriarchs or Patriarchs: on the hills north and east of Everlook, in the vale behind, and in and around the cave to the south-east.
+turnin 93406
+accept 93269
+tip Sebelia, the innkeeper of the summit camp on Mount Hyjal, takes the post: you are on your way there.
+accept 92009 late
+tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
 map Moonglade
 turnin 92612
 accept 96209
@@ -266,16 +295,12 @@ turnin 92171
 tip Skylord Omnuron waits at the Shrine of Aviana.
 do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
 turnin 92009
+turnin 93269
+tip Sebelia keeps the inn of the summit camp, up the slope from Kaylaena's workshop.
 
-# Winterspring: the owlbeasts, the mail and Darkwhisper Gorge -----------------------------------------
+# Winterspring: Darkwhisper Gorge and the owlbeasts ---------------------------------------------------
 
 map Winterspring
-do 93406 bg
-do 4521.1
-tip The Raging Owlbeasts roam the hills north of Everlook.
-do 93406 at 67.0,42.3
-tip Only the plain Ice Thistle Yetis carry the Missing Mail, not the Rogue ones, Matriarchs or Patriarchs: on the hills north and east of Everlook, in the vale behind, and in and around the cave to the south-east.
-turnin 93406
 do 4842 at 59.8,74.2 "Discover Darkwhisper Gorge"
 tip Follow the road south from Everlook to the mouth of Darkwhisper Gorge; turn back once you see it, the demons inside are stronger.
 do 4521.2
@@ -300,14 +325,6 @@ turnin 4521
 turnin 86612
 turnin 4084
 turnin 5242
-
-# Azshara: the Legashi Stronghold ------------------------------------------------------------------
-
-map Azshara
-do 86814
-tip Plant the Timbermaw War Banner in Prince Halanox's summoning circle to draw him out. He is an elite: fight him together.
-turnin 86814
-tip Gatekeeper Rageroar stands at Ursolan.
 
 # Orgrimmar and Undercity --------------------------------------------------------------------------
 

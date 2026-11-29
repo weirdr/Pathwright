@@ -1,0 +1,308 @@
+# Stranglethorn Vale (37-38): the Horde quests of Grom'gol, Booty Bay and Nesingwary's Expedition up
+# to level 40 or so, the Ruins of Zul'Kunda twice and the Vile Reef, for a Horde duo.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/stranglethorn_vale_37_38.guide --db data/forever.sqlite
+#
+# Replaces Stranglethorn Vale (36-37): played after Dustwallow Marsh (36-37) instead of before it,
+# so that Desolace and Dustwallow Marsh (both on Kalimdor) are done on one side of the sea and this
+# guide, Arathi, the Badlands, the Riverglades and Stranglethorn again on the other. It ends with
+# the grind to level 38 that Apothecary Zinge in Undercity asks for, if the quests have not got you
+# there: Arathi Highlands, Alterac Mountains & Badlands (38-40) starts with his errands.
+# Passing through, from Dustwallow Marsh (36-37): Stinky's Escape (1270) and The Black Shield (1276).
+#
+# Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
+# from the game data (data/forever.sqlite), checked against outof.games (Stranglethorn Vale, area 33).
+# The quest list is section 16 of addon/guides/horde_1_40_allocation.md, and more since: every
+# Stranglethorn quest of level 35 to 40 that the later guides used to do several levels too late
+# is done here, where it pays in full. From Stranglethorn Vale & Swamp of Sorrows (41-43): the
+# third and fourth Tiger Mastery (188) and Panther Mastery (192), the second Defense of Grom'gol
+# (569), the first Mok'thardin's Enchantment (570), Some Assembly Required (577), Headhunting
+# (582), The Vile Reef (629) and The Gurubashi Legends of Old (95748), Weed Whacked (97453), the
+# Booty Bay end of Goblin Sponsorship (1181, 1182) and the cook of the Kurzen compound (97047,
+# 97048). From Stranglethorn Vale & Swamp of Sorrows (46-47): The Green Hills of Stranglethorn and
+# its four chapters (338-342), with their pages bought in Orgrimmar on the way to the zeppelin.
+# From Thousand Needles (33-34): the hand-ins of The Rumormonger (1115) and Goblin Sponsorship
+# (1180) in Booty Bay, and Chief Engineer Scooty (2842) with his transponder to Gnomeregan.
+# The Stranglethorn quests of level 41 and more (the next Mastery quests, Kin'weelay's, the
+# Bloodsail pirates, the ogres of the mound...) are in Stranglethorn Vale & Swamp of Sorrows (41-43)
+# and the guides after it.
+# Carried in (skipped by those who lack them): The Troll Witchdoctor (1240, from Dustwallow Marsh),
+#   Hemet Nesingwary (5762, from Kravel Koalbeard at the Shimmering Flats, Thousand Needles), Hunting
+#   in Stranglethorn (5763, from Roon Wildmane in Desolace), The Rumormonger (1115, from Kravel
+#   Koalbeard) and Goblin Sponsorship (1180, from Gazlowe in Ratchet), both taken in Thousand Needles
+#   (33-34), ... and that note you found (79007, the Burned-Out Remains in the Barrens), handed in
+#   on a detour north into Westfall, and for warriors Cyclonian (1712, from Bath'rah in the Alterac
+#   Mountains): its 30 Bloodscalp Tusks drop only here; Arathi Highlands, Alterac Mountains &
+#   Badlands (38-40) hands it in.
+# Left to later guides: Report to Rog'mar (95141), handed in by Riverglades (40-43), Cyclonian
+#   (1712), handed in by Arathi Highlands, Alterac Mountains & Badlands (38-40), Trollbane (638, Nimboya's
+#   errand to Zengu in Hammerfall), handed in by Arathi Highlands, Alterac Mountains & Badlands (38-40), and
+#   Twice Misplaced Trust (97332, Wharfmaster Lozgil's package for Powderfuse Port), handed in by
+#   Riverglades (40-43).
+# Optional, for a group: The Sparklematic 5200! (2951), a Grime-Encrusted Object from the troggs
+#   and Leper Gnomes washed in the machine of the Clean Zone, inside Gnomeregan, which Scooty's
+#   transponder reaches from Booty Bay. The other two Sparklematic quests (4601, 4602) are the same
+#   one for the Alliance; the guide passes the step for those who did one.
+#
+# The route: Orgrimmar (the auction house, Sovik) and the zeppelin to Grom'gol; the weeds around the
+# camp and the Vile Reef just west of it, then straight down the road south to Booty Bay for its quests, the
+# hearthstone and the flight path; a flight back and the ride north to Nesingwary's camp; four loops
+# from the camp (around it: young tigers, young panthers, crocolisks; west: tigers, panthers, the
+# Ruins of Zul'Kunda, the raptors and basilisks south of them; south and east: the elder tigers, the
+# Lashtail raptors, the Venture Co. camp, the Shadowmaw panthers, the Kurzen compound; Sin'Dall's
+# hill); the hearthstone to Booty Bay and a flight to Grom'gol for what follows; one last loop
+# (the ogres east of Grom'gol, the Snapjaw crocolisks, Zul'Kunda again) back to Grom'gol; a flight
+# to Booty Bay with the skins and back. Arathi Highlands, Alterac Mountains & Badlands (38-40)
+# follows: the zeppelin from Grom'gol to Undercity (hunters and shamans go by Orgrimmar, to train).
+
+guide Stranglethorn Vale (37-38)
+faction horde
+levels 37 38
+carry 1106 1115 1136 1180 1240 1270 1276 1373 1712 1714 5762 5763 79007
+leave 638 1106 1136 1270 1276 1373 1712 1714 95141 97332
+next Arathi Highlands, Alterac Mountains & Badlands (38-40)
+
+# Orgrimmar: the auction house and Sovik, on the way to the zeppelin ---------------------------------
+
+map Orgrimmar
+ah 339.1 npc 8673
+tip Barnil Stonepot at Nesingwary's camp collects the 15 pages of The Green Hills of Stranglethorn. They drop rarely, from all over the jungle; the auction house sells them for a few silver each. Only the 15 page numbers listed here exist (1, 4, 6, 8, 10, 11, 14, 16, 18, 20, 21, 24, 25, 26 and 27).
+ah 339.2 npc 8673
+ah 339.3 npc 8673
+ah 339.4 npc 8673
+ah 340.1 npc 8673
+ah 340.2 npc 8673
+ah 340.3 npc 8673
+ah 340.4 npc 8673
+ah 341.1 npc 8673
+ah 341.2 npc 8673
+ah 341.3 npc 8673
+ah 341.4 npc 8673
+ah 342.1 npc 8673
+ah 342.2 npc 8673
+ah 342.3 npc 8673
+accept 2842
+tip Sovik is in the building next to Nogg, in the Valley of Honor. He sends you to Scooty in Booty Bay.
+
+map Stranglethorn Vale
+
+# Grom'gol Base Camp --------------------------------------------------------------------------------
+
+fpath 1387
+turnin 1240
+tip Kin'weelay stands by the Bubbling Cauldron in Grom'gol. Leave Marg Speaks, which the cauldron offers next: a later guide takes it.
+accept 629
+accept 568
+tip Commander Aggro'gosh paces around the middle of the camp.
+accept 95141
+tip Krom'rosh is in the Riverglades, far to the north-east: keep this one, the Riverglades guide hands it in.
+accept 581 638
+tip Nimboya stands in the north part of the camp. Trollbane only sends you to Zengu in Hammerfall: keep it, Arathi Highlands, Alterac Mountains & Badlands (38-40) hands it in.
+accept 570
+tip Far Seer Mok'thardin wants claws and a fang from the Shadowmaw Panthers and tigresses far to the north-east: you get them on a loop from Nesingwary's camp.
+accept 97453
+tip Gemmil is a child standing inside the camp.
+
+# Around the camp and west: the weeds and the Vile Reef ---------------------------------------------
+
+do 97453
+tip The Carnivorous Weeds grow just outside the walls of Grom'gol, north and east of it.
+do 629
+tip The tablet lies on the sea floor among the sunken ruins of the Vile Reef, west of Grom'gol. Elite murlocs guard it: pull them one at a time and watch your breath.
+tip Keep the shard and go straight on to Booty Bay: Grom'gol takes it, and the weeds, when the guide next brings you there.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 1180
+tip Wharfmaster Lozgil stands on the docks at the north of the bay. Goblin Sponsorship, from Gazlowe in Ratchet.
+tip Keep to the road on the way here: the trolls, ogres and raptors away from it are higher level than you.
+accept 1181
+turnin 1181
+accept 1182
+tip Baron Revilgaz is on the top floor of the inn, on the balcony.
+turnin 1115
+tip The Rumormonger, from Kravel Koalbeard at the Shimmering Flats. Leave Krazek's next quest, Dream Dust in the Swamp: Stranglethorn Vale & Swamp of Sorrows (41-43) takes it.
+accept 201
+tip Krazek and Kebok stand on the top floor of the inn; Crank Fizzlebub is on its ground floor.
+accept 189 213
+accept 605
+bind 6807
+turnin 2842
+accept 2843
+do 2843 at 27.6,77.4 icon text "Wait by Scooty while he calibrates the Goblin Transponder"
+turnin 2843
+tip The transponder on Scooty's pad now takes you to the entrance of Gnomeregan, a dungeon, in Dun Morogh.
+accept 575
+tip Drizzlik has a shop on the upper walkway on the far side of the bay.
+fpath 2858
+tip Gringer keeps his bats on the balcony at the top of the inn.
+
+# Gnomeregan (optional, a dungeon) ---------------------------------------------------------------------
+
+note "Optional, with a group: step onto the Goblin Transponder to teleport to the entrance of Gnomeregan" at 27.6,77.4
+tip Gnomeregan is a dungeon for five players of about level 29-38: easy by now, and nothing in this guide needs it. Not going? Right-click this step and the three after it.
+accept 2951 at 24.3,39.8 in Dun_Morogh
+tip The Sparklematic 5200 is a cleaning machine in the Clean Zone, inside Gnomeregan, south-west of the round hall near the start: keep to the ramps rather than jumping down. Take its quest when you reach it.
+do 2951 at 24.3,39.8 in Dun_Morogh "Inside Gnomeregan, kill the troggs and Leper Gnomes until one drops a Grime-Encrusted Object"
+tip The Caverndeep troggs and the irradiated invaders on the way in drop the most: the one you loot on the way down is enough. Each of you needs one.
+turnin 2951 at 24.3,39.8 in Dun_Morogh
+tip It costs 3 copper per wash and gives a random item for the object you put in.
+
+# Nesingwary's camp -----------------------------------------------------------------------------------
+
+do 201 at 35.7,10.6 icon text "Ride north on the road from Grom'gol to Nesingwary's camp, by the river"
+turnin 5762
+turnin 5763
+accept 583
+turnin 583
+accept 194
+accept 185
+accept 190
+accept 338 339 340 341 342
+tip Barnil Stonepot takes the pages of The Green Hills of Stranglethorn, a chapter at a time.
+do 339 340 341 342 bg
+tip Every page you loot or buy counts; you hand in the chapters before you leave the camp for good.
+turnin 79007
+tip Optional, a long walk: follow the road north past the Rebel Camp into Westfall and find the Burned-Out Remains on the ground west of Sentinel Hill. Don't take the Stepping Stones note there: it ends in Stonetalon Mountains. Short on time? Right-click to skip it.
+
+# Around the camp: young tigers, young panthers, crocolisks -------------------------------------------
+
+do 575 bg
+tip The River Crocolisks swim in the river beside the camp and further east; not every one has a good skin.
+do 185
+tip The Young Stranglethorn Tigers prowl all around the camp.
+do 190
+tip The Young Panthers stalk the jungle east of the camp.
+do 575
+turnin 185
+accept 186
+turnin 190
+accept 191
+
+# West: tigers, panthers, the Ruins of Zul'Kunda, raptors and basilisks ------------------------------
+
+do 186 bg at 29.8,10.4
+do 191 bg
+tip Tigers and panthers share the hills between the camp and the ruins.
+accept 97328 late
+tip The Thoroughly Scavenged Supplies are the wreckage of a crashed zeppelin on the hill west of the camp.
+do 97328 bg
+tip The Stolen Shipments are crates lying around the Ruins of Zul'Kunda.
+do 189 bg
+do 581 bg
+tip Warriors on Cyclonian: collect only Nimboya's 9 tusks here. Players report that handing in Hunt for Yenniku takes every Bloodscalp Tusk you carry, so Bath'rah's 30 come after it, on the last loop of the guide.
+accept 97329
+tip Zimmix Sputterspark, a goblin, is locked in a cage in the south of the ruins.
+do 97329
+tip The key is a rare drop from any of the Bloodscalp trolls in the ruins: it will come while you collect the rest.
+do 97328
+do 189
+do 581
+turnin 97329
+accept 97331
+do 97331 at 26.9,11.4 icon text "Escort Zimmix Sputterspark out of the ruins to the east"
+tip Zimmix makes for the east edge of the ruins: stay close and pull the trolls off him.
+do 605 bg
+do 194
+tip The Stranglethorn Raptors hunt in the jungle south of the ruins.
+do 605
+tip The Crystal Spine Basilisks bask on the rocks south of the ruins, beside the raptors.
+do 186 at 29.8,10.4
+do 191
+turnin 186
+accept 187
+turnin 191
+accept 192
+turnin 194
+accept 195
+
+# South and east: the elder tigers, the Lashtail raptors, the Venture Co. camp, the Shadowmaw
+# panthers and the Kurzen compound ---------------------------------------------------------------------
+
+do 192 bg at 48.7,21.9
+do 187
+tip The Elder Stranglethorn Tigers keep to the hills south of Nesingwary's camp.
+do 195 at 37.9,19.8
+tip The Lashtail Raptors hunt in the jungle south-west of Lake Nazferiti; more roam south toward Grom'gol.
+do 568 at 37.9,19.8
+do 1182
+tip Kill Foreman Cozzle in his house in the Venture Co. camp, on the shore of Lake Nazferiti, for his key, then open the footlocker beside him.
+do 213
+tip The Venture Co. Geologists work around the same camp.
+do 570 at 48.7,22.2
+tip The Shadowmaw Panthers prowl unseen east of the lake. The fang drops rarely from the Stranglethorn Tigresses among them: kill every tigress you see.
+do 192 at 48.7,21.9
+accept 97047
+tip Wendel is locked in a cage at the edge of the Kurzen compound, north of the lake.
+do 97047
+tip The key drops from the Kurzen soldiers; the uniform is in a supply crate inside the compound.
+turnin 97047
+accept 97048
+tip Wendel wants word taken to Booty Bay: you hand it in there after these loops.
+turnin 187
+accept 188
+turnin 192
+tip Leave Sir Erlgadin's last Panther Mastery, and Hemet's next Raptor Mastery: Stranglethorn Vale & Swamp of Sorrows (41-43) takes them.
+turnin 195
+
+# Sin'Dall, and the camp one last time ------------------------------------------------------------------
+
+do 188
+tip Sin'Dall, a rare silver tigress, prowls the top of the hill south-west of the camp, among the elder tigers.
+turnin 188
+turnin 339 340 341 342
+do 338 at 35.66,10.53 icon get
+tip Barnil binds each chapter for you when you hand in its pages. A page short? Keep the chapters you have: the jungle drops pages on the last loop too, but nothing brings you back to Barnil in this guide.
+turnin 338
+
+# Booty Bay and Grom'gol ------------------------------------------------------------------------------
+
+turnin 201
+turnin 189 213
+turnin 605
+turnin 1182
+tip Baron Revilgaz, on the balcony at the top of the inn. Leave his next errand, back to the Shimmering Flats: a later guide takes it.
+turnin 97048
+turnin 575
+accept 577
+tip Drizzlik wants Snapjaw Crocolisk skins next: the last loop gets them.
+turnin 97328
+tip Wharfmaster Lozgil stands on the docks at the north of the bay.
+turnin 97331
+accept 97332
+tip Lozgil hands you a package for Wharfmaster Whizzbuzz at Powderfuse Port, in the Riverglades: keep it, Riverglades (40-43) delivers it.
+turnin 568
+accept 569
+turnin 581
+accept 582
+turnin 570
+tip Leave Mok'thardin's next task, the Jungle Stalker feathers: Stranglethorn Vale & Swamp of Sorrows (41-43) takes it.
+turnin 97453
+tip Nerrist, the cook of the camp, takes the weeds.
+turnin 629
+accept 95748
+tip Kin'weelay gives you a hide and charcoal for a tablet in the Ruins of Zul'Kunda: this last loop ends there.
+
+# The last loop: the ogres east of Grom'gol, the Snapjaw crocolisks, Zul'Kunda again ----------------
+
+do 569
+tip The ogres camp on the hill just east of Grom'gol.
+do 577
+tip The Snapjaw Crocolisks lie along the river north-east of the ogres, toward Lake Nazferiti.
+do 582 bg
+tip The Shrunken Heads drop from the same Bloodscalp trolls as before, in the Ruins of Zul'Kunda.
+do 1712.2 bg only warrior
+tip Warriors only: Bath'rah's 30 Bloodscalp Tusks drop from the same trolls. Hunt for Yenniku is handed in, so they are safe now.
+do 95748
+tip Use the hide and charcoal on the tablet in the ruins on the hill.
+do 582
+do 1712.2 only warrior
+turnin 569
+tip Leave The Offense of Grom'gol, the Commander's next task: Stranglethorn Vale & Swamp of Sorrows (41-43) takes it, with Nimboya's and Kin'weelay's next ones.
+turnin 582
+turnin 95748
+turnin 577
+tip Fly to Booty Bay with the skins: Drizzlik, on the upper walkway. Leave Excelsior, his next quest, for Stranglethorn Vale & Swamp of Sorrows (41-43), and fly back to Grom'gol for the zeppelin.
+grind 38 at 32.0,23.6
+tip Apothecary Zinge in Undercity, the first stop of Arathi Highlands, Alterac Mountains & Badlands (38-40), will only talk to you at level 38. Still short? The Lashtail Raptors just north of Grom'gol are the closest good hunting.

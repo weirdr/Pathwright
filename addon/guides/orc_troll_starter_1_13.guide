@@ -68,6 +68,7 @@ next Silverpine Forest (13-15)
 map Durotar
 accept 4641
 tip Orcs and Trolls both start here, in the Valley of Trials. Gornek is inside the Den, the hut built into the cliff just west of Kaltunk.
+accept 1485
 turnin 4641
 accept 788 97279
 do 97279 bg
@@ -89,7 +90,7 @@ tip Kzan Thornslash stands at the back of the Den.
 turnin 2383 3065 3087 3082 3088 3083 3089 3084 3090 98575 3085 98576 3086
 train 3153 3154 3155 3156 3157 3707 5884
 accept 4402
-accept 792 1485
+accept 792
 accept 5441
 tip Foreman Thazz'ril stands east of the Den. Hit the peons sleeping on the job (the snoring ones) with the Foreman's Blackjack.
 
@@ -152,7 +153,7 @@ do 818
 tip Makrura and Surf Crawlers live along the beach east of Sen'jin Village.
 do 786
 tip The three Attack Plans lie in Kolkar Crag, the centaur camp west of Sen'jin.
-accept 99123
+accept 99123 late
 tip Pal'juh is hiding at the west end of Kolkar Crag. Both of you accept the escort before either starts it.
 do 99123 at 51.4,79.3 "Escort Pal'juh out of Kolkar Crag"
 turnin 818 99123
@@ -213,10 +214,11 @@ do 96825
 tip The Razormane Quilboars and Scouts camp west of the road south of town; the Prickly Pears grow around their huts.
 turnin 96825
 turnin 5648
-do 784.1 784.2
+do 784.1
 do 791 bg mobs 3129 3192 at 59.1,56.8
-do 96822
-tip The Raider's Shield, Battleaxe and Bow lie on the ground around the keep's outskirts.
+do 96822.3 96822.2 96822.1
+tip The Raider's Shield, Battleaxe and Bow lie on the ground around the keep's outskirts: the shield among the Sailors as you come in, the battleaxe further south, the bow by the keep.
+do 784.2
 do 784.3
 tip Lieutenant Benedict is in the keep's tower. He drops Benedict's Key.
 accept 830 at 59.3,57.7

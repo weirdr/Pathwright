@@ -17,13 +17,14 @@
 # the Krol'dok Stronghold dungeon. A Token of Vengeance (94975), Tome of Twilight (94972) and Eye of
 # Mugg (94968): dungeon quests, done inside Krol'dok Stronghold.
 # Carried in (skipped by those who lack them): Twice Misplaced Trust (97332, Wharfmaster Lozgil in
-# Booty Bay, from Stranglethorn Vale (36-37)), handed in to Wharfmaster Whizzbuzz at the goblin
-# docks (Powderfuse Port).
+# Booty Bay, from Stranglethorn Vale (37-38)), handed in to Wharfmaster Whizzbuzz at the goblin
+# docks (Powderfuse Port). Passing through: Frostmaw (1136) and The Black Shield (1276), for Thunder
+# Bluff, which Stranglethorn Vale & Swamp of Sorrows (41-43) hands in.
 # Not here: the two deliveries to Friz Frazzlespark from far away, Lost Shipping Crate (94895, a
 # crate at Shadowprey Village in Desolace, level 36 to take) and Overseas Delivery (95144, the
 # innkeeper of Gadgetzan). The route comes to their starts only after this guide (290 XP each).
 # Left to later guides: I Know a Guy (95295, Booty Bay: Stranglethorn Vale & Swamp of Sorrows
-# (41-43)), Shipping and Handling (95296, Steamwheedle Port: Tanaris (43-43)) and On the Other Side
+# (41-43)), Shipping and Handling (95296, Steamwheedle Port: Dustwallow Marsh & Tanaris (43-44)) and On the Other Side
 # (95033, Camp Mojache: Feralas (45-46)).
 # Data fixed here: Food for the Taking (93787) has no prerequisite (the data says A Message in
 # Blood; outof.games and the quest giver offer both at once). Smuggler's Paradise (95288) needs The
@@ -32,22 +33,27 @@
 # Rock (95183) needs Jom-jom's Escape (seen in game; the sources give no prerequisite, see
 # overrides/database/forever/quests.toml): it is taken when Jom-jom reaches Bolder'ok.
 #
+# Undercity: the guide used to fly there three times (at the start, in the middle to hand in Armory
+# of Sunnyglade, train and shop, and at the end). The middle trip is gone: its auction house buy is
+# made at the first visit, and Armory of Sunnyglade (97884) is handed in at the last one, which is
+# the way out to the Grom'gol zeppelin anyway. The first visit stays for the level 40 training.
+#
 # The route, with the hearthstone at Rog'mar all along: Rog'mar, then a flight to Undercity
-# (Armory of Sunnyglade, the auction house, level 40 training) and the hearthstone back; the plains
-# south-east of Rog'mar; a long loop west (Meadowsbrook, Turner's Logging Camp, the Cinderscale cave,
-# the Bristle Hills); the river and Farholde; Sunnyglade twice; Bolder'ok and the first fights of the
-# Bloodmaster's Ring; Rog'mar and a second flight to Undercity and back (Armory of Sunnyglade, training,
-# the auction house); Powderfuse Port and three loops from it (the murloc shore, the Eastsea pirates,
-# then Windstead, Na'zok's farm, the Jom-jom cave and Bolder'ok); Admiral Lamora's ships; the sea
-# monster; Rog'mar; far west to Da'grosh and the Twilight's Shroud; the hearthstone to Rog'mar and
-# the last fights of the Bloodmaster's Ring; Rog'mar's flight to Undercity and the zeppelin to
+# (Armory of Sunnyglade, the auction house for both later buys, level 40 training) and the
+# hearthstone back; the plains south-east of Rog'mar; a long loop west (Meadowsbrook, Turner's
+# Logging Camp, the Cinderscale cave, the Bristle Hills); the river and Farholde; Sunnyglade twice;
+# Bolder'ok and the first fights of the Bloodmaster's Ring; Powderfuse Port and three loops
+# from it (the murloc shore, the Eastsea pirates, then Windstead, Na'zok's farm, the Jom-jom cave
+# and Bolder'ok); Admiral Lamora's ships; the sea monster; Rog'mar; far west to Da'grosh and the
+# Twilight's Shroud; the hearthstone to Rog'mar and the last fights of the Bloodmaster's Ring;
+# Rog'mar's flight to Undercity (Armory of Sunnyglade handed in, training) and the zeppelin to
 # Grom'gol, where Stranglethorn Vale & Swamp of Sorrows (41-43) starts.
 
 guide Riverglades (40-43)
 faction horde
 levels 40 43
-carry 243 669 1137 1240 1270 1373 1420 95141 95143 97332
-leave 243 669 1137 1240 1270 1373 1420 95033 95295 95296
+carry 243 669 1136 1137 1270 1276 1373 1420 95141 95143 97332
+leave 243 669 1136 1137 1270 1276 1373 1420 95033 95295 95296
 next Stranglethorn Vale & Swamp of Sorrows (41-43)
 
 map Riverglades
@@ -78,6 +84,8 @@ accept 97884
 tip Mirelle Tremayne is a heavy armor merchant.
 ah 96026.1 npc 8672
 tip The ogre Hamur in Bolder'ok wants them later. Blacksmiths make them too.
+ah 95982.1 npc 8672
+tip Jasper Geartoggle at Powderfuse Port wants 10 Briny Seafood Stew. Cooks can make them later instead (Cooking 200). Buy them now: the guide does not come back to an auction house before the port.
 train 4593 260093 4582 4606 4566 4563
 tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
 
@@ -195,7 +203,7 @@ accept 95427
 do 95427
 tip Chogg'Zac is a level 41 elite two-headed ogre deep in the cave.
 do 97884
-tip The tome rests in the basement of the burnt-out armory.
+tip The tome rests in the basement of the burnt-out armory. Keep it: Mirelle Tremayne in Undercity takes it at the end of the guide, on the way out.
 turnin 95427
 accept 95418
 turnin 95418
@@ -226,22 +234,7 @@ turnin 94739
 accept 94962
 do 94962 at 65.8,19.9 icon kill "Step into the ring and defeat Bonegnaw"
 turnin 94962
-tip Jezap has more fights, but they are harder: the guide comes back for them.
-
-# Rog'mar, and Undercity to train ----------------------------------------------------------------------
-
-turnin 95428
-tip Krom'rosh, in Rog'mar, takes Clugfist's Decree.
-accept 94744
-tip The Wayward Warrior is Da'grosh, far to the west: the guide goes to him near its end.
-map Undercity
-turnin 97884
-tip Mirelle Tremayne, the heavy armor merchant, takes the tome of the Sunnyglade armory.
-train 4593 260093 4582 4606 4566 4563
-tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
-ah 95982.1 npc 8672
-tip Jasper Geartoggle at Powderfuse Port wants 10 Briny Seafood Stew. Cooks can make them later instead (Cooking 200).
-map Riverglades
+tip Jezap has more fights, but they are harder: the guide comes back for them. Keep Clugfist's Decree: go straight on to Powderfuse Port, on the coast to the south-east; Rog'mar gets it after the port.
 
 # Powderfuse Port, the goblin docks ---------------------------------------------------------------------
 
@@ -267,10 +260,12 @@ accept 95260
 tip The painted hide lies on the beach among the murlocs.
 do 95120
 tip Old Rot-Chum, a level 42 elite murloc, swims among the small islands south of the docks.
-do 95121.1
+do 95118.2
+tip Finish the rest on the way back north along the shore to the port: Warriors, Oracles and crawlers are spread all along it.
 do 95121.2 mobs 255901 256807 at 74.0,63.4
+do 95121.1
 tip Murloc Eyes drop from every kind of murloc here; the meat from Sand and Shore Crawlers.
-do 95118
+do 95118.1
 turnin 95118
 turnin 95120
 turnin 95260
@@ -315,13 +310,13 @@ do 95162 mobs 255851 at 70.1,30.4
 turnin 95163 95162
 do 95261.2
 tip The mushrooms grow inside the cave east of the farm.
-accept 94556
+accept 94556 late
 tip Jom-jom waits in the same cave. Clear the ogres near him first.
 do 94556 at 64.6,15.0 "Escort Jom-jom to Clugfist in Bolder'ok"
 tip Keep him alive on the way to Bolder'ok.
 turnin 94556
 tip Clugfist is indoors at the north end of Bolder'ok.
-accept 95183 npc 263440
+accept 95183 npc 263440 late
 tip Hamur stands south-east of Clugfist, near the ring. He offers it only once Jom-jom is safe.
 accept 94964
 do 94964 at 65.8,19.9 icon kill "Step into the ring and defeat Mog'thar"
@@ -344,7 +339,7 @@ turnin 95261
 accept 95267
 turnin 95294
 accept 95295 95296
-tip These two lead to Booty Bay and to Steamwheedle Port, in Tanaris: keep them, the next guide and Tanaris (43-43) hand them in.
+tip These two lead to Booty Bay and to Steamwheedle Port, in Tanaris: keep them, Stranglethorn Vale & Swamp of Sorrows (41-43) and Dustwallow Marsh & Tanaris (43-44) hand them in.
 
 # Admiral Lamora's ships ----------------------------------------------------------------------------
 
@@ -367,6 +362,10 @@ tip Back at Powderfuse Port, on your way north: the guide does not come back her
 turnin 95882
 turnin 95062
 tip Krom'rosh takes Frazzlespark's Crate.
+turnin 95428
+tip Krom'rosh takes Clugfist's Decree too.
+accept 94744
+tip The Wayward Warrior is Da'grosh, far to the west, past Sunnyglade: you go to him next.
 
 # Da'grosh and the Twilight's Shroud ----------------------------------------------------------------
 
@@ -418,5 +417,7 @@ turnin 95063 95433
 # Rog'mar, Undercity and the zeppelin ------------------------------------------------------------------
 
 map Undercity
+turnin 97884
+tip Mirelle Tremayne, the heavy armor merchant, takes the tome of the Sunnyglade armory.
 train 4593 260093 4582 4606 4566 4563
-tip Only if you gained a level since your last visit. Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.
+tip Hunters, shamans and druids have no trainer here: train at your next visit to Orgrimmar or Thunder Bluff.

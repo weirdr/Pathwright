@@ -9,10 +9,16 @@
 # The guide's quest list is section 19 of addon/guides/horde_40_60_allocation.md. Crystals of Power
 # (4284, the pylons' prerequisite), The Scent of Lar'korwi (4291) and the Marshal's Refuge flight
 # path come from Feralas & Un'Goro Crater (49-50).
-# Carried in: Delivery to Magatha (3518, from Jediga in Azshara), March of the Silithid (4494, from
-# Zilzibin Drumlore in Orgrimmar), The Strength of Corruption (4120,
-# taken at Camp Mojache, its bears and wolves killed in Felwood) and Seeking Spiritual Aid (5158,
-# from Greta Mosshoof in Felwood).
+# Carried in: Delivery to Magatha (3518) and Delivery to Jes'rimon (3541), from Jediga in Azshara;
+# March of the Silithid (4494, from Zilzibin Drumlore in Orgrimmar); The Strength of Corruption
+# (4120, taken at Camp Mojache, its bears and wolves killed in Felwood); Seeking Spiritual Aid
+# (5158, from Greta Mosshoof in Felwood); The Videre Elixir (3909, from Donova Snowden in
+# Winterspring).
+# Moved here, to save a trip elsewhere: Delivery to Jes'rimon (3541) and Jes'rimon's Payment to
+# Jediga (3563), with the class trainers, from the Orgrimmar stop that used to open Felwood &
+# Winterspring (52-53): this guide starts in Orgrimmar anyway. The Videre Elixir's one objective
+# (the elixir, from Gregan Brewspewer in northern Feralas) from Felwood & Winterspring (54-56),
+# which asked for it at Donova's camp in Winterspring: this guide is in Feralas for Talo Thornhoof.
 # Left to later guides: Magatha's Payment to Jediga (3562, Azshara), Cleansed Water Returns to
 # Felwood (5159), The New Springs (980, Winterspring) and Rabine Saturna (1123, Moonglade).
 # Pawn Captures Queen (4507, after Bungle in the Jungle) is taken at the hand-in of Bungle in the
@@ -35,16 +41,17 @@
 # (3961), the end of Linken's chain done in Winterspring (58-59). Hol'anyee's Big Book of Big Lizards
 # (92020): level 55 to take, handed in at the summit of Mount Hyjal, where no guide goes.
 #
-# The route: Orgrimmar (the auction house); Ratchet; Gadgetzan; down the
+# The route: Orgrimmar (the auction house, Jes'rimon, training); Ratchet; Gadgetzan; down the
 # slope into Un'Goro to Torwa Pathfinder, then north along the east side (Lar'korwi, the gorillas) to
 # Marshal's Refuge; one big loop (the north and east, Torwa again, the hive, Terror Run, the west,
 # Fire Plume Ridge and Ringo back to the refuge); U'cha and A-Me 01 in the gorilla cave; Torwa a last
-# time and the hearthstone to Gadgetzan; Camp Mojache, Thunder Bluff, Ratchet and Orgrimmar.
+# time and the hearthstone to Gadgetzan; Camp Mojache and Gregan Brewspewer, Thunder Bluff, Ratchet
+# and Orgrimmar.
 
 guide Un'Goro Crater (53-54)
 faction horde
 levels 53 54
-carry 3518 3563 3568 3909 4120 4494 5084 5158
+carry 3518 3541 3568 3909 4120 4494 5084 5158 97378
 leave 980 1123 3562 3563 3568 3909 5084 5159
 next Azshara (54-54)
 
@@ -58,6 +65,12 @@ ah 3761.1 npc 8673
 tip Un'Goro Soil: 5 for Alchemist Pestlezugg and 20 for Thunder Bluff, so 25 in all. It also comes from the dirt piles all over the crater.
 accept 95283
 tip Optional, for Alcaz Prison, a dungeon off Dustwallow Marsh: Eitrigg, in Grommash Hold, has lost a Kor'kron squad there. The guide goes on the way, between Ratchet and Gadgetzan. Not going? Right-click this step: the whole chain goes with it.
+turnin 3541
+tip Jes'rimon stands in the Cleft of Shadow.
+accept 3563
+tip Keep his note: Jediga gets it in the next guide, in Azshara.
+train 3353 3352 3401 6014 3344 5882 3326
+tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
 
 # Ratchet -------------------------------------------------------------------------------------------
 
@@ -143,9 +156,9 @@ accept 4288 4285 4287
 tip J.D. Collie is inside the cave at the back of the refuge.
 accept 4501
 tip The sign by Spraggle Frock starts it.
-accept 4492
-accept 4503
-accept 4243
+accept 4492 late
+accept 4503 late
+accept 4243 late
 
 # The north: the Northern Pylon and the Pterrordax --------------------------------------------------
 
@@ -261,15 +274,18 @@ turnin 4507
 accept 4509
 tip Pestlezugg sends a report to Zilzibin Drumlore in Orgrimmar, at the end of this guide.
 
-# Camp Mojache --------------------------------------------------------------------------------------
+# Camp Mojache and Gregan Brewspewer ---------------------------------------------------------------
 
 map Feralas
 turnin 4120
 tip Talo Thornhoof stands inside the big tent.
+do 3909 at 45.1,25.6 "Get the Videre Elixir from Gregan Brewspewer in northern Feralas"
+tip Gregan camps in the hills of northern Feralas, a ride north from Camp Mojache, and makes the elixir from an Evoroot. Donova Snowden in Winterspring takes it in Felwood & Winterspring (54-56). Do not drink it.
 
 # Thunder Bluff -------------------------------------------------------------------------------------
 
 map Thunder Bluff
+turnin 97378
 accept 3762
 tip If you took this errand from the innkeeper of Orgrimmar instead, skip this step.
 accept 1000

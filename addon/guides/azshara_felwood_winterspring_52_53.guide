@@ -1,0 +1,299 @@
+# Azshara, Felwood & Winterspring (52-53): Valormok and the Blackmaw of Ursolan, then the first
+# Horde visit of Felwood and Winterspring, for a Horde duo.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/azshara_felwood_winterspring_52_53.guide --db data/forever.sqlite
+#
+# Replaces the Azshara half of Burning Steppes & Azshara (51-52) and Felwood & Winterspring (52-53):
+# both are in northern Kalimdor, and Azshara's way out at Talrendis Point is the road through
+# Ashenvale to Felwood. The old Felwood guide started with a trip back to Orgrimmar for one hand-in
+# (Delivery to Jes'rimon) and its follow-up; that stop is gone:
+#   Delivery to Jes'rimon (3541) and Jes'rimon's Payment to Jediga (3563) -> Un'Goro Crater
+#     (53-54), which starts in Orgrimmar anyway (the class trainers of that stop went with them).
+# The Burning Steppes half is in Searing Gorge & Burning Steppes (51-52).
+#
+# Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
+# from the game data (data/forever.sqlite), checked against outof.games (Azshara, area 16; Felwood,
+# area 361; Winterspring, area 618). The quest lists are sections 17 and 18 of
+# addon/guides/horde_40_60_allocation.md; the rest of Azshara is in Azshara (54-54), the rest of
+# Felwood and Winterspring in Felwood & Winterspring (54-56) and Winterspring (58-59).
+# Left out: Sisters In Duty (98096): its giver is in Darnassus and it follows an Alliance quest.
+# Remote Contact 91734 (Undercity) and 91737 (Thunder Bluff): the same quest as 91735 from
+# Orgrimmar, only one of the three can be done.
+# Class quests for hunters, mages and priests, all from the trainers in Orgrimmar: The Hunter's Charm
+#   (8151) and Cenarion Aid (8254) go to Ogtinc on the cliffs of central Azshara, who gives priests Of
+#   Coursers We Know (8255, glands from the Mosshoof Coursers by Ursolan) and The Ichor of Undeath
+#   (8256, its ichor bought at the auction house: it drops in the Plaguelands and Winterspring);
+#   Magecraft (8250) goes to Sanath Lim-yo at the foot of Archmage Xylem's mountain, who teleports
+#   you up to Xylem's Magic Dust (8251, dust from the Thalassian Base Camp). Their next tasks
+#   (Courser Antlers 8153, The Siren's Coral 8252, Blood of Morphaz 8257) are left out. Sanath's
+#   teleport up and Nyrill's teleport down are gossip, not quests (the data lists them as Meeting
+#   with the Master 3503 and Return Trip 3421, which are not in the game client).
+# Carried in: It's a Secret to Everybody (3908), from Linken at Marshal's Refuge in Un'Goro Crater
+# (Feralas & Un'Goro Crater); Felnok Steelspring (4808), from Tinkee Steamboil in the Burning Steppes
+# (Searing Gorge & Burning Steppes).
+# Left to later guides: Delivery to Jes'rimon (3541, Orgrimmar), Delivery to Magatha (3518, Thunder
+# Bluff), March of the Silithid (4494, Gadgetzan) and Seeking Spiritual Aid (5158, the Barrens), all
+# for Un'Goro Crater (53-54); The Videre Elixir (3909) and Falling to Corruption (5084): follow-ups
+# taken where this guide hands in their quest.
+# Passed through: The Strength of Corruption (4120), from Talo Thornhoof at Camp Mojache in Feralas,
+# handed in by a later guide; its grizzlies and Felpaw Ravagers live only in northern Felwood, so
+# this guide kills them (the steps skip themselves without the quest).
+# Timbermaw Hold starts Hostile: the Deadwood kills and Timbermaw Ally bring it to Unfriendly, which
+# lets you through the furbolg tunnel to Winterspring.
+#
+# The route: Orgrimmar (the auction house, the class quests, training); a flight to Splintertree
+# Post and the road into Azshara; Loh'atu, Valormok and its fields; the Ruins of Eldarath and the
+# shore; Ursolan and the Legashi camps; back by Valormok to Loh'atu and west through Ashenvale to
+# the Emerald Sanctuary; Jaedenar and Bloodvenom Post; the Ruins of Constellas, the Deadwood camp
+# and Overlord Ror; the Emerald Sanctuary; the Jaedenar moonwell, Bloodvenom Post again, Shatter
+# Scar Vale and Irontree Woods; Nafien and the Timbermaw tunnel to Winterspring; Donova Snowden and
+# the Winterfall camps; Everlook; a flight back to Bloodvenom Post, the Emerald Sanctuary, and a
+# flight to Orgrimmar for Un'Goro Crater.
+
+guide Azshara, Felwood & Winterspring (52-53)
+faction horde
+levels 52 53
+carry 3568 3908 4120 4808 97378
+leave 3518 3541 3568 3909 4120 4494 5084 5158 97378
+next Un'Goro Crater (53-54)
+
+# Orgrimmar -----------------------------------------------------------------------------------------
+
+map Orgrimmar
+bind 6929
+ah 91610.1 npc 8673
+tip Kurll in Azshara wants 10 Winter Squid for his fishing quest, which he offers only to those who know Fishing (Apprentice is enough). Buying the squid here saves the fishing; without Fishing, skip this.
+accept 4494
+tip Zilzibin is in the Drag. This one is handed in at Gadgetzan in the next guide.
+accept 91735
+tip Jes'rimon hides upstairs in one of the tall buildings of the Drag.
+accept 3504
+accept 8151
+tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara.
+accept 8250
+tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara.
+accept 8254
+tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara.
+ah 8256.1 npc 8673
+tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if it's cheap; without it, skip The Ichor of Undeath when Ogtinc offers it.
+train 3353 3352 3401 6014 3344 5882 3326
+tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff.
+
+# Into Azshara: Loh'atu, Shadowsong Shrine and the Haldarr ------------------------------------------------
+
+map Azshara
+accept 5535 5536
+tip Loh'atu camps by the road at Talrendis Point, just inside Azshara.
+do 5535
+tip The Highborne spirits haunt Shadowsong Shrine, north of Loh'atu.
+do 5536
+tip The Haldarr satyrs camp on the hill south of Valormok. Hand both in on the way out of Azshara.
+
+# Valormok ---------------------------------------------------------------------------------------------
+
+fpath 8610
+turnin 3504
+accept 91488
+accept 91568 91569
+turnin 91735
+accept 3517
+do 91488 mobs 8759 8760 8761 at 19.7,53.3
+tip Mosshoof Runners graze around Valormok; any kind of mosshoof drops the hides.
+turnin 91488
+accept 91608
+accept 91610 skill Fishing
+do 91608
+tip Shoot the wasp nests out of the trees west of Valormok with the Pellet Gun and pick up the honey. Kill the wasps that come out.
+turnin 91608
+
+# The Ruins of Eldarath and the shore --------------------------------------------------------------------
+
+do 3517
+tip The four tablets lie in the ruins; each kind has several spots, so click the first of each you see.
+do 91568
+tip Use the Treasure Trowel 3000 on the sand mounds along the shore east of the ruins. Sometimes a Makrinni Burrower comes out instead: kill it, it carries fragments too.
+do 91610 at 46.0,52.0 icon use "Fish up 10 Winter Squid along the shore"
+tip Kurll offers this only if you know Fishing; the guide skips it otherwise. Squid bought at the auction house count too.
+accept 86746 86752
+tip Ekkal stands in the north of the ruins. Players report that Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. If Ekkal doesn't offer Report to Rageroar, right-click to skip it and see the note at Ursolan.
+
+# Valormok ---------------------------------------------------------------------------------------------
+
+turnin 3517 91568 91610
+accept 3561 3541 3518
+tip Jes'rimon and Magatha are handed in by the next guide, in Orgrimmar at its start and in Thunder Bluff at its end.
+
+# Archmage Xylem and Ursolan ------------------------------------------------------------------------------
+
+turnin 8250
+tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain. Speak to him again and he teleports you up to the tower; Nyrill, at the top, sends you back down.
+turnin 3561
+tip Xylem walks the floors of his tower north of Valormok.
+accept 3565
+accept 8251
+tip Mages only: ten Glittering Dust from the Blood Elf Surveyors and Reclaimers of the Thalassian Base Camp, beside the Legashi camps.
+turnin 8151
+tip Hunters only: Ogtinc sits on a narrow ledge high on the cliffs: mind the drop on the way up. Leave his next task, Courser Antlers: no guide follows the rest of his chain.
+turnin 8254
+tip Priests only.
+accept 8255
+tip Four Healthy Courser Glands from the Mosshoof Coursers that roam east of Ursolan.
+note "Ursolan: if Gatekeeper Rageroar, Furze and Elder Bramblesnap offer you nothing, your Timbermaw standing is too low for them. Skip their quests: right-click the first step of each (Encroaching Corruption, An Unlikely Source and so on), and that quest's other steps go with it. The Legashi Threat and Blue Gold don't need them" npc 236573
+turnin 86752
+accept 86791
+accept 86799
+tip Furze lies sick at the east end of Ursolan.
+turnin 86799
+accept 86804
+
+# The Legashi camps --------------------------------------------------------------------------------------
+
+do 86746 bg
+turnin 86804
+tip The cauldron stands in the middle of the Legashi Encampment.
+accept 86925
+turnin 86791
+tip Korsa and the surviving scouts hide on the hill east of the encampment.
+accept 86777
+do 86925 at 61.5,25.0
+tip Any Legashi satyr can carry the recipe.
+turnin 86925
+accept 86926
+do 86926.1
+tip Satyrweed grows around the cauldron.
+do 86777
+tip Master Feardred holds the camp south of Korsa.
+do 86926.2
+tip The Fel Mote floats in Feardred's camp.
+turnin 86926
+accept 86927
+turnin 86777
+accept 86797
+do 86746
+tip The last satyrs are in the camp north-east of Korsa.
+do 91569
+tip The Blood Elf Arcanists camp along the cliffs east of Korsa. They hit like elites with Arcane Bolt and a near-instant Arcane Explosion: interrupt them. The wand is rare and drops for only one of you at a time (players report anything from a dozen kills to over a hundred): give it a few kills, then skip Blue Gold if it won't come.
+do 8251 at 56.5,28.0
+tip Mages only: the Surveyors and Reclaimers work the Thalassian Base Camp, just west of the Arcanists. Nearly every one drops Glittering Dust.
+
+# Ursolan ------------------------------------------------------------------------------------------------
+
+turnin 86797
+turnin 86927
+accept 86812
+do 86812 at 48.4,22.6 icon use "Weaken 3 Mosshoof Coursers or Thunderhead Skystormers, then use the Satyrweed Tincture on them"
+tip Coursers and Skystormers roam just east of Ursolan. Only the ones wrapped in a green, poisoned glow can be cured: bring one to 30% health and it weakens, then use the tincture on it.
+turnin 86812
+accept 86813
+do 86813 at 45.3,22.4 icon use "Give Bramblesnap's Panacea to Furze"
+turnin 86813
+do 8255 at 50.0,27.0
+tip Priests only: the Mosshoof Coursers graze south-east of Ursolan; not every one has a healthy gland.
+
+# Back south: Ekkal, Valormok, Loh'atu and out to Felwood ------------------------------------------------------------------
+
+turnin 8255
+tip Priests only: back to Ogtinc on his ledge, on the way south.
+accept 8256
+turnin 8256
+tip Only with an Ichor of Undeath in your bags; otherwise right-click this step. Leave his next task, Blood of Morphaz: it is done inside the Temple of Atal'Hakkar.
+turnin 8251
+tip Mages only: Xylem again, up in his tower (Sanath Lim-yo's teleport). Leave his next task, The Siren's Coral: no guide follows the rest of his chain.
+turnin 86746
+turnin 3565
+turnin 91569
+turnin 5535 5536
+
+# The Emerald Sanctuary ------------------------------------------------------------------------------
+
+map Felwood
+accept 8460
+accept 5155
+accept 5156
+tip Taronn Redfeather is inside the building.
+accept 4102
+tip Maybess Riverbreeze stands a little west of the sanctuary.
+
+# Jaedenar and Bloodvenom Post ------------------------------------------------------------------------
+
+do 5155
+tip Jaedenar is the Shadow Council camp along the road north-west. More of them are inside the caves; leave the moonwell in the middle for later. The Adepts blink away and hit hard with Fireball and Fire Blast: kill them first.
+fpath 11900
+accept 4505
+accept 6162
+
+# The Ruins of Constellas, the Deadwood camp and Overlord Ror ----------------------------------------
+
+do 4505 icon use "Use the Hardened Flasket at the corrupted moonwell in the Ruins of Constellas"
+tip Jadefire Shadowstalkers are stealthed, some on patrol, and their poison slows hard: watch your back on the way in.
+do 8460
+tip The Deadwood camp is just south-west of the Emerald Sanctuary. The kills and the quest bring Timbermaw Hold from Hostile to Unfriendly; kill a few extra furbolgs to be safe, as the Timbermaw in the tunnel to Winterspring attack anyone still Hostile.
+do 6162
+tip Overlord Ror stands at the south end of the Deadwood camp, near the Ashenvale border. Clear the furbolgs around him first: his fear sends you running into them.
+
+# The Emerald Sanctuary -------------------------------------------------------------------------------
+
+turnin 8460
+accept 8462
+turnin 5155
+accept 5157
+
+# Jaedenar, Bloodvenom Post, Shatter Scar Vale and Irontree Woods ------------------------------------
+
+do 5157 icon use "Fill the Empty Canteen at the moonwell in the middle of Jaedenar"
+tip Cultists and guardians stand around the moonwell: clear them before you fill the canteen.
+turnin 4505
+tip Leave Winna's next task, Corrupted Sabers, for the later Felwood guide.
+turnin 6162
+do 5156.1 bg
+do 5156.2 bg
+do 5156.3 at 41.0,42.0 icon text "Explore the craters of Shatter Scar Vale"
+tip The vale is east of the road north of Bloodvenom Post: running into one crater is enough. Infernals walk it too: they hit hard, so pull them alone or go around. The Entropic Beasts and Horrors share spawn points, so you may need a few extra of either.
+do 5156.1
+do 5156.2
+do 4120.1 bg
+do 4120.2 bg
+do 4102
+tip Moss Flayers and Shredders, the treants of Irontree Woods, drop the Blood Amber. Dessecus, a rare elite treant, walks there too.
+do 4120.1
+do 4120.2
+tip Only if you took The Strength of Corruption from Talo Thornhoof at Camp Mojache: the grizzlies and the Felpaw Ravagers roam the woods on both sides of the road from Irontree Woods up to Timbermaw Hold.
+turnin 8462
+tip Nafien guards the mouth of Timbermaw Hold at the north end of the road. Leave his next task, Deadwood of the North, for the later Felwood guide.
+
+# Winterspring ----------------------------------------------------------------------------------------
+
+map Winterspring
+turnin 3908
+accept 3909
+tip Keep The Videre Elixir in your log: the next guide fetches the elixir in Feralas, and Donova takes it on your next visit.
+accept 5082
+tip Donova Snowden camps by the hot springs.
+do 5082.1 bg at 32.3,36.3
+do 5082.2 bg at 31.6,36.4
+do 5082.3 bg at 31.8,36.7
+accept 5083 at 32.0,36.5
+tip The Empty Firewater Flask drops from the Winterfall furbolgs, rarely and for one of you at a time: right-click it to start the quest.
+do 5082.1 at 32.3,36.3
+do 5082.3 at 31.8,36.7
+tip The Winterfall camp is just north of Donova; a second camp of Pathfinders and Totemics sits on the hills to the east, around 40,43.
+do 5082.2 at 31.6,36.4
+tip Only a handful of Den Watchers live in this camp: kill the others while they come back.
+turnin 5082 5083
+accept 5084
+
+# Everlook --------------------------------------------------------------------------------------------
+
+turnin 4808
+tip Felnok Steelspring is upstairs in the inn. Leave his next task, Chillwind Horns, for a later guide.
+fpath 11139
+
+# The Emerald Sanctuary, then on to Un'Goro Crater -------------------------------------------------
+
+map Felwood
+turnin 5156
+turnin 4102
+turnin 5157
+accept 5158
+tip Keep the water: the next guide takes it to Islen Waterseer in the Barrens.

@@ -93,6 +93,7 @@ tip The Deadwood Den Guardians stand in the furbolg camps east of the burrow.
 turnin 93952
 accept 92111
 turnin 92111
+accept 94504
 accept 93831
 do 93831
 tip The Bear Berries grow on the ground in the valley east of the burrow.
@@ -100,7 +101,7 @@ turnin 93831
 accept 91697
 do 91697 at 21.8,79.1 "Speak with Elder Mistpaw and Elder Pinespeaker, deeper in the burrow"
 turnin 91697
-accept 93826 94504
+accept 93826
 accept 93827
 tip Thobon Sapclaw wants amulets from the Wormwing harpies, at the Shrine of Aviana: Mount Hyjal 2 goes there and comes back.
 accept 93825
@@ -119,7 +120,7 @@ do 95026 bg
 tip Mourning's Rest is the ruined Alliance camp east of Elderwild. Forgotten Soldiers and Fleshflay Raveners fill it; the Raveners' disease slows you for half an hour, so a cure helps.
 do 92592 at 27.4,57.7 "Use the Survivor's Torch on the Bone Pile, then kill the Scourge Reanimator and loot his amulet"
 tip The torch calls up a Scourge Reanimator, a level 59-60 caster: kill it together and loot the amulet.
-accept 92100
+accept 92100 late
 tip The Veteran of the Third War, a ghostly soldier, shows himself near the ruins once you have killed some of the Scourge.
 do 90865
 tip The Eternal Sentries are stone gargoyles that pose still among the ruins: they wake when you come close.

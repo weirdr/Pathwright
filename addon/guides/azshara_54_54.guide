@@ -7,10 +7,14 @@
 # Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
 # from the game data (data/forever.sqlite), checked against outof.games (Azshara, area 16). The
 # guide's quest list is section 20 of addon/guides/horde_40_60_allocation.md; the first visit of
-# Azshara is in Burning Steppes & Azshara (51-52).
+# Azshara is in Azshara, Felwood & Winterspring (52-53).
 # Carried in: Magatha's Payment to Jediga (3562, from Thunder Bluff) and Jes'rimon's Payment to
 # Jediga (3563, from Orgrimmar).
-# Left to a later guide: Delivery to Andron Gant (3542, Undercity), for Felwood & Winterspring (54-56).
+# Left to later guides: Delivery to Andron Gant (3542, Undercity), for Felwood & Winterspring
+# (54-56). Beneath Nordrassil (92346), handed in to Nara Wildmane in Thunder Bluff: the guide used
+# to end with a trip to Thunder Bluff for that hand-in alone, so it now waits for Winterspring
+# (58-59), which goes to Nara Wildmane anyway (the druid and paladin trainers of that stop went with
+# the visit).
 # Left out: Betrayed (3506): on WoW Forever, Betrayed (3505) leads to Seals of the Sin'dorei, An
 # Explosive Gambit and Revenge Exacted instead (outof.games has no page for 3506 or 3507).
 # Loramus (3141): it needs The Demon Hunter (2744), the end of a level 60 chain. The Twin Bears
@@ -22,13 +26,13 @@
 # The route: a flight from Orgrimmar to Valormok; Ursolan and Kim'jael; the Thalassian Base Camp,
 # the seal bearers and Magus Rimtori; Korsa, the Legashi Stronghold and the sharks of the north
 # coast; Kim'jael again, the Ruins of Eldarath and Lake Mennar; back by Kim'jael to Valormok;
-# Orgrimmar, Thunder Bluff, and a flight to Bloodvenom Post and the ride up to Timbermaw Hold.
+# Orgrimmar, and a flight to Bloodvenom Post and the ride up to Timbermaw Hold.
 
 guide Azshara (54-54)
 faction horde
 levels 54 54
 carry 980 1123 3562 3563 3568 3909 5084 5159
-leave 980 1123 3542 3568 3909 5084 5159
+leave 980 1123 3542 3568 3909 5084 5159 92346
 next Felwood & Winterspring (54-56)
 
 # Valormok -----------------------------------------------------------------------------------------
@@ -36,7 +40,7 @@ next Felwood & Winterspring (54-56)
 map Azshara
 turnin 3562 3563
 accept 92346
-tip Beneath Nordrassil is handed in to Nara Wildmane in Thunder Bluff, at the end of this guide.
+tip Beneath Nordrassil goes to Nara Wildmane in Thunder Bluff: keep it in your log, a later guide hands it in when it is there.
 accept 3542
 tip Delivery to Andron Gant goes to Undercity, for a later guide: keep the tablet in your bags.
 accept 3505
@@ -48,7 +52,7 @@ tip Kurll offers it only to those who know Fishing; the guide skips it otherwise
 # Ursolan and Kim'jael -----------------------------------------------------------------------------
 
 accept 86798
-tip Gatekeeper Rageroar's errand is handed in at Timbermaw Hold, at the end of this guide. If you skipped the Ursolan quests in Burning Steppes & Azshara (your Timbermaw standing was too low for the furbolgs), skip this one too, and Korsa's Thinning Their Forces and Later, Satyr: right-click each.
+tip Gatekeeper Rageroar's errand is handed in at Timbermaw Hold, at the end of this guide. If you skipped the Ursolan quests in Azshara, Felwood & Winterspring (52-53) (your Timbermaw standing was too low for the furbolgs), skip this one too, and Korsa's Thinning Their Forces and Later, Satyr: right-click each.
 accept 3601
 tip Kim'jael camps on top of the hill north of the blood elf camp.
 
@@ -115,14 +119,7 @@ tip Belgrom Rockmaul is in the Valley of Honor.
 turnin 91547
 tip Zevrost is in the Cleft of Shadow. His next task, Vek'zol, is in the Blasted Lands: no guide takes it.
 train 3353 3352 3401 6014 3344 5882 3326
-tip Druids and paladins train in Thunder Bluff, the next stop.
-
-# Thunder Bluff ------------------------------------------------------------------------------------
-
-map Thunder Bluff
-turnin 92346
-tip Nara Wildmane is on Elder Rise. Her next task is done inside the Blackmaw Hold dungeon.
-train 3033 246344
+tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff or Moonglade.
 
 # Timbermaw Hold -----------------------------------------------------------------------------------
 

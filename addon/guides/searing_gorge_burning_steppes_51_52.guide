@@ -1,0 +1,239 @@
+# Searing Gorge & Burning Steppes (51-52): the Thorium Point bounties, the Slag Pit and Velarok's
+# Torch of Retribution, then Flame Crest, Dreadmaul Rock and the Ruins of Thaurissan, for a Horde duo.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/searing_gorge_burning_steppes_51_52.guide --db data/forever.sqlite
+#
+# Replaces Searing Gorge (51-51) and the Burning Steppes half of Burning Steppes & Azshara (51-52):
+# the two zones are neighbours through Blackrock Mountain and share Kargath as their town, so they
+# are one trip to the Eastern Kingdoms. The Azshara half (with its Orgrimmar stop) now opens
+# Azshara, Felwood & Winterspring (52-53), on the other continent. No step changed, only the cut.
+#
+# Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
+# from the game data (data/forever.sqlite), checked against outof.games (Searing Gorge, area 51;
+# Burning Steppes, area 46). The quest lists are sections 16 and 17 of
+# addon/guides/horde_40_60_allocation.md.
+# Optional, for a group: The Platinum Discs (2278), at the end of Uldaman in the north of the
+# Badlands, on the way out of Kargath. Return to Thunder Bluff (2280) after it is left out.
+# Left out: The Burning Beast (81900). Its Weathered Etching stands in the Twilight camp of the
+# Gorge, but it is handed in to Bloodmage Lynnore in the Blasted Lands, which neither this guide nor
+# any later one visits. Dark Iron Legacy (3802), Ribbly Screwspigot (4136) and The Heart of the
+# Mountain (4123): done inside Blackrock Depths.
+# Dreadmaul Rock (3821, Thal'trak Proudtusk) and Disharmony of Flame (3906, Thunderheart) are taken
+# in Kargath at the start; Overmaster Pyron stands outside the Blackrock Depths portal, on the way
+# from the Gorge into the Burning Steppes. Disharmony of Flame opens Commander Gor'shak (3981,
+# Galamav the Marksman in Kargath), handed in to Gor'shak inside Blackrock Depths: optional, for a
+# group, after the Ruins of Thaurissan. Their next tasks, Disharmony of Fire (3907) and What Is
+# Going On? (3982), are deeper in the dungeon.
+# Left to the next guide: Felnok Steelspring (4808, Everlook).
+# Left as it is: the second ride from Kargath to the Burning Steppes. The Rise of the Machines
+# (4061) is given in Kargath only after Krom'Grul (3822) is handed in there, and its reavers walk
+# the Burning Steppes; the Tablet of the Seven and the optional Blackrock Depths stop share the trip.
+#
+# The route: a flight from Stonard to Kargath (Dreadmaul Rock, Disharmony of Flame) and the gate
+# into the Gorge; Thorium Point (flight path, the bounty board, Hansel and Burninate); Velarok
+# Windblade at the Cauldron and his Flawless Flame; the Cauldron and the Slag Pit (dwarves,
+# Incendosaurs, Overseer Maltorius); the Twilight camp on Firewatch Ridge for the Symbol of
+# Ragnaros; the Torch of Retribution and the four sentry towers; the outhouse at the Grimesilt Dig
+# Site; Thorium Point and Velarok again, and south into Blackrock Mountain (Franclorn, Overmaster
+# Pyron); Flame Crest; the east (Dreadmaul Rock, the broodlings, Cyrus Therepentous); Kargath and
+# back for The Rise of the Machines; the reavers and the Ruins of Thaurissan; Kargath again, then
+# Grom'gol and the zeppelin to Orgrimmar.
+
+guide Searing Gorge & Burning Steppes (51-52)
+faction horde
+levels 51 52
+carry 3568 3908 4120 97378
+leave 3568 3908 4120 4808 97378
+next Azshara, Felwood & Winterspring (52-53)
+
+# Stonard and Kargath ------------------------------------------------------------------------------
+
+map Badlands
+accept 3821
+tip Thal'trak Proudtusk paces the road at the west end of Kargath and only offers the quest when he stops. Its hand-in is in the Burning Steppes, later in this guide.
+accept 3906
+tip Thunderheart patrols around Kargath: find him or wait for him to come back. Overmaster Pyron stands by the Blackrock Depths portal inside Blackrock Mountain, on the way into the Burning Steppes: you kill him after the Gorge.
+
+# Uldaman (optional, a dungeon) --------------------------------------------------------------------
+
+accept 2278 at 44.6,12.1
+tip Optional, with a group: Uldaman is a dungeon for five players, its entrance in the north of the Badlands. The Discs of Norgannon lie in the chamber behind Archaedas, its last boss. Not going? Right-click this step: its other steps go with it.
+do 2278 at 44.6,12.1
+tip Talk to the Lore Keeper of Norgannon at the discs and hear him out to the end.
+turnin 2278 at 44.6,12.1
+tip Click the discs again. Leave the task after it, Return to Thunder Bluff: no guide follows the rest of the chain.
+
+# Into the Gorge and Thorium Point -----------------------------------------------------------------
+
+map Searing Gorge
+fpath 3305
+tip Grisha keeps the wind riders on the ledge at the south-west end of Thorium Point.
+accept 7728 7729 7701
+tip The bounties hang on the Wanted board by the camp. Overseer Maltorius is an elite deep in the Slag Pit.
+accept 7723 7724 7727
+accept 7722
+
+# Velarok Windblade and the Flawless Flame ---------------------------------------------------------
+
+accept 3441
+tip Velarok stands on the north-west edge of the Cauldron, south of Thorium Point.
+do 3441
+tip Ask what drives his vengeance and keep listening to the end.
+turnin 3441
+accept 3442
+do 7723 bg
+do 3442.1 at 39.5,40.5
+tip Inferno, Blazing and Magma Elementals all drop the hearts; a few Inferno Elementals roam right below Velarok.
+do 3442.2 mobs 5854 5855 5853 at 44.8,40.0
+tip Golem Oil drops from the war golems and the Magma Elementals; the Magma Elementals drop both the oil and the hearts, so kill every one you see.
+turnin 3442
+accept 3443
+
+# The Cauldron and the Slag Pit ----------------------------------------------------------------------
+
+do 3443 bg
+do 7729.1 bg
+do 7729.2 bg
+do 7728.2 bg
+tip Every Dark Iron dwarf and Slave Worker can drop the daggers; the Lookouts with the spyglass stand by the sentry towers on the Cauldron's rim.
+do 7728.1
+tip The Steamsmiths work by the steamery at about 39,50, up on the rim south of Velarok, before the lift down into the Cauldron; only five or six of them. One in four drops the Tuyere, and each of you needs one. The Lookouts by the towers drop the spyglass about one time in seven.
+do 7727
+tip Drop down from the bridge inside to the cave's lower level, where the Incendosaurs live by the lava pools.
+do 7701
+tip Overseer Maltorius is a level 50 elite who crits hard. The quick way: leave and take the far-right entrance of the Slag Pit (around 49,46, beside the Incendosaur cave), cross the bridge into a big room, clear it and turn left. He stands on a ledge with two level 48 elite guards: kill the guards first. Clear the whole room before you loot the plans, so you have a way out. Skip it if it goes badly.
+do 7722
+tip The plans lie on the ground beside Maltorius.
+do 7729.1
+do 7729.2
+do 3443 at 43.4,33.8
+accept 4451 at 43.4,33.8
+tip The Grimesilt Outhouse Key drops rarely from the Dark Iron dwarves here, Slave Workers excepted. Keep killing until each of you has one.
+
+# Firewatch Ridge and the Symbol of Ragnaros ------------------------------------------------------------
+
+turnin 3443
+accept 3452
+do 7724 bg at 29.5,45.0
+do 3452 at 23.0,37.0
+tip Every Twilight cultist can drop the symbol, about one in seven. They are elites in groups: pull them one at a time. The Geomancers up the hill to the right of the cave entrance (around 22-24,24-27) are the easier kills; the Dark Shamans heal themselves for 2000 and shock for 500.
+turnin 3452
+accept 3453
+do 3453 "Wait while Velarok forges the Torch of Retribution"
+turnin 3453
+accept 3454
+turnin 3454
+tip Take the torch from where Velarok laid it, right beside him.
+accept 3462
+turnin 3462
+accept 3463
+
+# The sentry towers ---------------------------------------------------------------------------------------
+
+do 7728.2 bg
+do 7723 bg
+do 7723
+tip The Heavy War Golems walk all around the Cauldron: finish them on the west side, between Velarok and the first tower, before you go on south.
+do 3463.4
+tip Equip the Torch of Retribution and use the brazier at the top of the tower, then put your weapon back on. An elite Dark Iron Sentry guards each one. At the northern tower you can fall through the bridge: jump onto it as you leave.
+do 7724 at 29.5,58.0
+tip The lava spiders roam the plateaus and lava pools along the west rim of the Cauldron, just west of the first tower.
+do 3463.1
+do 3463.2
+do 3463.3
+do 7728.2
+
+# The outhouse at the Grimesilt Dig Site ---------------------------------------------------------------
+
+accept 4449
+tip Someone is locked inside the Wooden Outhouse at the Grimesilt Dig Site. Hand in Caught! before you free him with the key: once he is out, Caught! can't be handed in.
+do 4449.1
+do 4449.2 mobs 5839 8637 5843 at 63.3,60.6
+tip Silk drops slowly from the Geologists and Watchmen here. Only about five Geologists stand at the dig: a second camp lies north along the road, so alternate between them. Short of silk? The Shadowforge dwarves at the Hammertoe Dig in the Badlands (53,34), over the pass at 69,53, drop it far more often.
+turnin 4449 4451
+
+# Thorium Point, Velarok and on to Blackrock Mountain -------------------------------------------------------
+
+turnin 7723 7724 7727
+turnin 7728 7729
+turnin 7701
+turnin 7722
+turnin 3463
+accept 3481
+turnin 3481
+tip Keep the Black Dragonflight Molt from the hoard: Cyrus Therepentous in the Burning Steppes wants it for A Taste of Flame.
+
+# Blackrock Mountain ---------------------------------------------------------------------------------
+
+map Burning Steppes
+accept 3801
+tip Franclorn's spirit stands on his monument in the middle of Blackrock Mountain and only the dead see him: fall into the lava, release, and walk back as a ghost.
+turnin 3801
+tip His next task is inside Blackrock Depths: leave it. Resurrect at your body and step out of the lava quickly.
+do 3906 at 34.8,85.3 in Searing_Gorge
+tip Overmaster Pyron, a level 52 elite fire elemental, stands outside the Blackrock Depths portal, down on the lowest level of the mountain: fight him together.
+
+# Flame Crest ----------------------------------------------------------------------------------------
+
+fpath 13177
+tip Leave Blackrock Mountain by the Burning Steppes side and ride east to the orc camp on the ridge.
+accept 4726
+accept 4296
+tip Maxwort's Heart of the Mountain and Yuka's Ribbly Screwspigot are Blackrock Depths quests: leave them.
+
+# The east: Dreadmaul Rock, the broodlings and Cyrus ----------------------------------------------------
+
+do 4726 bg
+tip Use the Draco-Incarcinatrix 900 on a Black Broodling, kill it, then pick up the essence it leaves on the ground. Taking damage interrupts the device, so use it before the broodling reaches you.
+turnin 3821
+tip Sha'ni's remains lie on the altar at the top of Dreadmaul Rock: click them and her spirit appears.
+accept 3822
+do 3822
+tip Krom'Grul walks the caves of Dreadmaul Rock, just north of the altar.
+grind 52 at 88.5,45.0
+tip Cyrus and Kargath's next quest want level 52: kill the broodlings and ogres on the way east until you get there.
+accept 4022
+tip Cyrus waits in the small cave at the eastern edge. This one is for whoever has the Black Dragonflight Molt: open the Hoard of the Black Dragonflight from Trinkets... in the Searing Gorge.
+do 4022.1 at 95.1,31.6 icon use "Open the Hoard of the Black Dragonflight for its Black Dragonflight Molt"
+do 4022.2 icon talk "Show the Black Dragonflight Molt to Cyrus Therepentous"
+turnin 4022
+accept 4023
+tip Without the molt, Cyrus asks for proof instead.
+do 4023
+tip The Frenzied Black Drake is a level 54 elite next to Cyrus' cave: fight it together.
+turnin 4023
+do 4726
+tip The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock.
+
+# Flame Crest, and Kargath ---------------------------------------------------------------------------
+
+turnin 4726
+accept 4808
+tip Felnok is in Everlook: the next guide hands this in.
+map Badlands
+turnin 3822
+accept 4061
+turnin 3906
+tip Thunderheart patrols around Kargath. Leave his next task, Disharmony of Fire: Lord Incendius is deep inside Blackrock Depths.
+accept 3981
+tip Galamav the Marksman, near Thunderheart, sends you to Commander Gor'shak, a prisoner inside Blackrock Depths: optional, for a group, after the reavers.
+
+# The reavers and the Ruins of Thaurissan ---------------------------------------------------------------
+
+map Burning Steppes
+do 4061 mobs 7039 7032 228725
+tip War Reavers walk the slopes just south of Flame Crest; the Greater Obsidian Elementals and Firesworn drop shards too.
+do 4296 icon use "Transcribe the Tablet of the Seven"
+tip The tablet stands in the Ruins of Thaurissan, west of the reavers.
+turnin 4296
+
+# Blackrock Depths (optional, a dungeon) -----------------------------------------------------------
+
+turnin 3981 at 34.8,85.3 in Searing_Gorge
+tip Blackrock Depths is a dungeon for five players of about level 52-60, its portal on the lowest level of Blackrock Mountain. Commander Gor'shak is locked in a cell of the Detention Block, past High Interrogator Gerstahn: a rogue can pick the lock, or Gerstahn drops the key. Leave his next task, What Is Going On?, an escort deeper in. Not going? Right-click this step.
+
+# Kargath ---------------------------------------------------------------------------------------------
+
+map Badlands
+turnin 4061

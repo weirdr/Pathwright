@@ -1264,7 +1264,7 @@ do
             end
         end
         local undead = builtSteps("UndeadStarter113.lua")
-        local ashenvale = builtSteps("Ashenvale2628.lua")
+        local ashenvale = builtSteps("TheBarrensStonetalonMountainsAshenvale2428.lua")
         local cases = {
             { reportStep(undead, 99141, 3), "Gordo", 10666 },
             { reportStep(undead, 99141, 1), "Deathguard Dillinger", 1496 },
@@ -2012,7 +2012,7 @@ end
 do
     local notes = {
         { "Desolace3436", "Flayed Demon Skin", 20310, 1480 },
-        { "Ashenvale2628", "Etched Phial", 5867, 1195 },
+        { "TheBarrensStonetalonMountainsAshenvale2428", "Etched Phial", 5867, 1195 },
         { "DesolaceShendralas4343", "Tattered Journal", 260347, 93644 },
         { "WesternEasternPlaguelands5658", "Dalson Cabinet Key", 12739, 5060 },
     }
@@ -3336,7 +3336,7 @@ do
                 if st.q == 6543 and st.k == "objective" and st.o and st.id == o then return st end
             end
         end
-        local runner, scout = built("Ashenvale2122.lua", 12863), built("Ashenvale2628.lua", 12862)
+        local runner, scout = built("Ashenvale2122.lua", 12863), built("TheBarrensStonetalonMountainsAshenvale2428.lua", 12862)
         assert(runner and scout, "the built Runner and Scout steps are there")
         local translated = {}
         for i, text in ipairs({ "Actualizacion 1: 0/1", "Actualizacion 2: 0/1", "Actualizacion 3: 0/1" }) do

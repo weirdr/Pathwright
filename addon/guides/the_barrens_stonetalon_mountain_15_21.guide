@@ -28,11 +28,11 @@
 # - Until Death Do Us Part (264, Clarice Foster in Thunder Bluff) and Mura Runetotem (3301, Tonga
 #   Runetotem at the Crossroads): Hillsbrad Foothills (22-24) hands them in.
 # - for shamans, Call of Water (1536, Brine): Hillsbrad Foothills (22-24) fills its waterskin and
-#   The Barrens (24-25) hands it in.
+#   The Barrens, Stonetalon Mountains & Ashenvale (24-28) hands it in.
 # Report to Kadrak (6542, Darn Talongrip at Malaka'jin) is done here; it is exclusive with the other
-#   Report to Kadrak (6541) that The Barrens (24-25) offers, so that one skips itself.
+#   Report to Kadrak (6541) that The Barrens, Stonetalon Mountains & Ashenvale (24-28) offers, so that one skips itself.
 # Left to later guides: The Warsong Reports (6543, Kadrak): its three Warsong scouts are in Ashenvale.
-#   Ashenvale (21-22) meets the one at Zoram'gar Outpost, Ashenvale (26-28) the two near Splintertree
+#   Ashenvale (21-22) meets the one at Zoram'gar Outpost, The Barrens, Stonetalon Mountains & Ashenvale (24-28) the two near Splintertree
 #   Post and hands it in to Kadrak.
 # Left out:
 # - Battle of Warsong Gulch (8368): a battleground quest (marks of honor from Warsong Gulch).
@@ -56,6 +56,9 @@
 # Lode Mine, Kadrak); Orgrimmar at level 20; Ratchet and Northwatch Hold; Thunder Bluff; Camp Taurajo
 # and Jorn's last hunts; and the last trip into Stonetalon, which ends at the mouth of the Talondeep
 # Path, where Ashenvale (21-22) starts.
+
+# Left out for its drop rate: the second Chen's Empty Keg (821) wants 5 Plainstrider Kidneys that one
+# plainstrider in nine drops; the first part (819) is still done, and nothing follows the second here.
 
 guide The Barrens & Stonetalon Mountain (15-21)
 faction horde
@@ -149,8 +152,6 @@ tip Keep the Control Console Operating Manual: it goes back to the console in th
 accept 895 92706
 tip The WANTED poster is by the bank. Bruuz, a level 20 elite shark, is for much later.
 turnin 819
-accept 821
-tip Brewmaster Drohn is in the inn.
 turnin 1492
 accept 896
 accept 865 1069
@@ -184,8 +185,6 @@ turnin 845
 accept 903
 accept 855 850
 tip Regthar Deathgate stands in the bunkers west of the Crossroads, along the road.
-do 821 bg at 43.2,33.7
-tip The Savannah lions drop tusks, the plainstriders sometimes a kidney, any thunder lizard (in the middle of the Barrens) the horn. Collect them as you go: it takes a while.
 do 903 bg at 43.2,33.7
 tip The Savannah Prowlers are the lions with dark manes.
 do 870 at 45.1,22.5
@@ -367,17 +366,19 @@ accept 6461
 tip Xen'Zilla is in a hut in Malaka'jin, the troll camp in the south-east of Stonetalon.
 accept 6542
 tip Darn Talongrip stands in Malaka'jin.
-do 6461
-tip The Deepmoss spiders line the Webwinder Path from Malaka'jin to Sun Rock Retreat. The Venomspitters spit poison: pull them one at a time.
-do 1069
-tip The Deepmoss Eggs lie in the webs by the road. One in five hatches a spider. Each of you collects fifteen.
 accept 6284
-tip The Wanted Poster: Besseleth stands by the road.
+tip The Wanted Poster: Besseleth stands by the Webwinder Path north of Malaka'jin, where Sishir Canyon, the spiders' canyon, opens to the west.
+do 6461.1
+tip The Deepmoss Creepers crawl along the path and in Sishir Canyon, just west of the poster.
+do 1069
+tip The Deepmoss Eggs lie in the webs of the canyon. One in five hatches a spider. Each of you collects fifteen.
 do 6284
-tip Besseleth, a level 21 elite spider, sits in her web west of the road. Fight her together at full health.
+tip Besseleth, a level 21 elite spider, sits in her web at the back of the canyon, among the eggs. Fight her together at full health.
+do 6461.2
+tip A few Deepmoss Venomspitters live in the canyon; most of them are further north along the Webwinder Path, where it turns west to Sun Rock Retreat, on your way there. They spit poison: pull them one at a time.
 fpath 4312
-turnin 6284
 accept 6421
+turnin 6284
 do 6421.1
 do 6421.2 at 57.9,89.7
 tip Boulderslide Ravine is in the south of Stonetalon, west of Malaka'jin. The kobolds' cave is at its end: the Resonite Crystals are along its walls, and the deepest point is the big cavern where Goggeroc sleeps; don't wake him yet.
@@ -408,14 +409,16 @@ accept 1094
 map The Barrens
 turnin 3261
 accept 882
-do 878
-tip The Bristleback quilboar camps are north and east of Camp Taurajo. The Water Seekers heal: kill them first.
-do 899
-tip The quilboars drop their tusks often: kill them all as you go, until each of you has sixty.
+do 878.1 878.2
+tip The Bristleback quilboar camps are north and east of Camp Taurajo: the Water Seekers just north of it, the Thornweavers to the east. The Water Seekers heal: kill them first. Keep every tusk the quilboars drop.
 do 95774
-tip Olgra's Adornments drop from the Razormane Raiders camped near Mankrik's wife, north-east of the quilboars.
+tip Olgra's Adornments drop from the Razormane Raiders camped near Mankrik's wife, a short way north-west of the Thornweavers.
 accept 883 at 47.4,51.3 icon kill "Kill Lakota'mani, loot the Hoof of Lakota'mani and use it: it starts a quest"
-tip Lakota'mani, a grey kodo, walks among the quilboar camps. One hoof drops per kill, for one of you; he comes back for the second after a while. Not found? Right-click the step to skip it.
+tip Lakota'mani, a grey kodo, walks among the quilboar camps, west of the Raiders. One hoof drops per kill, for one of you; he comes back for the second after a while. Not found? Right-click the step to skip it.
+do 878.3
+tip The Geomancers hold the camp further north-west, the farthest from Camp Taurajo.
+do 899
+tip The quilboars drop their tusks often: kill them all as you go, until each of you has sixty. Still short? The camps north of Camp Taurajo are on your way back from the Geomancers.
 turnin 878
 accept 5052
 do 5052
@@ -455,7 +458,7 @@ tip The Cats Eye Emerald drops very rarely from the same Overseers and Enforcers
 turnin 6542
 tip Kadrak is in the tower of Mor'shan Rampart, at the end of the road north.
 accept 6543
-tip Keep the Bundle of Reports: its three Warsong scouts are in Ashenvale. Ashenvale (21-22) meets the first at Zoram'gar Outpost, Ashenvale (26-28) the other two, and brings the updates back to Kadrak.
+tip Keep the Bundle of Reports: its three Warsong scouts are in Ashenvale. Ashenvale (21-22) meets the first at Zoram'gar Outpost, The Barrens, Stonetalon Mountains & Ashenvale (24-28) the other two, and brings the updates back to Kadrak.
 turnin 97003
 
 # Orgrimmar at level 20 ----------------------------------------------------------------------------------
@@ -476,7 +479,7 @@ tip Shamans only: Searn Firewarder is with the shaman trainers in the Valley of 
 # Ratchet, Northwatch Hold and Bruuz --------------------------------------------------------------------
 
 map The Barrens
-turnin 2381 888 1069 865 821
+turnin 2381 888 1069 865
 turnin 1094
 accept 1095
 tip Keep it: you bring it to Ziz Fizziks at the end of the guide.
@@ -544,7 +547,7 @@ turnin 6629 6523
 accept 6401
 map Stonetalon Mountains
 turnin 1060
-tip Witch Doctor Jin'Zil lives in a small cave in Malaka'jin. Leave Jin'Zil's Forest Magic he offers next: Stonetalon Mountains (25-26) takes it.
+tip Witch Doctor Jin'Zil lives in a small cave in Malaka'jin. Leave Jin'Zil's Forest Magic he offers next: no guide does it (it wants some sixty kills for its drops).
 turnin 1510
 accept 1511
 tip Warlocks only: Ken'zigla is in Malaka'jin. The game data offers it to Orc and Undead warlocks only: if he doesn't offer it to a Troll, right-click the step to skip it. Keep the draught for Camp Taurajo, in Ashenvale (21-22).
@@ -556,4 +559,4 @@ turnin 6401
 accept 6562 late
 tip Tsunaman stands next to Mor'rogal. Keep it for Ashenvale (21-22).
 turnin 1095
-tip Leave Gerenzo Wrenchwhistle, the quest Ziz offers next: Stonetalon Mountains (25-26) takes it.
+tip Leave Gerenzo Wrenchwhistle, the quest Ziz offers next: The Barrens, Stonetalon Mountains & Ashenvale (24-28) takes it.

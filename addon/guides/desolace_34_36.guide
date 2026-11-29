@@ -18,7 +18,7 @@
 # Carried in (skipped by those who lack them): The Kolkar of Desolace (1362, from Regthar Deathgate
 #   in the Barrens), Alliance Relations (1432, from Keldran in Orgrimmar) and Family Tree (5361,
 #   from Cliffwatcher Longhorn at Freewind Post, Thousand Needles).
-# Left to later guides: Hunting in Stranglethorn (5763), handed in by Stranglethorn Vale (36-37);
+# Left to later guides: Hunting in Stranglethorn (5763), handed in by Stranglethorn Vale (37-38);
 #   Ongeku (1373): Ongeku, who drops the Draenethyst Shard, is in the Swamp of Sorrows.
 # Left out:
 # - The Magram side: Magram Alliance (1367), Broken Tears (1369), Gizmo for Warug (1371), Khan Shaka
@@ -34,14 +34,15 @@
 # Kolkar Village and Sargeron, and south with the Gizelton Caravan; the Gelkis Village, Mannoroc
 # Coven with the caravan, the Magram Village; back to the Gelkis and Shadowprey; up the west coast
 # (the Drysnap crabs, the clams, the Slitherblade naga); Ghost Walker Post; the hearthstone to
-# Shadowprey and a flight to Orgrimmar, where the next guide's zeppelin leaves.
+# Shadowprey and a flight to Orgrimmar, where Dustwallow Marsh (36-37) starts (both are on Kalimdor:
+# the zeppelin to Stranglethorn Vale comes after it).
 
 guide Desolace (34-36)
 faction horde
 levels 34 36
-carry 1106 1136 1362 1432 1712 1714 5361 5762 79007
-leave 1106 1136 1373 1712 1714 5762 5763 79007
-next Stranglethorn Vale (36-37)
+carry 1106 1115 1136 1180 1362 1432 1712 1714 5361 5762 79007
+leave 1106 1115 1136 1180 1373 1712 1714 5762 5763 79007
+next Dustwallow Marsh (36-37)
 
 # Thunder Bluff: the auction house, if you pass it --------------------------------------------------
 
@@ -59,7 +60,7 @@ accept 6142
 tip Mai'Lahii sells fishing supplies inside a hut of the village.
 accept 6143
 accept 5763
-tip Roon sends his horn to Hemet Nesingwary in Stranglethorn Vale: keep it, the next guide hands it in.
+tip Roon sends his horn to Hemet Nesingwary in Stranglethorn Vale: keep it, Stranglethorn Vale (37-38) hands it in.
 bind 11106
 accept 5381
 tip Taiga gives you the Demon Pick for the crystal in Thunder Axe Fortress.
@@ -107,13 +108,18 @@ accept 1481
 do 93225 bg at 72.5,46.0 mobs 4632 4633 4634 4635 4636 4637 "Kill Kolkar centaurs for 5 Carved Centaur Totems"
 do 1365
 tip Khan Dez'hepah wanders among the tents of the Kolkar Village.
+do 93225 at 72.5,46.0 mobs 4632 4633 4634 4635 4636 4637 "Kill Kolkar centaurs for 5 Carved Centaur Totems"
+tip Finish the totems in the village before you leave it for the satyrs: Sargeron is a long way north.
 do 1434 bg
 do 97265 bg
+do 1434.2 1434.1 1434.4
+tip Sargeron, the land of the Hatefury satyrs, lies north of the Kolkar Village. Every kind of satyr is spread all over it: come in from the south and work your way north through the camps.
+do 97265.1
+do 1434.3
 do 1481
 tip The Hatefury Shadowstalkers are stealthed: watch for them around the satyr camps.
-do 1434
-do 97265
-do 93225 at 72.5,46.0 mobs 4632 4633 4634 4635 4636 4637 "Kill Kolkar centaurs for 5 Carved Centaur Totems"
+do 97265.3 97265.2 97265.5 97265.4
+tip Some kinds still missing? Sweep back south through the camps: the caravan waits on the road south-west of Sargeron.
 accept 5821
 tip Cork waits with the caravan on the road north of the Kolkar Village. Gone? It travels the road, wait for it here.
 do 5821 at 67.2,56.6 icon text "Escort the Gizelton Caravan south past the Kolkar Village"

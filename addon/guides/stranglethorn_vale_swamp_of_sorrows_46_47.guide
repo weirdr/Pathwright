@@ -1,0 +1,257 @@
+# Stranglethorn Vale & Swamp of Sorrows (46-47): Grom'gol, Booty Bay and Nesingwary's camp, then the
+# Horde quests of Stonard, the Fallen Hero and the Tok'Kar camp, for a Horde duo.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/stranglethorn_vale_swamp_of_sorrows_46_47.guide --db data/forever.sqlite
+#
+# This guide is the former Stranglethorn Vale (46-47) and Swamp of Sorrows (47-47) in one: the two
+# zones are a flight apart. Their quest lists are sections 9 and 10 of
+# addon/guides/horde_40_60_allocation.md.
+#
+# Each Stranglethorn quest is done by the guide where it still pays in full. Moved out, to
+# Stranglethorn Vale (37-38): The Green Hills of Stranglethorn and its chapters (338-342). Moved
+# out, to Stranglethorn Vale & Swamp of Sorrows (41-43): the Bloodsail Buccaneers up to the Wild
+# Shore (595, 597, 599, 604), Up to Snuff (587), Keep An Eye Out (576), Torn Mystical Scroll
+# (95385), Scaring Shaky and Return to MacKinley (606, 607), Akiris by the Bundle (617), Excelsior
+# (628), Bhag'thera's Panther Mastery (193), Get the Goods, We've Been Robbed! and The Big Payback
+# (95322, 95325, 95326) and the second Lack of Surplus (699). Moved in, from Stranglethorn Vale,
+# Swamp of Sorrows & Blasted Lands (50-51): the last Raptor Mastery (197, Tethis), Big Game Hunter
+# (208, King Bangalash) and the three Bloodsail captains (608).
+# Kept here although it is level 35: Stranglethorn Fever's gorilla fangs (349, no XP of its own),
+# which start the level 45 fight with Mokk (348).
+# Left out: the last two parts of Mok'thardin's Enchantment (571, a gorilla sinew that about one
+# gorilla in sixty drops, and 573, which it opens), and All's Well That Ends Well (95327), whose
+# hand-in is a trip to Powderfuse Port for little experience by then.
+#
+# What no longer sends the player across the world:
+# - Return to Witch Doctor Uzer'i (3122) is taken in Feralas (45-46), at Neeru Fireblade's hand-in,
+#   and handed in at Camp Mojache at the start of Tanaris & Dustwallow Marsh (47-48), with Testing
+#   the Vessel (3123) and The Sunken Temple (3380) taken there.
+# - Deadmire (1205, from Feralas (45-46)) is only carried through.
+#
+# Lack of Surplus is two quests, both done by Stranglethorn Vale & Swamp of Sorrows (41-43): Tok'Kar
+# gives Threat From the Sea here.
+# Taken here for later guides: The Atal'ai Exile (1429, Fel'zerul in Stonard, handed in at the
+# Hinterlands) and Zanzil's Mixture and a Fool's Stout (1119, Booty Bay, handed in at the Shimmering
+# Flats, a 2 hour timer): it is the last step, taken on the way to the boat for Ratchet.
+#
+# The route: Orgrimmar (training) and the zeppelin to Grom'gol; a loop from it (Nesingwary's camp
+# for the last Raptor Mastery, the Skullsplitter trolls, Tethis) and back; Nesingwary's camp again
+# and King Bangalash on the way south to Booty Bay; the Bloodsail ships; a loop north of Booty Bay
+# (the gorillas and Mokk, the Zanzil camps and the basilisk mine, Gorlash); a flight to Grom'gol,
+# Nesingwary's camp a last time and the Mosh'Ogg mound; from Grom'gol south to
+# Yenniku, and back; a flight to Stonard, visited twice (everything it gives first; the Fallen
+# Hero's hand-ins on the way out); the Fallen Hero, the Tok'Kar camp and the murloc huts; then
+# Booty Bay for Maury's foot and the Fool's Stout.
+
+guide Stranglethorn Vale & Swamp of Sorrows (46-47)
+faction horde
+levels 46 47
+carry 1118 1205 2741 3122 3520
+leave 580 625 1119 1205 1429 2741 2932 3122 3520
+next Tanaris & Dustwallow Marsh (47-48)
+
+# Orgrimmar: training ------------------------------------------------------------------------------------
+
+map Orgrimmar
+train 3353 3352 3401 6014 3344 5882 3326
+tip Paladins and druids have no trainer here: paladins train in Undercity, druids in Thunder Bluff.
+
+# Grom'gol Base Camp ------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+fpath 1387
+bind 5814
+accept 586
+tip The Bubbling Cauldron stands next to Kin'weelay.
+accept 2932
+tip Nimboya gives you his pike for the Witherbark trolls of the Hinterlands, a later guide: keep it in your bags. He takes the quest back when the guides bring you through Grom'gol again.
+
+# North to Nesingwary's camp, then the Skullsplitter trolls and Tethis ---------------------------------
+
+accept 197
+tip Hemet Nesingwary, in the hunters' camp north of Grom'gol, gives the last Raptor Mastery.
+do 586.1 bg
+tip The hunters roam the lower level of the ruins. The headhunters and berserkers stand on the upper level to the east (around 48,43), only four or five of each: kill the mystics there too, their spawns can come back as headhunters.
+do 586.2 bg
+do 586.3 bg
+do 586.4
+tip Ana'thek the Cruel waits with two guards in a cave on the lower level of the Ruins of Zul'Mamwe (around 44,44): skirt the ruins along the right-hand wall to reach it, and clear the guards before you pull him. He has an execute that hits very hard on a wounded target, so keep your health up.
+do 586.1
+do 586.2
+do 586.3
+do 197
+tip Tethis is a level 43 elite raptor that spawns at one of three spots north-west of the Gurubashi Arena (around 31,43, 28,43 or 31,40, by a broken wagon), west of the Skullsplitter ruins across the road. Clear the pairs of raptors around first. His Tendon Rip slows you, but he can be slowed and feared too.
+
+# Grom'gol ------------------------------------------------------------------------------------------------
+
+turnin 586
+accept 588
+turnin 588
+accept 589
+tip Keep the shards for later: the basilisks are in a mine between the two Zanzil camps.
+
+# Nesingwary's camp and King Bangalash, on the way to Booty Bay ------------------------------------------
+
+turnin 197
+accept 208
+do 208
+tip King Bangalash, a level 43 elite white tiger, stands among the bones on the hilltop at about 38,34, east of the road south. Clear the panthers around the hill first. At half health he calls two tigers, and they stay if you fail, with two more each new try: make the first attempt count.
+
+# Booty Bay ------------------------------------------------------------------------------------------------
+
+accept 580
+tip Whiskey Slim's Lost Grog: its bottles are on the Hinterlands beaches (a later guide), and it is handed in back here in the Stranglethorn Vale, Swamp of Sorrows & Blasted Lands (50-51) guide.
+turnin 1118
+tip Bring Kravel's Scheme with you.
+accept 621
+accept 609
+tip "Sea Wolf" MacKinley is on the top floor of the house under the big hanging shark.
+accept 608
+tip Fleet Master Seahorn stands on the balcony at the top of the inn.
+accept 348
+tip Fin Fizracket lies under an upturned, broken boat on the lowest level of Booty Bay.
+accept 8551
+
+# The Bloodsail ships, off the Wild Shore south of Booty Bay --------------------------------------------------
+
+do 608.2
+tip Each captain waits in the back room one staircase down (no deeper) in his own Bloodsail ship south of Booty Bay: Keelhaul in the western ship, Firallon in the middle one, Stillwater in the lone eastern one. The crews respawn fast, flee when hurt, and the swabbies' Gouge drops a pet's hold on them.
+do 608.3
+accept 624 at 30.6,90.2 "Find Cortello's Riddle, a rolled-up scroll below deck on one of the ships, and read it"
+tip The scroll lies below deck on one ship only, often Stillwater's lone eastern ship: look on each as you clear it.
+tip This riddle is the start of a chain the next guide carries on in Dustwallow Marsh.
+do 608.1
+tip Keep the hand-in for your next stop in Booty Bay, after the loop north of the town.
+
+# The gorillas and Mokk the Savage, north-east of Booty Bay ----------------------------------------------------
+
+accept 349
+tip Witch Doctor Unbagwa hides in a small cave just north-east of the gorillas.
+do 349 mobs 1557 1558
+turnin 349
+tip Only one hand-in is needed: it starts the waves for both of you, and Mokk's heart drops for each of you. A second hand-in starts the waves again, so the other one of you can skip this step (right-click it) or hand in after the fight for the extra XP.
+do 348
+tip The fangs start Unbagwa's summoning: three gorillas, then four with a named one, then Mokk the Savage (a white gorilla) with the last wave. You get a few seconds to eat and drink between waves. Keep your cooldowns for the second wave; in the third, kill only Mokk and loot his heart, which counts even if you die afterwards.
+
+# North: the Zanzil camps and the basilisks ---------------------------------------------------------------------
+
+do 621 bg
+do 609.1
+do 609.2
+tip Maury and Jon-Jon are at the Ruins of Jubuwal, north of Unbagwa's cave: Jon-Jon by the campfire, Maury inside a set of walls.
+do 589
+tip Only the Ironjaw Basilisks inside the Crystalvein Mine drop the shards, and often do; the Thrashtail Basilisks outside don't. The entrance is at about 41.8,50.1, east of the Ruins of Jubuwal across the road.
+do 609.3
+tip Chucky "Ten Thumbs" is at the Ruins of Aboraz, the Zanzil camp by the sea, south of the mine: on the beach side, just outside the walls in a corner.
+do 621
+tip Farm the mixture at the Ruins of Aboraz by the sea (around 40,59): the mobs there stand apart and pull one at a time, while Jubuwal's are packed together. Leave Zanzil the Outcast himself alone; the witch doctors flee when they are hurt.
+
+# Gorlash, on the coast between the Ruins of Aboraz and Booty Bay -----------------------------------------------
+
+do 8551
+tip Gorlash is a level 47 elite sea giant who walks the shore; fight him together. Too strong? Pull him back to the Booty Bay guards at the tunnel: the chest still drops as long as the two of you do more than half of the damage.
+
+# Booty Bay ----------------------------------------------------------------------------------------------------
+
+turnin 608
+tip Fleet Master Seahorn, on the balcony at the top of the inn.
+turnin 348
+turnin 8551
+turnin 609
+accept 613
+turnin 621
+
+# Grom'gol -----------------------------------------------------------------------------------------------------
+
+turnin 589
+accept 591
+
+# North: Nesingwary's camp, the Mosh'Ogg ogres and Mai'Zoth -----------------------------------------------------
+
+turnin 208
+tip Hemet Nesingwary, at the hunters' camp north of Grom'gol.
+do 613
+tip The Mosh'Ogg ogres of the mound, east of Lake Nazferiti, are elites: pull them one at a time. Any of them can drop the key, the lords and the butchers most often, and each of you needs one.
+do 591
+tip Mai'Zoth, a level 47 elite ogre, waits in the last room of the cave at the back of the Mosh'Ogg mound, with a guard that joins the fight. Crowd-control the guard if you can and kill Mai'Zoth first. It is a hard fight for two: skip it if it goes badly.
+
+# Grom'gol -------------------------------------------------------------------------------------------------------
+
+turnin 591
+accept 592
+
+# South: Yenniku ------------------------------------------------------------------------------------------------
+
+do 592 icon use "Use the Soul Gem on Yenniku, then talk to him"
+tip Yenniku stands inside the first corridor of the Ruins of Aboraz (around 39,58). Don't fight him: the gem stuns him, and after a few seconds you can talk to him to fill it.
+
+# Grom'gol -------------------------------------------------------------------------------------------------------
+
+turnin 592
+
+# Stonard ------------------------------------------------------------------------------------------
+
+map Swamp of Sorrows
+
+fpath 6026
+accept 1429
+tip Fel'zerul stands upstairs in the big building, next to Dispatch Commander Ruag. The bundle is for the Atal'ai Exile in the Hinterlands: a later guide hands it in.
+
+# The Fallen Hero ----------------------------------------------------------------------------------
+
+accept 2784
+tip The Fallen Hero of the Horde stands alone by the road south-west of Stonard, toward the Blasted Lands.
+do 2784 icon talk "Ask the Fallen Hero of the Horde why he is here and hear his story to the end"
+tip Talk to him again and pick "Why are you here?" rather than the quest, then wait the few seconds until his story ends.
+turnin 2784
+accept 2621
+tip Keep The Disgraced One for the end of the guide: it is handed in at Stonard on the way out of the swamp.
+turnin 624
+tip The Soggy Scroll is under water, below the bridge on the road west to Deadwind Pass.
+accept 625
+tip Keep the second riddle: Tanaris & Dustwallow Marsh (47-48) hands it in at a cave in Dustwallow Marsh.
+
+# The Tok'Kar camp on the south-east coast ---------------------------------------------------------
+
+accept 1422
+tip Tok'Kar and Katar camp on the shore at the south-east corner of the swamp.
+turnin 1422
+accept 1426
+do 1426.2 bg
+do 1426.3 bg at 91.8,67.9
+do 1426.1
+tip Only about nine Marsh Murlocs live on the beach south of the camp: kill them as they come back. Sweeping the beach north from the camp and back south usually finishes all three kinds. A murloc that runs off and comes back at full health has reset: leave it.
+do 1426.2 at 83.3,90.6
+do 1426.3 at 91.8,67.9
+tip Most Marsh Flesheaters are up the east coast, north of the snappers (around 92,64 and 93,53); a tougher level 46 murloc stands by the tents up there.
+turnin 1426
+accept 1427
+turnin 1427
+accept 1428
+
+# The murloc huts west of the camp -----------------------------------------------------------------
+
+do 1428.1 bg at 64.6,81.8
+do 1428.2 bg at 63.1,84.4
+do 1428.3
+tip The Marsh Oracles live in the murloc huts west of the camp and in Stagalbog Cave just north of them (entrance around 67,76), where all three kinds come in easier single pulls. The Swamp Talker, a level 50 murloc, can spawn among them: a later guide wants him, not this one.
+do 1428.1 at 64.6,81.8
+do 1428.2 at 63.1,84.4
+turnin 1428
+
+# Stonard, on the way out --------------------------------------------------------------------------
+
+turnin 2621
+tip Dispatch Commander Ruag is upstairs in the big building.
+accept 2622
+turnin 2622
+tip Bengor stands inside a building by the south gate. Leave his next quest, The Swamp Talker, for a later guide.
+
+# Booty Bay ----------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 613
+tip "Sea Wolf" MacKinley, on the top floor of the house under the big hanging shark, takes Maury's foot.
+accept 1119
+tip The Fool's Stout spoils two hours after you take it, and the quest's timer keeps running while you are logged out: the next guide hands it in at the Shimmering Flats, so don't stop for the night before then.

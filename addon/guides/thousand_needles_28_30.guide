@@ -11,14 +11,22 @@
 # The Barrens, area 17); RestedXP's and Zygor's routes as a check. The quest list is section 11 of
 # addon/guides/horde_1_40_allocation.md.
 #
-# Starts in Thunder Bluff: Ashenvale (26-28) should end there (it hands in The Sacred Flame, 1195,
+# Starts in Thunder Bluff: The Barrens, Stonetalon Mountains & Ashenvale (24-28) should end there
+#   (it hands in The Sacred Flame, 1195,
 #   to Zangen Stonehoof, who then gives 1196 here).
 # Carried in (skipped by those who lack them): Calling in the Reserves (5881, from Maggran
-#   Earthbinder at Sun Rock Retreat: Stonetalon Mountains (25-26) should take it); for shamans Call
-#   of Water (1534, from Brine in the Barrens after Call of Water 1536: The Barrens (24-25) should take
-#   it, and Ashenvale (26-28) fill its waterskin at the Ruins of Stardust).
-# Left to later guides: Parts for Kravel (1112) for Thousand Needles (33-34); for warriors The
-#   Windwatcher (1791) and for shamans Call of Water (63), both for Hillsbrad Foothills (30-32).
+#   Earthbinder at Sun Rock Retreat); for shamans Call of Water (1534, from Brine in the Barrens after
+#   Call of Water 1536, its waterskin filled at the Ruins of Stardust); Mahren Skyseer (874, Jorn
+#   Skyseer at Camp Taurajo). The Barrens, Stonetalon Mountains & Ashenvale (24-28) should take all three.
+#   Mahren Skyseer and her Isha Awak (873) are done at this guide's stop in Ratchet, at the end: the
+#   guide that takes it no longer flies to Ratchet for them alone.
+# Left to later guides: for warriors The Windwatcher (1791) and for shamans Call of Water (63), both
+#   for Hillsbrad Foothills & Arathi Highlands (30-33). Taken here because the guide stands at
+#   their givers anyway, and kept for Thousand Needles (33-34), which starts with them: Parts for
+#   Kravel (1112), The Swarm Grows (1146, Belgrom Rockmaul, once he has Korran's report), Regthar
+#   Deathgate (1361, Nazgrel or Belgrom), Alliance Relations (1432, Keldran, for Desolace) and Frostmaw (1136, Melor
+#   Stonehoof, offered once Steelsnap is handed in; later guides kill Frostmaw). Thousand Needles
+#   (33-34) made a stop in Orgrimmar and a flight to Thunder Bluff for these.
 # Left out: the Test of Lore (1152, 1154, 6627, 1159, 6628). In this game Braug Dimspirit asks his
 #   question (6627) only after you bring him the Legacy of the Aspects (1154) from the Dor'danil Barrow
 #   Den in southern Ashenvale, and Parqual Fintallas asks his (6628) only after the book of the Scarlet
@@ -36,14 +44,14 @@
 # Highperch, Steelsnap, Whitereach Post, the Boiling Pool) and the hearthstone to Thunder Bluff; Camp
 # Taurajo and a flight back to Freewind Post; a last loop (Dorn, Darkcloud Pinnacle, Rok'Alim, the
 # panther, Whitereach Post); the Shimmering Flats and Gadgetzan; flights to the Crossroads, Ratchet
-# and Orgrimmar, where Hillsbrad Foothills (30-32) starts at the zeppelin.
+# and Orgrimmar, where Hillsbrad Foothills & Arathi Highlands (30-33) starts at the zeppelin.
 
 guide Thousand Needles (28-30)
 faction horde
 levels 28 30
-carry 529 546 567 1534 5881 79007
-leave 63 529 546 567 1112 1791 79007
-next Hillsbrad Foothills (30-32)
+carry 529 546 567 874 1534 5881 79007
+leave 63 529 546 567 1112 1136 1146 1361 1432 1791 79007
+next Hillsbrad Foothills & Arathi Highlands (30-33)
 
 # Thunder Bluff ---------------------------------------------------------------------------------------
 
@@ -186,7 +194,8 @@ tip The Incendia Agave grows around the Boiling Pool, north-east of Whitereach P
 
 map Thunder Bluff
 turnin 1131
-tip Melor also offers Frostmaw: leave it for now, Thousand Needles (33-34) takes it here.
+accept 1136
+tip Melor Stonehoof is on Hunter Rise. Frostmaw lives in the Alterac Mountains: keep it, later guides kill him and hand it in.
 turnin 5062
 accept 5088
 tip Magatha Grimtotem stands on Elder Rise. Keep the Incendia Powder she gives you.
@@ -256,9 +265,15 @@ tip Korran stands at the north gate of the Crossroads.
 turnin 1111
 accept 1112
 tip Wharfmaster Dizzywig is on the docks. Keep the parts: Thousand Needles (33-34) takes them to Kravel.
+turnin 874
+tip Mahren Skyseer camps on the beach south of Ratchet.
+accept 873
+do 873
+tip Isha Awak (level 27) swims in the sea south of Mahren, off the beach. He hits hard: fight him together, close to the shore if you can. If his heart drops for only one of you, he is back in about seven minutes.
+turnin 873
 turnin 220 only shaman
 accept 63 only shaman
-tip Islen Waterseer stands on the shore south-east of Ratchet. Keep her quest: Hillsbrad Foothills (30-32) finishes it in Silverpine Forest.
+tip Islen Waterseer stands on the shore south-east of Ratchet. Keep her quest: Hillsbrad Foothills & Arathi Highlands (30-33) finishes it in Silverpine Forest.
 turnin 1718 only warrior
 tip Fray Island lies off the coast south of Ratchet: wade over the sandbar from the beach.
 accept 1719 only warrior
@@ -266,12 +281,17 @@ do 1719 at 68.6,48.7 only warrior
 tip Step on the grate in the middle of the crowd behind Klannoc: challengers come one at a time, then Big Will (level 33). You have ten minutes from accepting.
 turnin 1719 only warrior
 accept 1791 only warrior
-tip Keep it: Bath'rah is in the Alterac Mountains, Hillsbrad Foothills (30-32) hands it in.
+tip Keep it: Bath'rah is in the Alterac Mountains, Hillsbrad Foothills & Arathi Highlands (30-33) hands it in.
 map Orgrimmar
 turnin 1145
-tip Belgrom Rockmaul stands outside the warriors' building in the Valley of Honor. Leave his next quest for now: Thousand Needles (33-34) takes it.
+accept 1146
+tip Belgrom Rockmaul stands outside the warriors' building in the Valley of Honor. Keep his next task: it is for Moktar Krin on the Shimmering Flats, where Thousand Needles (33-34) starts.
+accept 1361
+tip Nazgrel stands in Grommash Hold, in the Valley of Wisdom (Belgrom Rockmaul offers the same quest). Keep it: Regthar Deathgate stands west of the Crossroads, and Thousand Needles (33-34) passes him.
 train 3352 3344
 accept 1431
 tip Craven Drok walks around the Cleft of Shadow.
 turnin 1431
-tip Keldran walks around his hut in the Valley of Spirits, by the west gate. Leave his next quest for now: Thousand Needles (33-34) takes it.
+tip Keldran walks around his hut in the Valley of Spirits, by the west gate.
+accept 1432
+tip His next quest is for Desolace: keep it, Desolace (34-36) hands it in.

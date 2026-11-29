@@ -1,13 +1,26 @@
-# Dustwallow Marsh (37-38): the Horde quests of Brackenwall Village, the Shady Rest Inn and Swamplight
-# Manor, and Apothecary Zinge's errands in Undercity, for a Horde duo.
+# Dustwallow Marsh (36-37): the Horde quests of Brackenwall Village, the Shady Rest Inn and Swamplight
+# Manor, for a Horde duo.
 #
 # Built into the addon with:
-#   python3 addon/tools/guide_build.py addon/guides/dustwallow_marsh_37_38.guide --db data/forever.sqlite
+#   python3 addon/tools/guide_build.py addon/guides/dustwallow_marsh_36_37.guide --db data/forever.sqlite
+#
+# Replaces Dustwallow Marsh (37-38), which came after Stranglethorn Vale (36-37): the chain went
+# Desolace, Stranglethorn Vale, Dustwallow Marsh, Arathi, three sea crossings for four guides. It is
+# now played right after Desolace (34-36), which ends in Orgrimmar where this guide starts, and
+# Stranglethorn Vale (37-38) follows it: one crossing, and the Eastern Kingdoms guides run on from
+# there. Its quests are level 35-37 and can be taken at 30-32.
+# What moved out, and why:
+#   Apothecary Zinge's errands in Undercity (232, 238, 243) and the level 38 they need: this guide
+#   ended with a flight to Orgrimmar and a zeppelin to Undercity for them. Arathi Highlands, Alterac
+#   Mountains & Badlands (38-40) starts in Undercity and does them there; the grind to 38 is at the
+#   end of Stranglethorn Vale (37-38).
+#   The hunters' and shamans' trainers in Orgrimmar: also at the start of that guide. Desolace
+#   (34-36) trains everyone in Orgrimmar just before this one.
 #
 # Research (November 2026): givers, objectives, prerequisites and the places of mobs and objects
 # from the game data (data/forever.sqlite), checked against outof.games (Dustwallow Marsh, area 15).
 # The quest list is section 17 of addon/guides/horde_1_40_allocation.md; the later Dustwallow quests
-# (Brackenwall's ogres and the Wyrmbog) are in Dustwallow Marsh (43-44).
+# (Brackenwall's ogres and the Wyrmbog) are in Dustwallow Marsh & Tanaris (43-44).
 # Left out:
 #   Into The Scarlet Monastery (1048): its four bosses are inside the Scarlet Monastery, a dungeon.
 #   Jarl Needs a Blade (81570): the other version of 1203 (they exclude each other and share one
@@ -15,9 +28,9 @@
 #   been seen in the game. The guide does 1203, the one seen in the game.
 # Optional, for a group: Scourge of the Downs (3523), Belnistrasz in Razorfen Downs, on a detour south
 #   from Camp Taurajo. The next task (3525) is the dungeon's fight at the idol and is left out.
-# Left to later guides: The Troll Witchdoctor (1240) and Stinky's Escape (1270), handed in by
-#   Stranglethorn Vale & Swamp of Sorrows (41-43); The Black Shield (1276), handed in by Badlands
-#   (39-40); Into the Field (243), handed in by Tanaris (43-43).
+# Left to later guides: The Troll Witchdoctor (1240, Grom'gol), Stinky's Escape (1270, Ratchet) and
+#   The Black Shield (1276, Thunder Bluff), all handed in by Stranglethorn Vale & Swamp of Sorrows
+#   (41-43): the first when it starts at Grom'gol, the other two on its way back to Kalimdor.
 # Bought, not farmed: the Moonsteel Broadsword for Jarl (a blacksmith's craft, nothing drops it) at the
 #   Orgrimmar auction house, and the Soothing Spices from a cooking supplier in Orgrimmar (no Horde
 #   vendor in the marsh sells them).
@@ -26,15 +39,15 @@
 # the burned Shady Rest Inn; north past Mudcrush to Brackenwall Village; a loop east (Ogron and
 # Reethe, the Theramore spies, Stinky, Jarl at Swamplight Manor, the Mirefin murlocs) and back by
 # the Darkmist cave; Brackenwall; a second loop east (Jarl again, the Theramore docks) and back by
-# the road past Mudcrush; a flight to Orgrimmar and the zeppelin to Undercity for Zinge's errands,
-# where the next guide starts.
+# the road past Mudcrush to Brackenwall. Stranglethorn Vale (37-38) follows: a flight to Orgrimmar and
+# the zeppelin to Grom'gol.
 
-guide Dustwallow Marsh (37-38)
+guide Dustwallow Marsh (36-37)
 faction horde
-levels 37 38
-carry 638 1106 1136 1373 1712 1714 95141 97332
-leave 243 638 1106 1136 1240 1270 1276 1373 1712 1714 95141 97332
-next Alterac Mountains & Arathi Highlands (38-39)
+levels 36 37
+carry 1106 1115 1136 1180 1373 1712 1714 5762 5763 79007
+leave 1106 1115 1136 1180 1240 1270 1276 1373 1712 1714 5762 5763 79007
+next Stranglethorn Vale (37-38)
 
 # Orgrimmar ------------------------------------------------------------------------------------------
 
@@ -110,7 +123,7 @@ accept 1323
 turnin 1323
 turnin 1273
 accept 1276
-tip The next Black Shield goes to Thunder Bluff: keep it, the Badlands guide hands it in.
+tip The next Black Shield goes to Thunder Bluff: keep it, Stranglethorn Vale & Swamp of Sorrows (41-43) hands it in on its way back to Kalimdor.
 
 # East again: Jarl and the Theramore docks ---------------------------------------------------------
 
@@ -129,20 +142,4 @@ turnin 1177
 turnin 1202
 turnin 1239
 accept 1240
-tip Nazeer sends the head to a witchdoctor in Stranglethorn Vale: keep it, a later guide hands it in.
-grind 38 at 32.7,22.0
-tip Zinge in Undercity will only talk to you at level 38. Still short? The Darkmist spiders by their cavern northwest of Brackenwall are the closest good hunting.
-
-# Orgrimmar and Undercity ------------------------------------------------------------------------------
-
-map Orgrimmar
-train 3352 3344
-tip Hunters and shamans train here: Undercity has no trainer for them. Everyone else trains in Undercity at the start of the next guide.
-map Undercity
-accept 232
-tip Apothecary Zinge works in the Apothecarium.
-turnin 232
-accept 238
-turnin 238
-accept 243
-tip Zinge sends you to Gadgetzan: keep the kit, a later guide takes it there. Stay in Undercity: the next guide starts here.
+tip Nazeer sends the head to a witchdoctor in Stranglethorn Vale: keep it, the next guide, Stranglethorn Vale (37-38), hands it in at Grom'gol.

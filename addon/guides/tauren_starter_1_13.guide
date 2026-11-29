@@ -124,7 +124,8 @@ tip Camping 101 shows only for a profession you have. Pyall Silentstride in the 
 
 turnin 1656
 turnin 763
-accept 745 746 767
+accept 745 767
+accept 746
 turnin 767
 accept 771
 accept 743
@@ -134,8 +135,9 @@ accept 761
 accept 748
 accept 99079
 tip Brave Wildrunner walks a long path through the village.
-accept 99411
-tip Ahab Wheathoof stands at the north end of the village.
+accept 749
+tip Morin Cloudstalker walks the road east of the village.
+path
 accept 99108
 do 99108 mobs 10721 "Beat 3 Novice Warriors in duels"
 tip Talk to a Novice Warrior on the training ground to start a duel. Each of you needs three wins.
@@ -144,6 +146,8 @@ do 96661 icon talk
 turnin 96661
 turnin 97936
 train 3063 3065 3066 3064
+accept 99411 late
+tip Ahab Wheathoof stands at the north end of the village.
 
 # The plains west of the village and Palemane Rock
 
@@ -171,10 +175,8 @@ tip Gnolls jump you on the way out: keep them off Perith.
 
 do 99411 icon use "Put the Tender Strider Meat down near Kyle the Frenzied"
 tip Kyle runs around the village; drop the meat next to him and he eats it.
-turnin 99411
 turnin 748
 accept 754
-turnin 96130
 
 # South-east: the Winterhoof well, the gnolls and harpies, Malah Longwind
 
@@ -188,9 +190,6 @@ tip The Windfury harpies nest on the hills to the east. Interrupt the Wind Witch
 turnin 99079
 tip Malah Longwind waits at the eastern edge of Mulgore.
 accept 99081
-accept 749
-tip Morin Cloudstalker walks the road east of the village.
-path
 
 # Back to the village
 
@@ -204,6 +203,9 @@ turnin 99081
 accept 99101
 turnin 99101
 accept 99080
+turnin 96130
+turnin 99411
+tip Ahab Wheathoof stands at the north end of the village, on your way out to the northern plains.
 train 3063 3065 3066 3064
 
 # The northern plains and the Ravaged Caravan
@@ -295,6 +297,8 @@ map Thunder Bluff
 accept 76156
 tip Take a lift up the bluff. Boarton Shadetotem stands at the south-west edge of the central mesa.
 accept 744
+accept 97485
+tip Eylah Sunhorn stands on the west side of the central mesa.
 ah 768.1 npc 8674
 tip Twelve Light Leather cost little here, for Gathering Leather. Skinners can skin it from the beasts of Mulgore instead.
 accept 768
@@ -363,8 +367,6 @@ turnin 6362
 accept 6363
 turnin 6363
 accept 6364
-accept 97485
-tip Eylah Sunhorn stands on the west side of the central mesa.
 turnin 768
 note "Buy Sinew Thread from Mahu" npc 3005
 note "Buy a Bundle of Dried Cedar Twigs from Nata Dawnstrider" npc 3012
@@ -379,7 +381,7 @@ do 97485.1
 tip Scatter the incense at the Incense Burner on the south cliff of Hunter Rise.
 train 3041 3039
 turnin 98435
-accept 886
+accept 886 late
 tip Hamuul Runetotem is on Elder Rise, over the bridges east of the central mesa.
 turnin 6002
 train 3033

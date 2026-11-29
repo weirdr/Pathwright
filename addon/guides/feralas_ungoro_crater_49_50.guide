@@ -27,9 +27,9 @@
 guide Feralas & Un'Goro Crater (49-50)
 faction horde
 levels 49 50
-carry 81 580 1122 1444 2641 2874 2932 3123 3444 3568
-leave 580 1122 1444 2874 2932 3568 3908 4120
-next Stranglethorn Vale & Swamp of Sorrows (50-50)
+carry 81 580 648 836 1122 1205 1444 2641 2874 2932 3123 3444 3568
+leave 580 648 836 1122 1444 2874 2932 3568 3908 4120 97378
+next Stranglethorn Vale, Swamp of Sorrows & Blasted Lands (50-51)
 
 # Orgrimmar -----------------------------------------------------------------------------------------
 
@@ -42,6 +42,12 @@ ah 4284.1 npc 8673
 ah 4284.2 npc 8673
 tip J.D. Collie in Un'Goro Crater wants 7 Power Crystals of each color. Red and yellow are the slow ones to find; green and blue are cheap here too if you see them.
 tip Marvon's chest in Ratchet (The Stone Circle) was opened on the way by the Hinterlands guide. Not yet? Open it outside his workshop in Ratchet before you go on.
+
+# Thunder Bluff -------------------------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 1205
+accept 97378
 
 # Camp Mojache -------------------------------------------------------------------------------------
 
@@ -88,6 +94,8 @@ tip The yetis live in Rage Scar Hold: a hidden path climbs to its cave at about 
 
 accept 7003 7721
 tip Zorbin stands at the end of the dock. His Ultra-Shrinker lasts two hours and he won't give you another, so the giants come next.
+do 97378
+tip Mirrorscale, a level 48 wind serpent, spawns under the bridge just west of Dire Maul (about 49,46), roughly every 3 minutes.
 
 # The giants and the Northspring harpies -----------------------------------------------------------
 

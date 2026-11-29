@@ -1,5 +1,5 @@
 # Thousand Needles (33-34): the Shimmering Flats (the Mirage Raceway and the silithid hive), the
-# errands they send you on to Ratchet, the Crossroads, Orgrimmar and Booty Bay, for a Horde duo.
+# errands they send you on to Ratchet, the Crossroads, Orgrimmar and the Vile Reef, for a Horde duo.
 #
 # Built into the addon with:
 #   python3 addon/tools/guide_build.py addon/guides/thousand_needles_33_34.guide --db data/forever.sqlite
@@ -8,47 +8,51 @@
 # from the game data (data/forever.sqlite), checked against outof.games (Thousand Needles, area 400).
 # The quest list is section 14 of addon/guides/horde_1_40_allocation.md. The Freewind Post and
 # Grimtotem quests are in Thousand Needles (28-30).
-# Carried in (skipped by those who lack them): Parts for Kravel (1112, from Wharfmaster Dizzywig in
-#   Ratchet, after Wharfmaster Dizzywig in Thousand Needles (28-30)) and, for shamans, Call of Water (96, from
-#   the Minor Manifestation of Water in Silverpine Forest).
-# Left to later guides: The Kolkar of Desolace (1362, after Regthar Deathgate 1361, taken in
-#   Orgrimmar and handed in west of the Crossroads) and Family Tree (5361) for Desolace (34-36), Alliance Relations (1432) for
-#   Desolace (34-36), Hemet Nesingwary (5762) for Stranglethorn Vale (36-37), Martek the Exiled
-#   (1106) for Badlands (39-40), Frostmaw (1136) for Badlands (39-40).
+# Carried in (skipped by those who lack them), all taken in Thousand Needles (28-30), which stood
+#   at their givers: Parts for Kravel (1112, Wharfmaster Dizzywig in Ratchet), The Swarm Grows (1146,
+#   Belgrom Rockmaul) and Regthar Deathgate (1361, Nazgrel), both in Orgrimmar, Alliance Relations (1432,
+#   Keldran in Orgrimmar) and Frostmaw (1136, Melor Stonehoof in Thunder Bluff). This guide used to
+#   stop in Orgrimmar for three of them and to end with a flight to Thunder Bluff for Frostmaw alone.
+#   For shamans, Call of Water (96, from the Minor Manifestation of Water in Silverpine Forest).
+# Left to later guides: The Kolkar of Desolace (1362, after Regthar Deathgate 1361, handed in west
+#   of the Crossroads) and Family Tree (5361) for Desolace (34-36), Alliance Relations (1432) for
+#   Desolace (34-36), Hemet Nesingwary (5762) for Stranglethorn Vale (37-38), Martek the Exiled
+#   (1106) for Badlands (39-40), Frostmaw (1136) for Badlands (39-40), and the two errands to Booty
+#   Bay, The Rumormonger (1115, to Krazek) and Goblin Sponsorship (1180, to Wharfmaster Lozgil), for
+#   Stranglethorn Vale (37-38), which goes to Booty Bay anyway. This guide used to walk the road
+#   from Grom'gol to Booty Bay for them. Chief Engineer Scooty (2842, from Sovik in Orgrimmar), his
+#   transponder and the optional Sparklematic 5200 of Gnomeregan moved to that guide whole.
+# Kept here: Encrusted Tail Fins (1107). Wizzle Brassbolts gives it and takes it back at the
+#   raceway, so the Saltscale murlocs of the Vile Reef, in Stranglethorn Vale, are still hunted in
+#   this guide: the zeppelin lands at Grom'gol, next to the reef.
 # Left out: the Gnomeregan quests, A Fine Mess (2904), Rig Wars (2841) and Grime-Encrusted Ring
 #   (2945): their objectives are inside the dungeon.
-# Optional, for a group: The Sparklematic 5200! (2951), a Grime-Encrusted Object from the troggs
-#   and Leper Gnomes washed in the machine of the Clean Zone, inside Gnomeregan, which Scooty's
-#   transponder reaches from Booty Bay. The other two Sparklematic quests (4601, 4602) are the same
-#   one for the Alliance; the guide passes the step for those who did one.
 #
-# The route: the zeppelin to Orgrimmar and a flight to Freewind Post; the Shimmering Flats, one loop
-# around them from the Mirage Raceway; a flight to Ratchet and the Crossroads, then Orgrimmar; the
-# zeppelin to Grom'gol for the murlocs of the Vile Reef and the road to Booty Bay; the hearthstone
-# to Freewind Post for the last hand-in at the raceway; a flight to Thunder Bluff, where the next
-# guide starts.
+# The route: the zeppelin to Orgrimmar (shamans see Searn Firewarder) and a flight to Freewind Post;
+# the Shimmering Flats, one loop around them from the Mirage Raceway; a flight to Ratchet and the
+# Crossroads, then Orgrimmar; the zeppelin to Grom'gol for the murlocs of the Vile Reef, just west
+# of it; the hearthstone to Freewind Post for the last hand-in at the raceway, where the
+# guide ends.
 
 guide Thousand Needles (33-34)
 faction horde
 levels 33 34
-carry 96 1112 1712 1714 79007
-leave 1106 1136 1362 1432 1712 1714 5361 5762 79007
+carry 96 1112 1136 1146 1361 1432 1712 1714 79007
+leave 1106 1115 1136 1180 1362 1432 1712 1714 5361 5762 79007
 next Desolace (34-36)
 
 # Orgrimmar -------------------------------------------------------------------------------------------
 
 map Orgrimmar
-accept 1146 1361
-tip Belgrom Rockmaul stands in the Valley of Honor; he has The Swarm Grows for those who brought him Korran's report on the silithid, and sends you to Regthar Deathgate in the Barrens.
 accept 1531
-tip Searn Firewarder, in the Valley of Wisdom, sends shamans on to Thousand Needles.
+tip Shamans only: Searn Firewarder, in the Valley of Wisdom, sends you on to Thousand Needles. Everyone else flies straight on to Freewind Post.
 
 # Freewind Post ---------------------------------------------------------------------------------------
 
 map Thousand Needles
 fpath 4317
 bind 11116
-tip Set your hearthstone here: it brings you back from Booty Bay at the end.
+tip Set your hearthstone here: it brings you back from Stranglethorn Vale at the end.
 accept 5361
 tip Cliffwatcher Longhorn wanders around the post. His quest is for Desolace: keep it, the next guide hands it in.
 turnin 1531
@@ -65,7 +69,7 @@ tip Hemet Nesingwary is in Stranglethorn Vale: keep that one, a later guide hand
 turnin 1114
 accept 1104
 accept 1115
-tip The Rumormonger is for Booty Bay: you go there later in this guide.
+tip The Rumormonger is for Krazek in Booty Bay: keep it, Stranglethorn Vale (37-38) hands it in.
 accept 1105
 accept 1176
 accept 1175
@@ -118,7 +122,7 @@ tip Moktar Krin is on your way back west.
 map The Barrens
 turnin 1178
 accept 1180
-tip Gazlowe is upstairs in the big house in the middle of Ratchet.
+tip Gazlowe is upstairs in the big house in the middle of Ratchet. He sends you on to Wharfmaster Lozgil in Booty Bay: keep it, Stranglethorn Vale (37-38) hands it in.
 turnin 96
 tip Islen Waterseer stands on the shore south-east of Ratchet.
 turnin 1148
@@ -129,47 +133,20 @@ accept 1362
 tip Keep it: Desolace (34-36) takes it to Felgur Twocuts at Ghost Walker Post.
 map Orgrimmar
 turnin 1184
-accept 2842
-tip Sovik is in the building next to Nogg, in the Valley of Honor; ask him what else he has to say.
-accept 1432
-tip Keldran walks around in the Valley of Spirits, on the far west side of the city. His quest is for Desolace: keep it.
+tip Nogg is in the Valley of Honor.
 note "Buy an Elixir of Water Breathing or two at the auction house, for the Vile Reef (optional)" npc 8673
 tip The Saltscale murlocs live under the sea: without a way to breathe you must keep coming up for air.
 train 3353 3352 3401 6014 3344 5882 3326
 
-# Stranglethorn Vale: the Vile Reef and Booty Bay ------------------------------------------------------
+# Stranglethorn Vale: the Vile Reef --------------------------------------------------------------------
 
 map Stranglethorn Vale
 fpath 1387
 do 1107
-tip The Vile Reef lies under the sea just west of Grom'gol. The Saltscale murlocs are elite: fight them together, and watch your breath.
-fpath 2858
-tip Gringer keeps his bats on the balcony at the top of the inn.
-turnin 1180
-tip Wharfmaster Lozgil stands on the docks at the north of the bay.
-turnin 1115
-tip Krazek is on the top floor of the inn.
-turnin 2842
-accept 2843
-do 2843 at 27.6,77.4 icon text "Wait by Scooty while he calibrates the Goblin Transponder"
-turnin 2843
-tip The transponder on Scooty's pad now takes you to the entrance of Gnomeregan, a dungeon, in Dun Morogh.
+tip The Vile Reef lies under the sea just west of Grom'gol, where the zeppelin from Orgrimmar lands. The Saltscale murlocs are elite: fight them together, and watch your breath.
 
-# Gnomeregan (optional, a dungeon) ---------------------------------------------------------------------
-
-note "Optional, with a group: step onto the Goblin Transponder to teleport to the entrance of Gnomeregan" at 27.6,77.4
-tip Gnomeregan is a dungeon for five players of about level 29-38. Not going? Right-click this step and the three after it.
-accept 2951 at 24.3,39.8 in Dun_Morogh
-tip The Sparklematic 5200 is a cleaning machine in the Clean Zone, inside Gnomeregan, south-west of the round hall near the start: keep to the ramps rather than jumping down. Take its quest when you reach it.
-do 2951 at 24.3,39.8 in Dun_Morogh "Inside Gnomeregan, kill the troggs and Leper Gnomes until one drops a Grime-Encrusted Object"
-tip The Caverndeep troggs and the irradiated invaders on the way in drop the most: the one you loot on the way down is enough. Each of you needs one.
-turnin 2951 at 24.3,39.8 in Dun_Morogh
-tip It costs 3 copper per wash and gives a random item for the object you put in.
-
-# Freewind Post, the raceway and Thunder Bluff --------------------------------------------------------
+# Freewind Post and the raceway -----------------------------------------------------------------------
 
 map Thousand Needles
 turnin 1107
-map Thunder Bluff
-accept 1136
-tip Melor Stonehoof is on Hunter Rise. Frostmaw lives in the Alterac Mountains: keep it, later guides kill him and hand it in.
+tip Use your hearthstone to Freewind Post and ride east to the raceway: Wizzle Brassbolts takes the fins.

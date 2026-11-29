@@ -1,5 +1,6 @@
-# Winterspring (58-59): the last Horde visit of Winterspring, then a sweep of the hand-ins left in
-# the Eastern Kingdoms, Thunder Bluff, Feralas, Tanaris and Un'Goro Crater, for a Horde duo.
+# Winterspring (58-59): the last Horde visit of Winterspring, then the hand-ins left at
+# Thunder Bluff and Camp Mojache and the end of Linken's chain in Tanaris and Un'Goro Crater, on the
+# way to Silithus, for a Horde duo.
 #
 # Built into the addon with:
 #   python3 addon/tools/guide_build.py addon/guides/winterspring_58_59.guide --db data/forever.sqlite
@@ -8,14 +9,25 @@
 # from the game data (data/forever.sqlite), checked against outof.games (Winterspring, area 618).
 # The guide's quest list is section 23 of addon/guides/horde_40_60_allocation.md.
 # Carried in: Rabine Saturna (1123), from Hamuul Runetotem in Thunder Bluff (Un'Goro Crater 53-54);
-# Glyphed Oaken Branch (4987), from Mulgris Deepriver in the Western Plaguelands (56-58).
+# Glyphed Oaken Branch (4987), from Mulgris Deepriver in the Western Plaguelands (56-58); Beneath
+# Nordrassil (92346), from Jediga in Azshara (54-54), for Nara Wildmane in Thunder Bluff, where this
+# guide goes for the branch and the cloth.
+# Moved out, so that no far place is visited for one quest: Ka-Boom! (84399), which took the guide
+# to Undercity, is now taken in Felwood & Winterspring (54-56) and handed in by the Plaguelands
+# guide; Top of the Post (93269), which took it to the summit of Mount Hyjal, is carried up by
+# Felwood & Winterspring (54-56) on its own trip there.
+# Left out: Return to Tinkee (4810), a trip to Flame Crest in the Burning Steppes for one hand-in;
+# Chillwind Horns before it is still done and handed in at Everlook.
+# Left as it is: the stop at Bloodvenom Post in the middle (Wild
+# Guardians 4741 to 4721): Trull gives the second hunt only when the first is handed in, and both
+# are in Owl Wing Thicket.
 # Left to Silithus (59-60): Wasteland (1124) and A Reliquary of Purity (5527), from Rabine Saturna;
 # Are We There, Yeti? (5163): taken from Umi in Everlook, Legacki scared there, Sprinkle and Quixxil
 # on the way out (Gadgetzan, Marshal's Refuge), and left to Silithus (59-60), which ends with a
 # flight from Moonglade to Everlook to hand it in.
 # It's Dangerous to Go Alone (3962): Linken's last task, after Linken's Adventure, done at Fire
 # Plume Ridge before the ride to Silithus.
-# Left out: Tinkee Steamboil (4907): it opens only once Return to Tinkee is handed in at Flame Crest,
+# Left out: Tinkee Steamboil (4907): it opens only once Return to Tinkee is handed in at Flame Crest (left out),
 # starts back in Everlook and leads to a Blackrock Spire dungeon quest. Wrath of the Blue Flight
 # (5161, 5162): they need The Matron Protectorate, given by Awbee inside Blackrock Spire. Red Bag
 # Blues (84146) and Bookin' it Back (84212): Red Bag Blues needs Frosty Favors (84138, D.E.L.T.A lab
@@ -24,18 +36,18 @@
 # Data note: outof.games lists A Little Luck (6606) before Luck Be With You (969); 6606 is removed
 # from the game and the data gives 969 no prerequisite, so 969 is taken straight from Mau'ari.
 #
-# The route: Undercity and the zeppelin to Orgrimmar (the auction house, the hearthstone); Trull
+# The route: Orgrimmar (the auction house, the hearthstone); Trull
 # Failbane at Bloodvenom Post; Timbermaw Hold and Rabine Saturna in Moonglade; the tunnel to
-# Winterspring, Salfa and Donova Snowden; Everlook and the mail to Mount Hyjal; the Winterfall
-# village, the yetis and the owlbeasts east of Everlook; west again to Donova, Salfa and Timbermaw,
-# and Bloodvenom Post; the south (Brumeran, Hailspite, the Frostmaul giants); the north (the
-# Shardtooth camp, Shy-Rotam); Bloodvenom Post and the Emerald Sanctuary; Undercity and Flame Crest;
+# Winterspring, Salfa and Donova Snowden; Everlook; one loop east and south of it (the owlbeasts,
+# the Winterfall village, the yetis, Hailspite, the Frostmaul giants, Brumeran); west again to
+# Donova, Salfa and Timbermaw, and Bloodvenom Post; the north (the owlbeasts again, the
+# Shardtooth camp, Shy-Rotam); Bloodvenom Post and the Emerald Sanctuary;
 # the hearthstone to Orgrimmar, Thunder Bluff, Camp Mojache, Tanaris and Marshal's Refuge.
 
 guide Winterspring (58-59)
 faction horde
 levels 58 59
-carry 1123 4987 8276
+carry 1123 4987 8276 92346
 leave 1124 5163 5527 8276
 next Silithus (59-60)
 
@@ -43,7 +55,7 @@ next Silithus (59-60)
 
 map Orgrimmar
 bind 6929
-tip The hearthstone brings you back here from the Burning Steppes near the end of the guide.
+tip The hearthstone brings you back here from Felwood near the end of the guide.
 train 3353 3352 3401 6014 3344 5882 3326
 tip Paladins and druids have no trainer here: paladins train in Undercity or Thunder Bluff, druids in Thunder Bluff or Moonglade.
 accept 7492
@@ -86,24 +98,16 @@ accept 5055 969
 accept 97490
 tip Storm Shadowhoof, Witch Doctor Mau'ari and Umaron Stragarelm stand together on the east side of town.
 accept 92859
-accept 93269
-accept 84399
-tip The Book lies in the tavern. Looting it gives you Ka-Boom!, for the librarian in Undercity.
-do 84399 icon pickup "Loot Ka-Boom! from the Book"
 
-# Mount Hyjal: the mail ----------------------------------------------------------------------------
+# East and south of Everlook: the owlbeasts, the Winterfall village, the yetis, Hailspite, the Frostmaul giants, Brumeran
 
-map Mount Hyjal
-turnin 93269
-
-# East of Everlook: the Winterfall village, the yetis, the owlbeasts ---------------------------------
-
-map Winterspring
 do 4809 bg
 do 92859 bg
 tip Every chimaera can drop an Uncracked Chillwind Horn and Chillwind Chimaera Fur; every owl and screecher drops feathers. Kill them whenever they are in your way, all over the zone.
 do 6031 bg mobs 7438 7439 7440 7441 7442 at 67.0,37.0
 tip Winterfall furbolgs drop plenty of Runecloth: keep it for Meilosh and Rumstag.
+do 4741
+tip The Moontouched Owlbeasts live in Owl Wing Thicket, north-east of Everlook. Their Moonfire hits hard and they heal themselves with Rejuvenation: interrupt or burst them.
 do 8464
 tip The Winterfall village lies just east of Everlook. One furbolg in about thirty drops a Winterfall Ritual Totem.
 do 5121
@@ -114,8 +118,12 @@ accept 8471
 tip No totem yet? Keep killing Winterfall: the western camps on your way later have more of them.
 do 977
 tip Only the Ice Thistle Matriarchs and Patriarchs, on the hill just south of the village, drop Pristine Yeti Horns.
-do 4741
-tip The Moontouched Owlbeasts live in Owl Wing Thicket, north-east of Everlook. Their Moonfire hits hard and they heal themselves with Rejuvenation: interrupt or burst them.
+do 97490
+tip Do not go back to Everlook yet: ride south from the yetis. Hailspite, a level 60 elite giant, walks the hills of southern Winterspring.
+do 969
+tip The Frostmaul Shards glitter on the ground around the outer edge of Frostwhisper Gorge, among the level 59-60 elite Frostmaul giants. Lure a giant away from a shard (a pet helps), grab it and run; it's hard for two, so skip it if it goes badly.
+do 5055
+tip Brumeran is a level 58 elite chimaera who glides among the chimaeras south of Everlook, on your way back to town.
 
 # Everlook -----------------------------------------------------------------------------------------
 
@@ -124,6 +132,13 @@ accept 5163
 tip Umi's Mechanical Yeti: scare three goblins with it. Legacki is here in Everlook; Sprinkle in Gadgetzan and Quixxil at Marshal's Refuge come at the end of this guide, and Silithus (59-60) brings it back to Umi.
 do 5163.1 icon use "Use the Mechanical Yeti on Legacki"
 tip Legacki is in Everlook.
+turnin 5055
+accept 5056
+turnin 97490
+turnin 969
+accept 975
+turnin 975
+tip Mau'ari takes a moment to make the charm: wait by her and talk to her again.
 
 # West again: Donova, Salfa, Timbermaw Hold, Bloodvenom Post ----------------------------------------
 
@@ -141,28 +156,9 @@ map Felwood
 turnin 4741
 accept 4721
 
-# South of Everlook: Brumeran, Hailspite, the Frostmaul giants -------------------------------------
-
-map Winterspring
-do 5055
-tip Brumeran is a level 58 elite chimaera who glides among the chimaeras south of Everlook.
-do 97490
-tip Hailspite, a level 60 elite giant, walks the hills of southern Winterspring.
-do 969
-tip The Frostmaul Shards glitter on the ground around the outer edge of Frostwhisper Gorge, among the level 59-60 elite Frostmaul giants. Lure a giant away from a shard (a pet helps), grab it and run; it's hard for two, so skip it if it goes badly.
-
-# Everlook -----------------------------------------------------------------------------------------
-
-turnin 5055
-accept 5056
-turnin 97490
-turnin 969
-accept 975
-turnin 975
-tip Mau'ari takes a moment to make the charm: wait by her and talk to her again.
-
 # North: the owlbeasts, the Shardtooth camp, Shy-Rotam ------------------------------------------------
 
+map Winterspring
 do 4721 bg
 do 4721
 tip The Berserk Owlbeasts share Owl Wing Thicket with the Moontouched ones. Owlbeasts drop a Blue-feathered Necklace.
@@ -188,7 +184,6 @@ turnin 5056
 accept 5057
 turnin 5057
 turnin 4809
-accept 4810
 turnin 92859
 
 # Bloodvenom Post and the Emerald Sanctuary ---------------------------------------------------------
@@ -200,16 +195,6 @@ turnin 5128
 accept 4005
 tip Open Eridan's Supplies: the Book of Aquor, the Silvery Claws and the Irontree Heart are inside. Keep them for Tanaris.
 
-# Undercity and the Burning Steppes -----------------------------------------------------------------
-
-map Undercity
-turnin 84399
-tip Oran Snakewrithe stands in the Magic Quarter.
-tip Optional: the Eastern Kingdoms trip takes about 15 minutes and is only for two quests, Ka-Boom! (Undercity) and Return to Tinkee (Flame Crest). They are safe to skip: right-click Ka-Boom! and Return to Tinkee to drop them from the guide.
-map Burning Steppes
-turnin 4810
-tip Tinkee Steamboil stands by the wind rider master at Flame Crest.
-
 # Orgrimmar and Thunder Bluff ----------------------------------------------------------------------
 
 map Orgrimmar
@@ -217,6 +202,8 @@ train 3353 3352 3401 6014 3344 5882 3326
 map Thunder Bluff
 turnin 4883 4987
 tip Nara Wildmane is in the Hall of Elders on Elder Rise.
+turnin 92346
+tip Beneath Nordrassil, from Jediga in Azshara, goes to Nara Wildmane too. Her next task is done inside the Blackmaw Hold dungeon.
 accept 7820 7821 7822
 do 7820 at 43.0,42.7 icon get "Bring 60 Wool Cloth"
 do 7821 at 43.0,42.7 icon get "Bring 60 Silk Cloth"

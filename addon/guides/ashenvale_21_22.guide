@@ -69,7 +69,7 @@ tip For The Warsong Reports (from Kadrak): the Warsong Runner waits at the edge 
 turnin 6562
 tip Je'neu Sancrea is inside the big hut of the outpost. Leave The Essence of Aku'Mai he offers next: it is for Blackfathom Deeps, a dungeon.
 accept 6442
-tip Marukai is inside the big hut of the outpost. Leave the other quests of the outpost (Karang's furbolgs, Mitsuwa's troll charms, Muglash's escort): Ashenvale (26-28) does them.
+tip Marukai is inside the big hut of the outpost. Leave the other quests of the outpost (Karang's furbolgs, Mitsuwa's troll charms, Muglash's escort): you come back for them at level 26, in The Barrens, Stonetalon Mountains & Ashenvale (24-28).
 do 6442 at 10.3,27.5
 tip The Wrathtail naga line the shore north of the outpost, up to the ruins of Zoram at the northern end of the strand. Every one of them drops a head. The Sea Witches and Sorceresses are casters: kill them first, and pull the camps apart before they gang up on you.
 turnin 6442

@@ -30,14 +30,14 @@
 #   Aelthalyste's own Dark Sacrifice (5679, exclusive with 5644) at Undercity instead.
 # - for shamans, Call of Water (1536, Brine in the Barrens): The Barrens & Stonetalon Mountain
 #   (15-21) should take it. Its waterskin is filled at the well of Tarren Mill here, and it is left
-#   to The Barrens (24-25), which hands it in to Brine.
+#   to The Barrens, Stonetalon Mountains & Ashenvale (24-28), which hands it in to Brine.
 # Left to later guides:
-# - Return to Thunder Bluff (1067, Apothecary Lydon), for The Barrens (24-25).
+# - Return to Thunder Bluff (1067, Apothecary Lydon), for The Barrens, Stonetalon Mountains & Ashenvale (24-28).
 # - Battle of Hillsbrad (529, its smithy done here), Souvenirs of Death (546, skulls gathered here
 #   along the way) and Dangerous! (567, Citizen Wilkes and Farmer Kalaba killed here; the clerk and
-#   the miner are left), for Hillsbrad Foothills (30-32).
+#   the miner are left), for Hillsbrad Foothills & Arathi Highlands (30-33).
 # The Rescue (498) and WANTED: Syndicate Personnel (549) are both done here: Krusk's Infiltration
-#   (533) in Hillsbrad Foothills (30-32) needs one of them.
+#   (533) in Hillsbrad Foothills & Arathi Highlands (30-33) needs one of them.
 # The auction house: none of this guide's quest items is sold there, so there is no AH stop.
 #
 # The route: Orgrimmar and the zeppelin; Undercity and a flight to the Sepulcher, whose inn keeps
@@ -45,14 +45,15 @@
 # Hillsbrad and Tarren Mill;
 # a loop east to Durnholde Keep; two loops west to Hillsbrad Fields; a last loop for Deathstalker
 # Masoj and his vials and the smithy of Hillsbrad; the hearthstone to the Sepulcher, a flight to
-# Undercity (Raleigh Andrean) and the zeppelin to Orgrimmar, where The Barrens (24-25) starts.
+# Undercity (Raleigh Andrean) and the zeppelin to Orgrimmar, where The Barrens, Stonetalon Mountains & Ashenvale (24-28)
+# starts.
 
 guide Hillsbrad Foothills (22-24)
 faction horde
 levels 22 24
 carry 264 1065 1536 3301 5644 6543
 leave 529 546 567 1067 1536 6543
-next The Barrens (24-25)
+next The Barrens, Stonetalon Mountains & Ashenvale (24-28)
 
 # Orgrimmar -----------------------------------------------------------------------------------------
 
@@ -143,11 +144,11 @@ tip High Executor Darthalia walks around the square.
 accept 549
 tip The WANTED poster is on the square.
 accept 567
-tip The Dangerous! poster is on the square too. Keep it: only Citizen Wilkes and Farmer Kalaba of Hillsbrad Fields are done here, the other two are left for Hillsbrad Foothills (30-32).
+tip The Dangerous! poster is on the square too. Keep it: only Citizen Wilkes and Farmer Kalaba of Hillsbrad Fields are done here, the other two are left for your second visit to Tarren Mill, at level 30.
 accept 498
 tip Krusk is indoors, in the house on the east side of the square.
 do 1536 only shaman
-tip Shamans only: use the Empty Red Waterskin at the Spring Well in the middle of the square. Keep the filled waterskin for Brine: The Barrens (24-25) takes it back.
+tip Shamans only: use the Empty Red Waterskin at the Spring Well in the middle of the square. Keep the filled waterskin for Brine: The Barrens, Stonetalon Mountains & Ashenvale (24-28) takes it back.
 
 # East: Durnholde Keep --------------------------------------------------------------------------------
 
@@ -170,7 +171,7 @@ do 1066
 turnin 498 549
 turnin 1066
 accept 1067
-tip Keep Lydon's Toxin: The Barrens (24-25) takes it to Apothecary Zamah in Thunder Bluff.
+tip Keep Lydon's Toxin: The Barrens, Stonetalon Mountains & Ashenvale (24-28) takes it to Apothecary Zamah in Thunder Bluff.
 
 # West: the lions and the first battle of Hillsbrad ----------------------------------------------------
 
@@ -186,17 +187,19 @@ tip Farmer Ray keeps to his farm, the northernmost one: in or behind the house, 
 do 527.4
 tip Farmer Getz moves between his house, his barn and the field east of the road: check all three.
 do 527
-do 501 mobs 2384
-do 496.1 mobs 2351 2354 at 48.0,46.2
 do 496.2 mobs 2350 at 26.7,39.0
-tip Still short of Creeper Ichor? The Forest Moss Creepers also crawl on the slopes just west of the fields and around Tarren Mill; Giant Moss Creepers drop it too if you can handle level 25.
+tip Still short of Creeper Ichor? The Forest Moss Creepers also crawl on the slopes just west of the fields: look there before you turn back east. More crawl around Tarren Mill; Giant Moss Creepers drop it too if you can handle level 25.
+do 496.1 mobs 2351 2354 at 48.0,46.2
+tip Still short of tongues? The bears roam the hills between the fields and Tarren Mill, most of them south of the road: hunt them on the way back east.
+do 501 mobs 2384
+tip Still short of blood? The Starving Mountain Lions roam the same hills, all the way back to Tarren Mill.
 
 # Tarren Mill -----------------------------------------------------------------------------------------
 
 turnin 527
 accept 528
 accept 546
-tip Deathguard Samsa stands in the square. Keep the quest: every human of Hillsbrad can drop a skull, but you need 30 each and few drop. Gather what you get on the next loops; Hillsbrad Foothills (30-32) finishes it.
+tip Deathguard Samsa stands in the square. Keep the quest: every human of Hillsbrad can drop a skull, but you need 30 each and few drop. Gather what you get on the next loops; you finish it on your second visit to Tarren Mill, at level 30.
 turnin 501
 accept 502
 turnin 496
@@ -208,11 +211,11 @@ tip Umpi stands with Lydon.
 
 do 546 bg mobs 2266 2360 2267 2265 2264 2268 2387 2404
 do 567.2 bg
-tip Still no Citizen Wilkes? He walks the roads between the houses. The named humans are slow to come back: if someone got there first, Hillsbrad Foothills (30-32) checks again.
+tip Still no Citizen Wilkes? He walks the roads between the houses. The named humans are slow to come back: if someone got there first, you check again on your second visit to Hillsbrad, at level 30.
 turnin 502
 tip Stanley is Farmer Ray's dog, at the northern farm. After he drinks the elixir he turns into Enraged Stanley and attacks: kill him for good experience.
 do 567.4 bg
-tip Farmer Kalaba works among the trees of the orchard on the east side of the fields, south of the road, near the Peasants. The named humans are slow to come back: not there? Hillsbrad Foothills (30-32) checks again.
+tip Farmer Kalaba works among the trees of the orchard on the east side of the fields, south of the road, near the Peasants. The named humans are slow to come back: not there? You check again on your second visit to Hillsbrad, at level 30.
 do 528
 tip The Peasants work the southern fields and the farms in the west of Hillsbrad Fields.
 
@@ -220,7 +223,7 @@ tip The Peasants work the southern fields and the farms in the west of Hillsbrad
 
 turnin 528
 accept 529 98094
-tip Keep Battle of Hillsbrad: you do the smithy on the next loop, and Hillsbrad Foothills (30-32) hands it in.
+tip Keep Battle of Hillsbrad: you do the smithy on the next loop, and Hillsbrad Foothills & Arathi Highlands (30-33) hands it in.
 
 # Deathstalker Masoj, the three vials and the smithy ---------------------------------------------------
 
@@ -236,7 +239,7 @@ tip The northern vial goes on the plateau north of Durnholde Keep.
 do 98095.1 icon use "Use the Apothecary Vials on the ridge above Hillsbrad Fields"
 tip The western vial goes on the ridge of the headland above Hillsbrad Fields, just inside the Alterac Mountains.
 do 529
-tip The smithy stands just north of the road through Hillsbrad Fields. Kill Blacksmith Verringtan (level 26) and his apprentices, and take the Shipment of Iron from the workshop. Don't hand it in: Hillsbrad Foothills (30-32) does.
+tip The smithy stands just north of the road through Hillsbrad Fields. Kill Blacksmith Verringtan (level 26) and his apprentices, and take the Shipment of Iron from the workshop. Don't hand it in: Hillsbrad Foothills & Arathi Highlands (30-33) does.
 turnin 98095
 tip Masoj stands on his hill north of Nethander Stead.
 

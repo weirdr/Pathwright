@@ -176,6 +176,10 @@ accept 93948
 turnin 92579 92701
 turnin 93948
 accept 93949
+accept 94896 94897
+accept 94484
+accept 92679
+accept 93317
 accept 92700 92699
 turnin 92700
 turnin 92699
@@ -189,15 +193,10 @@ do 93737.1 icon talk
 accept 93736
 accept 92727
 accept 92741
-accept 94896 94897
-accept 94484
-accept 92679
 do 92679.2
-accept 93317
 bind 255940
 train 252359 252389 252379 252382 252377 252373
 do 93949 mobs 251727 "Kill Skyhoppers until you have the enchanted ones"
-turnin 93949
 
 # The Gustberry Lowlands, south-west of Valanaar
 
@@ -320,6 +319,7 @@ accept 94491
 
 turnin 94491
 turnin 94896 94897
+turnin 93949
 turnin 92741
 turnin 93736
 turnin 93737

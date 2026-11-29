@@ -26,12 +26,14 @@ guide Feralas (45-46)
 faction horde
 levels 45 46
 carry 1118 2741 3520 95033
-leave 1118 2741 3520
-next Stranglethorn Vale (46-47)
+leave 1118 1205 2741 3122 3520
+next Stranglethorn Vale & Swamp of Sorrows (46-47)
 
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
+train 3353 3352 3401 3344 5882 3324 6014
+tip Paladins train in Undercity, druids in Thunder Bluff.
 accept 2981
 tip Belgrom Rockmaul stands in the Valley of Honor.
 
@@ -40,12 +42,7 @@ tip Belgrom Rockmaul stands in the Valley of Honor.
 map Thunder Bluff
 accept 1205
 tip Melor Stonehoof is on Hunter Rise.
-map Dustwallow Marsh
-do 1205
-tip Deadmire, a big pale-white crocolisk (level 45), patrols the river running north-east from Stonemaul Ruins, between about 47,56 and 47,61: follow the river until you spot him.
-map Thunder Bluff
-turnin 1205
-accept 97378
+tip Keep Deadmire for later: Tanaris & Dustwallow Marsh (47-48) hunts him when it is in the marsh anyway.
 
 # To Camp Mojache -----------------------------------------------------------------------------------
 
@@ -159,8 +156,6 @@ tip Let the robot take a hit before you pull everything off it, or it keeps walk
 tip Players on WoW Forever have reported the robot refusing the escort ("You don't meet the requirements"). If that happens, skip the escort and its turn-in in Booty Bay.
 do 3520 bg mobs 5308 at 46.9,48.3
 tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears (only if you have the quest). One bramble counts for everyone nearby in the party, so the two of you need only three spirits in all. More screechers fly north of the Feathermoon dock, around 45,40.
-do 97378
-tip Mirrorscale, a level 48 wind serpent, spawns under the bridge just west of Dire Maul (about 49,46), roughly every 3 minutes.
 
 # Camp Mojache --------------------------------------------------------------------------------------
 
@@ -174,7 +169,6 @@ accept 3002 at 75.8,43.6
 # Thunder Bluff and Orgrimmar ------------------------------------------------------------------------
 
 map Thunder Bluff
-turnin 97378
 train 3033 246344
 tip Only druids and paladins train here; the others train in Orgrimmar.
 map Orgrimmar
@@ -183,7 +177,8 @@ tip Uthel'nay is with the mage trainers in the Darkbriar Lodge, in the Valley of
 train 5882 6014
 turnin 3121
 tip Neeru Fireblade is in a hut in the Cleft of Shadow, beside the mushroom vendor near the Ragefire Chasm entrance.
-tip Leave Neeru's next quest for now: the Swamp of Sorrows guide comes back for it.
+accept 3122
+tip Neeru sends you back to Witch Doctor Uzer'i: keep it, a later guide hands it in at Camp Mojache.
 train 3401 3326 3344
 turnin 7732
 tip Zilzibin Drumlore is on the upper level of the Drag: take the ramp past the cooking trainer and keep climbing; he is in the next house up, through a small door, across from the leatherworkers.
