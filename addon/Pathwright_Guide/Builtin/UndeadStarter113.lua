@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795636385,
+    created = 1795968273,
     next = "Silverpine Forest (13-15)",
     variants = {
         { race = 5, class = 1, faction = "Horde" },
@@ -144,7 +144,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept The Chill of Death from Gretchen Dedmar", q = 375, n = "Gretchen Dedmar", e = "npc", id = 1521, m = 1420, x = 61.89, y = 52.73, min = 7, lvl = 7 },
         { k = "turnin", t = "Turn in Sticks and Bones to Eleanor Shackleton", q = 86784, n = "Eleanor Shackleton", e = "npc", id = 265812, m = 1420, x = 57.28, y = 55.49, lvl = 7, wp = { 2249, 237, 2188, 304, 2188, 421 } },
         { k = "objective", t = "Putrid Claw x7", q = 404, o = 1, ic = "get", n = "Putrid Claw", e = "item", id = 2855, c = 7, m = 1420, x = 52.86, y = 54.5, spots = { { m = 1420, x = 54.38, y = 48.49 }, { m = 1420, x = 52.89, y = 58.46 } }, mobs = { "Rotting Dead", "Ravaged Corpse" }, mi = { 1525, 1526 }, nt = { { l = 2, t = "The Rotting Dead and Ravaged Corpses shamble in the fields west of Brill, both sides of the road." } }, lvl = 7 },
-        { k = "objective", t = "Ask Gordo for his report", q = 99141, o = 3, ic = "talk", n = "Gordo's Report", e = "item", id = 286202, c = 1, m = 1420, x = 54.13, y = 52.47, nt = { { l = 2, t = "Gordo walks the road between Deathknell and Brill: look for him along it." } }, lvl = 7 },
+        { k = "objective", t = "Ask Gordo for his report", q = 99141, o = 3, ic = "talk", n = "Gordo", e = "npc", id = 10666, m = 1420, x = 54.13, y = 52.47, nt = { { l = 2, t = "Gordo walks the road between Deathknell and Brill: look for him along it." } }, lvl = 7 },
         { k = "objective", t = "Duskbat Pelt x5", q = 375, o = 1, ic = "get", n = "Duskbat Pelt", e = "item", id = 2876, c = 5, m = 1420, x = 45.5, y = 56.3, spots = { { m = 1420, x = 66.06, y = 55.5 }, { m = 1420, x = 62.84, y = 43.05 }, { m = 1420, x = 58.14, y = 56.49 } }, mobs = { "Greater Duskbat", "Vampiric Duskbat" }, mi = { 1553, 1554 }, nt = { { l = 2, t = "The Greater and Vampiric Duskbats fly around the road half way back to Deathknell." } }, lvl = 7 },
         { k = "accept", t = "Accept A Rogue's Deal from Calvin Montague", q = 590, n = "Calvin Montague", e = "npc", id = 6784, m = 1420, x = 37.79, y = 57.05, min = 1, pa = { 8 }, nt = { { l = 2, t = "Back at Calvin Montague, north-east of Deathknell: he picks a fight over the letter. Beat him." } }, lvl = 7, wp = { 2141, 977, 2163, 1004, 2163, 1296, 2129, 1329 } },
         { k = "objective", t = "Beat Calvin Montague", q = 590, o = 1, ic = "kill", n = "Calvin Montague", e = "npc", id = 6784, m = 1420, x = 38.2, y = 56.8, lvl = 7 },
