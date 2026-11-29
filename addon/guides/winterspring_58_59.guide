@@ -62,7 +62,7 @@ map Felwood
 accept 4741
 tip Trull Failbane stands at the north end of the post.
 accept 6031 at 65.7,2.8
-tip Ride north up the road to Timbermaw Hold, at the top of Felwood. Meilosh stands inside, in the first hall.
+tip Timbermaw Hold is at the top of Felwood. Meilosh stands inside, in the first hall.
 map Moonglade
 fpath 12740
 tip Take the branch of the tunnel to Moonglade. Faustron waits on the west side of the lake.
@@ -197,7 +197,6 @@ map Felwood
 turnin 4721 4882
 accept 4883
 turnin 5128
-tip Ride south down the road to the Emerald Sanctuary.
 accept 4005
 tip Open Eridan's Supplies: the Book of Aquor, the Silvery Claws and the Irontree Heart are inside. Keep them for Tanaris.
 
@@ -237,7 +236,7 @@ map Tanaris
 do 5163.2 icon use "Use the Mechanical Yeti on Sprinkle"
 tip Sprinkle is in Gadgetzan.
 do 4005
-tip Ride east to Lost Rigger Cove. Stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
+tip At Lost Rigger Cove, stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
 
 # Marshal's Refuge ---------------------------------------------------------------------------------
 

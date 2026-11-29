@@ -232,7 +232,6 @@ turnin 901
 accept 902
 turnin 850
 accept 851
-tip Ride back south to Regthar Deathgate.
 turnin 867
 accept 875
 turnin 870
@@ -250,7 +249,7 @@ accept 3921
 accept 1483 late
 tip Sputtervalve sends you to Ziz Fizziks in Stonetalon Mountains: you go there later on.
 do 881 at 55.9,17.2 icon use
-tip Ride north. Echeyakee's lair is a field of kodo bones north-east of the Crossroads. Blow the Horn of Echeyakee there: the white lion stalks in, hidden, so stand back to back. If his hide drops for only one of you, blow the horn again for the second.
+tip Echeyakee's lair is a field of kodo bones north-east of the Crossroads. Blow the Horn of Echeyakee there: the white lion stalks in, hidden, so stand back to back. If his hide drops for only one of you, blow the horn again for the second.
 turnin 3921
 tip Wenikee Boltbucket camps on a hill in the far north, west of the Venture Co. sites.
 accept 3922
@@ -323,7 +322,6 @@ tip Kill Sunscale raptors for their feathers, then use them on the blue, red and
 do 4921 icon talk
 tip Mankrik's wife lies dead near the Razormane camp south of the raptor grounds. Talk to her body.
 fpath 10378
-tip Ride south-west to Camp Taurajo.
 bind 7714
 tip Set your hearthstone here: it brings you back from Stonetalon Mountains.
 accept 878
@@ -540,7 +538,6 @@ tip Keep it: the red waterskin is filled at Tarren Mill in Hillsbrad Foothills (
 # Stonetalon Mountains: the last trip --------------------------------------------------------------
 
 turnin 1062
-tip Ride west along the road to Seereth Stonebreak.
 accept 1063
 tip Keep it: Magatha in Thunder Bluff takes it, in Ashenvale (21-22).
 turnin 6629 6523

@@ -443,7 +443,7 @@ turnin 6146 at 75.2,71.2
 tip Eat the Rotten Apple at the gate of Tyr's Hand: the guise lets you walk to Crusader Lord Valdelmar.
 accept 6147 at 75.2,71.2
 turnin 5251
-tip Back north to Duke Nicholas Zverenhoff at Light's Hope, only if you went into Stratholme.
+tip Only if you went into Stratholme.
 turnin 5262
 tip Leave his next task, Above and Beyond: it is for a later, harder trip into Stratholme.
 turnin 6147 at 22.4,63.8

@@ -397,7 +397,7 @@ accept 95350 only horde
 tip Alaana Stormwalker, where the skycutter lands, sends you on to Thrall in Orgrimmar.
 map Thunder Bluff
 fpath 2995 only horde
-tip Ride up the lift into Thunder Bluff: Tal, the wind rider master, is on the central rise.
+tip Tal, the wind rider master, is on the central rise of Thunder Bluff.
 accept 94913 only horde druid
 tip Druids: Turak Runetotem in the Hall of Elders teaches you Teleport: Moonglade with this. Keep it: Silverpine Forest (13-15) uses the teleport and hands it in in Moonglade.
 map The Barrens

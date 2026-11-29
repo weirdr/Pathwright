@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924523,
+    created = 1795939113,
     next = "Stranglethorn Vale & Swamp of Sorrows (41-43)",
     carry = { 243, 669, 1137, 1240, 1270, 1373, 1420, 95141, 95143, 97332 },
     variants = {
@@ -201,7 +201,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Bloodmaster's Ring from Jezap Jinglesprocket", q = 94962, n = "Jezap Jinglesprocket", e = "npc", id = 257062, m = 2548, x = 65.58, y = 21.45, min = 36, pa = { 94739 }, lvl = 41 },
         { k = "objective", t = "Step into the ring and defeat Bonegnaw", q = 94962, o = 1, ic = "kill", m = 2548, x = 65.8, y = 19.9, lvl = 41 },
         { k = "turnin", t = "Turn in Bloodmaster's Ring to Jezap Jinglesprocket", q = 94962, n = "Jezap Jinglesprocket", e = "npc", id = 257062, m = 2548, x = 65.58, y = 21.45, nt = { { l = 2, t = "Jezap has more fights, but they are harder: the guide comes back for them." } }, lvl = 41, wp = { -7110, -5083, -7121, -5071 } },
-        { k = "turnin", t = "Turn in Clugfist's Decree to Krom'rosh", q = 95428, n = "Krom'rosh", e = "npc", id = 256418, m = 2548, x = 59.37, y = 45.6, nt = { { l = 2, t = "Ride south to Rog'mar: Krom'rosh takes Clugfist's Decree." } }, lvl = 41, wp = { -7160, -5072, -7204, -5113, -7246, -5113, -7288, -5146, -7404, -5146, -7504, -5063, -7529, -5054, -7679, -4904, -7696, -4904, -7796, -4804, -7829, -4788, -7863, -4754, -7879, -4754, -7896, -4771 } },
+        { k = "turnin", t = "Turn in Clugfist's Decree to Krom'rosh", q = 95428, n = "Krom'rosh", e = "npc", id = 256418, m = 2548, x = 59.37, y = 45.6, nt = { { l = 2, t = "Krom'rosh, in Rog'mar, takes Clugfist's Decree." } }, lvl = 41, wp = { -7160, -5072, -7204, -5113, -7246, -5113, -7288, -5146, -7404, -5146, -7504, -5063, -7529, -5054, -7679, -4904, -7696, -4904, -7796, -4804, -7829, -4788, -7863, -4754, -7879, -4754, -7896, -4771 } },
         { k = "accept", t = "Accept The Wayward Warrior from Krom'rosh", q = 94744, n = "Krom'rosh", e = "npc", id = 256418, m = 2548, x = 59.37, y = 45.6, min = 38, pa = { 95428 }, nt = { { l = 2, t = "The Wayward Warrior is Da'grosh, far to the west: the guide goes to him near its end." } }, lvl = 41 },
         { k = "turnin", t = "Turn in Armory of Sunnyglade to Mirelle Tremayne", q = 97884, n = "Mirelle Tremayne", e = "npc", id = 5819, m = 1458, x = 61.64, y = 28.95, nt = { { l = 2, t = "Mirelle Tremayne, the heavy armor merchant, takes the tome of the Sunnyglade armory." } }, lvl = 41 },
         { k = "train", t = "Train with Garen Largo", n = "Garen Largo", e = "npc", id = 260093, m = 1458, x = 47.53, y = 14.99, lvl = 41, only = { 8 }, wp = { 1693, 282, 1713, 296, 1713, 321, 1738, 346, 1771, 354, 1788, 371 } },

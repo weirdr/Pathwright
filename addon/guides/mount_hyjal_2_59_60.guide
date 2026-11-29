@@ -301,7 +301,7 @@ tip The veteran waits at the overlook north-west of the camp. The next quest tak
 
 map Thousand Needles
 do 92101 at 31.9,24.0
-tip Ride north-west from Freewind Post to the top of the Great Lift and find the veteran's carving there.
+tip The veteran's carving is at the top of the Great Lift, north-west of Freewind Post.
 turnin 92101
 accept 92102 only orc tauren troll
 
@@ -316,7 +316,7 @@ accept 97007 only undead
 turnin 97007 only undead
 map Redridge Mountains
 do 93510 at 30.3,56.3
-tip Ride east out of the Burning Steppes into the Redridge Mountains, then north to Lake Everstill. The anchor lies on the shore south of Lakeshire: keep clear of its guards.
+tip The anchor lies on the shore of Lake Everstill in the Redridge Mountains, south of Lakeshire: keep clear of its guards.
 turnin 93510
 accept 93551 only undead
 

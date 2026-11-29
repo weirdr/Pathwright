@@ -121,7 +121,7 @@ bind 7733
 
 map Un'Goro Crater
 accept 4289 4292 87492
-tip Ride south-west out of Gadgetzan and down the slope into the crater: Torwa camps at its foot.
+tip Torwa camps at the foot of the slope into the crater, south-west of Gadgetzan.
 do 4496.2 bg icon pickup at 44.5,53.5
 tip Un'Goro Dirt Piles lie all over the crater, and the oozes and tar beasts drop soil too. Gather 25: 20 of them are for Thunder Bluff.
 do 87492
@@ -255,7 +255,7 @@ tip Pestlezugg's next task hands you a Gorishi Queen Lure. Optional and hard: th
 
 map Un'Goro Crater
 do 4507 at 43.9,81.4
-tip Ride back down into the crater and deep into the Gorishi hive in the south. By the tall crystal in its last chamber, use the Gorishi Queen Lure: three waves of Gorishi come first (step back into the room outside to rest between them), then the Gorishi Hive Queen, level 56. Loot her brain.
+tip Deep in the Gorishi hive, in the south of the crater: by the tall crystal in its last chamber, use the Gorishi Queen Lure: three waves of Gorishi come first (step back into the room outside to rest between them), then the Gorishi Hive Queen, level 56. Loot her brain.
 map Tanaris
 turnin 4507
 accept 4509

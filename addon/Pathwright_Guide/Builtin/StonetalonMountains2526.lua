@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924526,
+    created = 1795939113,
     next = "Ashenvale (26-28)",
     carry = { 529, 546, 567, 1086, 1195, 1534, 6382, 6541, 6543, 79007, 97538 },
     variants = {
@@ -88,7 +88,7 @@ Pathwright.Builtin.Register({
         { k = "sell", t = "Sell your loot to Grawnal", n = "Grawnal", e = "npc", id = 4082, m = 1442, x = 45.88, y = 58.66, lvl = 26, wp = { 1016, 928, 988, 954 } },
         { k = "objective", t = "Bloodfury Ripper's Remains", q = 6283, o = 1, ic = "get", n = "Bloodfury Ripper's Remains", e = "item", id = 16190, c = 1, m = 1442, x = 30.75, y = 61.91, mobs = { "Bloodfury Ripper" }, mi = { 12579 }, nt = { { l = 2, t = "Bloodfury Ripper, a level 26 elite, keeps to the harpy nests on the western hills of the vale. Clear the harpies around her first and pull her alone." } }, lvl = 26, wp = { 1007, 1005, 979, 979, 896, 1071, 863, 1071, 821, 1113, 788, 1129, 754, 1163, 754, 1188, 721, 1221, 671, 1221, 621, 1246, 646, 1279, 654, 1329, 904, 1579 } },
         { k = "turnin", t = "Turn in Bloodfury Bloodline to Maggran Earthbinder", q = 6283, n = "Maggran Earthbinder", e = "npc", id = 11860, m = 1442, x = 47.2, y = 61.16, lvl = 26, wp = { 901, 1744, 704, 1538, 704, 1404, 638, 1321, 638, 1304, 621, 1279, 621, 1246, 654, 1213, 704, 1213, 721, 1196, 746, 1196, 779, 1163, 779, 1138, 846, 1063, 904, 1063, 921, 1046, 929, 1013 } },
-        { k = "turnin", t = "Turn in Jin'Zil's Forest Magic to Witch Doctor Jin'Zil", q = 1058, n = "Witch Doctor Jin'Zil", e = "npc", id = 3995, m = 1442, x = 74.54, y = 97.94, nt = { { l = 2, t = "Follow the Webwinder Path back south-east to Malaka'jin." } }, lvl = 26, wp = { 925, 941, 929, 763, 921, 738, 863, 671, 863, 629, 821, 579, 813, 554, 754, 471, 629, 346, 529, 346, 471, 288, 379, 279, 304, 238, 288, 238, 271, 221, 246, 221, 104, 71, 96, -4, 21, -79, 4, -104, 4, -121, -38, -154, -46, -188, -63, -179 } },
+        { k = "turnin", t = "Turn in Jin'Zil's Forest Magic to Witch Doctor Jin'Zil", q = 1058, n = "Witch Doctor Jin'Zil", e = "npc", id = 3995, m = 1442, x = 74.54, y = 97.94, lvl = 26, wp = { 925, 941, 929, 763, 921, 738, 863, 671, 863, 629, 821, 579, 813, 554, 754, 471, 629, 346, 529, 346, 471, 288, 379, 279, 304, 238, 288, 238, 271, 221, 246, 221, 104, 71, 96, -4, 21, -79, 4, -104, 4, -121, -38, -154, -46, -188, -63, -179 } },
         { k = "turnin", t = "Turn in Shredding Machines to Seereth Stonebreak", q = 1068, n = "Seereth Stonebreak", e = "npc", id = 4049, m = 1413, x = 35.26, y = 27.88, lvl = 26, wp = { -273, -394, -204, -329, -163, -329, -154, -321, -146, -329, -163, -354, -163, -379, -288, -513, -288, -629, -271, -646 } },
     },
 })

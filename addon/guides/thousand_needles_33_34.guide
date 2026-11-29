@@ -81,7 +81,7 @@ do 1175.2 bg
 do 1175.1 bg
 do 1104 bg
 do 1105
-tip Ride north from the raceway: the Sparkleshell tortoises crowd the north-east of the flats, and more live on the west side.
+tip The Sparkleshell tortoises crowd the north-east of the flats, north of the raceway, and more live on the west side.
 do 1175.1
 tip The Saltstone Basilisks bask across the north and west of the flats; Crystalhides are among them.
 do 1104
@@ -170,7 +170,6 @@ tip It costs 3 copper per wash and gives a random item for the object you put in
 
 map Thousand Needles
 turnin 1107
-tip Ride east from Freewind Post back to the raceway on the Shimmering Flats.
 map Thunder Bluff
 accept 1136
 tip Melor Stonehoof is on Hunter Rise. Frostmaw lives in the Alterac Mountains: keep it, later guides kill him and hand it in.

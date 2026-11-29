@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924523,
+    created = 1795939113,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -183,7 +183,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Verdant Leaves x12", q = 91755, o = 1, ic = "get", n = "Verdant Leaves", e = "item", id = 247892, c = 12, m = 2482, x = 62.9, y = 68.05, spots = { { m = 2482, x = 68.74, y = 70.81 }, { m = 2482, x = 59.02, y = 72.82 }, { m = 2482, x = 72.91, y = 75.16 } }, mobs = { "Tainted Shrubbery" }, mi = { 248395 }, nt = { { l = 2, t = "Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth." } }, lvl = 58 },
         { k = "objective", t = "Broken Frond of Celastrus", q = 91923, o = 1, ic = "get", n = "Broken Frond of Celastrus", e = "item", id = 282028, c = 1, m = 2482, x = 64.29, y = 70.2, spots = { { m = 2482, x = 65.49, y = 79.13 }, { m = 2482, x = 65.63, y = 74.39 }, { m = 2482, x = 69.21, y = 70.77 } }, mobs = { "Celastrus the Bitter" }, mi = { 249051 }, lvl = 58 },
         { k = "turnin", t = "Turn in Kindling, Kinda to Kaylaena Springwhisper", q = 92594, n = "Kaylaena Springwhisper", e = "npc", id = 249235, m = 2482, x = 60.1, y = 61.18, lvl = 58, wp = { 4679, -3156, 4713, -3121, 4763, -3121, 4821, -3188, 4879, -3129, 4879, -3021 } },
-        { k = "flight_master", t = "Get the flight path from Fayran Elthas", n = "Fayran Elthas", e = "npc", id = 41861, m = 2482, x = 68.71, y = 46.8, nt = { { l = 2, t = "Ride up to the Summit of Eternity, north-east of the workshop, for its flight path." } }, lvl = 59 },
+        { k = "flight_master", t = "Get the flight path from Fayran Elthas", n = "Fayran Elthas", e = "npc", id = 41861, m = 2482, x = 68.71, y = 46.8, nt = { { l = 2, t = "The Summit of Eternity is north-east of the workshop." } }, lvl = 59 },
         { k = "accept", t = "Accept Mending Communications from Sebelia", q = 93197, n = "Sebelia", e = "npc", id = 243815, m = 2482, x = 70.87, y = 51.55, min = 56, nt = { { l = 2, t = "Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2." } }, lvl = 59, wp = { 5221, -3309, 5138, -3388 } },
         { k = "turnin", t = "Turn in Mending Communications to Innkeeper Vizzie", q = 93197, n = "Innkeeper Vizzie", e = "npc", id = 11118, m = 1452, x = 61.36, y = 38.83, lvl = 59 },
         { k = "accept", t = "Accept Unfrozen Deliveries from Innkeeper Vizzie", q = 93406, n = "Innkeeper Vizzie", e = "npc", id = 11118, m = 1452, x = 61.36, y = 38.83, min = 56, pa = { 93197 }, lvl = 59 },

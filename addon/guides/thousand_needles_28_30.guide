@@ -82,7 +82,6 @@ accept 96294
 tip Loot her for the Bloody Parchment and open it to start the quest. If it dropped for only one of you, the other waits for her to come back.
 turnin 96261
 turnin 96294
-tip Back to Muln Earthfury at the camp.
 
 # Camp Taurajo and the south of the Barrens ----------------------------------------------------------
 
@@ -242,7 +241,7 @@ turnin 1151
 grind 30 at 63.5,59.0
 tip Kravel Koalbeard has his errand only for level 30. Not there yet? Kill the hyenas on the way east to the Shimmering Flats. Stay clear of the silithid and Qiraji at the western edge of the flats: they are level 40 and more.
 accept 1111
-tip Ride east, down onto the Shimmering Flats: Kravel stands in the camp of the Mirage Raceway, in the south of the flats.
+tip Kravel stands in the camp of the Mirage Raceway, in the south of the Shimmering Flats.
 map Tanaris
 fpath 7824
 

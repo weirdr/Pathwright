@@ -32,7 +32,6 @@ next Stranglethorn Vale (46-47)
 # Orgrimmar -----------------------------------------------------------------------------------------
 
 map Orgrimmar
-note "You are in Orgrimmar, where Tanaris (44-44) ended" at 45.1,63.9
 accept 2981
 tip Belgrom Rockmaul stands in the Valley of Honor.
 

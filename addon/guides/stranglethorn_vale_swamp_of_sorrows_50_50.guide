@@ -60,7 +60,6 @@ map Stranglethorn Vale
 turnin 2932
 tip Nimboya stands in Grom'gol, a few steps from the zeppelin tower.
 accept 197
-tip Ride north from Grom'gol to Nesingwary's camp.
 do 197
 tip Tethis is a level 43 elite raptor that spawns at one of three spots north-west of the Gurubashi Arena (around 31,43, 28,43 or 31,40, by a broken wagon). Clear the pairs of raptors around first. His Tendon Rip slows you, but he can be slowed and feared too.
 turnin 197

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924592,
+    created = 1795939113,
     next = "Silverpine Forest (13-15)",
     variants = {
         { race = 2, class = 1, faction = "Horde" },
@@ -332,7 +332,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Aggor's Belt", q = 99052, o = 1, ic = "get", n = "Aggor's Belt", e = "item", id = 286009, c = 1, m = 1411, x = 59.22, y = 17.6, mobs = { "Aggor the Young" }, mi = { 275666 }, nt = { { l = 2, t = "Aggor the Young is a level 11 elite sea giant on the north coast, east of Skull Rock. Fight him together." } }, lvl = 12, wp = { 1498, -4744, 1479, -4763, 1479, -4788, 1496, -4804, 1496, -4846, 1321, -5013, 1288, -5021, 1246, -5063 } },
         { k = "turnin", t = "Turn in Skull Rock to Margoz", q = 827, n = "Margoz", e = "npc", id = 3208, m = 1411, x = 56.41, y = 20.04, lvl = 12, wp = { 1188, -5094, 1221, -5071, 1213, -5046, 1113, -4946 } },
         { k = "accept", t = "Accept Neeru Fireblade from Margoz", q = 829, n = "Margoz", e = "npc", id = 3208, m = 1411, x = 56.41, y = 20.04, min = 4, pa = { 827 }, lvl = 12 },
-        { k = "turnin", t = "Turn in Threat from Below to Orgnil Soulscar", q = 99052, n = "Orgnil Soulscar", e = "npc", id = 3142, m = 1411, x = 52.23, y = 43.07, nt = { { l = 2, t = "Walk back south to Orgnil in Razor Hill." } }, lvl = 12, wp = { 1102, -4945, 954, -4938, 946, -4946, 888, -4946, 871, -4929, 754, -4929, 729, -4904, 621, -4904, 604, -4913, 596, -4904, 529, -4904, 454, -4829, 421, -4829, 396, -4804, 379, -4804, 379, -4771, 329, -4721 } },
+        { k = "turnin", t = "Turn in Threat from Below to Orgnil Soulscar", q = 99052, n = "Orgnil Soulscar", e = "npc", id = 3142, m = 1411, x = 52.23, y = 43.07, lvl = 12, wp = { 1102, -4945, 954, -4938, 946, -4946, 888, -4946, 871, -4929, 754, -4929, 729, -4904, 621, -4904, 604, -4913, 596, -4904, 529, -4904, 454, -4829, 421, -4829, 396, -4804, 379, -4804, 379, -4771, 329, -4721 } },
         { k = "turnin", t = "Turn in Taming the Beast to Thotar", q = 6082, n = "Thotar", e = "npc", id = 3171, m = 1411, x = 51.85, y = 43.49, lvl = 12, only = { 2, 8 } },
         { k = "accept", t = "Accept Training the Beast from Thotar", q = 6081, n = "Thotar", e = "npc", id = 3171, m = 1411, x = 51.85, y = 43.49, min = 10, pa = { 6082 }, lvl = 12, only = { 2, 8 } },
         { k = "turnin", t = "Turn in Call of Fire to Telf Joolam", q = 1525, n = "Telf Joolam", e = "npc", id = 5900, m = 1411, x = 38.55, y = 58.96, nt = { { l = 2, t = "Shamans: back to Telf Joolam in south-western Durotar." } }, lvl = 12, only = { 4, 11 }, wp = { 290, -4724, 288, -4704, 254, -4671, 254, -4654, 196, -4596, 196, -4538, 154, -4479, 96, -4421, 96, -4379, 79, -4346, 4, -4254, -4, -4179, -29, -4154, -29, -4129, -46, -4113, -46, -4096, -79, -4046, -238, -3896, -254, -3896, -271, -3913, -238, -3921, -246, -3954, -229, -3971, -221, -4021, -246, -4038, -271, -4013 } },

@@ -167,7 +167,7 @@ tip Jinar'Zillen fishes on the docks of Shadowprey.
 do 6161.1 bg at 33.0,31.5
 tip The Drysnap crabs on the shore where the clams are sometimes carry the silver key.
 do 6142
-tip Ride north up the coast. Open the Soft-shelled Clams you take from the Giant Softshell Clams underwater and from the Reef Crawlers.
+tip Open the Soft-shelled Clams you take from the Giant Softshell Clams underwater and from the Reef Crawlers.
 do 6161.1 at 33.0,31.5
 turnin 5741
 accept 6027

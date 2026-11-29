@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924551,
+    created = 1795939113,
     next = "Stranglethorn Vale (46-47)",
     carry = { 1118, 2741, 3520, 95033 },
     variants = {
@@ -42,8 +42,7 @@ Pathwright.Builtin.Register({
         { race = 96, class = 11, faction = "Horde" },
     },
     steps = {
-        { k = "note", t = "You are in Orgrimmar, where Tanaris (44-44) ended", m = 1454, x = 45.1, y = 63.9, lvl = 45 },
-        { k = "accept", t = "Accept A Threat in Feralas from Belgrom Rockmaul", q = 2981, n = "Belgrom Rockmaul", e = "npc", id = 4485, m = 1454, x = 75.23, y = 34.24, min = 38, nt = { { l = 2, t = "Belgrom Rockmaul stands in the Valley of Honor." } }, lvl = 45, wp = { 1676, -4313, 1688, -4304, 1738, -4363, 1738, -4471, 1763, -4504, 1796, -4538, 1854, -4546, 1871, -4563, 1896, -4563, 1921, -4588, 1896, -4613, 1954, -4671 } },
+        { k = "accept", t = "Accept A Threat in Feralas from Belgrom Rockmaul", q = 2981, n = "Belgrom Rockmaul", e = "npc", id = 4485, m = 1454, x = 75.23, y = 34.24, min = 38, nt = { { l = 2, t = "Belgrom Rockmaul stands in the Valley of Honor." } }, lvl = 45 },
         { k = "accept", t = "Accept Deadmire from Melor Stonehoof", q = 1205, n = "Melor Stonehoof", e = "npc", id = 3441, m = 1456, x = 61.54, y = 80.92, min = 35, nt = { { l = 2, t = "Melor Stonehoof is on Hunter Rise." } }, lvl = 45 },
         { k = "objective", t = "Deadmire's Tooth", q = 1205, o = 1, ic = "get", n = "Deadmire's Tooth", e = "item", id = 5945, c = 1, m = 1445, x = 47.42, y = 54.95, spots = { { m = 1445, x = 46.25, y = 60.9 } }, mobs = { "Deadmire" }, mi = { 4841 }, nt = { { l = 2, t = "Deadmire, a big pale-white crocolisk (level 45), patrols the river running north-east from Stonemaul Ruins, between about 47,56 and 47,61: follow the river until you spot him." } }, lvl = 45 },
         { k = "turnin", t = "Turn in Deadmire to Melor Stonehoof", q = 1205, n = "Melor Stonehoof", e = "npc", id = 3441, m = 1456, x = 61.54, y = 80.92, lvl = 45 },

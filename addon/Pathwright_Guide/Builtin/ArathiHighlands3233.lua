@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924543,
+    created = 1795939113,
     next = "Thousand Needles (33-34)",
     carry = { 96, 1112, 1712, 1714, 79007 },
     variants = {
@@ -42,9 +42,8 @@ Pathwright.Builtin.Register({
         { race = 96, class = 11, faction = "Horde" },
     },
     steps = {
-        { k = "note", t = "You are in Tarren Mill, where Hillsbrad Foothills (30-32) ended", m = 1424, x = 61, y = 19.5, lvl = 32 },
-        { k = "accept", t = "Accept The Hammer May Fall from Tallow", q = 676, n = "Tallow", e = "npc", id = 2770, m = 1424, x = 61.87, y = 19.57, min = 30, lvl = 32 },
         { k = "accept", t = "Accept Battle of Hillsbrad from High Executor Darthalia", q = 550, n = "High Executor Darthalia", e = "npc", id = 2215, m = 1424, x = 62.33, y = 20.45, min = 19, pa = { 541 }, nt = { { l = 2, t = "High Executor Darthalia gives this commendation once you have finished the Battle of Hillsbrad. Not offered? Skip this step." } }, lvl = 32 },
+        { k = "accept", t = "Accept The Hammer May Fall from Tallow", q = 676, n = "Tallow", e = "npc", id = 2770, m = 1424, x = 61.87, y = 19.57, min = 30, lvl = 32 },
         { k = "accept", t = "Accept To Steal From Thieves from Genavie Callow", q = 1164, n = "Genavie Callow", e = "npc", id = 4486, m = 1458, x = 63.83, y = 49.45, min = 27, nt = { { l = 2, t = "Genavie Callow stands a few steps from the flight master." } }, lvl = 32 },
         { k = "turnin", t = "Turn in Battle of Hillsbrad to Varimathras", q = 550, n = "Varimathras", e = "npc", id = 2425, m = 1458, x = 56.25, y = 92.2, nt = { { l = 2, t = "Varimathras stands beside the Dark Lady in the Royal Quarter." } }, lvl = 32, wp = { 1561, 261, 1563, 288, 1588, 313, 1588, 363, 1563, 371, 1538, 363, 1513, 388, 1554, 421, 1588, 421, 1604, 438, 1621, 438, 1629, 471, 1663, 488, 1663, 563, 1679, 579, 1679, 621, 1646, 654, 1621, 654, 1596, 679, 1604, 713, 1621, 729, 1646, 729, 1679, 704, 1454, 479, 1429, 479 } },
         { k = "objective", t = "Kill Boulderfist Ogre x8", q = 676, o = 1, ic = "kill", n = "Boulderfist Ogre", e = "npc", id = 2562, m = 1417, x = 34.37, y = 47.12, spots = { { m = 1417, x = 34.73, y = 41.95 } }, mobs = { "Boulderfist Ogre" }, mi = { 2562 }, nt = { { l = 2, t = "The Boulderfist Outpost lies north-east of Stromgarde: the Boulderfist Ogres stand around the mound." } }, lvl = 32 },

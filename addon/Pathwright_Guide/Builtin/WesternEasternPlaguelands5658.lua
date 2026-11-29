@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924570,
+    created = 1795939113,
     next = "Winterspring (58-59)",
     carry = { 1123, 3564, 5601, 6029, 6030 },
     variants = {
@@ -304,7 +304,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Open Nathanos' Chest: the Grand Crusader's Command and the Rotten Apple", q = 6146, o = 1, ic = "use", n = "The Grand Crusader's Command", e = "item", id = 13852, c = 1, m = 1423, x = 22.4, y = 63.8, lvl = 58 },
         { k = "turnin", t = "Turn in Nathanos' Ruse to Crusader Lord Valdelmar", q = 6146, n = "Crusader Lord Valdelmar", e = "npc", id = 11898, m = 1423, x = 75.2, y = 71.2, nt = { { l = 2, t = "Eat the Rotten Apple at the gate of Tyr's Hand: the guise lets you walk to Crusader Lord Valdelmar." } }, lvl = 58, wp = { 1863, -3220, 1863, -3646, 1879, -3663, 1879, -3738, 1838, -3779, 1829, -4538, 1796, -4571, 1788, -4621, 1754, -4671, 1754, -4721, 1738, -4738, 1738, -4804, 1704, -4838, 1704, -5338, 1654, -5388 } },
         { k = "accept", t = "Accept Return to Nathanos from Crusader Lord Valdelmar", q = 6147, n = "Crusader Lord Valdelmar", e = "npc", id = 11898, m = 1423, x = 75.2, y = 71.2, min = 56, pa = { 6146 }, lvl = 58 },
-        { k = "turnin", t = "Turn in The Archivist to Duke Nicholas Zverenhoff", q = 5251, n = "Duke Nicholas Zverenhoff", e = "npc", id = 11039, m = 1423, x = 71.63, y = 50.09, nt = { { l = 2, t = "Back north to Duke Nicholas Zverenhoff at Light's Hope, only if you went into Stratholme." } }, lvl = 58, wp = { 1651, -5491, 1654, -5463, 1671, -5438, 1746, -5363, 1746, -5313, 1771, -5279, 1779, -5204, 1813, -5171, 1829, -5171, 1863, -5204, 1863, -5229, 1879, -5229, 1946, -5296, 2054, -5296, 2171, -5338 } },
+        { k = "turnin", t = "Turn in The Archivist to Duke Nicholas Zverenhoff", q = 5251, n = "Duke Nicholas Zverenhoff", e = "npc", id = 11039, m = 1423, x = 71.63, y = 50.09, nt = { { l = 2, t = "Only if you went into Stratholme." } }, lvl = 58, wp = { 1651, -5491, 1654, -5463, 1671, -5438, 1746, -5363, 1746, -5313, 1771, -5279, 1779, -5204, 1813, -5171, 1829, -5171, 1863, -5204, 1863, -5229, 1879, -5229, 1946, -5296, 2054, -5296, 2171, -5338 } },
         { k = "turnin", t = "Turn in The Truth Comes Crashing Down to Duke Nicholas Zverenhoff", q = 5262, n = "Duke Nicholas Zverenhoff", e = "npc", id = 11039, m = 1423, x = 71.63, y = 50.09, nt = { { l = 2, t = "Leave his next task, Above and Beyond: it is for a later, harder trip into Stratholme." } }, lvl = 58 },
         { k = "turnin", t = "Turn in Return to Nathanos to Nathanos Blightcaller", q = 6147, n = "Nathanos Blightcaller", e = "npc", id = 11878, m = 1423, x = 22.4, y = 63.8, lvl = 58, wp = { 2256, -5338, 2229, -5338, 2238, -5313, 2213, -5288, 2213, -5204, 2204, -5196, 2204, -5171, 2171, -5138, 2163, -5096, 2138, -5071, 2138, -5046, 2063, -4979, 2063, -4796, 1838, -4563, 1838, -4263, 1854, -4246, 1863, -3763, 1879, -3746, 1879, -3713, 1863, -3696 } },
         { k = "accept", t = "Accept The Scarlet Oracle, Demetria from Nathanos Blightcaller", q = 6148, n = "Nathanos Blightcaller", e = "npc", id = 11878, m = 1423, x = 22.4, y = 63.8, min = 56, pa = { 6147 }, lvl = 58 },

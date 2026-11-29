@@ -94,7 +94,7 @@ tip Wild Hearts, Rane's other quest, opens once Hadrec sends you to him: come ba
 # The Sepulcher ---------------------------------------------------------------------------------------
 
 fpath 2226
-tip Follow the road south. The Sepulcher is a crypt on the hill west of the road: Karos Razok, the bat master, stands outside.
+tip The Sepulcher is a crypt on the hill west of the road: Karos Razok, the bat master, stands outside.
 bind 6739
 turnin 449
 tip High Executor Hadrec is downstairs in the crypt.
@@ -229,7 +229,7 @@ accept 479
 # Pyrewood Village and Ambermill ----------------------------------------------------------------------
 
 accept 452
-tip Follow the road south to Pyrewood Village. Deathstalker Faerleia waits in the town hall, in the middle of the village.
+tip Deathstalker Faerleia waits in the town hall, in the middle of Pyrewood Village.
 do 452
 tip The six councilmen of Pyrewood, all level 12-13 elites, come in soon after you accept: fight them beside Faerleia. Only Councilman Smithers' death counts.
 turnin 452

@@ -347,11 +347,10 @@ turnin 770
 
 map The Barrens
 do 6002
-tip Take the road east out of Mulgore. Use the Cenarion Lunardust at the Moonkin Stone on the way to Camp Taurajo, defeat Lunaclaw, then speak with its spirit.
+tip Use the Cenarion Lunardust at the Moonkin Stone, on the road from Mulgore to Camp Taurajo, defeat Lunaclaw, then speak with its spirit.
 fpath 10378
 accept 854
 turnin 854
-tip Follow the road north to the Crossroads.
 fpath 3615
 accept 6361
 turnin 6361
@@ -404,7 +403,7 @@ accept 1524
 
 map Durotar
 turnin 1524
-tip Take the road east over the bridge into Durotar. Telf Joolam is on top of the hill south of the road.
+tip Telf Joolam is on top of the hill south of the road, just over the bridge into Durotar.
 accept 1525
 accept 834
 tip Rezlak, a goblin, stands by the road in Razorwind Canyon, north of the bridge.

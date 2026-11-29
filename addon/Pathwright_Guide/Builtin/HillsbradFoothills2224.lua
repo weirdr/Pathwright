@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924523,
+    created = 1795939113,
     next = "The Barrens (24-25)",
     carry = { 264, 1065, 1536, 3301, 5644, 6543 },
     variants = {
@@ -150,7 +150,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Kill Blacksmith Verringtan", q = 529, o = 1, ic = "kill", n = "Blacksmith Verringtan", e = "npc", id = 2404, m = 1424, x = 32.2, y = 44.54, mobs = { "Blacksmith Verringtan" }, mi = { 2404 }, lvl = 24, wp = { -275, -297, -238, -254, -179, -229, -154, -204, -179, -196, -346, -29, -363, -29, -429, 38 } },
         { k = "objective", t = "Kill Hillsbrad Apprentice Blacksmith x4", q = 529, o = 2, ic = "kill", n = "Hillsbrad Apprentice Blacksmith", e = "npc", id = 2265, m = 1424, x = 31.73, y = 45.46, mobs = { "Hillsbrad Apprentice Blacksmith" }, mi = { 2265 }, lvl = 24 },
         { k = "objective", t = "Shipment of Iron", q = 529, o = 3, ic = "pickup", n = "Shipment of Iron", e = "item", id = 3564, c = 1, m = 1424, x = 32.01, y = 45.45, nt = { { l = 1, t = "Loot them from Shipment of Iron." }, { l = 2, t = "The smithy stands just north of the road through Hillsbrad Fields. Kill Blacksmith Verringtan (level 26) and his apprentices, and take the Shipment of Iron from the workshop. Don't hand it in: Hillsbrad Foothills (30-32) does." } }, lvl = 24 },
-        { k = "turnin", t = "Turn in Valuable Vantages to Deathstalker Masoj", q = 98095, n = "Deathstalker Masoj", e = "npc", id = 270438, m = 1424, x = 64, y = 53.82, nt = { { l = 2, t = "Back to Masoj on his hill north of Nethander Stead." } }, lvl = 24, wp = { -570, 42, -538, 13, -538, -538, -688, -688, -696, -788, -713, -813, -713, -946, -729, -971, -729, -988 } },
+        { k = "turnin", t = "Turn in Valuable Vantages to Deathstalker Masoj", q = 98095, n = "Deathstalker Masoj", e = "npc", id = 270438, m = 1424, x = 64, y = 53.82, nt = { { l = 2, t = "Masoj stands on his hill north of Nethander Stead." } }, lvl = 24, wp = { -570, 42, -538, 13, -538, -538, -688, -688, -696, -788, -713, -813, -713, -946, -729, -971, -729, -988 } },
         { k = "turnin", t = "Turn in Beren's Peril to Shadow Priest Allister", q = 516, n = "Shadow Priest Allister", e = "npc", id = 2121, m = 1421, x = 43.98, y = 40.93, lvl = 24, wp = { -748, -981, -779, -946, -771, -604, -796, -579, -796, -529, -813, -513, -813, -254, -821, -238, -796, -213, -796, 4, -688, 113, -688, 338, -679, 346, -679, 379, -613, 463, -622, 600, -579, 646, -529, 646, -313, 863, -221, 871, -188, 904, -171, 904, 196, 1263, 196, 1379, 246, 1429, 296, 1429, 371, 1504, 396, 1504, 413, 1521, 438, 1521, 504, 1604 } },
         { k = "turnin", t = "Turn in Watching the Roads to Shadow Priest Allister", q = 95981, n = "Shadow Priest Allister", e = "npc", id = 2121, m = 1421, x = 43.98, y = 40.93, lvl = 24 },
         { k = "turnin", t = "Turn in Stop the Spread to Dalar Dawnweaver", q = 98299, n = "Dalar Dawnweaver", e = "npc", id = 1938, m = 1421, x = 44.2, y = 39.81, nt = { { l = 2, t = "Dalar Dawnweaver walks around outside the crypt." } }, lvl = 24 },

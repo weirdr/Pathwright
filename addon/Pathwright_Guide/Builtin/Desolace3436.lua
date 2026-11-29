@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924484,
+    created = 1795939113,
     next = "Stranglethorn Vale (36-37)",
     carry = { 1106, 1136, 1362, 1432, 1712, 1714, 5361, 5762, 79007 },
     variants = {
@@ -129,7 +129,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Hate the Hatefury to Aka'rai", q = 97265, n = "Aka'rai", e = "npc", id = 268705, m = 1443, x = 25.32, y = 67.05, lvl = 34, wp = { -1593, 3073 } },
         { k = "objective", t = "Ask Jinar'Zillen for 2 Bloodbelly Fish", q = 5386, o = 1, ic = "talk", n = "Bloodbelly Fish", e = "item", id = 13546, c = 2, m = 1443, x = 22.45, y = 73.12, nt = { { l = 2, t = "Jinar'Zillen fishes on the docks of Shadowprey." } }, lvl = 34, wp = { -1558, 3095, -1579, 3121, -1613, 3121, -1696, 3204, -1721, 3204 } },
         { k = "objective", t = "Rackmore's Silver Key", q = 6161, o = 1, ic = "get", n = "Rackmore's Silver Key", e = "item", id = 15878, c = 1, m = 1443, x = 33, y = 31.5, spots = { { m = 1443, x = 33.97, y = 33.93 }, { m = 1443, x = 18.51, y = 77.36 }, { m = 1443, x = 32.12, y = 29.71 } }, mobs = { "Drysnap Crawler", "Drysnap Pincer" }, mi = { 11562, 11563 }, bg = true, nt = { { l = 2, t = "The Drysnap crabs on the shore where the clams are sometimes carry the silver key." } }, lvl = 34 },
-        { k = "objective", t = "Soft-shelled Clam Meat x10", q = 6142, o = 1, ic = "pickup", n = "Soft-shelled Clam Meat", e = "item", id = 15924, c = 10, m = 1443, x = 32.57, y = 33.09, spots = { { m = 1443, x = 32.98, y = 26.37 }, { m = 1443, x = 27.2, y = 37.43 } }, nt = { { l = 1, t = "Loot them from Giant Softshell Clam." }, { l = 2, t = "Ride north up the coast. Open the Soft-shelled Clams you take from the Giant Softshell Clams underwater and from the Reef Crawlers." } }, lvl = 34, wp = { -1740, 3224, -1596, 3229, -1563, 3196, -1296, 3196, -1271, 3171, -1029, 3171, -954, 3096, -863, 3096, -738, 2971, -704, 2963, -538, 2796 } },
+        { k = "objective", t = "Soft-shelled Clam Meat x10", q = 6142, o = 1, ic = "pickup", n = "Soft-shelled Clam Meat", e = "item", id = 15924, c = 10, m = 1443, x = 32.57, y = 33.09, spots = { { m = 1443, x = 32.98, y = 26.37 }, { m = 1443, x = 27.2, y = 37.43 } }, nt = { { l = 1, t = "Loot them from Giant Softshell Clam." }, { l = 2, t = "Open the Soft-shelled Clams you take from the Giant Softshell Clams underwater and from the Reef Crawlers." } }, lvl = 34, wp = { -1740, 3224, -1596, 3229, -1563, 3196, -1296, 3196, -1271, 3171, -1029, 3171, -954, 3096, -863, 3096, -738, 2971, -704, 2963, -538, 2796 } },
         { k = "objective", t = "Rackmore's Silver Key", q = 6161, o = 1, ic = "get", n = "Rackmore's Silver Key", e = "item", id = 15878, c = 1, m = 1443, x = 33, y = 31.5, spots = { { m = 1443, x = 33.97, y = 33.93 }, { m = 1443, x = 18.51, y = 77.36 }, { m = 1443, x = 32.12, y = 29.71 } }, mobs = { "Drysnap Crawler", "Drysnap Pincer" }, mi = { 11562, 11563 }, lvl = 34 },
         { k = "turnin", t = "Turn in Sceptre of Light to Azore Aldamort", q = 5741, n = "Azore Aldamort", e = "npc", id = 11863, m = 1443, x = 38.88, y = 27.16, lvl = 34, wp = { -492, 2750, -404, 2654, -404, 2621, -304, 2521, -313, 2504, -313, 2454, -354, 2413, -379, 2413, -404, 2438 } },
         { k = "accept", t = "Accept Book of the Ancients from Azore Aldamort", q = 6027, n = "Azore Aldamort", e = "npc", id = 11863, m = 1443, x = 38.88, y = 27.16, min = 30, pa = { 5741 }, nt = { { l = 2, t = "Azore gives you the Gem of the Serpent." } }, lvl = 35 },

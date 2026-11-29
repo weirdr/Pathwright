@@ -172,7 +172,7 @@ tip Uthek's Staff lies by the pond east of the village: join the crystal to it a
 
 map Shen'dralas
 turnin 93045
-tip Ride east to the Valley of Bones and down into Shen'dralas; Nerlokh waits at the entrance.
+tip Nerlokh waits at the entrance of Shen'dralas, down in the Valley of Bones.
 accept 93058 93062
 turnin 96010
 accept 96018

@@ -181,7 +181,7 @@ do 566 at 60.0,43.6
 # Crushridge Hold: the Maulers --------------------------------------------------------------------------
 
 do 518 at 41.5,46.0
-tip Ride west from Strahnbrad to Crushridge Hold. The Maulers (level 36-37 elites) camp around the ogre huts; the Crushridge Mages (elites too) cast from range, so kill them first when they join. Keep south of the middle: Mug'thol's guards are thicker there.
+tip At Crushridge Hold, west of Strahnbrad: the Maulers (level 36-37 elites) camp around the ogre huts; the Crushridge Mages (elites too) cast from range, so kill them first when they join. Keep south of the middle: Mug'thol's guards are thicker there.
 
 # Tarren Mill -----------------------------------------------------------------------------------------
 
@@ -202,7 +202,7 @@ tip Lord Aliden Perenolde is upstairs in the manor of the Ruins of Alterac. Synd
 turnin 507
 accept 508
 do 519.3 at 40.2,41.6
-tip Ride south from the Ruins to Crushridge Hold. Glommus, a level 39 elite, is the first lieutenant you reach, in the north of the hold.
+tip Glommus, a level 39 elite, is the first lieutenant you reach, in the north of Crushridge Hold.
 do 519.2 at 38.7,47.0
 tip Muckrake, a level 40 elite, keeps to the middle of the hold.
 do 519.1 at 39.6,52.9

@@ -381,7 +381,7 @@ tip The Vicious Night Web Spiders crawl in the far east of the vale. The venom d
 do 371
 tip Captain Vachon waits inside the Scarlet house west of the spiders; the Scarlet Friars stand all around it.
 turnin 99156
-tip Back to Deathguard Linnea, by the road to Undercity.
+tip Deathguard Linnea stands by the road to Undercity.
 
 # Undercity -----------------------------------------------------------------------------------------
 
@@ -486,7 +486,7 @@ turnin 95314
 tip Carolai Anise is in Apothecary Johaan's house.
 map Undercity
 turnin 98545
-tip Walk south-east to Undercity and take an elevator down. Glix Xizzix is in the Trade Quarter.
+tip Glix Xizzix is in the Trade Quarter of Undercity: take an elevator down from the ruins.
 turnin 411
 turnin 95328
 tip Father Lankester is in the War Quarter.
@@ -509,7 +509,7 @@ tip The Stolen Supply Sacks lie on the ground south and south-east of Rezlak.
 turnin 834
 map Orgrimmar
 fpath 3310
-tip Walk in by the main gate. Doras is at the top of the wind rider tower, on the west side of the Valley of Strength.
+tip Doras is at the top of the wind rider tower, on the west side of the Valley of Strength.
 accept 97246
 tip Thatog stands on the top floor of the building in the Valley of Strength.
 turnin 97246

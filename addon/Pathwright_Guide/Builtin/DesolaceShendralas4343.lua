@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795924484,
+    created = 1795939113,
     next = "Tanaris (43-43)",
     carry = { 243, 1117, 1137, 1183, 1261, 1373, 2864, 2872, 7068, 93464, 95033, 95296 },
     variants = {
@@ -100,7 +100,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Test Your Theory from Uthek the Wise", q = 93045, n = "Uthek the Wise", e = "npc", id = 5397, m = 1443, x = 36.22, y = 79.25, min = 35, pre = { 93041 }, nt = { { l = 2, t = "Uthek gives you a Draenethyst Crystal. If she asks for A Cleansing Cry first (Mulara and the Tears of Theradras, in the cave of the village), do it." } }, lvl = 43 },
         { k = "objective", t = "Pylon Shard", q = 96010, o = 2, ic = "pickup", n = "Pylon Shard", e = "item", id = 255657, c = 1, m = 1443, x = 36.16, y = 85.63, nt = { { l = 1, t = "Loot them from Pylon Shard." } }, lvl = 43, wp = { -1924, 2605, -1946, 2621, -2096, 2621 } },
         { k = "objective", t = "Dispel the Accursed Skull with Uthek's Draenethyst Staff", q = 93045, o = 1, ic = "text", m = 1443, x = 42.2, y = 82.2, nt = { { l = 2, t = "Uthek's Staff lies by the pond east of the village: join the crystal to it and dispel the skull beside it." } }, lvl = 43, wp = { -2115, 2608, -2096, 2621, -2071, 2613, -2013, 2554 } },
-        { k = "turnin", t = "Turn in Test Your Theory to Nerlokh", q = 93045, n = "Nerlokh", e = "npc", id = 253177, m = 2652, x = 20.93, y = 22.68, nt = { { l = 2, t = "Ride east to the Valley of Bones and down into Shen'dralas; Nerlokh waits at the entrance." } }, lvl = 43, wp = { -2012, 2336, -2121, 2229, -2121, 2046, -2154, 2013, -2154, 1688, -2163, 1663, -2213, 1613 } },
+        { k = "turnin", t = "Turn in Test Your Theory to Nerlokh", q = 93045, n = "Nerlokh", e = "npc", id = 253177, m = 2652, x = 20.93, y = 22.68, nt = { { l = 2, t = "Nerlokh waits at the entrance of Shen'dralas, down in the Valley of Bones." } }, lvl = 43, wp = { -2012, 2336, -2121, 2229, -2121, 2046, -2154, 2013, -2154, 1688, -2163, 1663, -2213, 1613 } },
         { k = "accept", t = "Accept Saving Our Own from Nerlokh", q = 93058, n = "Nerlokh", e = "npc", id = 253177, m = 2652, x = 20.93, y = 22.68, min = 35, pa = { 93045 }, lvl = 43 },
         { k = "accept", t = "Accept Bone Burying from Nerlokh", q = 93062, n = "Nerlokh", e = "npc", id = 253177, m = 2652, x = 20.93, y = 22.68, min = 35, pa = { 93045 }, lvl = 43 },
         { k = "turnin", t = "Turn in Fragments of the Pylons to Mordent Evenshade", q = 96010, n = "Mordent Evenshade", e = "npc", id = 253471, m = 2652, x = 35.07, y = 46.42, lvl = 43, wp = { -2210, 1596, -2263, 1546, -2263, 1521, -2304, 1438, -2304, 1413, -2329, 1388, -2329, 1213, -2338, 1204, -2338, 1171, -2404, 1096, -2479, 1096, -2496, 1113, -2538, 1113, -2529, 1129, -2529, 1213, -2513, 1229, -2513, 1279 } },
