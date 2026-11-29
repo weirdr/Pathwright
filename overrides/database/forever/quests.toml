@@ -3506,3 +3506,10 @@ objectives = [{ type = "talk", id = 265375, amount = 1, text = "Veteran of the T
 # prerequisite.
 id = 95183
 pre_all = [94556]
+
+[[quest]]
+# Orgrimmar: Belgrom Rockmaul offers Betrayed only after A Grim Discovery, his Feralas chain's
+# ending (a player's report: a level 53 hunter without it found him with nothing to give). The
+# sources have no prerequisite for it.
+id = 3504
+pre_all = [2976]

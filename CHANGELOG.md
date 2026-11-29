@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Azshara, Felwood & Winterspring (52-53): Betrayed is now taken from Belgrom Rockmaul only when you have handed in A Grim Discovery, which is when he offers it.
 - Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
 - Undead Starter (1-13), Ashenvale (21-22) and Ashenvale (26-28): the steps that ask an NPC for a report or hand one in (Dillinger, Kristof, the Warsong Runner, Scout and Outrider) now have a button that targets them.
 - Ashenvale (21-22) and Ashenvale (26-28): the Warsong Runner and Warsong Scout steps of The Warsong Reports now follow the right update on a game client that is not in English.
