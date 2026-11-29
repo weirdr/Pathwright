@@ -2815,6 +2815,38 @@ do
         board.pane.empty._shown == true and not board.pane.rows[1]:IsShown() and S.questSearch == "zzz(%",
         "no quest matches: the empty message"
     )
+    -- Part of a name in another case keeps that quest and hides the other, from a scrolled list.
+    local titleOf = C_QuestLog.GetTitleForQuestID
+    C_QuestLog.GetTitleForQuestID = function(q)
+        return q == 911 and "Alpha Wolves" or q == 912 and "Beta Boars" or titleOf(q)
+    end
+    S:Receive(sealed(911, "Ally"), friend, nil, nil, "Ally Wick")
+    S:Receive(sealed(912, "AllyWick"), friend, nil, nil, "Ally Wick")
+    local selected = S.selected
+    S.selected, S.questOffset = ally.full, 1
+    search:SetText("BETA bo")
+    search:GetScript("OnTextChanged")(search)
+    local function Shown()
+        local names = {}
+        for _, r in ipairs(board.pane.rows) do
+            if r:IsShown() then names[#names + 1] = r.name.text end
+        end
+        return table.concat(names, "|")
+    end
+    assert(S.questOffset == 0, "typing puts the list back at its top")
+    assert(
+        board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text:find("Beta Boars", 1, true),
+        "the match is shown"
+    )
+    assert(
+        not board.pane.rows[2]:IsShown() and board.pane.empty._shown == false,
+        "the other quest and the message are hidden"
+    )
+    local filtered = Shown()
+    S:FillBoard()
+    assert(Shown() == filtered and S.questOffset == 0, "the once-a-second refresh keeps the filtered rows")
+    peer.q[911], peer.q[912], S.shared = nil, nil, nil
+    C_QuestLog.GetTitleForQuestID, S.selected = titleOf, selected
     search:SetText("")
     search:GetScript("OnTextChanged")(search)
     assert(board.pane.empty._shown == false and board.pane.rows[1]:IsShown(), "a cleared search lists the quests again")

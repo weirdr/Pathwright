@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- The leaderboard's quest search box (/pw board) and its "no quest matches" message are now translated into every language the addon supports.
 - A brass compass with a teal needle identifies both Pathwright addons in the AddOns list.
 
 ## 0.17.0 (2026-11-09)
