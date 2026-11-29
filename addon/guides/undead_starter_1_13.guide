@@ -202,7 +202,7 @@ turnin 86784 npc 265812
 
 do 404
 tip The Rotting Dead and Ravaged Corpses shamble in the fields west of Brill, both sides of the road.
-do 99141.3 icon talk "Ask Gordo for his report"
+do 99141.3 npc 10666 icon talk "Ask Gordo for his report"
 tip Gordo walks the road between Deathknell and Brill: look for him along it.
 do 375.1 mobs 1553 1554 at 45.5,56.3
 tip The Greater and Vampiric Duskbats fly around the road half way back to Deathknell.

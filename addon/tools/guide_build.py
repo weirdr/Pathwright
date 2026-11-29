@@ -767,6 +767,14 @@ for n, text in lines:
                     a2 = best_area("npc" if typ != "object" else "object", target)
                     if a2:
                         spots_area, spots = a2, groups(spawns("npc" if typ != "object" else "object", target, a2))
+                if opts.get("npc") and opts.get("icon") == "talk" and step.get("e") != "npc":
+                    # A report to ask for (an item objective) is handed over by an NPC: the step
+                    # is that NPC's, so the toolstrip can target him by name.
+                    nm = name_of("npc", opts["npc"])
+                    step["n"], step["e"], step["id"] = nm, "npc", opts["npc"]
+                    step.pop("c", None)
+                    spots = groups(spawns("npc", opts["npc"], area))
+                    spots_area = area
                 if opts.get("mobs") is not None:
                     step["mobs"] = [name_of("npc", i) for i in opts["mobs"]]
                     step["mi"] = list(opts["mobs"])

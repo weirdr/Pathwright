@@ -1247,6 +1247,12 @@ do
         strip.TalkMacro("Marshal McBride") == "/cleartarget\n/targetexact Marshal McBride",
         "nothing after the talk target"
     )
+    -- Gordo's Report (Undead Starter): the step is Gordo's, so the strip targets him by name.
+    local gordo = strip.Actions({ { k = "objective", ic = "talk", n = "Gordo", e = "npc", id = 10666 } })
+    assert(
+        #gordo == 1 and gordo[1].kind == "talk" and gordo[1].macro:find("/targetexact Gordo", 1, true),
+        "a talk step of Gordo gives a macro that targets him"
+    )
     FG:Save("targetPing", nil)
     SLASH_PING1 = nil
     FG.Edition = "classic"
