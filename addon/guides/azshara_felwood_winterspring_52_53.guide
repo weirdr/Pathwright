@@ -68,7 +68,8 @@ accept 4494
 tip Zilzibin is in the Drag. This one is handed in at Gadgetzan in the next guide.
 accept 91735
 tip Jes'rimon hides upstairs in one of the tall buildings of the Drag.
-accept 3504
+accept 3504 after 2976
+tip Belgrom Rockmaul offers Betrayed only to those who have handed in A Grim Discovery (the Feralas guide does that here); without it, skip Betrayed.
 accept 8151
 tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara.
 accept 8250
