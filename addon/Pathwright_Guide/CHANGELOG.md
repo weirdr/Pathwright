@@ -18,6 +18,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 - Tauren Starter (1-13): the Broken Tools step now offers the Bael'dun Digger as its first target button, and a button to use the Prospector's Pick once you carry one.
 - Tauren Starter (1-13): the Broken Tools step now also offers the Bael'dun Appraiser as a target button after the Digger, and the Prospector's Pick button follows the quest item button setting.
 - Tauren Starter (1-13): the steps with Morin Cloudstalker now point to where he stands (50.4, 62.8).
+- Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
 - Tauren Starter (1-13): the steps at Krang Stonehoof, the warrior trainer in Bloodhoof Village, now point to where he stands (48.3, 63.6) instead of a spot north of him.
 - An accept step for a quest above your level now says "Level 3 needed to take this quest, you are 2: do the next steps and come back" instead of looking available. The Tauren Starter guide now takes Break Sharptusk! on the second visit to Camp Narache, when a level 2 character has reached level 3.
 - The toolstrip's icons (quest item, swords, speech bubbles) can also show inside the guide window, and are pressed there as on the toolstrip. Two settings under Toolstrip, both off by default: "Toolstrip icons beside the guide's steps" puts each left or right of the step it belongs to, and "Toolstrip icons at the top of the guide" lines them up under the header. Not in minimal mode.
