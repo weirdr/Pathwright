@@ -115,7 +115,7 @@ turnin 6504
 
 do 6543.3 at 79.0,55.4 npc 12864 icon talk "Give the Warsong Outrider his report"
 tip For The Warsong Reports: the Warsong Outrider rides the road east from Splintertree toward Azshara. Follow the road east until you meet him.
-do 6543.2 at 71.0,68.4 npc 12862 icon talk "Give the Warsong Scout his report"
+do 6543.1 at 71.0,68.4 npc 12862 icon talk "Give the Warsong Scout his report"
 tip The Warsong Scout keeps watch south of Splintertree Post, on the way to the south-east.
 
 do 6503
