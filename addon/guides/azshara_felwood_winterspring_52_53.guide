@@ -71,11 +71,11 @@ tip Jes'rimon hides upstairs in one of the tall buildings of the Drag.
 accept 3504 after 2976
 tip Belgrom Rockmaul offers Betrayed only to those who have handed in A Grim Discovery (the Feralas guide does that here); without it, skip Betrayed.
 accept 8151
-tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara.
+tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara. Players report he doesn't always offer it; if he doesn't, right-click to skip it, and its hand-in at Ogtinc skips itself.
 accept 8250
-tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara.
+tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara. If he doesn't offer it, right-click to skip it.
 accept 8254
-tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara.
+tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara. If she doesn't offer it, right-click to skip it.
 ah 8256.1 npc 8673
 tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if it's cheap; without it, skip The Ichor of Undeath when Ogtinc offers it.
 train 3353 3352 3401 6014 3344 5882 3326
