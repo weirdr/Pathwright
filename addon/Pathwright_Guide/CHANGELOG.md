@@ -26,8 +26,9 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 - Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
 - Undead Starter (1-13), Ashenvale (21-22) and Ashenvale (26-28): the steps that ask an NPC for a report or hand one in (Dillinger, Kristof, the Warsong Runner, Scout and Outrider) now have a button that targets them.
 - Undead Starter (1-13): the Samuel Fipps step now completes by itself once you have looted his remains.
-- A bind step is passed when your hearthstone is already set to that inn, instead of asking you to talk to the innkeeper again.
 - Undead Starter (1-13): the Samuel Fipps step now completes by itself once you have looted his remains. It stays done after you bury them or hand in Marla's Last Wish.
+- A bind step is passed when your hearthstone is already set to that inn, instead of asking you to talk to the innkeeper again.
+- Ashenvale (21-22) and Ashenvale (26-28): the Warsong Runner and Warsong Scout steps of The Warsong Reports now follow the right update on a game client that is not in English.
 - Desolace (34-36), Ashenvale (26-28), Desolace & Shen'dralas (43) and Western & Eastern Plaguelands (56-58): the steps that ask you to kill for an item (the Flayed Demon Skin, the Etched Phial, the Tattered Journal, the Dalson Cabinet Key) now complete by themselves once you have looted it.
 - A quest you take in a party is shared with it at once, so the others need not find the quest giver. Two settings under World map and group:
   - "Share the quests you take with the party": on by default.

@@ -3322,6 +3322,51 @@ do
     assert(task(8801).party == nil, "no party line with partySync off")
     FG:Save("partySync", nil)
     assert(task(8801).party, "and back")
+    -- The Warsong Reports (6543) in the built Ashenvale guides (#112): on a translated client the
+    -- objectives' texts hold no English NPC name, so each report step follows its own number. The
+    -- quest's objectives are 1 = the Scout's update, 2 = the Runner's, 3 = the Outrider's.
+    do
+        local function built(file, o)
+            local def
+            local register = FG.Builtin.Register
+            FG.Builtin.Register = function(d) def = d end
+            assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file))()
+            FG.Builtin.Register = register
+            for _, st in ipairs(def.steps) do
+                if st.q == 6543 and st.k == "objective" and st.o and st.id == o then return st end
+            end
+        end
+        local runner, scout = built("Ashenvale2122.lua", 12863), built("Ashenvale2628.lua", 12862)
+        assert(runner and scout, "the built Runner and Scout steps are there")
+        local translated = {}
+        for i, text in ipairs({ "Actualizacion 1: 0/1", "Actualizacion 2: 0/1", "Actualizacion 3: 0/1" }) do
+            translated[i] = { text = text, numFulfilled = 0, numRequired = 1, finished = false }
+        end
+        log[6543] = translated
+        FG.Routes["warsong-test"] = {
+            race = 7,
+            class = 8,
+            faction = "Horde",
+            fromLevel = 1,
+            toLevel = 60,
+            time = 1,
+            steps = { runner, scout, { k = "grind", t = "Grind", lvl = 60 } },
+        }
+        useRoute("warsong-test")
+        local function followed(step)
+            P.progress = {}
+            -- Amy's counts tell which objective the row follows: 1, 2 and 3 for objectives 1, 2 and 3.
+            P:Store("Amy", 6543, { "1", "2", "3" })
+            FG.Guide:Go(step == runner and 1 or 2)
+            FG.Guide:Refresh()
+            for _, v in ipairs(FG.Guide.view.tasks) do
+                if v.step == step then return v.party and v.party[1] and v.party[1].have end
+            end
+        end
+        assert(followed(runner) == 2, "the Runner's step follows objective 2 on a translated client")
+        assert(followed(scout) == 1, "the Scout's step follows objective 1 on a translated client")
+        log[6543] = nil
+    end
     -- The "R" timeout: no chunk follows, progress is cleared once the timer fires.
     P.progress = {}
     runTimers()
