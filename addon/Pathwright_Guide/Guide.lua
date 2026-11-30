@@ -736,8 +736,8 @@ function IsDone(step, index)
         if state.marks[index or state.step] then return true end
         -- A note that only serves a quest (`pre`): passed with it when a quest it needs is lost.
         if step.pre and PrerequisitesLost(step, index or state.step) then return true, true end
-        -- A kill and loot (`hv`): done once the item is in the bags, so the player need not mark it.
-        if step.hv and (FG.ItemCount(step.hv) or 0) > 0 then return true end
+        -- A kill and loot (`hv`): done once the item is in the bags (`hn` of it, one if absent), so the player need not mark it.
+        if step.hv and (FG.ItemCount(step.hv) or 0) >= (step.hn or 1) then return true end
         -- The item is used for a quest (`hq`) later on (buried at Marla's Grave) and used up, so
         -- the note stays done once that quest's objective is fulfilled or it is turned in. Being
         -- on the quest alone does not count: it is taken before the kill.
