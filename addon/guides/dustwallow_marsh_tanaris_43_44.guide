@@ -21,7 +21,7 @@ guide Dustwallow Marsh & Tanaris (43-44)
 faction horde
 levels 43 44
 carry 243 1117 1137 1183 1261 2864 2872 7068 95033 95296
-leave 1118 2741 3520 95033
+leave 1118 3520 95033
 next Feralas (45-46)
 
 # Brackenwall Village -------------------------------------------------------------------------------
@@ -139,8 +139,6 @@ bind 7733
 tip The innkeeper stands inside the inn.
 
 accept 992
-accept 2741
-tip The Super Egg-O-Matic is the machine in Gadgetzan; its Hippogryph Egg is found in Feralas in a later guide, so keep the quest.
 
 # East of Gadgetzan: the Wastewander camps ---------------------------------------------------------
 

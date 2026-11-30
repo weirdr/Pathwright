@@ -9322,6 +9322,56 @@ end)()
     print("report back after either drinks quest ok")
 end)()
 
+-- The Super Egg-O-Matic is taken and handed in at the Egg-O-Matic in Gadgetzan (47-48) by a player
+-- who carries a Hippogryph Egg from Feralas: the egg does not start it, so no other guide accepts it.
+;(function()
+    local function load(file)
+        local def
+        local register = FG.Builtin.Register
+        FG.Builtin.Register = function(d) def = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file))()
+        FG.Builtin.Register = register
+        return def
+    end
+    local function steps(def, kind, quest)
+        local found = {}
+        for _, s in ipairs(def.steps) do
+            if s.k == kind and s.q == quest then found[#found + 1] = s end
+        end
+        return found
+    end
+    local tanaris = load("DustwallowMarshTanaris4344.lua")
+    assert(#steps(tanaris, "accept", 2741) == 0, "Gadgetzan does not offer The Super Egg-O-Matic")
+    local feralas = load("Feralas4546.lua")
+    assert(#steps(feralas, "accept", 2741) == 0, "the egg does not start The Super Egg-O-Matic")
+    local egg
+    for _, s in ipairs(feralas.steps) do
+        if s.k == "note" and s.hv == 8564 then
+            egg = s
+        end
+    end
+    assert(egg, "Feralas has a note step done by the Hippogryph Egg")
+    assert(egg.m == 1444 and egg.x == 57.1 and egg.y == 76.3, "at the nests")
+    local back = load("TanarisDustwallowMarsh4748.lua")
+    local at
+    for i, s in ipairs(back.steps) do
+        if s.k == "accept" and s.q == 2741 then
+            at = i
+        end
+    end
+    assert(
+        at and back.steps[at].e == "object" and back.steps[at].id == 142071,
+        "taken at the Egg-O-Matic"
+    )
+    local nxt = back.steps[at + 1]
+    while nxt and nxt.k == "tip" do
+        at = at + 1
+        nxt = back.steps[at + 1]
+    end
+    assert(nxt and nxt.k == "turnin" and nxt.q == 2741, "handed in right after")
+    print("super egg-o-matic is taken and handed in at the machine ok")
+end)()
+
 -- Dustwallow Marsh & Tanaris (43-44): the Shimmering Flats chain runs in an order the game allows.
 -- News for Fizzle opens Keeping Pace, which opens Rizzle's Schematics (1194), so each accept comes
 -- after what it needs and each turn-in after its accept.

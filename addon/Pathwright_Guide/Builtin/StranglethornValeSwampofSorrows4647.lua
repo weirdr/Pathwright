@@ -8,9 +8,9 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796010061,
     next = "Tanaris & Dustwallow Marsh (47-48)",
-    carry = { 1118, 1205, 2741, 3122, 3520 },
+    carry = { 1118, 1205, 3122, 3520 },
     variants = {
         { race = 2, class = 1, faction = "Horde" },
         { race = 2, class = 3, faction = "Horde" },
