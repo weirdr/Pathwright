@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796003336,
+    created = 1796006830,
     next = "Un'Goro Crater (53-54)",
     carry = { 3568, 3908, 4120, 4808, 97378 },
     variants = {
@@ -170,7 +170,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Well of Corruption to Winna Hazzard", q = 4505, n = "Winna Hazzard", e = "npc", id = 9996, m = 1448, x = 34.21, y = 52.34, nt = { { l = 2, t = "Leave Winna's next task, Corrupted Sabers, for the later Felwood guide." } }, lvl = 52 },
         { k = "objective", t = "Kill Entropic Beast x2", q = 5156, o = 1, ic = "kill", n = "Entropic Beast", e = "npc", id = 9878, m = 1448, x = 42.64, y = 40.38, mobs = { "Entropic Beast" }, mi = { 9878 }, bg = true, lvl = 52 },
         { k = "objective", t = "Kill Entropic Horror x2", q = 5156, o = 2, ic = "kill", n = "Entropic Horror", e = "npc", id = 9879, m = 1448, x = 42.64, y = 40.38, mobs = { "Entropic Horror" }, mi = { 9879 }, bg = true, lvl = 52 },
-        { k = "objective", t = "Explore the craters of Shatter Scar Vale", q = 5156, o = 3, ic = "text", m = 1448, x = 41, y = 42, nt = { { l = 2, t = "The vale is east of the road north of Bloodvenom Post: running into one crater is enough. Infernals walk it too: they hit hard, so pull them alone or go around. The Entropic Beasts and Horrors share spawn points, so you may need a few extra of either." } }, lvl = 52 },
+        { k = "objective", t = "Explore the craters of Shatter Scar Vale", q = 5156, o = 3, ic = "text", m = 1448, x = 41.22, y = 42.66, nt = { { l = 2, t = "The vale is east of the road north of Bloodvenom Post: running into one crater is enough. Infernals walk it too: they hit hard, so pull them alone or go around. The Entropic Beasts and Horrors share spawn points, so you may need a few extra of either." } }, lvl = 52 },
         { k = "objective", t = "Kill Entropic Beast x2", q = 5156, o = 1, ic = "kill", n = "Entropic Beast", e = "npc", id = 9878, m = 1448, x = 42.64, y = 40.38, mobs = { "Entropic Beast" }, mi = { 9878 }, lvl = 52 },
         { k = "objective", t = "Kill Entropic Horror x2", q = 5156, o = 2, ic = "kill", n = "Entropic Horror", e = "npc", id = 9879, m = 1448, x = 42.64, y = 40.38, mobs = { "Entropic Horror" }, mi = { 9879 }, lvl = 52 },
         { k = "objective", t = "Kill Angerclaw Grizzly x12", q = 4120, o = 1, ic = "kill", n = "Angerclaw Grizzly", e = "npc", id = 8957, m = 1448, x = 51.4, y = 13.78, spots = { { m = 1448, x = 55.22, y = 25.77 }, { m = 1448, x = 61.77, y = 15.37 }, { m = 1448, x = 56.39, y = 20.41 } }, mobs = { "Angerclaw Grizzly" }, mi = { 8957 }, bg = true, lvl = 52 },
