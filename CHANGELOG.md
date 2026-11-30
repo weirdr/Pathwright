@@ -9,8 +9,8 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
-- Azshara, Felwood & Winterspring (52-53): the tip for The Hunter's Charm now says one hunter reported Ormak Grimshot not offering it, instead of "players report".
-- Azshara, Felwood & Winterspring (52-53): the hunter, mage and priest class quests at Orgrimmar (The Hunter's Charm, Magecraft, Cenarion Aid) now say to right-click and skip the step if the trainer doesn't offer the quest.
+- Azshara, Felwood & Winterspring (52-53): the tips for the Orgrimmar class quests now say what to do when the trainer doesn't offer them: The Hunter's Charm (one hunter reported Ormak Grimshot not offering it) and Magecraft say to right-click and skip the step, and Cenarion Aid also says the Ichor of Undeath purchase is then not needed.
+- Azshara, Felwood & Winterspring (52-53): the Betrayed tip now says A Grim Discovery is handed in to Belgrom Rockmaul in Feralas (45-46), and that without it Betrayed and the Betrayed quests that follow in Azshara are left out.
 - Azshara, Felwood & Winterspring (52-53): Betrayed is now taken from Belgrom Rockmaul only when you have handed in A Grim Discovery, which is when he offers it.
 - Undead Starter (1-13): the Gordo's Report step now has a button that targets Gordo.
 - Undead Starter (1-13), Ashenvale (21-22) and Ashenvale (26-28): the steps that ask an NPC for a report or hand one in (Dillinger, Kristof, the Warsong Runner, Scout and Outrider) now have a button that targets them.
