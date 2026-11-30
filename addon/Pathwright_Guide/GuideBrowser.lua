@@ -11,11 +11,16 @@ local L = {
     open = T("Open"),
     switch = T("Follow it"),
     closeTab = T("Close the tab"),
+    startOver = T("Start over"),
     following = T("You follow this guide"),
     inTab = T("Open in a tab"),
     forOther = T("Made for another race or class"),
     steps = T("%d steps, %d quests"),
     progress = T("Step %d of %d"),
+    percent = T("%d%% complete"),
+    questsDone = T("Quests %d of %d"),
+    tipQuests = T("(Quests Complete %d/%d)"),
+    planned = T("planned %d"),
     lLevels = T("Levels"),
     lFor = T("For"),
     lLength = T("Length"),
@@ -30,7 +35,7 @@ local L = {
 
 local WIDTH, HEIGHT = 700, 492
 local LIST_W = 385
-local ROW_H, ROWS = 34, 10
+local ROW_H, ROWS = 26, 13
 local DETAIL_ROWS = 6
 local frame
 
@@ -44,54 +49,84 @@ local function Paint(texture, color, alpha)
     texture:SetColorTexture(r, g, b, alpha or 1)
 end
 
---- The color of a guide's levels against the character's, as the game colors quests.
-local function LevelColor(from, to)
-    local level = tonumber(FG.Readable(UnitLevel("player"))) or 1
-    if not from then return "muted" end
-    to = to or from
-    if level > to + 3 then return "muted" end
-    if level > to then return "green" end
-    if level >= from - 2 then return "gold" end
-    if level >= from - 4 then return "orange" end
-    return "red"
-end
+local LevelColor = FG.Options.GuideLevelColor
 
---- Quests a route has (each counted once).
-local function QuestCount(r)
-    local seen, n = {}, 0
+--- The quests a route hands in (each counted once; those it only takes or works on when it hands
+--- none in) that are for this character: how many it has done, how many there are. Those the
+--- guide passes without their being done (Guide:QuestsPassed) are not counted, so a guide with no
+--- step left to do is complete.
+local function Quests(r, name)
+    local seen, all, total, done = {}, {}, 0, 0
+    local flagged = FG.QuestLog.IsQuestFlaggedCompleted
+    local turnins = false
     for _, s in ipairs(r.steps or {}) do
-        if s.q and not seen[s.q] then
-            seen[s.q], n = true, n + 1
+        if s.q then
+            all[s.q] = true
+            if s.k == "turnin" then
+                seen[s.q], turnins = true, true
+            end
         end
     end
-    return n
+    if not turnins then seen = all end
+    local passed = FG.Guide:QuestsPassed(r, name)
+    for q in pairs(seen) do
+        if flagged and FG.Readable(flagged(q)) == true then
+            done, total = done + 1, total + 1
+        elseif not passed[q] then
+            total = total + 1
+        end
+    end
+    return done, total, next(seen) ~= nil
+end
+
+--- How far the character is in a guide, opened or not: the percentage of its quests done (of its
+--- steps passed for a guide without quests), the quests done, the quests there are for the
+--- character. A guide whose quests are all passed for the character has nothing left: complete.
+local function Completion(g)
+    local done, total, quests = Quests(g.route, g.name)
+    if total > 0 then return math.floor(done / total * 100), done, total end
+    if quests then return 100, 0, 0 end
+    local step, steps = FG.Guide:Progress(g.name)
+    if step and steps > 0 then return math.floor((math.min(step, steps) - 1) / steps * 100), 0, 0 end
+    return 0, 0, 0
+end
+
+Browser.Completion = Completion
+
+--- A row's ground: the color of the guide's difficulty, stronger under the mouse or picked.
+local function Tint(r, alpha)
+    local c = Skin.colors[r.color or "muted"]
+    r.tint:SetColorTexture(c[1], c[2], c[3], alpha)
 end
 
 local function Row(i)
     local r = CreateFrame("Button", nil, frame.list)
     r:SetSize(LIST_W - 12, ROW_H - 2)
     r:SetPoint("TOPLEFT", 6, -6 - (i - 1) * ROW_H)
-    r.bg = r:CreateTexture(nil, "BACKGROUND")
-    r.bg:SetAllPoints()
-    -- The levels: in the difficulty's color, on a dark box framed in it (readable on any theme).
-    r.badge = r:CreateTexture(nil, "BORDER")
-    r.badge:SetSize(50, ROW_H - 10)
-    r.badge:SetPoint("LEFT", 4, 0)
-    r.badgeInner = r:CreateTexture(nil, "ARTWORK")
-    r.badgeInner:SetPoint("TOPLEFT", r.badge, "TOPLEFT", 2, -2)
-    r.badgeInner:SetPoint("BOTTOMRIGHT", r.badge, "BOTTOMRIGHT", -2, 2)
-    r.badgeInner:SetColorTexture(0.04, 0.05, 0.08, 1)
-    r.levels = r:CreateFontString(nil, "OVERLAY")
-    r.levels:SetFontObject(Skin.FontObject(12, "OUTLINE", false))
-    r.levels:SetPoint("CENTER", r.badge, "CENTER", 0, 0)
+    -- An edge in the accent's color (the guide picked), the window's ground, the difficulty over it.
+    r.edge = r:CreateTexture(nil, "BACKGROUND")
+    r.edge:SetAllPoints()
+    Paint(r.edge, "accent", 1)
+    r.bg = r:CreateTexture(nil, "BORDER")
+    r.bg:SetPoint("TOPLEFT", 1, -1)
+    r.bg:SetPoint("BOTTOMRIGHT", -1, 1)
+    Paint(r.bg, "bg", 1)
+    r.tint = r:CreateTexture(nil, "ARTWORK")
+    r.tint:SetPoint("TOPLEFT", 1, -1)
+    r.tint:SetPoint("BOTTOMRIGHT", -1, 1)
+    -- A bar on the left: the guide followed (accent), one open in a tab (muted).
+    r.mark = r:CreateTexture(nil, "OVERLAY")
+    r.mark:SetPoint("TOPLEFT", 1, -1)
+    r.mark:SetPoint("BOTTOMLEFT", 1, 1)
+    r.mark:SetWidth(3)
+    r.percent = Skin:Text(r, 11, "text2")
+    r.percent:SetPoint("RIGHT", -8, 0)
+    r.percent:SetWidth(40)
+    r.percent:SetJustifyH("RIGHT")
     r.name = Skin:Text(r, 11, "text")
-    r.name:SetPoint("TOPLEFT", r.badge, "TOPRIGHT", 8, 1)
-    r.name:SetPoint("RIGHT", -8, 0)
+    r.name:SetPoint("LEFT", 10, 0)
+    r.name:SetPoint("RIGHT", r.percent, "LEFT", -6, 0)
     r.name:SetWordWrap(false)
-    r.sub = Skin:Text(r, 9, "muted")
-    r.sub:SetPoint("BOTTOMLEFT", r.badge, "BOTTOMRIGHT", 8, -1)
-    r.sub:SetPoint("RIGHT", -8, 0)
-    r.sub:SetWordWrap(false)
     r:SetScript("OnClick", function(self)
         Browser.picked = self.guide and self.guide.name
         Browser:Fill()
@@ -100,10 +135,21 @@ local function Row(i)
         if self.guide then Browser:Open(self.guide.name) end
     end)
     r:SetScript("OnEnter", function(self)
-        if self.guide and self.guide.name ~= Browser.picked then Paint(self.bg, "accent", 0.08) end
+        local g = self.guide
+        if not g then return end
+        if g.name ~= Browser.picked then Tint(self, 0.34) end
+        local percent, done, total = Completion(g)
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:SetText(g.name, 1, 1, 1, 1, true)
+        GameTooltip:AddLine(string.format(L.percent, percent), 0.8, 0.8, 0.8)
+        GameTooltip:AddLine(string.format(L.tipQuests, done, total), 0.8, 0.8, 0.8)
+        if self.status and self.status ~= "" then GameTooltip:AddLine(self.status, 0.49, 0.553, 1) end
+        if not g.fits then GameTooltip:AddLine(L.forOther, 1, 0.565, 0.251) end
+        GameTooltip:Show()
     end)
     r:SetScript("OnLeave", function(self)
-        if self.guide and self.guide.name ~= Browser.picked then Paint(self.bg, "bg", 0) end
+        if self.guide and self.guide.name ~= Browser.picked then Tint(self, 0.2) end
+        GameTooltip:Hide()
     end)
     return r
 end
@@ -119,13 +165,12 @@ local function Create()
     frame.title = Skin:Text(frame, 15, "text")
     frame.title:SetPoint("TOPLEFT", 14, -12)
     frame.title:SetText(L.title)
-    frame.close = CreateFrame("Button", nil, frame, "UIPanelCloseButton")
-    frame.close:SetPoint("TOPRIGHT", -2, -2)
+    frame.close = Skin:CloseButton(frame)
 
     frame.filters = FG.Options.GuideFilters(frame, "PathwrightBrowserGuideFilters", function()
         Browser.offset, Browser.picked = 0, nil
         Browser:Fill()
-    end)
+    end, true)
     frame.filters:SetPoint("TOPLEFT", 14, -38)
     frame.filters:SetPoint("TOPRIGHT", -14, -38)
 
@@ -150,12 +195,12 @@ local function Create()
     frame.empty:SetText(L.none)
     frame.shown = Skin:Text(frame, 9, "muted")
     frame.shown:SetPoint("TOP", frame.list, "BOTTOM", 0, -8)
-    frame.prevPage = FG.Options.Button(frame, T("Previous"), 76, function()
+    frame.prevPage = Skin:Button(frame, T("Previous"), 76, function()
         Browser.offset = math.max(0, Browser.offset - ROWS)
         Browser:Fill()
     end)
     frame.prevPage:SetPoint("TOPLEFT", frame.list, "BOTTOMLEFT", 0, -4)
-    frame.nextPage = FG.Options.Button(frame, T("Next"), 76, function()
+    frame.nextPage = Skin:Button(frame, T("Next"), 76, function()
         Browser.offset = math.min(Browser.maxOffset, Browser.offset + ROWS)
         Browser:Fill()
     end)
@@ -194,17 +239,30 @@ local function Create()
         above = value
     end
     frame.dRows = rows
-    frame.openButton = FG.Options.Button(frame, L.open, 110, function()
+    -- Under the progress: the gauge of the guide's card, how the character keeps up with its plan.
+    frame.planTrack = Skin:Fill(frame, "ARTWORK", "xpTrack", 1)
+    frame.planTrack:SetHeight(4)
+    frame.planTrack:SetWidth(width)
+    frame.planFill = Skin:Fill(frame, "OVERLAY", "green", 1)
+    frame.planBar = { track = frame.planTrack, fill = frame.planFill }
+    frame.planWidth = width
+    frame.openButton = Skin:Button(frame, L.open, 110, function()
         if Browser.picked then Browser:Open(Browser.picked) end
     end)
-    frame.openButton:SetPoint("BOTTOMLEFT", x, 16)
-    frame.closeTab = FG.Options.Button(frame, L.closeTab, 110, function()
+    -- In the bottom right corner of the details; Start over is in the bottom left one.
+    frame.openButton:SetPoint("BOTTOMRIGHT", -16, 16)
+    frame.closeTab = Skin:Button(frame, L.closeTab, 110, function()
         if Browser.picked then
             FG.Guide:CloseTab(Browser.picked)
             Browser:Fill()
         end
     end)
-    frame.closeTab:SetPoint("LEFT", frame.openButton, "RIGHT", 8, 0)
+    -- Open the guide from its start (asks about the quests well below the character's level).
+    frame.startOver = Skin:Button(frame, L.startOver, 110, function()
+        if Browser.picked then Browser:StartOver(Browser.picked) end
+    end)
+    frame.startOver:SetPoint("BOTTOMLEFT", x, 16)
+    frame.closeTab:SetPoint("BOTTOMLEFT", frame.startOver, "TOPLEFT", 0, 8)
 
     Skin:Style(frame, "window", { frame.title, frame.empty, frame.shown, frame.dName, frame.dStatus })
     frame:SetScale(FG:Get("scale") or 1)
@@ -229,22 +287,20 @@ function Browser:Fill()
         r.guide = g
         if g then
             local route = g.route
-            r.levels:SetText(string.format("%d-%d", route.fromLevel or 0, route.toLevel or 0))
-            local color = LevelColor(route.fromLevel, route.toLevel)
-            -- The world's colors: light inks that read on the dark box whatever the theme.
-            local c = Skin:World().colors[color] or Skin.colors[color]
-            r.badge:SetColorTexture(c[1], c[2], c[3], 1)
-            r.levels:SetTextColor(c[1], c[2], c[3])
+            r.color = LevelColor(route.fromLevel, route.toLevel)
             r.name:SetText(FG.Options.GuideTitle(g))
             r.name:SetTextColor(Color(g.fits and "text" or "muted"))
-            local status = g.name == current and L.following or open[g.name] and L.inTab or ""
-            local who = g.fits and "" or L.forOther
-            r.sub:SetText(status ~= "" and who ~= "" and (status .. "  •  " .. who) or (status .. who))
+            r.percent:SetText(Completion(g) .. "%")
+            r.status = g.name == current and L.following or open[g.name] and L.inTab or ""
+            r.mark:SetShown(r.status ~= "")
+            Paint(r.mark, g.name == current and "accent" or "muted", 1)
             if g.name == self.picked then
-                Paint(r.bg, "accent", 0.2)
+                r.edge:Show()
+                Tint(r, 0.42)
                 picked = g
             else
-                Paint(r.bg, "bg", 0)
+                r.edge:Hide()
+                Tint(r, 0.2)
             end
             r:Show()
         else
@@ -283,12 +339,15 @@ function Browser:Details(g, open, current)
         row.value:SetText("")
     end
     frame.dStatus:SetText("")
+    frame.planTrack:Hide()
+    frame.planFill:Hide()
     if not g then
         frame.dName:SetText(L.pick)
         frame.dName:SetTextColor(Color("muted"))
         frame.dRule:Hide()
         frame.openButton:Hide()
         frame.closeTab:Hide()
+        frame.startOver:Hide()
         return
     end
     local r = g.route
@@ -297,12 +356,27 @@ function Browser:Details(g, open, current)
     frame.dStatus:SetText(g.name == current and L.following or open[g.name] and L.inTab or "")
     frame.dRule:Show()
     local step, total = FG.Guide:Progress(g.name)
+    local percent, done, quests = Completion(g)
     local color = Skin.Hex(LevelColor(r.fromLevel, r.toLevel))
+    -- Against the guide's plan, where the character is in it: the level planned, how far from it.
+    local delta, plannedLevel
+    if FG.XpPlan and FG.XpPlan.DeltaFor then
+        delta, plannedLevel = FG.XpPlan:DeltaFor(g.name, r)
+    end
+    local plan = delta and (string.format(L.planned, plannedLevel) .. "  •  " .. FG.XpPlan:Words(delta)) or nil
     local list = {
         { L.lLevels, color .. string.format("%d-%d", r.fromLevel or 0, r.toLevel or 0) .. "|r" },
         { L.lFor, ForWhom(g) },
-        { L.lLength, string.format(L.steps, #(r.steps or {}), QuestCount(r)) },
-        { L.lProgress, step and string.format(L.progress, math.min(step, total), total) or L.notStarted },
+        { L.lLength, string.format(L.steps, #(r.steps or {}), quests) },
+        {
+            L.lProgress,
+            string.format(L.percent, percent)
+                .. "  •  "
+                .. string.format(L.questsDone, done, quests)
+                .. "\n"
+                .. (step and string.format(L.progress, math.min(step, total), total) or L.notStarted)
+                .. (plan and ("\n" .. plan) or ""),
+        },
         r.next and { L.lNext, r.next } or false,
         { L.lSource, FG.Options.GuideSectionName(g) },
     }
@@ -312,11 +386,29 @@ function Browser:Details(g, open, current)
             n = n + 1
             rows[n].label:SetText(item[1]:upper())
             rows[n].value:SetText(item[2])
+            if delta and item[1] == L.lProgress then
+                -- In the gap under the progress lines, above the next label.
+                frame.planTrack:ClearAllPoints()
+                frame.planTrack:SetPoint("TOPLEFT", rows[n].value, "BOTTOMLEFT", 0, -4)
+                frame.planTrack:Show()
+                frame.planFill:Show()
+                FG.XpPlan:DrawGauge(frame.planBar, frame.planWidth, delta)
+            end
         end
     end
     frame.openButton:SetText(open[g.name] and L.switch or L.open)
     frame.openButton:SetShown(g.name ~= current)
     frame.closeTab:SetShown(open[g.name] and true or false)
+    frame.startOver:Show()
+end
+
+--- Open the guide `name` from its start, in place of where the character was in it: asked first,
+--- the window staying open behind the question.
+function Browser:StartOver(name) FG.Guide:AskStartOver(name) end
+
+--- Close the window (the guide was started over).
+function Browser:Close()
+    if frame then frame:Hide() end
 end
 
 --- Open the guide `name` in a tab and follow it.

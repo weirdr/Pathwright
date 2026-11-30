@@ -438,6 +438,9 @@ local function Header()
     frame.xpFill = Skin:Fill(frame, "ARTWORK", "xp", 1)
     frame.xpFill:SetPoint("TOPLEFT", frame.xp)
     frame.xpFill:SetPoint("BOTTOMLEFT", frame.xp)
+    -- Over the track for sure: two textures of one layer are drawn in no set order, and the fill
+    -- changes color (ahead, behind).
+    if frame.xpFill.SetDrawLayer then frame.xpFill:SetDrawLayer("ARTWORK", 1) end
     frame.xpMark = Skin:Fill(frame, "OVERLAY", "gold", 1)
     frame.xpMark:SetSize(2, 8)
     frame.xpBar = { track = frame.xp, fill = frame.xpFill, mark = frame.xpMark, box = FG.XpPlan:Box(frame) }
@@ -653,9 +656,13 @@ function Card:Render(view)
     frame.stepLine:SetText(string.format(L.stepOf, view.step, view.total))
     local levelColor = "text"
     if frame.hasPlan then
+        -- How far ahead of the guide's plan, or behind, when its steps say the XP they give.
+        local track = FG.XpPlan and FG.XpPlan:Text()
         levelColor = view.level >= view.planned and "green" or (view.level + 1 >= view.planned and "gold" or "red")
         frame.planned:SetText(
-            string.format(L.planned, view.planned) .. (view.timing ~= "" and (" • " .. view.timing) or "")
+            string.format(L.planned, view.planned)
+                .. (track and (" • " .. track) or "")
+                .. (view.timing ~= "" and (" • " .. view.timing) or "")
         )
     else
         frame.planned:SetText("")
