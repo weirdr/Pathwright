@@ -9321,3 +9321,31 @@ end)()
     useRoute(nil)
     print("report back after either drinks quest ok")
 end)()
+
+-- The Super Egg-O-Matic is started by the Hippogryph Egg in Feralas and handed in at the machine in
+-- Gadgetzan, so Gadgetzan has no step that accepts it.
+;(function()
+    local function load(file)
+        local def
+        local register = FG.Builtin.Register
+        FG.Builtin.Register = function(d) def = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file))()
+        FG.Builtin.Register = register
+        return def
+    end
+    local function steps(def, kind, quest)
+        local found = {}
+        for _, s in ipairs(def.steps) do
+            if s.k == kind and s.q == quest then found[#found + 1] = s end
+        end
+        return found
+    end
+    local tanaris = load("DustwallowMarshTanaris4344.lua")
+    assert(#steps(tanaris, "accept", 2741) == 0, "Gadgetzan does not offer The Super Egg-O-Matic")
+    local feralas = load("Feralas4546.lua")
+    local accept = steps(feralas, "accept", 2741)
+    assert(#accept == 1, "Feralas starts The Super Egg-O-Matic once")
+    assert(accept[1].e == "item" and accept[1].id == 8564, "the Hippogryph Egg starts it")
+    assert(accept[1].m == 1444 and accept[1].x == 57.1 and accept[1].y == 76.3, "at the nests")
+    print("super egg-o-matic starts in Feralas ok")
+end)()

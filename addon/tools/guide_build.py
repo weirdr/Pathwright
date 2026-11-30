@@ -72,6 +72,7 @@ Options after a step, in any order:
                     a quest (the one the item is used for), it stays done once that quest's
                     objectives are complete or it is turned in, after the item is used up. Being
                     on the quest alone does not count
+    item <id>       an accept: the quest is started by this item, whatever the data names as its giver
     npc <npc>       the NPC of a note, or who takes a quest handed in (its name and place); on a
                     "do ... icon talk" objective, the NPC to talk to: the step is then that NPC's, so
                     the toolstrip can target them by name
@@ -352,6 +353,10 @@ def parse_opts(n, words, quiet=False):
             if not words[i + 1].isdigit():
                 fail(n, "npc <id>")
             o["npc"] = int(words[i + 1]); i += 2
+        elif w == "item":
+            if not words[i + 1].isdigit():
+                fail(n, "item <id>")
+            o["item"] = int(words[i + 1]); i += 2
         elif w == "have":
             if i + 1 >= len(words) or not words[i + 1].isdigit():
                 fail(n, "have <item id> [quest id]")
@@ -664,6 +669,8 @@ for n, text in lines:
             kind, eid = relation(q["id"], "start" if word == "accept" else "end")
             if opts.get("npc"):
                 kind, eid = "npc", opts["npc"]
+            if opts.get("item"):
+                kind, eid = "item", opts["item"]
             qf = quest_who(q)
             step = {"k": word, "q": q["id"]}
             if kind == "item":
