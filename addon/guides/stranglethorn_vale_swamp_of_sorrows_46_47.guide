@@ -127,10 +127,11 @@ tip Keep the hand-in for your next stop in Booty Bay, after the loop north of th
 # The gorillas and Mokk the Savage, north-east of Booty Bay ----------------------------------------------------
 
 note "Kill Elder Mistvale Gorillas and Silverback Patriarchs for ten Gorilla Fangs" at 33.2,65.2 have 2799 349 x10
+tip Playing as a pair, only one of you needs the ten fangs and the hand-in: one hand-in starts the waves for both of you, and Mokk's heart drops for each of you. The other one right-clicks this step and Stranglethorn Fever at Unbagwa to pass the block. Or the other one gathers ten fangs too and hands in after the fight for the extra XP: a second hand-in starts the waves again.
 accept 349
 tip Witch Doctor Unbagwa hides in a small cave just north-east of the gorillas. He offers Stranglethorn Fever only to a player who carries the ten Gorilla Fangs: take the quest and hand it in at once.
 turnin 349
-tip Only one hand-in is needed: it starts the waves for both of you, and Mokk's heart drops for each of you. A second hand-in starts the waves again, so the other one of you can skip this step (right-click it) or hand in after the fight for the extra XP.
+tip Hand in as soon as you have taken the quest: the ten fangs are spent here and the waves start.
 do 348
 tip The fangs start Unbagwa's summoning: three gorillas, then four with a named one, then Mokk the Savage (a white gorilla) with the last wave. You get a few seconds to eat and drink between waves. Keep your cooldowns for the second wave; in the third, kill only Mokk and loot his heart, which counts even if you die afterwards.
 
