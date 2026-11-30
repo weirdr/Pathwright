@@ -9371,3 +9371,27 @@ end)()
     assert(nxt and nxt.k == "turnin" and nxt.q == 2741, "handed in right after")
     print("super egg-o-matic is taken and handed in at the machine ok")
 end)()
+
+-- Dustwallow Marsh & Tanaris (43-44): the Shimmering Flats chain runs in an order the game allows.
+-- News for Fizzle opens Keeping Pace, which opens Rizzle's Schematics (1194), so each accept comes
+-- after what it needs and each turn-in after its accept.
+;(function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/DustwallowMarshTanaris4344.lua"))()
+    FG.Builtin.Register = register
+    local accept, turnin = {}, {}
+    for i, s in ipairs(def.steps) do
+        local seen = s.k == "accept" and accept or s.k == "turnin" and turnin
+        if seen and s.q and not seen[s.q] then seen[s.q] = i end
+    end
+    assert(turnin[1137] and accept[1190] and turnin[1137] < accept[1190], "News for Fizzle before Keeping Pace")
+    assert(accept[1190] < turnin[1190], "Keeping Pace taken before it is handed in")
+    assert(turnin[1190] < accept[1194], "Keeping Pace handed in before Rizzle's Schematics")
+    assert(accept[1194] < turnin[1194], "Rizzle's Schematics taken before it is handed in")
+    local step = def.steps[accept[1194]]
+    assert(step.pa and step.pa[1] == 1190, "Rizzle's Schematics needs Keeping Pace")
+    assert(def.steps[accept[1190]].pa[1] == 1137, "Keeping Pace needs News for Fizzle")
+    print("shimmering flats prerequisite order ok")
+end)()
