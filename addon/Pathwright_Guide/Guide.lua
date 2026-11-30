@@ -25,6 +25,7 @@ local L = {
     ),
     passedPrerequisite = T("The guide passed %s because %s was never handed in."),
     alternatives = T("%s or %s"),
+    listSeparator = T(", "),
     pointHint = T("Left-click: the compass points at this step"),
     level = T("Lvl"),
     planned = T("planned"),
@@ -315,7 +316,7 @@ end
 --- and skipped by hand, its accept passed without taking it, or (built-in guides) carried in or
 --- taken by an earlier guide of the chain and never done. A quest no guide plans is not judged:
 --- the game data may list prerequisites the game does not ask for (in an "any of" group, see
---- PrerequisitesLost).
+--- OpenAlternatives).
 local function PrerequisiteLost(p, index)
     if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then return false end
     if state.skippedQuests[p] then return true end
@@ -327,32 +328,45 @@ local function PrerequisiteLost(p, index)
     return Planned(p)
 end
 
---- An accept step whose quest cannot be taken any more: a quest it needs will not be done. In an
---- "any of" group a quest no guide plans counts as open only while no alternative is planned: the
---- data may list a quest the game does not ask for (or the other choice of an exclusive pair) next
---- to the ones the guide plans, and once every planned one is lost that quest never gets done. A
---- group of unplanned alternatives only is not judged. An alternative done or in the log is open
---- and does not make the group planned.
+--- Which alternatives of the "any of" group of `step` (taken at `index`) are open, as a set, and
+--- how many. An alternative done or in the log is open and does not make the group planned; one
+--- planned and not lost is open; a quest no guide plans counts as open only while no alternative
+--- is planned: the data may list a quest the game does not ask for (or the other choice of an
+--- exclusive pair) next to the ones the guide plans, and once every planned one is lost that quest
+--- never gets done. PrerequisitesLost and LostCauses both go through here so they judge the
+--- group alike.
+local function OpenAlternatives(step, index)
+    local open, count, unplanned, planned = {}, 0, {}, false
+    for _, p in ipairs(step.pa) do
+        if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
+            open[p], count = true, count + 1
+        elseif PrerequisiteLost(p, index) then
+            planned = true
+        elseif Planned(p) then
+            planned = true
+            open[p], count = true, count + 1
+        else
+            unplanned[#unplanned + 1] = p
+        end
+    end
+    if not planned then
+        for _, p in ipairs(unplanned) do
+            open[p], count = true, count + 1
+        end
+    end
+    return open, count
+end
+
+--- An accept step whose quest cannot be taken any more: a quest it needs will not be done. An
+--- "any of" group is lost when fewer alternatives are open than it needs (OpenAlternatives); a
+--- group of unplanned alternatives only is not judged.
 local function PrerequisitesLost(step, index)
     for _, p in ipairs(step.pre or {}) do
         if PrerequisiteLost(p, index) then return true end
     end
     if step.pa then
-        local need, open, unplanned, planned = math.min(step.pn or 1, #step.pa), 0, 0, false
-        for _, p in ipairs(step.pa) do
-            if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
-                open = open + 1
-            elseif PrerequisiteLost(p, index) then
-                planned = true
-            elseif Planned(p) then
-                planned = true
-                open = open + 1
-            else
-                unplanned = unplanned + 1
-            end
-        end
-        if not planned then open = open + unplanned end
-        return open < need
+        local _, count = OpenAlternatives(step, index)
+        return count < math.min(step.pn or 1, #step.pa)
     end
     return false
 end
@@ -1116,13 +1130,16 @@ end
 --- The quests a lost accept needs that nothing in the route can bring back, each followed through
 --- accepts that are passed themselves (Rizzle's Schematics needs Keeping Pace, passed for want of
 --- News for Fizzle: the cause is News for Fizzle). The first lost prerequisite of `pre` or of a
---- group with one quest. A group of several alternatives is only blamed when every alternative is
---- lost, and then all of them are the cause: any one would have done, so none may be named alone.
---- Empty when nothing can be said.
+--- group with one quest. A group of several alternatives that is lost is blamed on all its
+--- alternatives that are not open (including one no guide plans), since any one of them would
+--- have done: none may be named alone. Empty when the accept is not lost for its prerequisites.
 local function LostCauses(step, index)
     local function root(p)
         local at = acceptIndex[p]
-        if at and at < index and PrerequisitesLost(route.steps[at], at) then return LostCauses(route.steps[at], at) end
+        if at and at < index and PrerequisitesLost(route.steps[at], at) then
+            local found = LostCauses(route.steps[at], at)
+            if #found > 0 then return found end
+        end
         return { p }
     end
     local list = {}
@@ -1134,15 +1151,16 @@ local function LostCauses(step, index)
         if PrerequisiteLost(p, index) then return root(p) end
     end
     if step.pa and #step.pa > 1 then
-        for _, p in ipairs(step.pa) do
-            if not PrerequisiteLost(p, index) then return {} end
-        end
+        local open, count = OpenAlternatives(step, index)
+        if count >= math.min(step.pn or 1, #step.pa) then return {} end
         local causes, seen = {}, {}
         for _, p in ipairs(step.pa) do
-            for _, c in ipairs(root(p)) do
-                if not seen[c] then
-                    seen[c] = true
-                    causes[#causes + 1] = c
+            if not open[p] then
+                for _, c in ipairs(root(p)) do
+                    if not seen[c] then
+                        seen[c] = true
+                        causes[#causes + 1] = c
+                    end
                 end
             end
         end
@@ -1174,7 +1192,7 @@ end
 
 --- The name of quest `q` for the player: the game's, else the one in the text of a step of the
 --- route that accepts or hands it in (a quest the guide only carries has none in the game data).
-local function QuestName(q)
+local function FindName(q)
     local title = QuestLog.GetTitleForQuestID(q)
     if title then return title end
     for _, step in ipairs(route.steps) do
@@ -1183,18 +1201,28 @@ local function QuestName(q)
             if name then return name end
         end
     end
-    return "#" .. q
+    return nil
 end
 
---- The names of quests joined with "or" ("A, B or C").
+--- The name of quest `q`, or "#<id>" when nothing has one.
+local function QuestName(q) return FindName(q) or ("#" .. q) end
+
+--- The names of quests joined with "or" ("A, B or C"). A quest without a name (one no guide plans
+--- can be such) is left out while at least one other has a name, so the player never reads "#<id>"
+--- when a real name can be said instead.
 local function NamesOr(qs)
     local names = {}
-    for i, q in ipairs(qs) do
-        names[i] = QuestName(q)
+    for _, q in ipairs(qs) do
+        names[#names + 1] = FindName(q)
+    end
+    if #names == 0 then
+        for i, q in ipairs(qs) do
+            names[i] = QuestName(q)
+        end
     end
     if #names == 1 then return names[1] end
     local last = table.remove(names)
-    return string.format(L.alternatives, table.concat(names, ", "), last)
+    return string.format(L.alternatives, table.concat(names, L.listSeparator), last)
 end
 
 -- Steps before the one the guide lands on that are looked at for accepts it passed.

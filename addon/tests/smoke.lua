@@ -9522,6 +9522,10 @@ FG.testBlock = (function()
             { k = "accept", t = "Accept Goblins from Zed", n = "Zed", q = 6144, lvl = 21 },
             { k = "accept", t = "Accept Report from Kra", n = "Kra", q = 6145, pa = { 6143, 6144 }, lvl = 21 },
             { k = "accept", t = "Accept Cargo from Kra", n = "Kra", q = 6146, pre = { 6141 }, lvl = 21 },
+            { k = "accept", t = "Accept Pack from Zed", n = "Zed", q = 6147, lvl = 21 },
+            -- 6199 is in the data but planned by no guide.
+            { k = "accept", t = "Accept Manifest from Kra", n = "Kra", q = 6148, pa = { 6147, 6199 }, lvl = 21 },
+            { k = "accept", t = "Accept Follow-up from Kra", n = "Kra", q = 6149, pre = { 6148 }, lvl = 21 },
             {
                 k = "grind",
                 t = "Grind here",
@@ -9546,21 +9550,33 @@ FG.testBlock = (function()
     FG.Mini.Render = FG.Card.Render
     local function marks(text) return select(2, text:gsub("|T", "")) end
     -- The game has no title for any of these quests: the names come from the steps' text.
-    for _, i in ipairs({ 1, 2, 3, 4 }) do
+    for _, i in ipairs({ 1, 2, 3, 4, 7 }) do
         FG.Guide:ToggleSkip(i)
     end
     FG.Guide:Resync()
-    assert(char.guide.step == 7, "the landing step, step " .. char.guide.step)
-    local text = tooltip(7)
+    assert(char.guide.step == 10, "the landing step, step " .. char.guide.step)
+    local text = tooltip(10)
     assert(text:find("Cargo because Back to Booty Bay was never handed in", 1, true), "the whole name: " .. text)
     assert(text:find("Report because Gnomes or Goblins was never handed in", 1, true), "both alternatives: " .. text)
     assert(not text:find("because Gnomes was", 1, true) and not text:find("because Goblins was", 1, true), text)
-    -- One alternative open (planned and not lost): nothing said of the report.
-    FG.Guide:ToggleSkip(3)
+    -- One alternative open (Gnomes done) and Report taken: the landing step stays after the Report
+    -- accept, which is not passed, so nothing is said of it.
+    completed[6143], onQuest[6145] = true, true
     FG.Guide:Resync()
-    assert(not tooltip(char.guide.step):find("Report", 1, true), "an alternative still open: no notice for it")
-    FG.Guide:ToggleSkip(3)
+    assert(char.guide.step == 10, "still the landing step, step " .. char.guide.step)
+    assert(not tooltip(10):find("Report", 1, true), "an alternative still open: no notice for it")
+    completed[6143], onQuest[6145] = nil, nil
     FG.Guide:Resync()
+    -- A group of a skipped planned quest and one no guide plans: both are named when the game has
+    -- a title for the unplanned one, the planned one alone (no "#id") when it has none.
+    local titleOf = C_QuestLog.GetTitleForQuestID
+    C_QuestLog.GetTitleForQuestID = function(q) return q == 6199 and "Doomed Cargo" or titleOf(q) end
+    local named = tooltip(10)
+    assert(named:find("Manifest, Follow-up because Pack or Doomed Cargo was never handed in", 1, true), named)
+    C_QuestLog.GetTitleForQuestID = titleOf
+    local unnamed = tooltip(10)
+    assert(unnamed:find("because Pack was never handed in", 1, true), unnamed)
+    assert(not unnamed:find("#", 1, true), "no quest id shown: " .. unnamed)
     -- The card: one mark on the landing step, at the higher level (the note's red, not the notice's).
     FG.Guide:Refresh()
     local mark = shown.tasks[1].mark
