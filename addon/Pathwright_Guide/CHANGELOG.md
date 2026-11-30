@@ -7,6 +7,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 ## Unreleased
 
 - Azshara, Felwood & Winterspring (52-53): the hunter, mage and priest class quests at Orgrimmar (The Hunter's Charm, Magecraft, Cenarion Aid) now say to right-click and skip the step if the trainer doesn't offer the quest.
+- Azshara, Felwood & Winterspring (52-53): Betrayed is now taken from Belgrom Rockmaul only when you have handed in A Grim Discovery, which is when he offers it.
 - When your hearthstone is the fastest way to the next step, the guide now says so on the step itself ("Use your hearthstone (Gadgetzan): about 4 min faster") and the toolstrip offers a hearthstone button, besides the arrow and the compass. It is also said while Shortest Path Forever leads the way, when it saves at least a minute.
 - The journey planning knows where your hearthstone takes you at any inn a guide has a bind step for, not only at the inns it had a list of.
 - Guide steps that send you to a flight master, a class trainer or a merchant are now passed when there is nothing for you there: you already know that flight path, a trainer had nothing left to teach you at your level, or at least half your bag slots (and eight of them) are free.
