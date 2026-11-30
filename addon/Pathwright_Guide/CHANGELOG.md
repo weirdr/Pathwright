@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Azshara (54-54): the Korsa step now warns that he can be hostile when your Timbermaw standing is too low (players' reports), and says to skip both his quests, Thinning Their Forces and Later, Satyr.
 - Un'Goro Crater (53-54): if you leave Pawn Captures Queen unfinished, the guide no longer sends you to turn in Calm Before the Storm, or to the quests after it, in Orgrimmar.
 
 - The Guides window: a guide's details now show the level it plans where you are in it and how far ahead or behind you are, with the same bar as the guide's card.

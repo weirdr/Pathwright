@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Azshara (54-54): the Korsa step now warns that he can be hostile when your Timbermaw standing is too low (players' reports), and says to skip both his quests, Thinning Their Forces and Later, Satyr.
 - Un'Goro Crater (53-54): if you leave Pawn Captures Queen unfinished, the guide no longer sends you to turn in Calm Before the Storm, or to the quests after it, in Orgrimmar.
 - A quest offered only during another quest (Finding the Antidote, during Need for a Cure) is now passed once that other quest is done: the guide no longer sends you to a giver who does not offer it.
 - The starter guides no longer send you to take a Camping 101 quest whose recipe you already know: its giver does not offer it then.

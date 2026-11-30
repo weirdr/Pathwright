@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796082129,
     next = "Felwood & Winterspring (54-56)",
     carry = { 980, 1123, 3562, 3563, 3568, 3909, 5084, 5159 },
     variants = {
@@ -71,7 +71,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept An Explosive Gambit from Sin'dorei Tome of Summoning", q = 91500, n = "Sin'dorei Tome of Summoning", e = "npc", id = 247449, m = 1447, x = 59.53, y = 31.24, min = 44, pa = { 91497 }, lvl = 54, px = 26461 },
         { k = "accept", t = "Accept Sin'dorei Tome of Summoning from Sin'dorei Tome of Summoning", q = 91538, n = "Sin'dorei Tome of Summoning", e = "npc", id = 247449, m = 1447, x = 59.53, y = 31.24, min = 44, pa = { 91497 }, lvl = 54, px = 26461 },
         { k = "objective", t = "Use the Seals of the Sin'dorei by the arcane crystals, then kill Magus Rimtori", q = 91500, o = 1, ic = "get", n = "Head of Magus Rimtori", e = "item", id = 10597, c = 1, m = 1447, x = 59.5, y = 31.4, mobs = { "Magus Rimtori" }, mi = { 8578 }, nt = { { l = 2, t = "Breaking the seals makes Rimtori appear. She is level 55 and comes with her guards." } }, lvl = 54, px = 26991 },
-        { k = "accept", t = "Accept Thinning Their Forces from Korsa", q = 86792, n = "Korsa", e = "npc", id = 236770, m = 1447, x = 63.01, y = 21.43, min = 47, nt = { { l = 2, t = "Korsa hides on the hill south-west of the stronghold." } }, lvl = 54, px = 26991, wp = { 4280, -6294, 4313, -6263, 4446, -6263, 4621, -6438 } },
+        { k = "accept", t = "Accept Thinning Their Forces from Korsa", q = 86792, n = "Korsa", e = "npc", id = 236770, m = 1447, x = 63.01, y = 21.43, min = 47, nt = { { l = 2, t = "Korsa hides on the hill south-west of the stronghold. A player found Korsa hostile and offering no quest. Players report the Ursolan furbolg quests want Neutral standing with Timbermaw Hold, so Korsa may be hostile if you skipped them in Azshara, Felwood & Winterspring (52-53). If you cannot talk to him, skip both of his quests, Thinning Their Forces and Later, Satyr: right-click this step and the accept of Later, Satyr." } }, lvl = 54, px = 26991, wp = { 4280, -6294, 4313, -6263, 4446, -6263, 4621, -6438 } },
         { k = "objective", t = "Kill Legashi Hellraiser x6", q = 86792, o = 1, ic = "kill", n = "Legashi Hellraiser", e = "npc", id = 236874, m = 1447, x = 65.05, y = 18.17, spots = { { m = 1447, x = 65.98, y = 23.21 }, { m = 1447, x = 67.57, y = 14.76 } }, mobs = { "Legashi Hellraiser" }, mi = { 236874 }, bg = true, lvl = 54, px = 28803 },
         { k = "objective", t = "Kill Legashi Soulstealer x4", q = 86792, o = 2, ic = "kill", n = "Legashi Soulstealer", e = "npc", id = 236867, m = 1447, x = 64.94, y = 18.02, spots = { { m = 1447, x = 66.14, y = 22.92 }, { m = 1447, x = 67.38, y = 14.77 } }, mobs = { "Legashi Soulstealer" }, mi = { 236867 }, bg = true, lvl = 54, px = 30011 },
         { k = "objective", t = "Kill Legashi Blackguard x2", q = 86792, o = 3, ic = "kill", n = "Legashi Blackguard", e = "npc", id = 236876, m = 1447, x = 66.13, y = 17.91, mobs = { "Legashi Blackguard" }, mi = { 236876 }, bg = true, lvl = 54, px = 30616 },
