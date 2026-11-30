@@ -91,23 +91,56 @@ local function LevelBounds(text)
     return tonumber(low) or 1, tonumber(high) or math.huge
 end
 
+--- The color of a guide's levels against the character's, as the game colors quests.
+function Options.GuideLevelColor(from, to)
+    local level = tonumber(FG.Readable(UnitLevel("player"))) or 1
+    from = tonumber(from)
+    if not from then return "muted" end
+    to = tonumber(to) or from
+    if level > to + 3 then return "muted" end
+    if level > to then return "green" end
+    if level >= from - 2 then return "gold" end
+    if level >= from - 4 then return "orange" end
+    return "red"
+end
+
+--- Whether a guide is one to do now: made for the character and its levels yellow or orange for
+--- it. The guides open in tabs are, whatever their levels.
+local function Relevant(g, open)
+    if open[g.name] then return true end
+    if not g.fits then return false end
+    local color = Options.GuideLevelColor(g.route.fromLevel, g.route.toLevel)
+    return color == "gold" or color == "orange"
+end
+
 --- Both guide pickers use these controls. Each section keeps its own filters while switching tabs.
-function Options.GuideFilters(parent, name, changed)
+--- `themed`: in the addon's colors (its own windows) and not the game's (the game's options).
+function Options.GuideFilters(parent, name, changed, themed)
+    local Skin = FG.Skin
     local bar = CreateFrame("Frame", name, parent)
     bar:SetHeight(58)
     local filters, tabs = {}, {}
     local section = "imported"
     local selected = false
 
+    local function caption(text)
+        if themed then
+            local fs = Skin:Text(bar, 10, "text2")
+            fs:SetText(text)
+            return fs
+        end
+        local fs = bar:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        fs:SetText(text)
+        return fs
+    end
     local function field(label, key, anchor, width)
-        local title = bar:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        local title = caption(label)
         if anchor then
             title:SetPoint("LEFT", anchor, "RIGHT", 14, 0)
         else
             title:SetPoint("TOPLEFT", 0, -35)
         end
-        title:SetText(label)
-        local box = CreateFrame("EditBox", nil, bar, "InputBoxTemplate")
+        local box = themed and Skin:Input(bar, width) or CreateFrame("EditBox", nil, bar, "InputBoxTemplate")
         box:SetSize(width, 20)
         box:SetPoint("LEFT", title, "RIGHT", 8, 0)
         box:SetAutoFocus(false)
@@ -123,12 +156,16 @@ function Options.GuideFilters(parent, name, changed)
     bar.search = field(T("Search"), "search", nil, 132)
     bar.level = field(T("Level or range"), "level", bar.search, 52)
     Options.Tooltip(bar.level, T("Level or range"), T("Enter a level or a range, such as 38 or 30-40."))
-    bar.mine = CreateFrame("CheckButton", nil, bar, "UICheckButtonTemplate")
-    bar.mine:SetSize(22, 22)
-    bar.mine:SetPoint("LEFT", bar.level, "RIGHT", 10, 0)
-    local mineLabel = bar:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
-    mineLabel:SetPoint("LEFT", bar.mine, "RIGHT", 2, 0)
-    mineLabel:SetText(T("Only guides for this character"))
+    if themed then
+        bar.mine = Skin:Check(bar)
+        bar.mine:SetPoint("LEFT", bar.level, "RIGHT", 14, 0)
+    else
+        bar.mine = CreateFrame("CheckButton", nil, bar, "UICheckButtonTemplate")
+        bar.mine:SetSize(22, 22)
+        bar.mine:SetPoint("LEFT", bar.level, "RIGHT", 10, 0)
+    end
+    local mineLabel = caption(T("Only relevant guides"))
+    mineLabel:SetPoint("LEFT", bar.mine, "RIGHT", themed and 6 or 2, 0)
     bar.mine:SetScript("OnClick", function(self)
         filters[section].mine = self:GetChecked()
         changed()
@@ -143,12 +180,14 @@ function Options.GuideFilters(parent, name, changed)
     end
     for i, key in ipairs(sections) do
         filters[key] = { search = "", level = "", mine = false }
-        local b = Options.Button(bar, sectionNames[key], 115, function()
+        local function pick()
             if selected and section == key then return end
             selected = true
             selectSection(key)
             changed()
-        end)
+        end
+        local b = themed and Skin:Button(bar, sectionNames[key], 115, pick)
+            or Options.Button(bar, sectionNames[key], 115, pick)
         if i == 1 then
             b:SetPoint("TOPLEFT")
         else
@@ -182,9 +221,13 @@ function Options.GuideFilters(parent, name, changed)
         local f = filters[section]
         local query = f.search:lower():match("^%s*(.-)%s*$")
         local low, high = LevelBounds(f.level)
+        local open = {}
+        for _, tab in ipairs(FG.Guide:Tabs()) do
+            open[tab] = true
+        end
         local out = {}
         for _, g in ipairs(list) do
-            if Section(g) == section and (not f.mine or g.fits) and g.name:lower():find(query, 1, true) then
+            if Section(g) == section and (not f.mine or Relevant(g, open)) and g.name:lower():find(query, 1, true) then
                 local first, last = tonumber(g.route.fromLevel), tonumber(g.route.toLevel)
                 if not low or (first and (last or first) >= low and first <= high and low <= high) then
                     out[#out + 1] = g

@@ -8140,9 +8140,15 @@ local function GuideSelectionTest()
         assert(#bar:Results() == 3, "both boundaries of a guide's levels included")
         typeIn(bar.level, "37-39")
         assert(#bar:Results() == 5, "guides overlapping the requested range")
+        -- Only the relevant guides: made for the character, their levels yellow or orange for it.
+        local level = UnitLevel
+        UnitLevel = function() return 38 end
         bar.mine.GetChecked = function() return true end
         bar.mine.OnClick(bar.mine)
-        assert(#bar:Results() == 3)
+        assert(#bar:Results() == 2, "routes 8 and 10: route 6 (35-37) is green at 38")
+        UnitLevel = function() return 45 end
+        assert(#bar:Results() == 0, "all outgrown")
+        UnitLevel = function() return 38 end
         typeIn(bar.search, "rOuTe 8")
         assert(#bar:Results() == 1 and bar:Results()[1].name == "Pack / Route 8")
         switch(bar, FG.T("Imported"))
@@ -8155,9 +8161,29 @@ local function GuideSelectionTest()
         assert(#bar:Results() == 0)
         switch(bar, "RestedXP")
         assert(bar.level:GetText() == "37-39" and #bar:Results() == 1, "section filters restored")
+        UnitLevel = level
     end
     FG.GuideBrowser:Toggle()
     FG.Import.List = list
+    -- A guide's completion: its quests handed in, opened or not.
+    local flagged = C_QuestLog.IsQuestFlaggedCompleted
+    C_QuestLog.IsQuestFlaggedCompleted = function(q) return q == 9101 end
+    local percent, done, total = FG.GuideBrowser.Completion({
+        name = "never opened",
+        route = {
+            steps = {
+                { k = "accept", q = 9101 },
+                { k = "turnin", q = 9101 },
+                { k = "turnin", q = 9102 },
+                { k = "turnin", q = 9103 },
+                { k = "accept", q = 9104 },
+            },
+        },
+    })
+    assert(percent == 33 and done == 1 and total == 3, "one of the three quests handed in: " .. percent)
+    percent, done, total = FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {} } })
+    assert(percent == 0 and total == 0, "a guide without quests, not started")
+    C_QuestLog.IsQuestFlaggedCompleted = flagged
     print("guide sections and filters ok")
 end
 GuideSelectionTest()

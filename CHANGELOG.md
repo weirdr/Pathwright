@@ -44,6 +44,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Riverglades (40-43): Step One: Rock is now taken from Hamur after Jom-jom's Escape, when he offers it, instead of on the first visit to Bolder'ok, when he does not.
 
 ### Addon
+- The Guides window: its buttons, text boxes, check box and close button now wear the addon's theme. Each guide shows how much of it you have done, as the share of its quests handed in, also for a guide you never opened; the tooltip gives the count ("(Quests Complete 12/40)") and the details add it beside your step. The level box beside each name is gone: the row itself takes the difficulty's color, and the list shows 13 guides in place of 10. "Only guides for this character" is now "Only relevant guides": the guides made for your character whose levels are yellow or orange for you, and those you have open.
 
 - When your hearthstone is the fastest way to the next step, the guide now says so on the step itself ("Use your hearthstone (Gadgetzan): about 4 min faster") and the toolstrip offers a hearthstone button, besides the arrow and the compass. It is also said while Shortest Path Forever leads the way, when it saves at least a minute.
 - The journey planning knows where your hearthstone takes you at any inn a guide has a bind step for, not only at the inns it had a list of.

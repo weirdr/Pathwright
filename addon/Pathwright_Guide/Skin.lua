@@ -266,6 +266,125 @@ function Skin:Text(parent, size, color, layer)
     return fs
 end
 
+-- Controls in the theme's colors ---------------------------------------------------
+
+--- An edge of one pixel and a ground inside it, on `frame`; returns both textures.
+local function Boxed(frame)
+    local c = Skin.colors
+    local edge = frame:CreateTexture(nil, "BACKGROUND")
+    edge:SetAllPoints()
+    edge:SetColorTexture(c.edge[1], c.edge[2], c.edge[3], 1)
+    local fill = frame:CreateTexture(nil, "BORDER")
+    fill:SetPoint("TOPLEFT", 1, -1)
+    fill:SetPoint("BOTTOMRIGHT", -1, 1)
+    fill:SetColorTexture(c.bg[1], c.bg[2], c.bg[3], 1)
+    return edge, fill
+end
+
+--- A flat button, at least `width` wide: lit under the mouse, dimmed when disabled, in the
+--- accent's color while `LockHighlight` holds it (a tab chosen).
+function Skin:Button(parent, text, width, onClick)
+    local c = self.colors
+    local b = CreateFrame("Button", nil, parent)
+    b.edge, b.fill = Boxed(b)
+    b.label = self:Text(b, 11, "text")
+    b.label:SetPoint("CENTER", 0, 0)
+    b.label:SetJustifyH("CENTER")
+    if b.SetFontString then b:SetFontString(b.label) end
+    b:SetText(text)
+    b:SetSize(math.max(width or 0, (tonumber(b.label:GetStringWidth()) or 0) + 20), 22)
+    local function Paint()
+        local over = field(b, "over") and b:IsEnabled()
+        local held = field(b, "held")
+        local ground = held and c.accent or c.bg
+        local alpha = held and 0.3 or 1
+        if over and not held then
+            ground, alpha = c.accent, 0.16
+        end
+        b.fill:SetColorTexture(ground[1], ground[2], ground[3], alpha)
+        local line = (held or over) and c.accent or c.edge
+        b.edge:SetColorTexture(line[1], line[2], line[3], 1)
+        local ink = b:IsEnabled() and c.text or c.dim
+        b.label:SetTextColor(ink[1], ink[2], ink[3])
+    end
+    function b:LockHighlight()
+        self.held = true
+        Paint()
+    end
+    function b:UnlockHighlight()
+        self.held = false
+        Paint()
+    end
+    b:SetScript("OnEnter", function(self)
+        self.over = true
+        Paint()
+    end)
+    b:SetScript("OnLeave", function(self)
+        self.over = false
+        Paint()
+    end)
+    b:SetScript("OnEnable", Paint)
+    b:SetScript("OnDisable", Paint)
+    b:SetScript("OnClick", onClick)
+    Paint()
+    return b
+end
+
+--- A window's close button: a small square with an x, red under the mouse.
+function Skin:CloseButton(window)
+    local c = self.colors
+    local b = CreateFrame("Button", nil, window)
+    b:SetSize(16, 16)
+    b:SetPoint("TOPRIGHT", -8, -8)
+    b.edge, b.fill = Boxed(b)
+    b.x = self:Text(b, 12, "text2")
+    b.x:SetPoint("CENTER", 0, 1)
+    b.x:SetText("x")
+    b:SetScript("OnEnter", function()
+        b.fill:SetColorTexture(c.red[1] * 0.7, c.red[2] * 0.7, c.red[3] * 0.7, 1)
+        b.x:SetTextColor(1, 1, 1)
+    end)
+    b:SetScript("OnLeave", function()
+        b.fill:SetColorTexture(c.bg[1], c.bg[2], c.bg[3], 1)
+        b.x:SetTextColor(c.text2[1], c.text2[2], c.text2[3])
+    end)
+    b:SetScript("OnClick", function() window:Hide() end)
+    return b
+end
+
+--- A box to type one line in, its edge in the accent's color while typed in.
+function Skin:Input(parent, width)
+    local c = self.colors
+    local box = CreateFrame("EditBox", nil, parent)
+    box:SetSize(width, 20)
+    box.edge, box.fill = Boxed(box)
+    box:SetFontObject(self.FontObject(11))
+    box:SetTextColor(c.text[1], c.text[2], c.text[3])
+    box:SetTextInsets(6, 6, 0, 0)
+    box:SetScript("OnEditFocusGained", function() box.edge:SetColorTexture(c.accent[1], c.accent[2], c.accent[3], 1) end)
+    box:SetScript("OnEditFocusLost", function() box.edge:SetColorTexture(c.edge[1], c.edge[2], c.edge[3], 1) end)
+    return box
+end
+
+--- A check box: a square, filled in the accent's color when checked.
+function Skin:Check(parent)
+    local c = self.colors
+    local b = CreateFrame("CheckButton", nil, parent)
+    b:SetSize(16, 16)
+    b.edge, b.fill = Boxed(b)
+    b:SetCheckedTexture(WHITE)
+    local mark = b:GetCheckedTexture()
+    if mark and mark.SetVertexColor then
+        mark:ClearAllPoints()
+        mark:SetPoint("TOPLEFT", 4, -4)
+        mark:SetPoint("BOTTOMRIGHT", -4, 4)
+        mark:SetVertexColor(c.accent[1], c.accent[2], c.accent[3], 1)
+    end
+    b:SetScript("OnEnter", function() b.edge:SetColorTexture(c.accent[1], c.accent[2], c.accent[3], 1) end)
+    b:SetScript("OnLeave", function() b.edge:SetColorTexture(c.edge[1], c.edge[2], c.edge[3], 1) end)
+    return b
+end
+
 -- Base style --------------------------------------------------------------------
 
 local FLAT_BACKDROP = {
