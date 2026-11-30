@@ -9501,20 +9501,74 @@ FG.testBlock = (function()
     assert(not tooltip(last):find("passed", 1, true), "and nothing passed to tell on the step after")
     completed[1117], completed[1137], completed[1183] = nil, nil, nil
     UnitRace, UnitClass, UnitFactionGroup = race, class, faction
-    -- A quest name holding " to " or " from " is named in full from the step text.
-    local NameInStep = FG.Guide.NameInStep
-    assert(
-        NameInStep({ t = "Turn in Back to Booty Bay to Crank Fizzlebub", n = "Crank Fizzlebub" }) == "Back to Booty Bay"
-    )
-    assert(NameInStep({ t = "Turn in Back to Booty Bay to Crank Fizzlebub" }) == "Back to Booty Bay")
-    assert(NameInStep({ t = "Accept Report to Kravel from Zed from Home", n = "Zed from Home" }) == "Report to Kravel")
-    assert(
-        NameInStep({ t = "Turn in News for Fizzle to Fizzle Brassbolts", n = "Fizzle Brassbolts" }) == "News for Fizzle"
-    )
-    assert(NameInStep({ t = "Turn in News for Fizzle to Fizzle Brassbolts" }) == "News for Fizzle")
     FG.Guide:CloseTab(def.name)
     useRoute(nil)
     table.remove(FG.Builtin.defs)
     playerLevel = wasLevel
     print("shimmering flats chain without the carried quests ok")
+end)()
+
+-- The notice on the landing step, read the way the player reads it (the tooltip and the card's
+-- mark): a quest name with " to " in it when the game has no title, an accept passed for want of
+-- either of two quests (neither is named alone), and one note mark when the step has notes too.
+FG.testBlock = (function()
+    FG.Builtin.Register({
+        name = "notice-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Back to Booty Bay from Zed", n = "Zed", q = 6141, lvl = 21 },
+            { k = "accept", t = "Accept Crates from Kra", n = "Kra", q = 6142, lvl = 21 },
+            { k = "accept", t = "Accept Gnomes from Zed", n = "Zed", q = 6143, lvl = 21 },
+            { k = "accept", t = "Accept Goblins from Zed", n = "Zed", q = 6144, lvl = 21 },
+            { k = "accept", t = "Accept Report from Kra", n = "Kra", q = 6145, pa = { 6143, 6144 }, lvl = 21 },
+            { k = "accept", t = "Accept Cargo from Kra", n = "Kra", q = 6146, pre = { 6141 }, lvl = 21 },
+            {
+                k = "grind",
+                t = "Grind here",
+                lvl = 60,
+                nt = { { l = 3, t = "Read me" }, { l = 1, t = "Good to know" } },
+            },
+        },
+    })
+    FG.Import:Apply()
+    useRoute("notice-test")
+    local function tooltip(index)
+        local lines = {}
+        local addLine = GameTooltip.AddLine
+        GameTooltip.AddLine = function(_, text) table.insert(lines, text) end
+        FG.Guide:StepTooltip({}, index)
+        GameTooltip.AddLine = addLine
+        return table.concat(lines, "\n")
+    end
+    local shown
+    local card, mini = FG.Card.Render, FG.Mini.Render
+    FG.Card.Render = function(_, view) shown = view end
+    FG.Mini.Render = FG.Card.Render
+    local function marks(text) return select(2, text:gsub("|T", "")) end
+    -- The game has no title for any of these quests: the names come from the steps' text.
+    for _, i in ipairs({ 1, 2, 3, 4 }) do
+        FG.Guide:ToggleSkip(i)
+    end
+    FG.Guide:Resync()
+    assert(char.guide.step == 7, "the landing step, step " .. char.guide.step)
+    local text = tooltip(7)
+    assert(text:find("Cargo because Back to Booty Bay was never handed in", 1, true), "the whole name: " .. text)
+    assert(text:find("Report because Gnomes or Goblins was never handed in", 1, true), "both alternatives: " .. text)
+    assert(not text:find("because Gnomes was", 1, true) and not text:find("because Goblins was", 1, true), text)
+    -- One alternative open (planned and not lost): nothing said of the report.
+    FG.Guide:ToggleSkip(3)
+    FG.Guide:Resync()
+    assert(not tooltip(char.guide.step):find("Report", 1, true), "an alternative still open: no notice for it")
+    FG.Guide:ToggleSkip(3)
+    FG.Guide:Resync()
+    -- The card: one mark on the landing step, at the higher level (the note's red, not the notice's).
+    FG.Guide:Refresh()
+    local mark = shown.tasks[1].mark
+    assert(marks(mark) == 1, "one note mark: " .. mark)
+    assert(mark:find(":255:40:40|t", 1, true), "at the higher level: " .. mark)
+    FG.Card.Render, FG.Mini.Render = card, mini
+    FG.Guide:CloseTab("notice-test")
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    print("guide passed notice as the player reads it ok")
 end)()

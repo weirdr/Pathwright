@@ -24,6 +24,7 @@ local L = {
         "XP to earn from the mobs killed on the way to this step (since it became current). The mobs of a quest objective not finished yet do not count."
     ),
     passedPrerequisite = T("The guide passed %s because %s was never handed in."),
+    alternatives = T("%s or %s"),
     pointHint = T("Left-click: the compass points at this step"),
     level = T("Lvl"),
     planned = T("planned"),
@@ -156,8 +157,10 @@ local function NoteLevel(step)
 end
 
 --- The mark of a step's notes to put after its name (" " and an inline texture), "" without notes.
-local function NoteMark(step, size)
+--- `atLeast` is a level the mark has at least (a notice of the guide's own, with or without notes).
+local function NoteMark(step, size, atLeast)
     local level = NoteLevel(step)
+    if atLeast and (not level or level < atLeast) then level = atLeast end
     if not level then return "" end
     local c = NOTE_TINT[level]
     size = size or 14
@@ -1110,31 +1113,45 @@ local function Thousands(n)
     return sign .. table.concat(parts, ",")
 end
 
---- The quest a lost accept needs that nothing in the route can bring back: the first lost
---- prerequisite, followed through accepts that are passed themselves (Rizzle's Schematics needs
---- Keeping Pace, passed for want of News for Fizzle: the cause is News for Fizzle).
-local function LostCause(step, index)
+--- The quests a lost accept needs that nothing in the route can bring back, each followed through
+--- accepts that are passed themselves (Rizzle's Schematics needs Keeping Pace, passed for want of
+--- News for Fizzle: the cause is News for Fizzle). The first lost prerequisite of `pre` or of a
+--- group with one quest. A group of several alternatives is only blamed when every alternative is
+--- lost, and then all of them are the cause: any one would have done, so none may be named alone.
+--- Empty when nothing can be said.
+local function LostCauses(step, index)
+    local function root(p)
+        local at = acceptIndex[p]
+        if at and at < index and PrerequisitesLost(route.steps[at], at) then return LostCauses(route.steps[at], at) end
+        return { p }
+    end
     local list = {}
     for _, p in ipairs(step.pre or {}) do
         list[#list + 1] = p
     end
-    for _, p in ipairs(step.pa or {}) do
-        list[#list + 1] = p
-    end
+    if step.pa and #step.pa == 1 then list[#list + 1] = step.pa[1] end
     for _, p in ipairs(list) do
-        if PrerequisiteLost(p, index) then
-            local at = acceptIndex[p]
-            if at and at < index and PrerequisitesLost(route.steps[at], at) then
-                return LostCause(route.steps[at], at)
-            end
-            return p
-        end
+        if PrerequisiteLost(p, index) then return root(p) end
     end
-    return nil
+    if step.pa and #step.pa > 1 then
+        for _, p in ipairs(step.pa) do
+            if not PrerequisiteLost(p, index) then return {} end
+        end
+        local causes, seen = {}, {}
+        for _, p in ipairs(step.pa) do
+            for _, c in ipairs(root(p)) do
+                if not seen[c] then
+                    seen[c] = true
+                    causes[#causes + 1] = c
+                end
+            end
+        end
+        return causes
+    end
+    return {}
 end
 
---- The name of quest `q` for the player: the game's, else the one in the text of a step of the
---- route that accepts or hands it in (a quest the guide only carries has none in the game data).
+--- The quest name in the text of an accept or turn-in step, without its NPC or object.
 local function NameInStep(step)
     local text, npc = step.t, step.n
     if not text then return nil end
@@ -1155,6 +1172,8 @@ local function NameInStep(step)
     return nil
 end
 
+--- The name of quest `q` for the player: the game's, else the one in the text of a step of the
+--- route that accepts or hands it in (a quest the guide only carries has none in the game data).
 local function QuestName(q)
     local title = QuestLog.GetTitleForQuestID(q)
     if title then return title end
@@ -1167,6 +1186,17 @@ local function QuestName(q)
     return "#" .. q
 end
 
+--- The names of quests joined with "or" ("A, B or C").
+local function NamesOr(qs)
+    local names = {}
+    for i, q in ipairs(qs) do
+        names[i] = QuestName(q)
+    end
+    if #names == 1 then return names[1] end
+    local last = table.remove(names)
+    return string.format(L.alternatives, table.concat(names, ", "), last)
+end
+
 -- Steps before the one the guide lands on that are looked at for accepts it passed.
 local PASSED_LOOKBACK = 12
 
@@ -1176,16 +1206,18 @@ local PASSED_LOOKBACK = 12
 --- most PASSED_LOOKBACK), as the player did or passed them on the way here. Nil when none.
 local function PassedNotice(index)
     if not route or not index then return nil end
-    local causes, order = {}, {}
+    local causes, order, causeQuests = {}, {}, {}
     for i = index - 1, math.max(1, index - PASSED_LOOKBACK), -1 do
         local step = route.steps[i]
         local done, passed = IsDone(step, i)
         if not done then break end
         if passed and step.k == "accept" and step.q and PrerequisitesLost(step, i) then
-            local cause = LostCause(step, i)
-            if cause then
+            local found = LostCauses(step, i)
+            if #found > 0 then
+                local cause = table.concat(found, ",")
                 if not causes[cause] then
                     causes[cause] = {}
+                    causeQuests[cause] = found
                     table.insert(order, cause)
                 end
                 table.insert(causes[cause], 1, QuestName(step.q))
@@ -1197,7 +1229,7 @@ local function PassedNotice(index)
     for i = #order, 1, -1 do
         table.insert(
             lines,
-            string.format(L.passedPrerequisite, table.concat(causes[order[i]], ", "), QuestName(order[i]))
+            string.format(L.passedPrerequisite, table.concat(causes[order[i]], ", "), NamesOr(causeQuests[order[i]]))
         )
     end
     return table.concat(lines, " ")
@@ -1273,11 +1305,10 @@ local function TaskView(step, index, withProgress)
     local behind = done and PartyBehind(step, passed)
     if behind then Chip(v, string.format(L.partyWaits, table.concat(behind, ", ")), "orange") end
     -- Drawn after the name (the name alone goes to the compass and the arrow).
-    v.mark = NoteMark(step)
-    -- The accepts passed just before this step, and why (they are not shown themselves).
-    if state and index == state.step and PassedNotice(index) then
-        v.mark = v.mark .. NoteMark({ nt = { { l = 2 } } })
-    end
+    -- One mark: the accepts passed just before this step, and why (they are not shown themselves),
+    -- make it at least orange.
+    local noticed = state and index == state.step and PassedNotice(index)
+    v.mark = NoteMark(step, nil, noticed and 2 or nil)
     -- Your time on its quest, the drop rate of its item, the score (Stats.lua): small, under the count.
     v.stats = FG.Stats and FG.Stats:StepLine(step)
     -- The party's progress on the same objective (Party.lua): "Name (3/8)" for each member.
@@ -2637,5 +2668,4 @@ end
 Guide.KINDS = KINDS
 Guide.OTHER = OTHER
 Guide.NoteMark = NoteMark
-Guide.NameInStep = NameInStep
 Guide.L = L
