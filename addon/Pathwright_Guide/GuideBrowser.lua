@@ -20,6 +20,7 @@ local L = {
     percent = T("%d%% complete"),
     questsDone = T("Quests %d of %d"),
     tipQuests = T("(Quests Complete %d/%d)"),
+    planned = T("planned %d"),
     lLevels = T("Levels"),
     lFor = T("For"),
     lLength = T("Length"),
@@ -238,6 +239,13 @@ local function Create()
         above = value
     end
     frame.dRows = rows
+    -- Under the progress: the gauge of the guide's card, how the character keeps up with its plan.
+    frame.planTrack = Skin:Fill(frame, "ARTWORK", "xpTrack", 1)
+    frame.planTrack:SetHeight(4)
+    frame.planTrack:SetWidth(width)
+    frame.planFill = Skin:Fill(frame, "OVERLAY", "green", 1)
+    frame.planBar = { track = frame.planTrack, fill = frame.planFill }
+    frame.planWidth = width
     frame.openButton = Skin:Button(frame, L.open, 110, function()
         if Browser.picked then Browser:Open(Browser.picked) end
     end)
@@ -331,6 +339,8 @@ function Browser:Details(g, open, current)
         row.value:SetText("")
     end
     frame.dStatus:SetText("")
+    frame.planTrack:Hide()
+    frame.planFill:Hide()
     if not g then
         frame.dName:SetText(L.pick)
         frame.dName:SetTextColor(Color("muted"))
@@ -348,6 +358,12 @@ function Browser:Details(g, open, current)
     local step, total = FG.Guide:Progress(g.name)
     local percent, done, quests = Completion(g)
     local color = Skin.Hex(LevelColor(r.fromLevel, r.toLevel))
+    -- Against the guide's plan, where the character is in it: the level planned, how far from it.
+    local delta, plannedLevel
+    if FG.XpPlan and FG.XpPlan.DeltaFor then
+        delta, plannedLevel = FG.XpPlan:DeltaFor(g.name, r)
+    end
+    local plan = delta and (string.format(L.planned, plannedLevel) .. "  •  " .. FG.XpPlan:Words(delta)) or nil
     local list = {
         { L.lLevels, color .. string.format("%d-%d", r.fromLevel or 0, r.toLevel or 0) .. "|r" },
         { L.lFor, ForWhom(g) },
@@ -358,7 +374,8 @@ function Browser:Details(g, open, current)
                 .. "  •  "
                 .. string.format(L.questsDone, done, quests)
                 .. "\n"
-                .. (step and string.format(L.progress, math.min(step, total), total) or L.notStarted),
+                .. (step and string.format(L.progress, math.min(step, total), total) or L.notStarted)
+                .. (plan and ("\n" .. plan) or ""),
         },
         r.next and { L.lNext, r.next } or false,
         { L.lSource, FG.Options.GuideSectionName(g) },
@@ -369,6 +386,14 @@ function Browser:Details(g, open, current)
             n = n + 1
             rows[n].label:SetText(item[1]:upper())
             rows[n].value:SetText(item[2])
+            if delta and item[1] == L.lProgress then
+                -- In the gap under the progress lines, above the next label.
+                frame.planTrack:ClearAllPoints()
+                frame.planTrack:SetPoint("TOPLEFT", rows[n].value, "BOTTOMLEFT", 0, -4)
+                frame.planTrack:Show()
+                frame.planFill:Show()
+                FG.XpPlan:DrawGauge(frame.planBar, frame.planWidth, delta)
+            end
         end
     end
     frame.openButton:SetText(open[g.name] and L.switch or L.open)

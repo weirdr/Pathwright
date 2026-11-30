@@ -6,7 +6,8 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
-- The bar at the top of the guide now shows how far ahead of the guide's plan you are, or behind, in place of your experience: the plan is the middle of the bar, green to the right when you are ahead, orange to the left when you are behind (an end of the bar is three levels), with the figure beside the planned level ("1.8 levels ahead", "on track"). The gold box is what the current tasks give you. Quests the guide passed for you are not counted against you. The built-in guides now say the experience each step should leave you at, which they did not.
+- The Guides window: a guide's details now show the level it plans where you are in it and how far ahead or behind you are, with the same bar as the guide's card.
+- The bar at the top of the guide now shows how far ahead of the guide's plan you are, or behind, in place of your experience: full and green when you are on track or ahead, shorter and turning yellow, orange then red the further behind you fall (empty at three levels behind), with the figure beside the planned level ("1.8 levels ahead", "on track"). Quests the guide passed for you are not counted against you. The built-in guides now say the experience each step should leave you at, which they did not.
 - A quest offered only during another quest (Finding the Antidote, during Need for a Cure) is now passed once that other quest is done: the guide no longer sends you to a giver who does not offer it.
 - An item that starts a quest your guide takes (a note, a head, a flask dropped by a mob) is now used as soon as you loot it, and its quest accepted, when quests are accepted automatically. Not in combat, nor at a merchant, the bank, the mail or the auction house; hold Shift to keep it from happening.
 - The starter guides no longer send you to take a Camping 101 quest whose recipe you already know: its giver does not offer it then.

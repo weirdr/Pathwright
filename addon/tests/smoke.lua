@@ -4495,8 +4495,8 @@ assert(
     share == 0.1 and from == 0.15 and to == 0.25,
     "shares: " .. share .. " " .. tostring(from) .. " " .. tostring(to)
 )
--- On the bar: the plan is the middle, the fill runs from it as far as the character is ahead or
--- behind, the hollow box from the character to where the current tasks take it. A guide that
+-- On the bar: a gauge of keeping up with the plan, full and green when on track or ahead, shorter
+-- and from yellow to orange to red the further behind (empty three levels behind). A guide that
 -- does not say the XP of its steps: the character's XP, as before.
 do
     local function texture()
@@ -4511,31 +4511,37 @@ do
     end
     local bar = { track = {}, fill = texture(), mark = texture() }
     bar.box = { top = texture(), bottom = texture(), left = texture(), right = texture() }
-    local green, orange, purple = FG.Skin.colors.green, FG.Skin.colors.orange, FG.Skin.colors.xp
+    local colors = FG.Skin.colors
+    local green, gold, red, purple = colors.green, colors.gold, colors.red, colors.xp
+    local function near(a, b) return math.abs(a - b) < 0.001 end
     -- Planned at level 3 with 150 of its 1400 XP; the character at level 3 with 100 of 1000: the same.
     local delta = FG.XpPlan:Delta()
     assert(math.abs(delta) < 0.05, "as planned: " .. delta)
     assert(FG.XpPlan:Text() == FG.T("on track"), "on track: " .. tostring(FG.XpPlan:Text()))
     FG.XpPlan:Draw(bar, 200)
-    assert(bar.fill.width == 2 and bar.fill.points[1] == 99, "on track: a tick in the middle")
-    assert(bar.mark.shown and bar.mark.points[1] == 100, "the plan is the middle")
-    assert(bar.box.top.shown, "the box: what the current tasks give")
-    -- A level and a half ahead: green, to the right of the middle, half of its side (3 levels).
+    assert(bar.fill.points[1] == 0 and bar.fill.width == 200, "on track: the whole bar")
+    assert(near(bar.fill.color[1], green[1]) and near(bar.fill.color[2], green[2]), "green")
+    assert(not bar.mark.shown and not bar.box.top.shown, "no mark, no box")
+    -- A level and a half ahead: still the whole bar, green; the words say how far.
     playerLevel = 4
     UnitXP = function() return 600 end
     delta = FG.XpPlan:Delta()
     assert(math.abs(delta - 1.493) < 0.01, "ahead: " .. delta)
     assert(FG.XpPlan:Text() == string.format(FG.T("%.1f levels ahead"), 1.5), FG.XpPlan:Text())
     FG.XpPlan:Draw(bar, 200)
-    assert(bar.fill.points[1] == 100 and math.abs(bar.fill.width - 49.8) < 0.5, "to the right: " .. bar.fill.width)
-    assert(bar.fill.color[1] == green[1], "green")
-    -- Two levels behind: orange, to the left.
+    assert(bar.fill.width == 200 and near(bar.fill.color[1], green[1]), "ahead: the whole bar, green")
+    -- Two levels behind: a third of the bar, from its left end, between red and yellow.
     playerLevel = 1
     UnitXP = function() return 100 end
     assert(FG.XpPlan:Text() == string.format(FG.T("%.1f levels behind"), 2.0), FG.XpPlan:Text())
     FG.XpPlan:Draw(bar, 200)
-    assert(bar.fill.points[1] < 100 and bar.fill.color[1] == orange[1], "to the left, orange")
-    assert(math.abs(bar.fill.points[1] + bar.fill.width - 100) < 0.01, "up to the middle")
+    assert(bar.fill.points[1] == 0 and math.abs(bar.fill.width - 200 / 3) < 1.5, "a third: " .. bar.fill.width)
+    local share, color = FG.XpPlan:Gauge(-1)
+    assert(near(share, 2 / 3) and near(color[1], gold[1]) and near(color[2], gold[2]), "one level behind: yellow")
+    share, color = FG.XpPlan:Gauge(-5)
+    assert(share == 0 and near(color[1], red[1]) and near(color[3], red[3]), "far behind: empty, red")
+    share = FG.XpPlan:Gauge(-0.05)
+    assert(share == 1, "within the on-track band: full")
     -- A quest the guide passed without our handing it in is not asked of us: its XP leaves the plan.
     playerLevel = 3
     local route = FG.Routes["xp-test"]
@@ -8408,6 +8414,22 @@ local function GuideSelectionTest()
     percent, done, total = FG.GuideBrowser.Completion(passing)
     assert(percent == 0 and done == 0 and total == 5, "at the guide's level, only the carried quest is passed: " .. total)
     playerLevel = was
+    -- A guide's plan, followed or not: the level planned where the character is in it, how far
+    -- from it. A guide never opened: against its start.
+    do
+        local was, xp, max = playerLevel, UnitXP, UnitXPMax
+        playerLevel = 12
+        UnitXP, UnitXPMax = function() return 4400 end, function() return 8800 end
+        local planned = { fromLevel = 10, toLevel = 12, steps = { { k = "accept", q = 9401, lvl = 10, px = 100 } } }
+        local delta, level = FG.XpPlan:DeltaFor("never opened", planned)
+        assert(level == 10 and math.abs(delta - 2.5) < 0.001, "two and a half levels ahead of its start: " .. tostring(delta))
+        assert(FG.XpPlan:Words(delta) == string.format(FG.T("%.1f levels ahead"), 2.5))
+        planned.fromLevel = 14
+        delta, level = FG.XpPlan:DeltaFor("never opened", planned)
+        assert(level == 14 and math.abs(delta + 1.5) < 0.001, "behind a guide above us: " .. tostring(delta))
+        assert(FG.XpPlan:DeltaFor("never opened", { fromLevel = 10, steps = { { k = "accept", q = 9401, lvl = 10 } } }) == nil, "no XP in its steps: nothing to say")
+        playerLevel, UnitXP, UnitXPMax = was, xp, max
+    end
     C_QuestLog.IsQuestFlaggedCompleted = flagged
     print("guide sections and filters ok")
 end
