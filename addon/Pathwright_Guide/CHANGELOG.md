@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- A quest you skipped but still carry (Pawn Captures Queen in Un'Goro Crater, 53-54) now passes the quests that follow it, so the guide no longer sends you to turn in a quest you do not have.
 
 - The Guides window: a guide's details now show the level it plans where you are in it and how far ahead or behind you are, with the same bar as the guide's card.
 - The bar at the top of the guide now shows how far ahead of the guide's plan you are, or behind, in place of your experience: full and green when you are on track or ahead, shorter and turning yellow, orange then red the further behind you fall (empty at three levels behind), with the figure beside the planned level ("1.8 levels ahead", "on track"). Quests the guide passed for you are not counted against you. The built-in guides now say the experience each step should leave you at, which they did not.

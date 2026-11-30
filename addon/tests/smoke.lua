@@ -9853,6 +9853,42 @@ FG.testBlock = (function()
     print("shimmering flats chain without the carried quests ok")
 end)()
 
+-- An optional quest the player holds but skipped (Pawn Captures Queen): the quests that follow it
+-- are passed, so no turn-in is left stuck for a quest the character does not have.
+FG.testBlock = (function()
+    FG.Builtin.Register({
+        name = "held-skip-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Queen from Zed", n = "Zed", q = 6241, lvl = 21 },
+            { k = "turnin", t = "Turn in Queen to Zed", n = "Zed", q = 6241, lvl = 21 },
+            { k = "accept", t = "Accept Storm from Zed", n = "Zed", q = 6242, pa = { 6241 }, lvl = 21 },
+            { k = "turnin", t = "Turn in Storm to Kra", n = "Kra", q = 6242, lvl = 21 },
+            { k = "accept", t = "Accept Last from Kra", n = "Kra", q = 6243, pa = { 6242 }, lvl = 21 },
+            { k = "turnin", t = "Turn in Last to Kra", n = "Kra", q = 6243, lvl = 21 },
+            { k = "grind", t = "Grind here", lvl = 60 },
+        },
+    })
+    FG.Import:Apply()
+    useRoute("held-skip-test")
+    local steps = FG.Routes["held-skip-test"].steps
+    onQuest[6241] = true
+    -- Held and not skipped: the quests that follow are still to come.
+    assert(not FG.Guide:IsDone(steps[3], 3), "Storm is to take while Queen is held")
+    FG.Guide:ToggleSkip(1)
+    for i = 2, 6 do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "step " .. i .. " is passed with Queen skipped and held")
+    end
+    FG.Guide:Resync()
+    assert(char.guide.step == 7, "no step left stuck: step " .. char.guide.step)
+    onQuest[6241] = nil
+    FG.Guide:CloseTab("held-skip-test")
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    print("skipped quest still held passes what follows ok")
+end)()
+
 -- The notice on the landing step, read the way the player reads it (the tooltip and the card's
 -- mark): a quest name with " to " in it when the game has no title, an accept passed for want of
 -- either of two quests (neither is named alone), and one note mark when the step has notes too.

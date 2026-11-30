@@ -345,8 +345,11 @@ end
 --- the game data may list prerequisites the game does not ask for (in an "any of" group, see
 --- OpenAlternatives).
 local function PrerequisiteLost(p, index)
-    if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then return false end
+    if QuestLog.IsQuestFlaggedCompleted(p) then return false end
+    -- Skipped by hand counts even while the quest is still in the log (an optional quest the player
+    -- took and gave up): what follows it is not worked toward, so it is passed, not left stuck.
     if state.skippedQuests[p] then return true end
+    if QuestLog.IsOnQuest(p) then return false end
     local at = acceptIndex[p]
     if at then
         if at >= index or (route.steps[at].hd and Held(route.steps[at])) then return false end
@@ -365,7 +368,7 @@ end
 local function OpenAlternatives(step, index)
     local open, count, unplanned, planned = {}, 0, {}, false
     for _, p in ipairs(step.pa) do
-        if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
+        if QuestLog.IsQuestFlaggedCompleted(p) or (QuestLog.IsOnQuest(p) and not state.skippedQuests[p]) then
             open[p], count = true, count + 1
         elseif PrerequisiteLost(p, index) then
             planned = true
