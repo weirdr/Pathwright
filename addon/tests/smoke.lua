@@ -9559,13 +9559,16 @@ FG.testBlock = (function()
     assert(text:find("Cargo because Back to Booty Bay was never handed in", 1, true), "the whole name: " .. text)
     assert(text:find("Report because Gnomes or Goblins was never handed in", 1, true), "both alternatives: " .. text)
     assert(not text:find("because Gnomes was", 1, true) and not text:find("because Goblins was", 1, true), text)
-    -- One alternative open (Gnomes done) and Report taken: the landing step stays after the Report
-    -- accept, which is not passed, so nothing is said of it.
-    completed[6143], onQuest[6145] = true, true
+    -- One alternative open (Gnomes done) while the Report accept is passed by hand (it is not in the
+    -- log): the accept is a passed step before the landing step, so only the group judgement keeps
+    -- the notice silent. A group wrongly judged lost would name Report here.
+    completed[6143] = true
+    FG.Guide:ToggleSkip(5)
     FG.Guide:Resync()
     assert(char.guide.step == 10, "still the landing step, step " .. char.guide.step)
     assert(not tooltip(10):find("Report", 1, true), "an alternative still open: no notice for it")
-    completed[6143], onQuest[6145] = nil, nil
+    FG.Guide:ToggleSkip(5)
+    completed[6143] = nil
     FG.Guide:Resync()
     -- A group of a skipped planned quest and one no guide plans: both are named when the game has
     -- a title for the unplanned one, the planned one alone (no "#id") when it has none.
