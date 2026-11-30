@@ -140,10 +140,10 @@ tip Jes'rimon and Magatha are handed in by the next guide, in Orgrimmar at its s
 # Held in script order: Magecraft is handed in at Sanath first, then the hand-in he teleports a mage up for.
 route off
 turnin 8250
-tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain; Nyrill, at the top of the tower, sends you back down.
+tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain.
 turnin 3561 at 28,50
 tip Sanath teleports you up. Talk to him.
-tip Xylem walks the floors of his tower north of Valormok.
+tip Xylem walks the floors of his tower north of Valormok, up above. Nyrill, at the top, sends you back down when you are done.
 route on
 accept 3565
 accept 8251
