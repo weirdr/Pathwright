@@ -609,7 +609,7 @@ function Card:Render(view)
     if FG.Compass then FG.Compass:Free() end
 
     local sections = not view.message
-    frame.hasPlan = sections and type(view.planned) == "number"
+    frame.hasPlan = sections and type(view.planned) == "number" and type(view.level) == "number"
     for _, f in ipairs({
         frame.stepLine,
         frame.level,
