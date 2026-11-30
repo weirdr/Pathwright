@@ -137,11 +137,14 @@ tip Jes'rimon and Magatha are handed in by the next guide, in Orgrimmar at its s
 
 # Archmage Xylem and Ursolan ------------------------------------------------------------------------------
 
+# Held in script order: Magecraft is handed in at Sanath first, then the hand-in he teleports a mage up for.
+route off
 turnin 8250
-tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain. Speak to him again and he teleports you up to the tower; Nyrill, at the top, sends you back down.
+tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain; Nyrill, at the top of the tower, sends you back down.
 turnin 3561 at 28,50
 tip Sanath teleports you up. Talk to him.
 tip Xylem walks the floors of his tower north of Valormok.
+route on
 accept 3565
 accept 8251
 tip Mages only: ten Glittering Dust from the Blood Elf Surveyors and Reclaimers of the Thalassian Base Camp, beside the Legashi camps.
