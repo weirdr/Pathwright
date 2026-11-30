@@ -114,7 +114,7 @@ tip Kravel's next errand, Back to Booty Bay, belongs to a later guide: leave it 
 turnin 1137
 turnin 1183
 accept 1186 1190
-tip Keeping Pace needs News for Fizzle handed in to Fizzle Brassbolts, from an earlier guide. Without it Pozzik does not offer Keeping Pace, so the guide passes it, Zamek's distraction and Rizzle's Schematics.
+tip Pozzik offers Keeping Pace once News for Fizzle is handed in to Fizzle Brassbolts.
 turnin 1186
 tip Leave Razzeric's Tweaking: no guide does it.
 note "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look" npc 4709 at 79.8,76.9 after 1190

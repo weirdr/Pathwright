@@ -23,6 +23,7 @@ local L = {
     farmTip = T(
         "XP to earn from the mobs killed on the way to this step (since it became current). The mobs of a quest objective not finished yet do not count."
     ),
+    passedPrerequisite = T("The guide passed %s because %s was never handed in."),
     pointHint = T("Left-click: the compass points at this step"),
     level = T("Lvl"),
     planned = T("planned"),
@@ -1109,6 +1110,79 @@ local function Thousands(n)
     return sign .. table.concat(parts, ",")
 end
 
+--- The quest a lost accept needs that nothing in the route can bring back: the first lost
+--- prerequisite, followed through accepts that are passed themselves (Rizzle's Schematics needs
+--- Keeping Pace, passed for want of News for Fizzle: the cause is News for Fizzle).
+local function LostCause(step, index)
+    local list = {}
+    for _, p in ipairs(step.pre or {}) do
+        list[#list + 1] = p
+    end
+    for _, p in ipairs(step.pa or {}) do
+        list[#list + 1] = p
+    end
+    for _, p in ipairs(list) do
+        if PrerequisiteLost(p, index) then
+            local at = acceptIndex[p]
+            if at and at < index and PrerequisitesLost(route.steps[at], at) then
+                return LostCause(route.steps[at], at)
+            end
+            return p
+        end
+    end
+    return nil
+end
+
+--- The name of quest `q` for the player: the game's, else the one in the text of a step of the
+--- route that accepts or hands it in (a quest the guide only carries has none in the game data).
+local function QuestName(q)
+    local title = QuestLog.GetTitleForQuestID(q)
+    if title then return title end
+    for _, step in ipairs(route.steps) do
+        if step.q == q and step.t then
+            local name = step.t:match("^Accept (.-) from ") or step.t:match("^Turn in (.-) to ")
+            if name then return name end
+        end
+    end
+    return "#" .. q
+end
+
+-- Steps before the one the guide lands on that are looked at for accepts it passed.
+local PASSED_LOOKBACK = 12
+
+--- What to tell the player about the accepts the guide passed just before step `index` because a
+--- quest they need was never done: those steps are never shown, so their explanation goes on the
+--- step reached. Looks back over the steps done or passed up to the first one still to do (and at
+--- most PASSED_LOOKBACK), as the player did or passed them on the way here. Nil when none.
+local function PassedNotice(index)
+    if not route or not index then return nil end
+    local causes, order = {}, {}
+    for i = index - 1, math.max(1, index - PASSED_LOOKBACK), -1 do
+        local step = route.steps[i]
+        local done, passed = IsDone(step, i)
+        if not done then break end
+        if passed and step.k == "accept" and step.q and PrerequisitesLost(step, i) then
+            local cause = LostCause(step, i)
+            if cause then
+                if not causes[cause] then
+                    causes[cause] = {}
+                    table.insert(order, cause)
+                end
+                table.insert(causes[cause], 1, QuestName(step.q))
+            end
+        end
+    end
+    if #order == 0 then return nil end
+    local lines = {}
+    for i = #order, 1, -1 do
+        table.insert(
+            lines,
+            string.format(L.passedPrerequisite, table.concat(causes[order[i]], ", "), QuestName(order[i]))
+        )
+    end
+    return table.concat(lines, " ")
+end
+
 --- What the guide shows for a step: its name, the line under it (quest, NPC, why), warnings and
 --- the progress when known (`withProgress`).
 local function TaskView(step, index, withProgress)
@@ -1180,6 +1254,10 @@ local function TaskView(step, index, withProgress)
     if behind then Chip(v, string.format(L.partyWaits, table.concat(behind, ", ")), "orange") end
     -- Drawn after the name (the name alone goes to the compass and the arrow).
     v.mark = NoteMark(step)
+    -- The accepts passed just before this step, and why (they are not shown themselves).
+    if state and index == state.step and PassedNotice(index) then
+        v.mark = v.mark .. NoteMark({ nt = { { l = 2 } } })
+    end
     -- Your time on its quest, the drop rate of its item, the score (Stats.lua): small, under the count.
     v.stats = FG.Stats and FG.Stats:StepLine(step)
     -- The party's progress on the same objective (Party.lua): "Name (3/8)" for each member.
@@ -1308,6 +1386,16 @@ function Guide:StepTooltip(owner, index)
         local level = math.max(1, math.min(3, tonumber(n.l) or 1))
         local c = NOTE_COLOR[level]
         GameTooltip:AddLine(NoteMark({ nt = { n } }, 12) .. " " .. (n.t or ""), c[1], c[2], c[3], true)
+    end
+    local passed = PassedNotice(index)
+    if passed then
+        GameTooltip:AddLine(
+            NoteMark({ nt = { { l = 2 } } }, 12) .. " " .. passed,
+            NOTE_COLOR[2][1],
+            NOTE_COLOR[2][2],
+            NOTE_COLOR[2][3],
+            true
+        )
     end
     if step.fx or step.fk then GameTooltip:AddLine(L.farmTip, 0.75, 0.5, 1, true) end
     for _, line in ipairs(FG.Stats and FG.Stats:TooltipLines(step) or {}) do

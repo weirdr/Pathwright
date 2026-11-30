@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796010797,
+    created = 1796012134,
     next = "Feralas (45-46)",
     carry = { 243, 1117, 1137, 1183, 1261, 2864, 2872, 7068, 95033, 95296 },
     variants = {
@@ -100,7 +100,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in News for Fizzle to Fizzle Brassbolts", q = 1137, n = "Fizzle Brassbolts", e = "npc", id = 4454, m = 1441, x = 78.07, y = 77.37, lvl = 43 },
         { k = "turnin", t = "Turn in Goblin Sponsorship to Pozzik", q = 1183, n = "Pozzik", e = "npc", id = 4630, m = 1441, x = 79.88, y = 76.02, lvl = 43 },
         { k = "accept", t = "Accept The Eighteenth Pilot from Pozzik", q = 1186, n = "Pozzik", e = "npc", id = 4630, m = 1441, x = 79.88, y = 76.02, min = 29, pa = { 1183 }, lvl = 43 },
-        { k = "accept", t = "Accept Keeping Pace from Pozzik", q = 1190, n = "Pozzik", e = "npc", id = 4630, m = 1441, x = 79.88, y = 76.02, min = 29, pa = { 1137 }, nt = { { l = 2, t = "Keeping Pace needs News for Fizzle handed in to Fizzle Brassbolts, from an earlier guide. Without it Pozzik does not offer Keeping Pace, so the guide passes it, Zamek's distraction and Rizzle's Schematics." } }, lvl = 43 },
+        { k = "accept", t = "Accept Keeping Pace from Pozzik", q = 1190, n = "Pozzik", e = "npc", id = 4630, m = 1441, x = 79.88, y = 76.02, min = 29, pa = { 1137 }, nt = { { l = 2, t = "Pozzik offers Keeping Pace once News for Fizzle is handed in to Fizzle Brassbolts." } }, lvl = 43 },
         { k = "turnin", t = "Turn in The Eighteenth Pilot to Razzeric", q = 1186, n = "Razzeric", e = "npc", id = 4706, m = 1441, x = 80.33, y = 76.09, nt = { { l = 2, t = "Leave Razzeric's Tweaking: no guide does it." } }, lvl = 43 },
         { k = "note", t = "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look", n = "Zamek", e = "npc", id = 4709, m = 1441, x = 79.8, y = 76.9, pre = { 1190 }, nt = { { l = 2, t = "Zamek offers the distraction as a short quest of its own; take it and he does the rest." } }, lvl = 43 },
         { k = "turnin", t = "Turn in Keeping Pace to Rizzle's Unguarded Plans", q = 1190, ic = "object", n = "Rizzle's Unguarded Plans", e = "object", id = 20805, m = 1441, x = 77.23, y = 77.4, nt = { { l = 2, t = "While Rizzle is away, his plans lie unguarded in the Brassbolts' workshop. If he is back, ask Zamek again." } }, lvl = 43, wp = { -6222, -3945, -6246, -3921, -6246, -3838 } },

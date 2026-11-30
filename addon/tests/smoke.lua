@@ -9103,6 +9103,9 @@ function PartyWaitTest()
 end
 PartyWaitTest()
 PartyWaitTest = nil
+-- The blocks below each run once as `FG.testBlock = (function() ... end)()`: an assignment, not a
+-- call starting with a parenthesis, so the formatter keeps the comment above each on its own line
+-- (a local would count against the file's 200 locals).
 local function SuiteFontTest()
     local Skin = FG.Skin
     local facade = {
@@ -9145,9 +9148,10 @@ local function SuiteFontTest()
     FG:Save("suiteSkin", nil)
     print("suite font ok")
 end
-SuiteFontTest()-- Imported routes may omit the current planned level, even when a later step has one.
-;
-(function()
+SuiteFontTest()
+
+-- Imported routes may omit the current planned level, even when a later step has one.
+FG.testBlock = (function()
     local function route(current, upcoming)
         return {
             steps = {
@@ -9207,10 +9211,10 @@ SuiteFontTest()-- Imported routes may omit the current planned level, even when 
     FG.Card.Render = render
     print("optional planned level ok")
 end)()
+
 -- Visits with nothing to do are passed: a flight path known already, a class trainer seen at this
 -- level with nothing left to learn, a merchant while the bags are half empty.
-;
-(function()
+FG.testBlock = (function()
     FG.Routes["errand-test"] = {
         steps = {
             { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
@@ -9275,10 +9279,10 @@ end)()
     useRoute(nil)
     print("errands with nothing to do ok")
 end)()
+
 -- Report Back to Fizzlebub (1122): Kravel offers it after either drinks quest, so the built step
 -- carries exactly the group 1120 and 1121 (not the Fool's Stout, 1119, handed in just before).
-;
-(function()
+FG.testBlock = (function()
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
@@ -9296,11 +9300,11 @@ end)()
     assert(#found.pa == 2 and has[1120] and has[1121] and not has[1119], "exactly 1120 or 1121")
     print("report back to fizzlebub built group ok")
 end)()
+
 -- The same shape as the Tanaris step: a quest handed in just before (like the Fool's Stout) that is
 -- not in the group, the accept of the planned alternative passed, and the other alternative
 -- planned by no guide. The step is passed until either alternative is done.
-;
-(function()
+FG.testBlock = (function()
     FG.Builtin.Register({
         name = "drinks-test",
         variants = { { race = 7, class = 8, faction = "Alliance" } },
@@ -9337,7 +9341,7 @@ end)()
 
 -- The Super Egg-O-Matic is taken and handed in at the Egg-O-Matic in Gadgetzan (47-48) by a player
 -- who carries a Hippogryph Egg from Feralas: the egg does not start it, so no other guide accepts it.
-;(function()
+FG.testBlock = (function()
     local function load(file)
         local def
         local register = FG.Builtin.Register
@@ -9359,23 +9363,16 @@ end)()
     assert(#steps(feralas, "accept", 2741) == 0, "the egg does not start The Super Egg-O-Matic")
     local egg
     for _, s in ipairs(feralas.steps) do
-        if s.k == "note" and s.hv == 8564 then
-            egg = s
-        end
+        if s.k == "note" and s.hv == 8564 then egg = s end
     end
     assert(egg, "Feralas has a note step done by the Hippogryph Egg")
     assert(egg.m == 1444 and egg.x == 57.1 and egg.y == 76.3, "at the nests")
     local back = load("TanarisDustwallowMarsh4748.lua")
     local at
     for i, s in ipairs(back.steps) do
-        if s.k == "accept" and s.q == 2741 then
-            at = i
-        end
+        if s.k == "accept" and s.q == 2741 then at = i end
     end
-    assert(
-        at and back.steps[at].e == "object" and back.steps[at].id == 142071,
-        "taken at the Egg-O-Matic"
-    )
+    assert(at and back.steps[at].e == "object" and back.steps[at].id == 142071, "taken at the Egg-O-Matic")
     local nxt = back.steps[at + 1]
     while nxt and nxt.k == "tip" do
         at = at + 1
@@ -9388,8 +9385,7 @@ end)()
 -- Dustwallow Marsh & Tanaris (43-44): the Shimmering Flats chain runs in an order the game allows.
 -- News for Fizzle opens Keeping Pace, which opens Rizzle's Schematics (1194), so each accept comes
 -- after what it needs and each turn-in after its accept.
-;
-(function()
+FG.testBlock = (function()
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
@@ -9409,13 +9405,13 @@ end)()
     assert(def.steps[accept[1190]].pa[1] == 1137, "Keeping Pace needs News for Fizzle")
     print("shimmering flats prerequisite order ok")
 end)()
+
 -- The same guide replayed for a level 45 character whose log has neither Rumors for Kravel (1117)
 -- nor News for Fizzle (1137), both in the guide's `carry`: the two turn-ins are passed as quests
 -- the character does not have, and so are the accepts and turn-ins of Keeping Pace and Rizzle's
 -- Schematics, which need them. The guide goes on to the next step it can do instead of staying on
 -- the Kravel Koalbeard turn-in or sending the player to Rizzle's Unguarded Plans.
-;
-(function()
+FG.testBlock = (function()
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
@@ -9481,12 +9477,29 @@ end)()
     local done, passed = FG.Guide:IsDone(steps[note], note)
     assert(done and passed, "Zamek's note is passed with Keeping Pace")
     assert(last == after, "the guide lands after the Rizzle block, step " .. tostring(last))
-    -- The player is told why: the Keeping Pace accept's tip names News for Fizzle.
-    local told
-    for _, n in ipairs(steps[find("accept", 1190)].nt or {}) do
-        if n.t:find("News for Fizzle", 1, true) and n.t:find("Rizzle's Schematics", 1, true) then told = true end
+    -- The player is told why on the step the guide lands on, through its tooltip (the passed
+    -- accepts are never shown): News for Fizzle, and that Keeping Pace and Rizzle's Schematics go.
+    local function tooltip(index)
+        local lines = {}
+        local addLine = GameTooltip.AddLine
+        GameTooltip.AddLine = function(_, text) table.insert(lines, text) end
+        FG.Guide:StepTooltip({}, index)
+        GameTooltip.AddLine = addLine
+        return table.concat(lines, "\n")
     end
-    assert(told, "the Keeping Pace step says it needs News for Fizzle and that Rizzle's Schematics goes with it")
+    local shown = tooltip(last)
+    assert(shown:find("Keeping Pace", 1, true), "the landing step's tooltip names Keeping Pace: " .. shown)
+    assert(shown:find("Rizzle's Schematics", 1, true), "and Rizzle's Schematics: " .. shown)
+    assert(shown:find("News for Fizzle", 1, true), "and News for Fizzle: " .. shown)
+    assert(shown:find("passed", 1, true), "and says they were passed: " .. shown)
+    -- A character who handed in News for Fizzle takes Keeping Pace, and its step says nothing of passing it.
+    completed[1117], completed[1137], completed[1183] = true, true, true
+    local keeping = find("accept", 1190)
+    assert(not FG.Guide:IsDone(steps[keeping], keeping), "Keeping Pace is to take with News for Fizzle done")
+    local taken = tooltip(keeping)
+    assert(not taken:find("passes", 1, true) and not taken:find("passed", 1, true), "nothing of passing it: " .. taken)
+    assert(not tooltip(last):find("passed", 1, true), "and nothing passed to tell on the step after")
+    completed[1117], completed[1137], completed[1183] = nil, nil, nil
     UnitRace, UnitClass, UnitFactionGroup = race, class, faction
     FG.Guide:CloseTab(def.name)
     useRoute(nil)
