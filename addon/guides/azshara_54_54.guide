@@ -81,7 +81,7 @@ tip Breaking the seals makes Rimtori appear. She is level 55 and comes with her 
 # Korsa and the Legashi Stronghold -----------------------------------------------------------------
 
 accept 86792
-tip Korsa hides on the hill south-west of the stronghold. A player reported Korsa hostile and offering no quest: if you cannot talk to him, right-click this step and the Thinning Their Forces steps that follow to pass them; Later, Satyr from Graal is separate and still works.
+tip Korsa hides on the hill south-west of the stronghold. A player found Korsa hostile and offering no quest. Players report the Ursolan furbolg quests want Neutral standing with Timbermaw Hold, so Korsa may be hostile if you skipped them in Azshara, Felwood & Winterspring (52-53). If you cannot talk to him, skip both of his quests, Thinning Their Forces and Later, Satyr: right-click this step and the accept of Later, Satyr.
 do 86792 bg
 accept 86796
 tip Graal is locked in a cage at the north end of the stronghold. Two ambushes of about two satyrs come on the way out: one by the two red tents, one after the big wooden gate.
