@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 - When the guide passes quests because an earlier quest was never handed in, the step you land on now says so (in its tooltip, with a mark on the card), naming the quests passed and the earlier quest; in Dustwallow Marsh & Tanaris (43-44), Keeping Pace and Rizzle's Schematics are passed because News for Fizzle was never handed in, instead of sending you to Rizzle's Schematics you cannot take.
 - Dustwallow Marsh & Tanaris (43-44), Feralas (45-46) and Tanaris & Dustwallow Marsh (47-48): The Super Egg-O-Matic is no longer a step to take at the machine in Gadgetzan before you have an egg; Feralas now has you take a Hippogryph Egg from the nests, and in Gadgetzan (47-48) you take the quest from the machine and hand it in with the egg.
 - Dustwallow Marsh & Tanaris (43-44): a character whose level or planned level the guide card cannot read no longer gets an error on every tick that stopped the guide from moving past steps such as Rizzle's Schematics.
@@ -85,6 +86,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - WoW Forever: nine quest chains no longer broken, Your First Horse, Swift as the Wind, Scalebeard and Bait the Beast in the guides, creatures at fresher places, and more names in Spanish, French, Russian and Korean.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Tauren Starter (1-13): the Palemane Tanner step now points its marker at the Palemane camp south of the Winterhoof well (51.5, 73.5).
 
@@ -101,6 +103,7 @@ Kills count for every quest that wants them, trainers that teach the rank you ne
 - WoW Forever: **Export → Polestar: addon** puts one guide, however long, into the Factoruide_Polestar addon folder you choose, next to the guides already there, ready to copy into the game. It replaces the export to Polestar's .guide format, which the game could not load.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Two new settings for quest items that drop rarely: a minimum drop rate under which their quest is left out, and a weight that makes the guide avoid them the rarer they drop. Both are off by default.
 - Monsters count at the average of their level range, and a camp of several kinds at the average of them all rather than its lowest: fewer camps turn out tougher than the guide planned.
@@ -129,6 +132,7 @@ WoW Forever's new dungeons and reputation quests in the guides, class quests alw
 - A new guide's name filled in from its character follows the level to reach: lowering it to 40 no longer leaves "Name 25-60" on the guide, its file and its Polestar title.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Class quests are always in the guide, started as soon as they can be: the dwarf shaman's and the Horde rogues' guides could not be made.
 - Townsfolk the game data knows little of no longer pass for monsters guarding the quests around them, nor do creatures far above the quest's level: the guides keep those quests (Southshore, Tarren Mill, Lakeshire, Goldshire, and many in Feralas and Winterspring).
@@ -156,6 +160,7 @@ Quest notes in the guides, with tips and warnings on tricky quests, and fixes to
 - Steps show how their quest is taken (an item, an object, a mob's drop, an event) or their objective done, and a mark when a note tells more about the quest.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Quest notes: tips and warnings about a quest (good to know, watch out, must read), written in the guide's language; Jungle Secrets says how to get it from Private Thorsen.
 
@@ -185,6 +190,7 @@ WoW Forever's guide map on one seamless map of Azeroth, and the latest WoW Forev
 - The zone maps no longer miss pieces of their explored areas (Duskwood's Twilight Grove, among others).
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - A forced dungeon is run even when it has no quest for your character (Shadowfang Keep for the Alliance).
 - Loot is no longer sold to warlock-only demon trainers in a guide for another class.
@@ -232,6 +238,7 @@ A guide for one dungeon from your character, dungeons as zones with their steps 
 - A dungeon quest with one objective inside shows its name in the guide ("An Ancient Grudge: Faldrim Anvilmar"), not the dungeon's ("The Hall of Thanes: Faldrim Anvilmar").
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - A dungeon's quests are steps inside it: taken from a boss's drop or a giver inside, objectives and hand-ins, each where it is done, the dungeon entered once (its run's time and mobs counted then). Guides made before get those steps when opened.
 - After a quest at an NPC who walks around, the level checkpoint's arrow points at the checkpoint, not along the NPC's path.
@@ -291,6 +298,7 @@ Forced dungeons run inside their levels, optional XP buffs and turn-in levels fo
 - Before a guide is computed for a character already on its way, the app can show a few ways to begin (a zone, a flight, the hearthstone) with their estimated time, steps and quests, and you choose; the fastest is chosen at first. It is only shown when there is really a choice, and can be turned off ("Compare the starts").
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Rested XP reduces pre-grinding and group catch-up work in every edition and is consumed from the character's finite pool. Group kill work is rounded only at the final player reward in every edition. Group guides export each player's quest XP, including its own Sleeping Bag bonus.
 - Death skips (option, off by default, in the play style): up to level 10 and a half, the guide has the character die to respawn at the nearest spirit healer when that is faster (no resurrection sickness before level 11). The guide editor has them as steps ("Die here").
@@ -398,6 +406,7 @@ Factoruide in your browser, the addon from CurseForge and set up in the game's o
 - The guide's XP bars show a hollow gold box over the XP the current steps give, from where the guide expects you before them to after them.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - The Great Outdoors is done in the starting camp right after The Adventurer: sitting at the campfire waits for no level (GitHub #35).
 - Camping 101 quests offered, optional, for the professions you level.
@@ -440,6 +449,7 @@ An assistant to set up the addon, help finding the game and fixing install probl
 - Linux: an AppImage that updates itself, and the executable alone (#30).
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - WoW Forever's library books (The Dalaran Digest and the others): the guide sends you to find the book first, then to the librarian, who only offers the quest once you have it (#29).
 - Forsaken: A Light in the Darkness for every class, once The Damned is handed in; Hilda's and Ephram's quests after A Righteous Cause.
@@ -482,6 +492,7 @@ Guides watched and edited on a big map, quests that need others planned whole, c
 - WoW Forever: "Export for Polestar…" on a guide writes it in Polestar's own guide format into a pack folder, to open in Polestar's tools (Planner, Play).
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Quests finished by handing in other quests on the way are planned whole: for Bitter Rivals, Jarven gets his Thunder Ale first; Keeping Pace has Zamek's distraction.
 - NPCs of your own side are no longer to "kill": Sentinel Shaya is healed, the Lazy Peons woken with the Foreman's Blackjack.
@@ -522,6 +533,7 @@ A new look for the addon (one card, minimal mode, compass bar, quest panel, 10 l
 - Check for updates again from Settings, under the version, or from the macOS app menu; an update no longer restarts the app over a generation or unsaved edits (GitHub #21). Thanks to @csselement.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - WoW Forever: Skyborne guides do Zephras Isle before leaving it by its teleport, instead of leaving at the first step (GitHub #19).
 - Class quests are planned for the spell they teach: an undead warlock gets the Imp in Tirisfal Glades instead of going to Durotar for the orc's Vile Familiars (GitHub #22).
@@ -575,6 +587,7 @@ Polestar integration on WoW Forever, reputation goals, forced zones, and anonymo
 - Guide editor: grinding over several camps no longer fails.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - A quest started by an item a mob drops names the mob to kill.
 - Mobs living in several places: the guide knows up to five other places to find them.
@@ -611,6 +624,7 @@ Guides closer to the game: shorter walks, real drop rates, grinding at camps, an
 - Guide editor: two fixes (off-road shortcuts, objectives in several places).
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Walks were counted about 30% too long: 1-60 guides are 9 to 12 hours shorter.
 - Walks follow the terrain: rivers swum, the open sea avoided, cliffs jumped down but never climbed.
@@ -661,6 +675,7 @@ The app on Mac, a new look, a Characters page, and class quests planned again.
 - Faster start and game version switch (the dungeon list took seconds), the window stays responsive meanwhile.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Fixed: camps around a mob of unknown level are counted right.
 - Quests needing an item first now send you to get it: Marla's Last Wish has you kill Samuel Fipps before burying his remains.
@@ -689,6 +704,7 @@ A security fix (updating is recommended), and better guides.
 - A tampered file can no longer freeze or crash the app either.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Better guides: shorter on average, by tens of minutes on a 1-60.
 - Short guides (a few levels) are now optimized as carefully as long ones.
@@ -724,6 +740,7 @@ The guide editor, and a much faster optimizer.
 - The zone map beside the steps follows the pointer.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Much faster optimization, using less memory.
 - Every quest taken, done or turned in is its own step, so it can be edited.
@@ -740,6 +757,7 @@ The guide editor, and a much faster optimizer.
 Better use of the hearthstone, mage teleports and Astral Recall, timed quests, and no more addon popups.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - Objectives in several places: the guide picks the closest worthwhile one.
 - The hearthstone is set again as you move on, at the best inn.
@@ -805,6 +823,7 @@ Stop or cancel a generation, a new guide page, dungeon quests step by step.
 - Grind steps count the XP of quests ready to turn in.
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept from Witch Doctor Unbagwa; you collect the ten Gorilla Fangs first and then hand the quest in to him.
 
 - A catch-up step when you fall more than 10% of a level behind.
 - Groups of mobs are harder than lone ones; the wait for respawns is counted.
