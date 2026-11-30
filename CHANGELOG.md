@@ -9,7 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
-- A quest you skipped but still carry (Pawn Captures Queen in Un'Goro Crater, 53-54) now passes the quests that follow it, so the guide no longer sends you to turn in a quest you do not have.
+- Un'Goro Crater (53-54): if you leave Pawn Captures Queen unfinished, the guide no longer sends you to turn in Calm Before the Storm, or to the quests after it, in Orgrimmar.
 - A quest offered only during another quest (Finding the Antidote, during Need for a Cure) is now passed once that other quest is done: the guide no longer sends you to a giver who does not offer it.
 - The starter guides no longer send you to take a Camping 101 quest whose recipe you already know: its giver does not offer it then.
 - Stranglethorn Vale & Swamp of Sorrows (46-47): the tip on the Gorilla Fangs step now tells a pair that one set of ten fangs and one hand-in is enough, and that the other player right-clicks that step and Stranglethorn Fever at Unbagwa to pass the block.
