@@ -35,6 +35,15 @@ local L = {
     nextStep = T("Next step"),
     settings = T("Addon settings"),
     resync = T("Start over: undo the steps and quests marked done by hand, then go to the first step not done yet"),
+    startOverAsk = T(
+        "Start %s over?\n\nThe guide opens at its first step not done yet. The steps and quests you marked as done by hand are unmarked. Quests you have handed in stay done."
+    ),
+    startOverLow = T(
+        "Start %s over?\n\nThe guide opens at its first step not done yet. The steps and quests you marked as done by hand are unmarked. Quests you have handed in stay done.\n\n%d of its quests are well below your level, and the guide normally skips those.\n\nComplete them: they are NOT skipped, the guide takes you through them.\nSkip them: the guide leaves them out."
+    ),
+    startOverYes = T("Start over"),
+    lowComplete = T("Complete them"),
+    lowSkip = T("Skip them"),
     resetConfirm = T(
         "Undo the steps and quests marked as done by hand (%d) and go back to the first step not done yet?"
     ),
@@ -299,6 +308,24 @@ local function AcceptSkipped(step, index)
         and not QuestLog.IsOnQuest(step.q)
         and not QuestLog.IsQuestFlaggedCompleted(step.q)
         and IsDone(route.steps[at], at)
+end
+
+--- The quest of an accept step is not offered to who knows the spell `ns` already (the recipe a
+--- Camping 101 quest teaches): the character has it.
+local function SpellKnown(step)
+    local id = step.ns
+    if not id then return false end
+    return (IsPlayerSpell and FG.Readable(IsPlayerSpell(id)) == true)
+        or (IsSpellKnown and FG.Readable(IsSpellKnown(id)) == true)
+        or false
+end
+
+--- The quest of an accept step is offered only while its parent quest `pq` is in the log, and the
+--- parent is done: it cannot be taken any more. (Often repeatable, so the game does not keep the
+--- child flagged once handed in.)
+local function ParentDone(step)
+    local p = step.pq
+    return p ~= nil and not QuestLog.IsOnQuest(p) and QuestLog.IsQuestFlaggedCompleted(p) and true or false
 end
 
 --- Prerequisite `p` of the quest taken at step `index` will not be done: not done nor in the log,
@@ -584,10 +611,12 @@ function IsDone(step, index)
     end
     -- Planned well below our level: left behind (a character resuming the route, a quest
     -- added to the game after we went through that zone), unless the quest is in the log. Not in
-    -- an objective guide: its levels are only the character's when it was made.
+    -- an objective guide: its levels are only the character's when it was made. Nor in a guide
+    -- started over to complete those quests too (`state.lowLevel`).
     if
         step.lvl
         and not ObjectiveGuide()
+        and not state.lowLevel
         and UnitLevel("player") - step.lvl >= OUTDATED_LEVELS
         and not (q and QuestLog.IsOnQuest(q))
     then
@@ -605,6 +634,10 @@ function IsDone(step, index)
         if step.hd and Held(step) then return true end
         -- A quest it needs was skipped (here or in an earlier guide): it cannot be taken.
         if PrerequisitesLost(step, index or state.step) then return true, true end
+        -- What it teaches is known already: its giver does not offer it.
+        if SpellKnown(step) then return true, true end
+        -- Its parent quest is done: its giver offered it only during that quest.
+        if ParentDone(step) then return true, true end
         -- Profession quest (optional): skipped without the skill it needs.
         if step.line and step.sk then
             local rank = FG.ProfessionSkill(step.line)
@@ -1762,6 +1795,76 @@ function Guide:AskReset()
     end
 end
 
+--- How many quests of the guide `name` it skips for being well below the character's level (not
+--- done, not in the log): starting it over asks whether to complete them.
+function Guide:LowLevelQuests(name)
+    local r = FG.Routes and FG.Routes[name]
+    if not r or r.levelsIgnored == true or (r.fromLevel ~= nil and r.fromLevel == r.toLevel) then return 0 end
+    local level = UnitLevel("player")
+    local seen, n = {}, 0
+    for _, s in ipairs(r.steps or {}) do
+        if
+            s.q
+            and not seen[s.q]
+            and s.lvl
+            and level - s.lvl >= OUTDATED_LEVELS
+            and not QuestLog.IsQuestFlaggedCompleted(s.q)
+            and not QuestLog.IsOnQuest(s.q)
+        then
+            seen[s.q], n = true, n + 1
+        end
+    end
+    return n
+end
+
+--- Follow the guide `name` from its start: the steps and quests marked done by hand are no longer,
+--- and the quests well below the character's level are completed too (`lowLevel`) or skipped.
+function Guide:StartOver(name, lowLevel)
+    if not state or not (FG.Routes and FG.Routes[name]) then return end
+    self:Choose(name)
+    if not route then return end
+    wipe(state.marks)
+    wipe(state.skippedQuests)
+    state.farm = nil
+    state.lowLevel = lowLevel and true or nil
+    self:Resync()
+    FG.Options:Refresh()
+    if FG.GuideBrowser then FG.GuideBrowser:Close() end
+end
+
+-- Starting a guide over from the Guides window is always confirmed, saying what it does.
+StaticPopupDialogs["PATHWRIGHT_START_OVER"] = {
+    text = L.startOverAsk,
+    button1 = L.startOverYes,
+    button2 = CANCEL,
+    OnAccept = function(_, name) Guide:StartOver(name, false) end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+-- With quests well below the character's level: completed too (not skipped), or skipped.
+StaticPopupDialogs["PATHWRIGHT_START_OVER_LOW"] = {
+    text = L.startOverLow,
+    button1 = L.lowComplete,
+    button2 = CANCEL,
+    button3 = L.lowSkip,
+    OnAccept = function(_, name) Guide:StartOver(name, true) end,
+    OnAlt = function(_, name) Guide:StartOver(name, false) end,
+    timeout = 0,
+    whileDead = true,
+    hideOnEscape = true,
+}
+
+--- The Guides window's start-over button for the guide `name`: nothing happens before the answer.
+function Guide:AskStartOver(name)
+    local low = self:LowLevelQuests(name)
+    if low > 0 then
+        StaticPopup_Show("PATHWRIGHT_START_OVER_LOW", name, low, name)
+    else
+        StaticPopup_Show("PATHWRIGHT_START_OVER", name, nil, name)
+    end
+end
+
 --- Whether killing creature `npc` still counts for a quest the guide does: an objective step
 --- is done on it (killed, or dropping its item), its quest is in the log and that objective is
 --- not finished. Such a kill is not a mob on the way; once the objective is done, it is.
@@ -1819,6 +1922,29 @@ function Guide:WantsQuest(questID)
     return not IsDone(step, at)
 end
 
+--- The quests the guide takes from an item (looted, then used) that it still wants and the
+--- character has the level for, as item -> quest: Automation.lua uses the item once in the bags.
+function Guide:ItemQuests()
+    local out = {}
+    if not route then return out end
+    local level = UnitLevel("player")
+    for _, s in ipairs(route.steps) do
+        if
+            s.k == "accept"
+            and s.e == "item"
+            and s.id
+            and s.q
+            and not s.hd
+            and not s.es
+            and (not s.min or level >= s.min)
+            and self:WantsQuest(s.q)
+        then
+            out[s.id] = s.q
+        end
+    end
+    return out
+end
+
 --- Whether accepting this quest starts an escort or an event (the guide's step says so).
 function Guide:IsEscort(questID)
     local at = route and questID and acceptIndex[questID]
@@ -1826,8 +1952,9 @@ function Guide:IsEscort(questID)
 end
 
 --- Fields of the guide state that belong to the route in use: the step shown, the steps
---- marked by their index and the quests marked done by hand.
-local PROGRESS = { "step", "marks", "skippedQuests", "handedIn", "player" }
+--- marked by their index, the quests marked done by hand, and whether the quests well below the
+--- character's level are done too (`lowLevel`, chosen when starting the guide over).
+local PROGRESS = { "step", "marks", "skippedQuests", "handedIn", "player", "lowLevel" }
 
 --- Progress is kept per route: another guide starts from its first step with nothing marked,
 --- coming back to a guide finds where it was. A new version of the same guide keeps the
@@ -1997,6 +2124,89 @@ function Guide:Progress(name)
     if name == self:RouteName() then return state.step, #r.steps end
     local saved = type(state.saved) == "table" and state.saved[name]
     return saved and saved.step, #r.steps
+end
+
+--- The quests of route `r` (the guide `name`) that the guide passes for this character without
+--- their being done, as a set: marked done by hand, planned well below its level, an alternative
+--- taken, carried in from an earlier guide and not in the log, a profession it lacks, a recipe it
+--- has already, a parent quest done, or needing a quest that is itself passed. Told from the route alone, by the rules of IsDone, so that a guide
+--- never opened is judged as the guide followed is. (Not judged here: a prerequisite an earlier
+--- guide of the chain was to take.)
+function Guide:QuestsPassed(r, name)
+    local saved = state and type(state.saved) == "table" and state.saved[name]
+    local skipped = state and name == state.route and state.skippedQuests
+        or type(saved) == "table" and saved.skippedQuests
+        or {}
+    local leveled = not (r.levelsIgnored == true or (r.fromLevel ~= nil and r.fromLevel == r.toLevel))
+    if state and name == state.route then
+        leveled = leveled and not state.lowLevel
+    elseif type(saved) == "table" then
+        leveled = leveled and not saved.lowLevel
+    end
+    local level = UnitLevel("player")
+    local accept, turnin, quests = {}, {}, {}
+    for i, s in ipairs(r.steps or {}) do
+        if s.q then
+            quests[s.q] = true
+            if s.k == "accept" and not accept[s.q] then accept[s.q] = i end
+            if s.k == "turnin" and not turnin[s.q] then turnin[s.q] = i end
+        end
+    end
+    local function Open(q) return QuestLog.IsQuestFlaggedCompleted(q) or QuestLog.IsOnQuest(q) end
+    -- A step left behind by its level, or whose alternative is done or in the log.
+    local function StepPassed(s)
+        if leveled and s.lvl and level - s.lvl >= OUTDATED_LEVELS then return true end
+        for _, other in ipairs(s.alt or {}) do
+            if Open(other) then return true end
+        end
+        return false
+    end
+    local acceptPassed = {}
+    local AcceptPassed
+    local function Lost(p, index)
+        if Open(p) then return false end
+        if skipped[p] then return true end
+        local at = accept[p]
+        if at then return at < index and AcceptPassed(p) end
+        return r.builtin == true and turnin[p] ~= nil
+    end
+    function AcceptPassed(q)
+        if acceptPassed[q] ~= nil then return acceptPassed[q] end
+        acceptPassed[q] = false -- a quest needing itself, through others
+        local at = accept[q]
+        local s = r.steps[at]
+        local passed = StepPassed(s)
+        for _, p in ipairs(s.pre or {}) do
+            passed = passed or Lost(p, at)
+        end
+        if not passed and s.pa then
+            local need, open = math.min(s.pn or 1, #s.pa), 0
+            for _, p in ipairs(s.pa) do
+                if not Lost(p, at) then open = open + 1 end
+            end
+            passed = open < need
+        end
+        if not passed and s.line and s.sk then
+            local rank = FG.ProfessionSkill(s.line)
+            passed = rank == nil or rank < s.sk
+        end
+        passed = passed or SpellKnown(s) or ParentDone(s)
+        acceptPassed[q] = passed
+        return passed
+    end
+    local out = {}
+    for q in pairs(quests) do
+        if not Open(q) then
+            if skipped[q] then
+                out[q] = true
+            elseif not accept[q] then
+                out[q] = r.builtin == true or (turnin[q] ~= nil and StepPassed(r.steps[turnin[q]])) or nil
+            elseif AcceptPassed(q) or (turnin[q] and StepPassed(r.steps[turnin[q]])) then
+                out[q] = true
+            end
+        end
+    end
+    return out
 end
 
 --- Close the tab of the guide `name`. Closing the guide followed follows the tab beside it (none

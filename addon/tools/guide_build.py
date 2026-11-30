@@ -673,6 +673,16 @@ for n, text in lines:
                     step["line"], step["sk"] = PROFESSION_LINES[m.group(1)], 1
                 if opts.get("skill"):
                     step["line"], step["sk"] = opts["skill"]
+                # Not offered once the character knows a spell (a negative required_spell: the
+                # Camping 101 quests teach a recipe, and are refused to who has it already).
+                (spell,) = one("select coalesce(required_spell, 0) from m_quest where id=?", q["id"])
+                if spell and spell < 0:
+                    step["ns"] = -spell
+                # A child quest: offered only while its parent is in the log (Finding the Antidote
+                # while on Need for a Cure), so never again once the parent is done.
+                (parent,) = one("select coalesce(parent_quest, 0) from m_quest where id=?", q["id"])
+                if parent and parent > 0:
+                    step["pq"] = parent
             emit(step, n, opts, lambda v, a=filt, b=qf: a(v) and b(v))
             if kind in ("npc", "object"):
                 place(step, place_of(kind, eid, area, q["id"]))
@@ -1109,10 +1119,18 @@ for vi in range(1, len(variants) + 1):
         while level <= len(XP_TO_NEXT) and xp >= XP_TO_NEXT[level - 1]:
             xp -= XP_TO_NEXT[level - 1]
             level += 1
+        # Where the step leaves the character: the addon's XP bar compares the player with it.
+        s["_after"] = min(s.get("_after", (99, 0)), (level, int(xp)))
     print(f"  {variants[vi - 1]}: level {level} and {int(xp)} XP at the end")
 for s in steps:
     if s["k"] != "grind":
         s["lvl"] = min(s.get("_lvl", guide["from"]), guide["to"])
+    # `px`: the XP in the level once the step is done; `pl`: that level, when it is not `lvl` (the
+    # level the step is reached at, which the addon's other rules read).
+    if "_after" in s:
+        s["px"] = s["_after"][1]
+        if s["_after"][0] != s["lvl"]:
+            s["pl"] = s["_after"][0]
 
 # Every variant's quests: each one handed in is taken before (or carried from the guide before),
 # after its objectives; each one taken is handed in (or left to the next guide).
@@ -1343,7 +1361,7 @@ def lua(v):
 
 
 ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
-         "inn", "ia", "pre", "pa", "alt", "line", "sk", "bg", "path", "nt", "lvl", "only", "wp", "wv"]
+         "inn", "ia", "pre", "pa", "alt", "line", "sk", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "wp", "wv"]
 slug = re.sub(r"[^A-Za-z0-9]", "", guide["name"])
 path = os.path.join(args.out, slug + ".lua")
 src = os.path.relpath(args.script).replace(os.sep, "/")

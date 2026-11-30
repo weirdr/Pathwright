@@ -11,6 +11,7 @@ local L = {
     open = T("Open"),
     switch = T("Follow it"),
     closeTab = T("Close the tab"),
+    startOver = T("Start over"),
     following = T("You follow this guide"),
     inTab = T("Open in a tab"),
     forOther = T("Made for another race or class"),
@@ -50,35 +51,40 @@ end
 local LevelColor = FG.Options.GuideLevelColor
 
 --- The quests a route hands in (each counted once; those it only takes or works on when it hands
---- none in): how many the character has done, how many there are.
-local function Quests(r)
+--- none in) that are for this character: how many it has done, how many there are. Those the
+--- guide passes without their being done (Guide:QuestsPassed) are not counted, so a guide with no
+--- step left to do is complete.
+local function Quests(r, name)
     local seen, all, total, done = {}, {}, 0, 0
     local flagged = FG.QuestLog.IsQuestFlaggedCompleted
+    local turnins = false
     for _, s in ipairs(r.steps or {}) do
         if s.q then
             all[s.q] = true
-            if s.k == "turnin" and not seen[s.q] then
-                seen[s.q], total = true, total + 1
+            if s.k == "turnin" then
+                seen[s.q], turnins = true, true
             end
         end
     end
-    if total == 0 then
-        seen = all
-        for _ in pairs(all) do
+    if not turnins then seen = all end
+    local passed = FG.Guide:QuestsPassed(r, name)
+    for q in pairs(seen) do
+        if flagged and FG.Readable(flagged(q)) == true then
+            done, total = done + 1, total + 1
+        elseif not passed[q] then
             total = total + 1
         end
     end
-    for q in pairs(seen) do
-        if flagged and FG.Readable(flagged(q)) == true then done = done + 1 end
-    end
-    return done, total
+    return done, total, next(seen) ~= nil
 end
 
 --- How far the character is in a guide, opened or not: the percentage of its quests done (of its
---- steps passed for a guide without quests), the quests done, the quests there are.
+--- steps passed for a guide without quests), the quests done, the quests there are for the
+--- character. A guide whose quests are all passed for the character has nothing left: complete.
 local function Completion(g)
-    local done, total = Quests(g.route)
+    local done, total, quests = Quests(g.route, g.name)
     if total > 0 then return math.floor(done / total * 100), done, total end
+    if quests then return 100, 0, 0 end
     local step, steps = FG.Guide:Progress(g.name)
     if step and steps > 0 then return math.floor((math.min(step, steps) - 1) / steps * 100), 0, 0 end
     return 0, 0, 0
@@ -235,14 +241,20 @@ local function Create()
     frame.openButton = Skin:Button(frame, L.open, 110, function()
         if Browser.picked then Browser:Open(Browser.picked) end
     end)
-    frame.openButton:SetPoint("BOTTOMLEFT", x, 16)
+    -- In the bottom right corner of the details; Start over is in the bottom left one.
+    frame.openButton:SetPoint("BOTTOMRIGHT", -16, 16)
     frame.closeTab = Skin:Button(frame, L.closeTab, 110, function()
         if Browser.picked then
             FG.Guide:CloseTab(Browser.picked)
             Browser:Fill()
         end
     end)
-    frame.closeTab:SetPoint("LEFT", frame.openButton, "RIGHT", 8, 0)
+    -- Open the guide from its start (asks about the quests well below the character's level).
+    frame.startOver = Skin:Button(frame, L.startOver, 110, function()
+        if Browser.picked then Browser:StartOver(Browser.picked) end
+    end)
+    frame.startOver:SetPoint("BOTTOMLEFT", x, 16)
+    frame.closeTab:SetPoint("BOTTOMLEFT", frame.startOver, "TOPLEFT", 0, 8)
 
     Skin:Style(frame, "window", { frame.title, frame.empty, frame.shown, frame.dName, frame.dStatus })
     frame:SetScale(FG:Get("scale") or 1)
@@ -325,6 +337,7 @@ function Browser:Details(g, open, current)
         frame.dRule:Hide()
         frame.openButton:Hide()
         frame.closeTab:Hide()
+        frame.startOver:Hide()
         return
     end
     local r = g.route
@@ -361,6 +374,16 @@ function Browser:Details(g, open, current)
     frame.openButton:SetText(open[g.name] and L.switch or L.open)
     frame.openButton:SetShown(g.name ~= current)
     frame.closeTab:SetShown(open[g.name] and true or false)
+    frame.startOver:Show()
+end
+
+--- Open the guide `name` from its start, in place of where the character was in it: asked first,
+--- the window staying open behind the question.
+function Browser:StartOver(name) FG.Guide:AskStartOver(name) end
+
+--- Close the window (the guide was started over).
+function Browser:Close()
+    if frame then frame:Hide() end
 end
 
 --- Open the guide `name` in a tab and follow it.

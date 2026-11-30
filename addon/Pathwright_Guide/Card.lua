@@ -653,9 +653,13 @@ function Card:Render(view)
     frame.stepLine:SetText(string.format(L.stepOf, view.step, view.total))
     local levelColor = "text"
     if frame.hasPlan then
+        -- How far ahead of the guide's plan, or behind, when its steps say the XP they give.
+        local track = FG.XpPlan and FG.XpPlan:Text()
         levelColor = view.level >= view.planned and "green" or (view.level + 1 >= view.planned and "gold" or "red")
         frame.planned:SetText(
-            string.format(L.planned, view.planned) .. (view.timing ~= "" and (" • " .. view.timing) or "")
+            string.format(L.planned, view.planned)
+                .. (track and (" • " .. track) or "")
+                .. (view.timing ~= "" and (" • " .. view.timing) or "")
         )
     else
         frame.planned:SetText("")

@@ -4495,8 +4495,9 @@ assert(
     share == 0.1 and from == 0.15 and to == 0.25,
     "shares: " .. share .. " " .. tostring(from) .. " " .. tostring(to)
 )
--- On the bar: a hollow box from the XP expected before the current tasks to after them, the
--- character's XP showing inside; the mark alone without an end.
+-- On the bar: the plan is the middle, the fill runs from it as far as the character is ahead or
+-- behind, the hollow box from the character to where the current tasks take it. A guide that
+-- does not say the XP of its steps: the character's XP, as before.
 do
     local function texture()
         local t = { points = {} }
@@ -4505,12 +4506,64 @@ do
         function t:SetPoint(_, _, _, x) table.insert(self.points, x) end
         function t:SetWidth(w) self.width = w end
         function t:SetHeight() end
+        function t:SetColorTexture(r, g, b) self.color = { r, g, b } end
         return t
     end
     local bar = { track = {}, fill = texture(), mark = texture() }
     bar.box = { top = texture(), bottom = texture(), left = texture(), right = texture() }
+    local green, orange, purple = FG.Skin.colors.green, FG.Skin.colors.orange, FG.Skin.colors.xp
+    -- Planned at level 3 with 150 of its 1400 XP; the character at level 3 with 100 of 1000: the same.
+    local delta = FG.XpPlan:Delta()
+    assert(math.abs(delta) < 0.05, "as planned: " .. delta)
+    assert(FG.XpPlan:Text() == FG.T("on track"), "on track: " .. tostring(FG.XpPlan:Text()))
     FG.XpPlan:Draw(bar, 200)
-    assert(bar.fill.width == 20, "the character's XP: " .. tostring(bar.fill.width))
+    assert(bar.fill.width == 2 and bar.fill.points[1] == 99, "on track: a tick in the middle")
+    assert(bar.mark.shown and bar.mark.points[1] == 100, "the plan is the middle")
+    assert(bar.box.top.shown, "the box: what the current tasks give")
+    -- A level and a half ahead: green, to the right of the middle, half of its side (3 levels).
+    playerLevel = 4
+    UnitXP = function() return 600 end
+    delta = FG.XpPlan:Delta()
+    assert(math.abs(delta - 1.493) < 0.01, "ahead: " .. delta)
+    assert(FG.XpPlan:Text() == string.format(FG.T("%.1f levels ahead"), 1.5), FG.XpPlan:Text())
+    FG.XpPlan:Draw(bar, 200)
+    assert(bar.fill.points[1] == 100 and math.abs(bar.fill.width - 49.8) < 0.5, "to the right: " .. bar.fill.width)
+    assert(bar.fill.color[1] == green[1], "green")
+    -- Two levels behind: orange, to the left.
+    playerLevel = 1
+    UnitXP = function() return 100 end
+    assert(FG.XpPlan:Text() == string.format(FG.T("%.1f levels behind"), 2.0), FG.XpPlan:Text())
+    FG.XpPlan:Draw(bar, 200)
+    assert(bar.fill.points[1] < 100 and bar.fill.color[1] == orange[1], "to the left, orange")
+    assert(math.abs(bar.fill.points[1] + bar.fill.width - 100) < 0.01, "up to the middle")
+    -- A quest the guide passed without our handing it in is not asked of us: its XP leaves the plan.
+    playerLevel = 3
+    local route = FG.Routes["xp-test"]
+    route.steps[1].k = "turnin"
+    local isDone = FG.Guide.IsDone
+    FG.Guide.IsDone = function(_, step, index)
+        if index == 1 then return true, true end
+        return isDone(FG.Guide, step, index)
+    end
+    local realTime = GetTime
+    GetTime = (function(real)
+        local t = (real and real() or 0) + 100
+        return function()
+            t = t + 10
+            return t
+        end
+    end)(GetTime)
+    delta = FG.XpPlan:Delta()
+    assert(math.abs(delta - 2.1) < 0.01, "planned at the guide's start without that quest: " .. delta)
+    FG.Guide.IsDone = isDone
+    route.steps[1].k = "accept"
+    GetTime = realTime
+    -- No XP in the guide's steps: the character's own XP, the mark and box as the guide says.
+    local realDelta = FG.XpPlan.Delta
+    FG.XpPlan.Delta = function() return nil end
+    FG.XpPlan:Draw(bar, 200)
+    assert(bar.fill.width == 20 and bar.fill.points[1] == 0, "the character's XP: " .. tostring(bar.fill.width))
+    assert(bar.fill.color[1] == purple[1], "in the XP color")
     assert(bar.box.top.shown and bar.box.left.shown and not bar.mark.shown, "a box, no mark")
     assert(bar.box.top.points[1] == 29 and bar.box.top.points[2] == 51, "the box from 15% to 25% of the bar")
     local realAfter = FG.XpPlan.PlannedAfter
@@ -4518,6 +4571,12 @@ do
     FG.XpPlan:Draw(bar, 200)
     assert(bar.mark.shown and not bar.box.top.shown, "no end planned: the mark alone")
     FG.XpPlan.PlannedAfter = realAfter
+    FG.XpPlan.Delta = realDelta
+    -- A built-in guide's step leaves the character at a level of its own (`pl`), not `lvl`.
+    route.steps[1].pl = 4
+    local level, xp = FG.XpPlan:Planned()
+    assert(level == 4 and xp == 150, "the level the step leaves at: " .. tostring(level))
+    route.steps[1].pl = nil
 end
 playerLevel = 1
 share, from = FG.XpPlan:Shares()
@@ -5254,6 +5313,135 @@ end
 calls.StaticPopup_Show = nil
 FG.Guide:AskReset()
 assert(not calls.StaticPopup_Show, "nothing to undo: no question")
+-- Start over from the Guides window: a guide with quests well below the character's level asks
+-- whether to complete or skip them; completing them turns the level rule off for that guide.
+do
+    local before, level = FG.Guide:RouteName(), playerLevel
+    FG.Routes["low-test"] = {
+        fromLevel = 1,
+        toLevel = 6,
+        time = 1,
+        steps = {
+            { k = "accept", q = 9201, lvl = 2, m = 1411, x = 0.4, y = 0.4 },
+            { k = "turnin", q = 9201, lvl = 2, m = 1411, x = 0.4, y = 0.4 },
+            { k = "accept", q = 9202, lvl = 5, m = 1411, x = 0.4, y = 0.4 },
+            { k = "turnin", q = 9202, lvl = 5, m = 1411, x = 0.4, y = 0.4 },
+        },
+    }
+    playerLevel = 30
+    assert(FG.Guide:LowLevelQuests("low-test") == 2, "quests below the level")
+    calls.StaticPopup_Show = nil
+    FG.Guide:AskStartOver("low-test")
+    assert(calls.StaticPopup_Show and calls.StaticPopup_Show[1] == "PATHWRIGHT_START_OVER_LOW", "asked which")
+    assert(calls.StaticPopup_Show[3] == 2, "with their count")
+    assert(FG.Guide:RouteName() == before, "nothing opened before the answer")
+    StaticPopupDialogs.PATHWRIGHT_START_OVER_LOW.OnAlt(nil, "low-test")
+    assert(FG.Guide:RouteName() == "low-test" and not char.guide.lowLevel, "skipping them")
+    assert(FG.Guide:IsDone(FG.Routes["low-test"].steps[1], 1), "the low quest is passed")
+    local percent, _, total = FG.GuideBrowser.Completion({ name = "low-test", route = FG.Routes["low-test"] })
+    assert(percent == 100 and total == 0, "skipped: nothing left, " .. percent)
+    StaticPopupDialogs.PATHWRIGHT_START_OVER_LOW.OnAccept(nil, "low-test")
+    assert(char.guide.lowLevel == true and char.guide.step == 1, "completing them: back at the first step")
+    assert(not FG.Guide:IsDone(FG.Routes["low-test"].steps[1], 1), "the low quest is to do")
+    percent, _, total = FG.GuideBrowser.Completion({ name = "low-test", route = FG.Routes["low-test"] })
+    assert(percent == 0 and total == 2, "completing them: both quests count, " .. total)
+    -- The choice is the guide's: kept while another guide is followed.
+    useRoute(before)
+    assert(not char.guide.lowLevel, "not the other guide's")
+    percent, _, total = FG.GuideBrowser.Completion({ name = "low-test", route = FG.Routes["low-test"] })
+    assert(total == 2, "kept for the guide not followed: " .. total)
+    -- At the guide's level there is no such quest: still confirmed, then the hand marks undone.
+    playerLevel = 5
+    assert(FG.Guide:LowLevelQuests("low-test") == 0)
+    calls.StaticPopup_Show = nil
+    FG.Guide:AskStartOver("low-test")
+    assert(calls.StaticPopup_Show and calls.StaticPopup_Show[1] == "PATHWRIGHT_START_OVER", "confirmed first")
+    assert(FG.Guide:RouteName() == before, "nothing opened before the answer")
+    StaticPopupDialogs.PATHWRIGHT_START_OVER.OnAccept(nil, "low-test")
+    assert(FG.Guide:RouteName() == "low-test" and not char.guide.lowLevel, "opened, the choice gone")
+    char.guide.marks[3] = "skip"
+    StaticPopupDialogs.PATHWRIGHT_START_OVER.OnAccept(nil, "low-test")
+    assert(char.guide.marks[3] == nil and char.guide.step == 1, "hand marks undone")
+    -- A quest that is not offered to who knows what it teaches (`ns`): passed, and not counted.
+    playerLevel = 5
+    local known = IsPlayerSpell
+    IsPlayerSpell = function(id) return id == 1230117 end
+    FG.Routes["low-test"].steps[3].ns = 1230117
+    assert(not FG.Guide:IsDone(FG.Routes["low-test"].steps[1], 1), "another quest is still to take")
+    local done, passed = FG.Guide:IsDone(FG.Routes["low-test"].steps[3], 3)
+    assert(done and passed, "the recipe is known: the quest is passed")
+    percent, _, total = FG.GuideBrowser.Completion({ name = "low-test", route = FG.Routes["low-test"] })
+    assert(total == 1, "and not counted: " .. total)
+    IsPlayerSpell = function() return false end
+    assert(not FG.Guide:IsDone(FG.Routes["low-test"].steps[3], 3), "not known: to take")
+    IsPlayerSpell = known
+    -- A child quest (`pq`) is offered only during its parent: passed once the parent is done.
+    FG.Routes["low-test"].steps[3].ns = nil
+    FG.Routes["low-test"].steps[3].pq = 9201
+    assert(not FG.Guide:IsDone(FG.Routes["low-test"].steps[3], 3), "the parent is not done: to take")
+    completed[9201] = true
+    done, passed = FG.Guide:IsDone(FG.Routes["low-test"].steps[3], 3)
+    assert(done and passed, "the parent is done: the child is passed")
+    done, passed = FG.Guide:IsDone(FG.Routes["low-test"].steps[4], 4)
+    assert(done and passed, "and its turn-in with it")
+    percent, _, total = FG.GuideBrowser.Completion({ name = "low-test", route = FG.Routes["low-test"] })
+    assert(percent == 100 and total == 1, "the child is not counted: " .. total)
+    completed[9201] = nil
+    FG.Routes["low-test"].steps[3].pq = nil
+    playerLevel = level
+    useRoute(before)
+    FG.Routes["low-test"] = nil
+    print("start over from the guides window ok")
+end
+-- An item that starts a quest the guide takes is used once in the bags (its quest is then accepted
+-- like any other): not in combat, not at a merchant, not for a quest the guide does not want.
+do
+    local before, container, combat, time = FG.Guide:RouteName(), C_Container, InCombatLockdown, GetTime
+    local now, used, bags = 1000, {}, { 111, 7777 }
+    GetTime = function() return now end
+    C_Container = {
+        GetContainerNumSlots = function(bag) return bag == 0 and #bags or 0 end,
+        GetContainerItemID = function(_, slot) return bags[slot] end,
+        UseContainerItem = function(_, slot) used[#used + 1] = bags[slot] end,
+    }
+    FG.Routes["item-test"] = {
+        time = 1,
+        steps = {
+            { k = "accept", q = 9301, e = "item", id = 7777, m = 1411, x = 0.4, y = 0.4 },
+            { k = "turnin", q = 9301, m = 1411, x = 0.4, y = 0.4 },
+            { k = "accept", q = 9302, e = "item", id = 111, min = 60, m = 1411, x = 0.4, y = 0.4 },
+        },
+    }
+    useRoute("item-test")
+    used = {}
+    now = now + 60
+    InCombatLockdown = function() return true end
+    fire("BAG_UPDATE_DELAYED")
+    assert(#used == 0, "not in combat")
+    InCombatLockdown = function() return false end
+    MerchantFrame = { IsShown = function() return true end }
+    fire("PLAYER_REGEN_ENABLED")
+    assert(#used == 0, "not at a merchant")
+    MerchantFrame = nil
+    fire("PLAYER_REGEN_ENABLED")
+    assert(#used == 1 and used[1] == 7777, "the item of the guide's quest is used, not the one above our level")
+    fire("BAG_UPDATE_DELAYED")
+    assert(#used == 1, "not again at once")
+    now = now + 60
+    onQuest[9301] = true
+    fire("BAG_UPDATE_DELAYED")
+    assert(#used == 1, "the quest is in the log: nothing to start")
+    onQuest[9301] = nil
+    local auto = FG:Get("autoAccept")
+    FG:Set("autoAccept", false)
+    fire("BAG_UPDATE_DELAYED")
+    assert(#used == 1, "automatic accepting is off")
+    FG:Set("autoAccept", auto)
+    C_Container, InCombatLockdown, GetTime = container, combat, time
+    useRoute(before)
+    FG.Routes["item-test"] = nil
+    print("item quests started ok")
+end
 -- A step without a quest marked by hand, undone with the window's button.
 FG.Guide:ToggleSkip(5)
 assert(char.guide.marks[5] == "skip", "step marked")
@@ -8183,6 +8371,43 @@ local function GuideSelectionTest()
     assert(percent == 33 and done == 1 and total == 3, "one of the three quests handed in: " .. percent)
     percent, done, total = FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {} } })
     assert(percent == 0 and total == 0, "a guide without quests, not started")
+    -- Quests the guide passes for the character are not counted: planned well below its level,
+    -- an alternative done, carried in from an earlier guide, needing a quest that is passed.
+    local was = playerLevel
+    playerLevel = 20
+    local passing = {
+        name = "never opened",
+        route = {
+            builtin = true,
+            fromLevel = 1,
+            toLevel = 13,
+            steps = {
+                { k = "accept", q = 9101, lvl = 5 },
+                { k = "turnin", q = 9101, lvl = 5 },
+                { k = "accept", q = 9102, lvl = 5 },
+                { k = "turnin", q = 9102, lvl = 5 },
+                { k = "accept", q = 9103, lvl = 18, alt = { 9101 } },
+                { k = "turnin", q = 9103, lvl = 18 },
+                { k = "turnin", q = 9104, lvl = 18 },
+                { k = "accept", q = 9105, lvl = 18, pre = { 9102 } },
+                { k = "turnin", q = 9105, lvl = 18 },
+                { k = "accept", q = 9106, lvl = 18 },
+                { k = "turnin", q = 9106, lvl = 18 },
+            },
+        },
+    }
+    percent, done, total = FG.GuideBrowser.Completion(passing)
+    assert(percent == 50 and done == 1 and total == 2, "passed quests left out: " .. done .. "/" .. total)
+    playerLevel = 30
+    percent, done, total = FG.GuideBrowser.Completion(passing)
+    assert(percent == 100 and done == 1 and total == 1, "nothing left to do: " .. percent)
+    C_QuestLog.IsQuestFlaggedCompleted = function() return false end
+    percent, done, total = FG.GuideBrowser.Completion(passing)
+    assert(percent == 100 and total == 0, "every quest passed: " .. percent)
+    playerLevel = 8
+    percent, done, total = FG.GuideBrowser.Completion(passing)
+    assert(percent == 0 and done == 0 and total == 5, "at the guide's level, only the carried quest is passed: " .. total)
+    playerLevel = was
     C_QuestLog.IsQuestFlaggedCompleted = flagged
     print("guide sections and filters ok")
 end

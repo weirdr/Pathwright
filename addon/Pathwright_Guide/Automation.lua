@@ -66,6 +66,42 @@ FG:On("QUEST_DETAIL", function()
     end
 end)
 
+-- An item that starts a quest the guide takes (a note, a head, a flask dropped by a mob): used as
+-- soon as it is in the bags, which opens its quest, accepted above like any other. Not in combat
+-- (the game refuses), nor at a merchant, the bank, the mail, a trade or the auction house, where
+-- using an item sells it or puts it there. Tried again every few seconds at most: a full quest
+-- log, or a quest the game does not offer yet, must not use the item on every bag change.
+local ITEM_RETRY = 10
+local itemTried = {}
+local BUSY = { "MerchantFrame", "BankFrame", "MailFrame", "TradeFrame", "AuctionFrame", "AuctionHouseFrame", "QuestFrame" }
+
+local function StartItemQuest()
+    if not FG:Get("autoAccept") or FG.Guide == nil or Skip() then return end
+    if not (C_Container and C_Container.UseContainerItem and C_Container.GetContainerItemID) then return end
+    if InCombatLockdown() or (UnitIsDeadOrGhost and UnitIsDeadOrGhost("player")) then return end
+    for _, name in ipairs(BUSY) do
+        local window = _G[name]
+        if window and window.IsShown and window:IsShown() then return end
+    end
+    local items = FG.Guide:ItemQuests()
+    if next(items) == nil then return end
+    local now = GetTime()
+    for bag = 0, 4 do
+        for slot = 1, C_Container.GetContainerNumSlots(bag) do
+            local id = C_Container.GetContainerItemID(bag, slot)
+            if id and items[id] and now - (itemTried[id] or -ITEM_RETRY) >= ITEM_RETRY then
+                itemTried[id] = now
+                C_Container.UseContainerItem(bag, slot)
+                return
+            end
+        end
+    end
+end
+
+FG:On("BAG_UPDATE_DELAYED", StartItemQuest)
+FG:On("PLAYER_REGEN_ENABLED", StartItemQuest)
+FG:On("LOOT_CLOSED", StartItemQuest)
+
 FG:On("QUEST_PROGRESS", function()
     if FG:Get("autoTurnIn") and not Skip() and IsQuestCompletable() then CompleteQuest() end
 end)
