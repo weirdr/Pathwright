@@ -68,3 +68,6 @@ before = [244, 246]
 quest = 98461 # Unrequited Love (Archaeologist Hollee, Wetlands)
 before = [730, 731]
 
+[[check]]
+quest = 3504 # Betrayed (Belgrom Rockmaul, Orgrimmar): is it offered before A Grim Discovery is handed in?
+before = [2976]

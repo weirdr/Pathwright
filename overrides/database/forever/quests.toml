@@ -3508,8 +3508,13 @@ id = 95183
 pre_all = [94556]
 
 [[quest]]
-# Orgrimmar: Belgrom Rockmaul offers Betrayed only after A Grim Discovery, his Feralas chain's
-# ending (a player's report: a level 53 hunter without it found him with nothing to give). The
-# sources have no prerequisite for it.
+# Orgrimmar: Belgrom Rockmaul and Betrayed. This prerequisite is an inference from one report
+# (issue #114), not confirmed: a level 53 hunter found Belgrom with nothing to give; the report lists
+# only the quest log and the state of 3504 and does not show whether A Grim Discovery (2976, his
+# Feralas chain's ending) had been handed in. The game data has no link from 2976 to 3504 (3504 has
+# no prerequisite, 2976 no follow-up), and the outof.games pages for 3504 and 2976 could not be
+# reached when this was written, so no source backs it. It is confirmed if a character that has not
+# handed in 2976 is not offered 3504 and one that has is (overrides/forever/need_help.toml asks
+# this); it is wrong if a hunter that handed in 2976 is still not offered it, and then it goes.
 id = 3504
 pre_all = [2976]

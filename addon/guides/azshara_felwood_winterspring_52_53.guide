@@ -30,9 +30,15 @@
 #   teleport up and Nyrill's teleport down are gossip, not quests (the data lists them as Meeting
 #   with the Master 3503 and Return Trip 3421, which are not in the game client).
 #   The Hunter's Charm (8151) stays although a level 53 hunter (issue #115) was not offered it by
-#   Ormak Grimshot: it was seen in game (eg_link, xp_observed), its givers come from a single source
-#   (the game data: a level 50 hunter quest), and no giver or condition was found that explains the
-#   report. The tip tells hunters to skip the step when it is not offered.
+#   Ormak Grimshot. The game data holds: level 52, minimum level 50, hunters only; it starts at Ormak
+#   Grimshot (3352) and the other capital hunter trainers (3039, 4205, 5116, 5516), all from one
+#   source; it ends at Ogtinc (8405); it was seen in game (eg_link, xp_observed); Courser Antlers
+#   (8153) follows it; no prerequisite or other condition. The outof.games page for 8151 could not be
+#   reached from where this was written (the quest URLs tried answered 404 or a redirect), so it
+#   shows nothing here. No condition was found that explains the report. The tip tells hunters to
+#   skip the step when it is not offered.
+#   Betrayed (3504) is taken after A Grim Discovery (2976) only on one report (issue #114); see the
+#   override for 3504.
 # Carried in: It's a Secret to Everybody (3908), from Linken at Marshal's Refuge in Un'Goro Crater
 # (Feralas & Un'Goro Crater); Felnok Steelspring (4808), from Tinkee Steamboil in the Burning Steppes
 # (Searing Gorge & Burning Steppes).
@@ -73,13 +79,13 @@ tip Zilzibin is in the Drag. This one is handed in at Gadgetzan in the next guid
 accept 91735
 tip Jes'rimon hides upstairs in one of the tall buildings of the Drag.
 accept 3504 after 2976
-tip Belgrom Rockmaul offers Betrayed only to those who have handed in A Grim Discovery (the Feralas guide does that here); without it, skip Betrayed.
+tip Belgrom Rockmaul may offer Betrayed only to those who handed in A Grim Discovery to him in Feralas (45-46). Without it, Betrayed is left out, and so are the Betrayed quests that follow in Azshara (54-54).
 accept 8151
 tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara. One hunter reported he didn't offer it; if he doesn't, right-click to skip it, and its hand-in at Ogtinc skips itself.
 accept 8250
 tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara. If he doesn't offer it, right-click to skip it.
 accept 8254
-tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara. If she doesn't offer it, right-click to skip it.
+tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara. If she doesn't offer it, right-click to skip it, and skip the Ichor of Undeath purchase on the next step: you won't need it.
 ah 8256.1 npc 8673
 tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if it's cheap; without it, skip The Ichor of Undeath when Ogtinc offers it.
 train 3353 3352 3401 6014 3344 5882 3326
