@@ -67,6 +67,8 @@ Options after a step, in any order:
                     words) at rank n (1 if left out): skipped, with its other steps, without it
     only <who>...   alliance, horde, class names (warrior, mage...) and race names (orc, undead,
                     tauren, troll, windshaper...): who the step is for ("only priest troll")
+    after <quest>...  on a note: the quests it follows, so that it is passed when one of them
+                    will not be done (the accept steps' prerequisites, for a note of a quest)
     have <item> [quest]
                     a note's item: the note is done once the bags hold it (a kill and loot). With
                     a quest (the one the item is used for), it stays done once that quest's
@@ -610,6 +612,10 @@ for n, text in lines:
             step["hv"] = opts["have"]
             if opts.get("havequest"):
                 step["hq"] = opts["havequest"]
+        if opts.get("after") and word == "note":
+            # A note that only serves a quest (Zamek's distraction, for Keeping Pace): passed
+            # with it when a quest it needs will not be done.
+            step["pre"] = list(opts["after"])
         if opts.get("npc"):
             step["e"], step["id"], step["n"] = "npc", opts["npc"], name_of("npc", opts["npc"])
             place(step, None)

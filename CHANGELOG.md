@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Dustwallow Marsh & Tanaris (43-44): without News for Fizzle handed in, the guide now passes Keeping Pace, Zamek's distraction and Rizzle's Schematics together, and the Keeping Pace step says why, instead of sending you to Rizzle's Schematics you cannot take.
 - Dustwallow Marsh & Tanaris (43-44), Feralas (45-46) and Tanaris & Dustwallow Marsh (47-48): The Super Egg-O-Matic is no longer a step to take at the machine in Gadgetzan before you have an egg; Feralas now has you take a Hippogryph Egg from the nests, and in Gadgetzan (47-48) you take the quest from the machine and hand it in with the egg.
 - Dustwallow Marsh & Tanaris (43-44): a character whose level or planned level the guide card cannot read no longer gets an error on every tick that stopped the guide from moving past steps such as Rizzle's Schematics.
 - Azshara, Felwood & Winterspring (52-53): the Verifying the Corruption markers in Shatter Scar Vale (the Entropic Beast and Entropic Horror kills and the Explore the craters step) are now at 41.22, 42.66.
@@ -53,6 +54,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Addon
 
+- The guide card no longer raises an error, which stopped the guide from moving on, when it cannot read your level or the planned level.
 - When your hearthstone is the fastest way to the next step, the guide now says so on the step itself ("Use your hearthstone (Gadgetzan): about 4 min faster") and the toolstrip offers a hearthstone button, besides the arrow and the compass. It is also said while Shortest Path Forever leads the way, when it saves at least a minute.
 - The journey planning knows where your hearthstone takes you at any inn a guide has a bind step for, not only at the inns it had a list of.
 - Guide steps that send you to a flight master, a class trainer or a merchant are now passed when there is nothing for you there: you already know that flight path, a trainer had nothing left to teach you at your level, or at least half your bag slots (and eight of them) are free.
