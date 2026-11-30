@@ -1135,12 +1135,32 @@ end
 
 --- The name of quest `q` for the player: the game's, else the one in the text of a step of the
 --- route that accepts or hands it in (a quest the guide only carries has none in the game data).
+local function NameInStep(step)
+    local text, npc = step.t, step.n
+    if not text then return nil end
+    for _, verb in ipairs({ { "Accept ", " from " }, { "Turn in ", " to " } }) do
+        if text:sub(1, #verb[1]) == verb[1] then
+            local rest = text:sub(#verb[1] + 1)
+            -- The step's own target ends the text: cut it off by name, since a quest name may
+            -- itself hold " to " or " from " (Back to Booty Bay).
+            if npc and npc ~= "" then
+                local tail = verb[2] .. npc
+                if rest:sub(-#tail) == tail and #rest > #tail then return rest:sub(1, #rest - #tail) end
+            end
+            -- Else up to the last separator (greedy).
+            local name = rest:match("^(.+)" .. verb[2])
+            if name then return name end
+        end
+    end
+    return nil
+end
+
 local function QuestName(q)
     local title = QuestLog.GetTitleForQuestID(q)
     if title then return title end
     for _, step in ipairs(route.steps) do
-        if step.q == q and step.t then
-            local name = step.t:match("^Accept (.-) from ") or step.t:match("^Turn in (.-) to ")
+        if step.q == q then
+            local name = NameInStep(step)
             if name then return name end
         end
     end
@@ -2617,4 +2637,5 @@ end
 Guide.KINDS = KINDS
 Guide.OTHER = OTHER
 Guide.NoteMark = NoteMark
+Guide.NameInStep = NameInStep
 Guide.L = L
