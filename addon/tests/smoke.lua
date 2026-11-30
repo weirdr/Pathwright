@@ -9422,10 +9422,24 @@ FG.testBlock = (function()
     local last = #steps
     assert(current() == 1 + first, "without fangs the guide stops at the fang note")
     assert(not FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note is not done without fangs")
+    -- The partner without fangs right-clicks what the tip names: the fang note and Stranglethorn
+    -- Fever at Unbagwa (a quest step, so one mark passes the accept and the hand-in). Done before
+    -- the hand-in cases, which leave the fang note marked as visited.
+    FG.Guide:ToggleSkip(1 + first)
+    FG.Guide:ToggleSkip(2 + first)
+    assert(FG.Guide:CurrentStep() == last, "both right-clicks pass the block to the Heart of Mokk: " .. FG.Guide:CurrentStep())
+    FG.Guide:ToggleSkip(2 + first)
+    FG.Guide:ToggleSkip(1 + first)
+    assert(FG.Guide:CurrentStep() == 1 + first, "the marks are undone: " .. FG.Guide:CurrentStep())
     bags[2799] = 5
     assert(current() == 1 + first, "with five fangs it stays at the fang note")
     bags[2799] = 10
     assert(current() == 2 + first, "with ten fangs it goes to Unbagwa: " .. current())
+    -- Quest taken, not handed in: the hand-in is the step to do.
+    onQuest[349] = true
+    assert(current() == 3 + first, "with 349 in the log the hand-in is current: " .. current())
+    assert(not FG.Guide:IsDone(steps[3 + first], 3 + first), "the hand-in is not done before it is handed in")
+    onQuest[349] = nil
     -- Taken and handed in: the fangs are gone and the quest is flagged completed.
     bags[2799] = nil
     completed[349] = true
@@ -9433,6 +9447,9 @@ FG.testBlock = (function()
     assert(now == last, "after the hand-in the guide goes on to the Heart of Mokk: " .. now)
     assert(FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note stays done after the hand-in")
     completed[349] = nil
+    FG.Guide:CloseTab("fang-test")
+    useRoute(nil)
+    FG.Routes["fang-test"] = nil
     onQuest[348] = nil
     print("stranglethorn fangs counted ten, then Unbagwa, then Mokk ok")
 end)()

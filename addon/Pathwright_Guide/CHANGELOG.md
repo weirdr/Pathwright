@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- Stranglethorn Vale & Swamp of Sorrows (46-47): the tip on the Gorilla Fangs step now tells a pair that one set of ten fangs and one hand-in is enough, and that the other player right-clicks that step and Stranglethorn Fever at Unbagwa to pass the block.
 - Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept before you hold the Gorilla Fangs; you collect the ten fangs first, then take the quest from Witch Doctor Unbagwa and hand it in.
 - When the guide passes quests because an earlier quest was never handed in, the step you land on now says so (in its tooltip, with a mark on the card), naming the quests passed and the earlier quest; in Dustwallow Marsh & Tanaris (43-44), Keeping Pace and Rizzle's Schematics are passed because News for Fizzle was never handed in, instead of sending you to Rizzle's Schematics you cannot take.
 - The guide card no longer raises an error, which stopped the guide from moving on, when it cannot read your level or the planned level.
