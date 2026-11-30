@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Stranglethorn Vale & Swamp of Sorrows (46-47): Stranglethorn Fever is no longer a step to accept before you hold the Gorilla Fangs; you collect the ten fangs first, then take the quest from Witch Doctor Unbagwa and hand it in.
 - When the guide passes quests because an earlier quest was never handed in, the step you land on now says so (in its tooltip, with a mark on the card), naming the quests passed and the earlier quest; in Dustwallow Marsh & Tanaris (43-44), Keeping Pace and Rizzle's Schematics are passed because News for Fizzle was never handed in, instead of sending you to Rizzle's Schematics you cannot take.
 - Dustwallow Marsh & Tanaris (43-44), Feralas (45-46) and Tanaris & Dustwallow Marsh (47-48): The Super Egg-O-Matic is no longer a step to take at the machine in Gadgetzan before you have an egg; Feralas now has you take a Hippogryph Egg from the nests, and in Gadgetzan (47-48) you take the quest from the machine and hand it in with the egg.
 - Dustwallow Marsh & Tanaris (43-44): a character whose level or planned level the guide card cannot read no longer gets an error on every tick that stopped the guide from moving past steps such as Rizzle's Schematics.

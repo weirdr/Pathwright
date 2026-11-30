@@ -9382,6 +9382,61 @@ FG.testBlock = (function()
     print("super egg-o-matic is taken and handed in at the machine ok")
 end)()
 
+-- Stranglethorn Vale & Swamp of Sorrows (46-47): Unbagwa offers Stranglethorn Fever only to a player
+-- who holds ten Gorilla Fangs, so the fangs are a note counted in the bags, then the quest is taken
+-- and handed in. Replayed for a player without fangs, with some, with ten, and after the hand-in.
+FG.testBlock = (function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/StranglethornValeSwampofSorrows4647.lua"))()
+    FG.Builtin.Register = register
+    for _, q in ipairs(def.carry) do assert(q ~= 349, "349 is not carried in") end
+    local fang, accept, turnin, mokk
+    for i, s in ipairs(def.steps) do
+        if s.k == "note" and s.hv == 2799 then fang = i end
+        if s.k == "accept" and s.q == 349 then accept = i end
+        if s.k == "turnin" and s.q == 349 then turnin = i end
+        if s.k == "objective" and s.q == 348 then mokk = i end
+    end
+    assert(fang and accept and turnin and mokk, "fang note, accept, hand-in and Heart of Mokk")
+    assert(def.steps[fang].hn == 10 and def.steps[fang].hq == 349, "the note needs ten fangs for 349")
+    assert(fang < accept and accept + 1 == turnin and turnin < mokk, "fangs, then Unbagwa, then Mokk")
+    -- A minimal route with the same steps (the guide's own are judged by the same rules).
+    local steps = {}
+    for i, s in ipairs(def.steps) do
+        -- Heart of Mokk is taken in Booty Bay, before the gorillas: the player has it in the log.
+        if (s.k == "accept" and s.q == 348) or (i >= fang and i <= mokk) then steps[#steps + 1] = s end
+    end
+    onQuest[348] = true
+    local first = (steps[1].q == 348) and 1 or 0
+    FG.Routes["fang-test"] = {
+        race = 2, class = 7, faction = "Horde", fromLevel = 46, toLevel = 47, time = 1, builtin = true,
+        steps = steps,
+    }
+    local function current()
+        useRoute("fang-test")
+        FG.Guide:Advance()
+        return FG.Guide:CurrentStep()
+    end
+    local last = #steps
+    assert(current() == 1 + first, "without fangs the guide stops at the fang note")
+    assert(not FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note is not done without fangs")
+    bags[2799] = 5
+    assert(current() == 1 + first, "with five fangs it stays at the fang note")
+    bags[2799] = 10
+    assert(current() == 2 + first, "with ten fangs it goes to Unbagwa: " .. current())
+    -- Taken and handed in: the fangs are gone and the quest is flagged completed.
+    bags[2799] = nil
+    completed[349] = true
+    local now = current()
+    assert(now == last, "after the hand-in the guide goes on to the Heart of Mokk: " .. now)
+    assert(FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note stays done after the hand-in")
+    completed[349] = nil
+    onQuest[348] = nil
+    print("stranglethorn fangs counted ten, then Unbagwa, then Mokk ok")
+end)()
+
 -- Dustwallow Marsh & Tanaris (43-44): the Shimmering Flats chain runs in an order the game allows.
 -- News for Fizzle opens Keeping Pace, which opens Rizzle's Schematics (1194), so each accept comes
 -- after what it needs and each turn-in after its accept.

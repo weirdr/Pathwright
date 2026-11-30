@@ -69,11 +69,12 @@ Options after a step, in any order:
                     tauren, troll, windshaper...): who the step is for ("only priest troll")
     after <quest>...  on a note: the quests it follows, so that it is passed when one of them
                     will not be done (the accept steps' prerequisites, for a note of a quest)
-    have <item> [quest]
+    have <item> [quest] [x<count>]
                     a note's item: the note is done once the bags hold it (a kill and loot). With
                     a quest (the one the item is used for), it stays done once that quest's
                     objectives are complete or it is turned in, after the item is used up. Being
-                    on the quest alone does not count
+                    on the quest alone does not count. With x<count>, the note needs that many
+                    of the item (one if left out)
     npc <npc>       the NPC of a note, or who takes a quest handed in (its name and place); on a
                     "do ... icon talk" objective, the NPC to talk to: the step is then that NPC's, so
                     the toolstrip can target them by name
@@ -356,12 +357,15 @@ def parse_opts(n, words, quiet=False):
             o["npc"] = int(words[i + 1]); i += 2
         elif w == "have":
             if i + 1 >= len(words) or not words[i + 1].isdigit():
-                fail(n, "have <item id> [quest id]")
+                fail(n, "have <item id> [quest id] [x<count>]")
             o["have"] = int(words[i + 1]); i += 2
             # The quest the item is used for: the note stays done once that quest's objective is
             # fulfilled or it is turned in (being on it alone does not count).
             if i < len(words) and words[i].isdigit():
                 o["havequest"] = int(words[i]); i += 1
+            # How many of the item the note needs (one if left out): Gorilla Fangs come ten at a time.
+            if i < len(words) and re.fullmatch(r"x[1-9][0-9]*", words[i]):
+                o["havecount"] = int(words[i][1:]); i += 1
         elif w == "mobs":
             o["mobs"] = []
             i += 1
@@ -612,6 +616,8 @@ for n, text in lines:
             step["hv"] = opts["have"]
             if opts.get("havequest"):
                 step["hq"] = opts["havequest"]
+            if opts.get("havecount", 1) > 1:
+                step["hn"] = opts["havecount"]
         if opts.get("after") and word == "note":
             # A note that only serves a quest (Zamek's distraction, for Keeping Pace): passed
             # with it when a quest it needs will not be done.
@@ -1372,7 +1378,7 @@ def lua(v):
     raise TypeError(v)
 
 
-ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
+ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hn", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
          "inn", "ia", "pre", "pa", "alt", "line", "sk", "bg", "path", "nt", "lvl", "only", "wp", "wv"]
 slug = re.sub(r"[^A-Za-z0-9]", "", guide["name"])
 path = os.path.join(args.out, slug + ".lua")
