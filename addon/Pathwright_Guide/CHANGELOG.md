@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- Tanaris & Dustwallow Marsh (47-48): Report Back to Fizzlebub is now taken from Kravel Koalbeard only after you have handed in Get the Gnomes Drunk, which is when he offers it; before, the step could stay open without the quest being offered.
 - Azshara, Felwood & Winterspring (52-53): the tips for the Orgrimmar class quests now say what to do when the trainer doesn't offer them: The Hunter's Charm (one hunter reported Ormak Grimshot not offering it) and Magecraft say to right-click and skip the step, and Cenarion Aid also says the Ichor of Undeath purchase is then not needed.
 - Azshara, Felwood & Winterspring (52-53): the Betrayed tip now says A Grim Discovery is handed in to Belgrom Rockmaul in Feralas (45-46), and that without it Betrayed and the Betrayed quests that follow in Azshara are left out.
 - Azshara, Felwood & Winterspring (52-53): Betrayed is now taken from Belgrom Rockmaul only when you have handed in A Grim Discovery, which is when he offers it.
