@@ -9345,3 +9345,70 @@ end)()
     assert(def.steps[accept[1190]].pa[1] == 1137, "Keeping Pace needs News for Fizzle")
     print("shimmering flats prerequisite order ok")
 end)()
+
+-- The same guide replayed for a level 45 character whose log has neither Rumors for Kravel (1117)
+-- nor News for Fizzle (1137), both in the guide's `carry`: the two turn-ins are passed as quests
+-- the character does not have, and so are the accepts and turn-ins of Keeping Pace and Rizzle's
+-- Schematics, which need them. The guide goes on to the next step it can do instead of staying on
+-- the Kravel Koalbeard turn-in or sending the player to Rizzle's Unguarded Plans.
+;(function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/DustwallowMarshTanaris4344.lua"))()
+    FG.Builtin.Register = register
+    local carried = {}
+    for _, q in ipairs(def.carry) do
+        carried[q] = true
+    end
+    assert(carried[1117] and carried[1137], "both quests are carried in")
+    -- The guide is for the Horde: replay it for the test character's race and class.
+    def.variants = { { race = 7, class = 8, faction = "Alliance" } }
+    def.name = "shimmering-flats-replay"
+    FG.Builtin.Register(def)
+    FG.Import:Apply()
+    local wasLevel = playerLevel
+    playerLevel = 45
+    useRoute(def.name)
+    local steps = FG.Builtin.Expand(def, 1).steps
+    local index = {}
+    local function find(k, q)
+        for i, s in ipairs(steps) do
+            if s.k == k and s.q == q and not index[k .. q] then index[k .. q] = i end
+        end
+        return assert(index[k .. q], k .. " " .. q)
+    end
+    local lost = { { "accept", 1190 }, { "turnin", 1190 }, { "accept", 1194 }, { "turnin", 1194 } }
+    local gone = { { "turnin", 1117 }, { "turnin", 1137 } }
+    local first = find("turnin", 1117)
+    char.guide.step = first
+    local last
+    -- Zamek's note is only the player's to mark (it is no quest), so it is the next step the guide
+    -- can show: the quest steps around it are passed.
+    local note
+    for i, s in ipairs(steps) do
+        if s.k == "note" and s.n == "Zamek" then note = i end
+    end
+    assert(note and note > first, "Zamek's note follows the Kravel turn-in")
+    for _ = 1, 200 do
+        assert(pcall(FG.Guide.Advance, FG.Guide))
+        last = char.guide.step
+        if last >= note then break end
+    end
+    for _, w in ipairs(gone) do
+        local i = find(w[1], w[2])
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "carried quest not in the log is passed: " .. w[1] .. " " .. w[2])
+    end
+    for _, w in ipairs(lost) do
+        local i = find(w[1], w[2])
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "step of a lost chain is passed: " .. w[1] .. " " .. w[2])
+    end
+    assert(last == note, "the guide moves on to Zamek's note, not back to Kravel or the plans, step " .. tostring(last))
+    FG.Guide:CloseTab(def.name)
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    playerLevel = wasLevel
+    print("shimmering flats chain without the carried quests ok")
+end)()
