@@ -6,6 +6,7 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
+- A quest whose name contains " to " or " from " (Back to Booty Bay) is now named in full in the notice that the guide passed a step.
 - Dustwallow Marsh & Tanaris (43-44): without News for Fizzle handed in, the guide now passes Keeping Pace, Zamek's distraction and Rizzle's Schematics together, instead of sending you to Rizzle's Schematics you cannot take, and the step you land on (its tooltip, and a mark on the card) says they were passed because News for Fizzle was never handed in.
 - The guide card no longer raises an error, which stopped the guide from moving on, when it cannot read your level or the planned level.
 - Dustwallow Marsh & Tanaris (43-44), Feralas (45-46) and Tanaris & Dustwallow Marsh (47-48): The Super Egg-O-Matic is no longer a step to take at the machine in Gadgetzan before you have an egg; Feralas now has you take a Hippogryph Egg from the nests, and in Gadgetzan (47-48) you take the quest from the machine and hand it in with the egg.

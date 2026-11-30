@@ -9501,6 +9501,17 @@ FG.testBlock = (function()
     assert(not tooltip(last):find("passed", 1, true), "and nothing passed to tell on the step after")
     completed[1117], completed[1137], completed[1183] = nil, nil, nil
     UnitRace, UnitClass, UnitFactionGroup = race, class, faction
+    -- A quest name holding " to " or " from " is named in full from the step text.
+    local NameInStep = FG.Guide.NameInStep
+    assert(
+        NameInStep({ t = "Turn in Back to Booty Bay to Crank Fizzlebub", n = "Crank Fizzlebub" }) == "Back to Booty Bay"
+    )
+    assert(NameInStep({ t = "Turn in Back to Booty Bay to Crank Fizzlebub" }) == "Back to Booty Bay")
+    assert(NameInStep({ t = "Accept Report to Kravel from Zed from Home", n = "Zed from Home" }) == "Report to Kravel")
+    assert(
+        NameInStep({ t = "Turn in News for Fizzle to Fizzle Brassbolts", n = "Fizzle Brassbolts" }) == "News for Fizzle"
+    )
+    assert(NameInStep({ t = "Turn in News for Fizzle to Fizzle Brassbolts" }) == "News for Fizzle")
     FG.Guide:CloseTab(def.name)
     useRoute(nil)
     table.remove(FG.Builtin.defs)
