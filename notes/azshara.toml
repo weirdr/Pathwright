@@ -122,3 +122,11 @@ ru = "Лишь один из трёх кристаллов, случайный, 
 ko = "수정 셋 중 무작위로 하나만 경비병과 그 뒤에 {npc:8578}을(를) 부르고, 나머지는 지옥불정령을 소환합니다. 그녀가 나타나기 전에 경비병을 원 밖으로 끌어내세요."
 zh_cn = "三块水晶中只有随机一块会引来一名卫兵，随后是{npc:8578}；其他的会召唤地狱火。在她出现前把卫兵引出圆圈。"
 zh_tw = "三塊水晶中只有隨機一塊會引來一名衛兵，隨後是{npc:8578}；其他的會召喚地獄火。在她出現前把衛兵引出圓圈。"
+
+# A player at level 55 found Korsa hostile with no quest to offer, so the quest may not be
+# available to everyone; the note tells them to skip rather than get stuck.
+[[note]]
+quest = 86792
+phase = "accept"
+level = "warning"
+en = "Korsa may be hostile and offer no quest. If you cannot talk to him, right-click the step to pass Thinning Their Forces."
