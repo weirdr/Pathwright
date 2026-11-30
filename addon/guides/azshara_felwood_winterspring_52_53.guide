@@ -261,12 +261,12 @@ tip Cultists and guardians stand around the moonwell: clear them before you fill
 turnin 4505
 tip Leave Winna's next task, Corrupted Sabers, for the later Felwood guide.
 turnin 6162
-do 5156.1 bg
-do 5156.2 bg
-do 5156.3 at 41.0,42.0 icon text "Explore the craters of Shatter Scar Vale"
+do 5156.1 bg at 41.22,42.66
+do 5156.2 bg at 41.22,42.66
+do 5156.3 at 41.22,42.66 icon text "Explore the craters of Shatter Scar Vale"
 tip The vale is east of the road north of Bloodvenom Post: running into one crater is enough. Infernals walk it too: they hit hard, so pull them alone or go around. The Entropic Beasts and Horrors share spawn points, so you may need a few extra of either.
-do 5156.1
-do 5156.2
+do 5156.1 at 41.22,42.66
+do 5156.2 at 41.22,42.66
 do 4120.1 bg
 do 4120.2 bg
 do 4102
