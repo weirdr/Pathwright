@@ -4359,6 +4359,18 @@ do
     FG.Guide:Resync()
     assert(char.guide.step == 4, "its prerequisite done: taken again, step " .. char.guide.step)
     completed[6101] = nil
+    -- The unplanned alternative of the twin done or in the log: the quest is offered, so the step
+    -- is back; cleared again, it is passed again.
+    completed[6198] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "an unplanned alternative done: Accept Twin, step " .. char.guide.step)
+    completed[6198] = nil
+    onQuest[6198] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "an unplanned alternative in the log: Accept Twin, step " .. char.guide.step)
+    onQuest[6198] = nil
+    FG.Guide:Resync()
+    assert(char.guide.step == 6, "cleared again: passed, step " .. char.guide.step)
     FG.Guide:ToggleSkip(1)
     FG.Guide:Resync()
     assert(char.guide.step == 1, "unskipped: the chain is back, step " .. char.guide.step)
@@ -9251,8 +9263,8 @@ end)()
     print("errands with nothing to do ok")
 end)()
 
--- Report Back to Fizzlebub (1122) needs Get the Gnomes Drunk (1120) in the Tanaris guide: the data
--- also lists the goblin quest (1121), which the guide never does, and that left the step open.
+-- Report Back to Fizzlebub (1122): Kravel offers it after either drinks quest, so the built step
+-- carries exactly the group 1120 and 1121 (not the Fool's Stout, 1119, handed in just before).
 ;(function()
     local def
     local register = FG.Builtin.Register
@@ -9263,6 +9275,49 @@ end)()
     for _, s in ipairs(def.steps) do
         if s.k == "accept" and s.q == 1122 then found = s end
     end
-    assert(found and found.pa == nil and found.pre and found.pre[1] == 1120 and #found.pre == 1)
-    print("report back to fizzlebub needs the gnomes ok")
+    assert(found and found.pre == nil and found.pa, "an any-of group, no single requirement")
+    local has = {}
+    for _, q in ipairs(found.pa) do
+        has[q] = true
+    end
+    assert(#found.pa == 2 and has[1120] and has[1121] and not has[1119], "exactly 1120 or 1121")
+    print("report back to fizzlebub built group ok")
+end)()
+
+-- The same shape as the Tanaris step: a quest handed in just before (like the Fool's Stout) that is
+-- not in the group, the accept of the planned alternative passed, and the other alternative
+-- planned by no guide. The step is passed until either alternative is done.
+;(function()
+    FG.Builtin.Register({
+        name = "drinks-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Stout", q = 6120, lvl = 21 },
+            { k = "turnin", t = "Turn in Stout", q = 6120, lvl = 21 },
+            { k = "accept", t = "Accept Gnomes", q = 6121, pre = { 6120 }, lvl = 21 },
+            { k = "accept", t = "Accept Report", q = 6123, pa = { 6121, 6122 }, lvl = 21 },
+            { k = "grind", t = "Grind", lvl = 60 },
+        },
+    })
+    FG.Import:Apply()
+    completed[6120] = true
+    useRoute("drinks-test")
+    FG.Guide:ToggleSkip(3)
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "stout done, gnomes passed, none done: the report is passed, step " .. char.guide.step)
+    completed[6121] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the planned alternative done: the report is shown, step " .. char.guide.step)
+    completed[6121] = nil
+    completed[6122] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the other alternative done: the report is shown, step " .. char.guide.step)
+    completed[6122] = nil
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "cleared again: passed, step " .. char.guide.step)
+    FG.Guide:ToggleSkip(3)
+    completed[6120] = nil
+    FG.Guide:CloseTab("drinks-test")
+    useRoute(nil)
+    print("report back after either drinks quest ok")
 end)()
