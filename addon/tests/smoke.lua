@@ -4337,6 +4337,7 @@ do
             { k = "accept", t = "Accept Chain", q = 6111, pa = { 6110 }, lvl = 21 },
             { k = "accept", t = "Accept Chain 2", q = 6112, pre = { 6111 }, lvl = 21 },
             { k = "accept", t = "Accept After Earlier", q = 6113, pa = { 6101 }, lvl = 21 },
+            { k = "accept", t = "Accept Twin", q = 6115, pa = { 6110, 6198 }, lvl = 21 },
             { k = "accept", t = "Accept Unplanned", q = 6114, pa = { 6199 }, lvl = 21 },
             { k = "grind", t = "Grind", lvl = 60 },
         },
@@ -4350,7 +4351,10 @@ do
     FG.Guide:ToggleSkip(1)
     fire("QUEST_LOG_UPDATE")
     runTimers()
-    assert(char.guide.step == 5, "the chain and the earlier guide's follow-up passed, step " .. char.guide.step)
+    assert(
+        char.guide.step == 6,
+        "the chain, the twin and the earlier guide's follow-up passed, step " .. char.guide.step
+    )
     completed[6101] = true
     FG.Guide:Resync()
     assert(char.guide.step == 4, "its prerequisite done: taken again, step " .. char.guide.step)
