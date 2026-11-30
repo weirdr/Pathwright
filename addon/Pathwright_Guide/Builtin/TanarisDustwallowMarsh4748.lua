@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795998886,
+    created = 1796001009,
     next = "The Hinterlands (48-49)",
     carry = { 580, 625, 1119, 1205, 1429, 2741, 2932, 3122, 3520 },
     variants = {
@@ -48,7 +48,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Zanzil's Mixture and a Fool's Stout to Kravel Koalbeard", q = 1119, n = "Kravel Koalbeard", e = "npc", id = 4452, m = 1441, x = 77.73, y = 76.98, nt = { { l = 2, t = "Kravel first: the Fool's Stout from Booty Bay has a two-hour timer." } }, lvl = 47 },
         { k = "accept", t = "Accept Get the Gnomes Drunk from Kravel Koalbeard", q = 1120, n = "Kravel Koalbeard", e = "npc", id = 4452, m = 1441, x = 77.73, y = 76.98, min = 35, pa = { 1119 }, lvl = 47 },
         { k = "turnin", t = "Turn in Get the Gnomes Drunk to Gnome Pit Boss", q = 1120, n = "Gnome Pit Boss", e = "npc", id = 4495, m = 1441, x = 77.65, y = 76.96, nt = { { l = 2, t = "Give the stout to the Gnome Pit Boss next to Kravel and let the gnomes drink it." } }, lvl = 47 },
-        { k = "accept", t = "Accept Report Back to Fizzlebub from Kravel Koalbeard", q = 1122, n = "Kravel Koalbeard", e = "npc", id = 4452, m = 1441, x = 77.73, y = 76.98, min = 35, pre = { 1120 }, nt = { { l = 2, t = "Report Back to Fizzlebub is handed in at Booty Bay by a later guide: keep it. Kravel offers it only once Get the Gnomes Drunk is handed in." } }, lvl = 47 },
+        { k = "accept", t = "Accept Report Back to Fizzlebub from Kravel Koalbeard", q = 1122, n = "Kravel Koalbeard", e = "npc", id = 4452, m = 1441, x = 77.73, y = 76.98, min = 35, pa = { 1119, 1120, 1121 }, nt = { { l = 2, t = "Report Back to Fizzlebub is handed in at Booty Bay by a later guide: keep it. Kravel offers it once Get the Gnomes Drunk or Get the Goblins Drunk is handed in." } }, lvl = 47 },
         { k = "accept", t = "Accept Noxious Lair Investigation from Senior Surveyor Fizzledowser", q = 82, n = "Senior Surveyor Fizzledowser", e = "npc", id = 7724, m = 1446, x = 50.23, y = 27.45, min = 39, pa = { 992 }, lvl = 47, wp = { -6225, -3853, -6379, -3704, -6763, -3704, -6804, -3746, -6954, -3729, -6979, -3754, -7088, -3754, -7138, -3704 } },
         { k = "accept", t = "Accept Thistleshrub Valley from Tran'rek", q = 3362, n = "Tran'rek", e = "npc", id = 7876, m = 1446, x = 51.58, y = 26.79, min = 45, lvl = 47 },
         { k = "accept", t = "Accept WANTED: Caliph Scorpidsting from Wanted Poster", q = 2781, ic = "object", n = "Wanted Poster", e = "object", id = 142122, m = 1446, x = 51.8, y = 27, min = 39, lvl = 47 },

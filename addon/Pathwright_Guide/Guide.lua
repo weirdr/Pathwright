@@ -301,6 +301,12 @@ local function AcceptSkipped(step, index)
         and IsDone(route.steps[at], at)
 end
 
+--- A guide plans quest `p`: it accepts it in this route, or (built-in guides) turns it in here or
+--- an earlier guide of the chain takes or hands it in.
+local function Planned(p)
+    return acceptIndex[p] ~= nil or (route.builtin == true and (turninIndex[p] ~= nil or plannedBefore[p] == true))
+end
+
 --- Prerequisite `p` of the quest taken at step `index` will not be done: not done nor in the log,
 --- and skipped by hand, its accept passed without taking it, or (built-in guides) carried in or
 --- taken by an earlier guide of the chain and never done. A quest no guide plans is not judged:
@@ -319,9 +325,10 @@ end
 
 --- An accept step whose quest cannot be taken any more: a quest it needs will not be done. In an
 --- "any of" group a quest no guide plans counts as open only while no alternative is planned: the
---- data may list the other faction's twin (or a quest the game does not ask for) next to the ones
---- the guide plans, and once every planned one is lost that quest never gets done. A group of
---- unplanned alternatives only is not judged.
+--- data may list a quest the game does not ask for (or the other choice of an exclusive pair) next
+--- to the ones the guide plans, and once every planned one is lost that quest never gets done. A
+--- group of unplanned alternatives only is not judged. An alternative done or in the log is open
+--- and does not make the group planned.
 local function PrerequisitesLost(step, index)
     for _, p in ipairs(step.pre or {}) do
         if PrerequisiteLost(p, index) then return true end
@@ -329,15 +336,11 @@ local function PrerequisitesLost(step, index)
     if step.pa then
         local need, open, unplanned, planned = math.min(step.pn or 1, #step.pa), 0, 0, false
         for _, p in ipairs(step.pa) do
-            if PrerequisiteLost(p, index) then
+            if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
+                open = open + 1
+            elseif PrerequisiteLost(p, index) then
                 planned = true
-            elseif
-                QuestLog.IsQuestFlaggedCompleted(p)
-                or QuestLog.IsOnQuest(p)
-                or state.skippedQuests[p]
-                or acceptIndex[p]
-                or (route.builtin == true and (turninIndex[p] ~= nil or plannedBefore[p] == true))
-            then
+            elseif Planned(p) then
                 planned = true
                 open = open + 1
             else

@@ -53,10 +53,11 @@ tip Kravel first: the Fool's Stout from Booty Bay has a two-hour timer.
 accept 1120
 turnin 1120
 tip Give the stout to the Gnome Pit Boss next to Kravel and let the gnomes drink it.
-# After 1120 alone: the data lists the goblin alternative (1121) too, which this guide never does, so
-# a player who skipped 1120 would still be sent to Kravel for a quest he no longer offers.
-accept 1122 after 1120
-tip Report Back to Fizzlebub is handed in at Booty Bay by a later guide: keep it. Kravel offers it only once Get the Gnomes Drunk is handed in.
+# Kravel offers Report Back to Fizzlebub after either Get the Gnomes Drunk (1120) or Get the Goblins
+# Drunk (1121), never without one of them. This guide plans only 1120: once its accept is passed and
+# 1120 is not done, the step is passed too, however the game data lists the goblin quest.
+accept 1122
+tip Report Back to Fizzlebub is handed in at Booty Bay by a later guide: keep it. Kravel offers it once Get the Gnomes Drunk or Get the Goblins Drunk is handed in.
 
 # Gadgetzan ----------------------------------------------------------------------------------------
 

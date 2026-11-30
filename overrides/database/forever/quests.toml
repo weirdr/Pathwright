@@ -3518,3 +3518,13 @@ pre_all = [94556]
 # this); it is wrong if a hunter that handed in 2976 is still not offered it, and then it goes.
 id = 3504
 pre_all = [2976]
+
+[[quest]]
+# Report Back to Fizzlebub: Kravel Koalbeard offers it after Get the Gnomes Drunk (1120) or Get the
+# Goblins Drunk (1121). Each of the two already needs Zanzil's Mixture and a Fool's Stout (1119), and
+# 1119 alone does not open 1122, so it does not belong in the group (issue #124: a character with
+# none of the three done was not offered 1122). 1120 and 1121 are an exclusive choice at Kravel,
+# not a faction split. This rests on the game data's exclusive links between the two and their
+# next_in_chain to 1122, and on issue #124; no other source was checked.
+id = 1122
+pre_any = [1120, 1121]
