@@ -8433,7 +8433,10 @@ local function GuideSelectionTest()
     assert(percent == 100 and total == 0, "every quest passed: " .. percent)
     playerLevel = 8
     percent, done, total = FG.GuideBrowser.Completion(passing)
-    assert(percent == 0 and done == 0 and total == 5, "at the guide's level, only the carried quest is passed: " .. total)
+    assert(
+        percent == 0 and done == 0 and total == 5,
+        "at the guide's level, only the carried quest is passed: " .. total
+    )
     playerLevel = was
     -- A guide's plan, followed or not: the level planned where the character is in it, how far
     -- from it. A guide never opened: against its start.
@@ -8443,12 +8446,19 @@ local function GuideSelectionTest()
         UnitXP, UnitXPMax = function() return 4400 end, function() return 8800 end
         local planned = { fromLevel = 10, toLevel = 12, steps = { { k = "accept", q = 9401, lvl = 10, px = 100 } } }
         local delta, level = FG.XpPlan:DeltaFor("never opened", planned)
-        assert(level == 10 and math.abs(delta - 2.5) < 0.001, "two and a half levels ahead of its start: " .. tostring(delta))
+        assert(
+            level == 10 and math.abs(delta - 2.5) < 0.001,
+            "two and a half levels ahead of its start: " .. tostring(delta)
+        )
         assert(FG.XpPlan:Words(delta) == string.format(FG.T("%.1f levels ahead"), 2.5))
         planned.fromLevel = 14
         delta, level = FG.XpPlan:DeltaFor("never opened", planned)
         assert(level == 14 and math.abs(delta + 1.5) < 0.001, "behind a guide above us: " .. tostring(delta))
-        assert(FG.XpPlan:DeltaFor("never opened", { fromLevel = 10, steps = { { k = "accept", q = 9401, lvl = 10 } } }) == nil, "no XP in its steps: nothing to say")
+        assert(
+            FG.XpPlan:DeltaFor("never opened", { fromLevel = 10, steps = { { k = "accept", q = 9401, lvl = 10 } } })
+                == nil,
+            "no XP in its steps: nothing to say"
+        )
         playerLevel, UnitXP, UnitXPMax = was, xp, max
     end
     C_QuestLog.IsQuestFlaggedCompleted = flagged
@@ -9664,7 +9674,9 @@ FG.testBlock = (function()
     FG.Builtin.Register = function(d) def = d end
     assert(loadfile("addon/Pathwright_Guide/Builtin/StranglethornValeSwampofSorrows4647.lua"))()
     FG.Builtin.Register = register
-    for _, q in ipairs(def.carry) do assert(q ~= 349, "349 is not carried in") end
+    for _, q in ipairs(def.carry) do
+        assert(q ~= 349, "349 is not carried in")
+    end
     local fang, accept, turnin, mokk
     for i, s in ipairs(def.steps) do
         if s.k == "note" and s.hv == 2799 then fang = i end
@@ -9684,7 +9696,13 @@ FG.testBlock = (function()
     onQuest[348] = true
     local first = (steps[1].q == 348) and 1 or 0
     FG.Routes["fang-test"] = {
-        race = 2, class = 7, faction = "Horde", fromLevel = 46, toLevel = 47, time = 1, builtin = true,
+        race = 2,
+        class = 7,
+        faction = "Horde",
+        fromLevel = 46,
+        toLevel = 47,
+        time = 1,
+        builtin = true,
         steps = steps,
     }
     local function current()
@@ -9700,7 +9718,10 @@ FG.testBlock = (function()
     -- the hand-in cases, which leave the fang note marked as visited.
     FG.Guide:ToggleSkip(1 + first)
     FG.Guide:ToggleSkip(2 + first)
-    assert(FG.Guide:CurrentStep() == last, "both right-clicks pass the block to the Heart of Mokk: " .. FG.Guide:CurrentStep())
+    assert(
+        FG.Guide:CurrentStep() == last,
+        "both right-clicks pass the block to the Heart of Mokk: " .. FG.Guide:CurrentStep()
+    )
     FG.Guide:ToggleSkip(2 + first)
     FG.Guide:ToggleSkip(1 + first)
     assert(FG.Guide:CurrentStep() == 1 + first, "the marks are undone: " .. FG.Guide:CurrentStep())
@@ -9851,6 +9872,59 @@ FG.testBlock = (function()
     table.remove(FG.Builtin.defs)
     playerLevel = wasLevel
     print("shimmering flats chain without the carried quests ok")
+end)()
+
+-- An optional quest the player holds but skipped (Pawn Captures Queen): the quests that follow it
+-- are passed, so no turn-in is left stuck for a quest the character does not have.
+FG.testBlock = (function()
+    FG.Builtin.Register({
+        name = "held-skip-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Queen from Zed", n = "Zed", q = 6241, lvl = 21 },
+            { k = "turnin", t = "Turn in Queen to Zed", n = "Zed", q = 6241, lvl = 21 },
+            { k = "accept", t = "Accept Storm from Zed", n = "Zed", q = 6242, pa = { 6241 }, lvl = 21 },
+            { k = "turnin", t = "Turn in Storm to Kra", n = "Kra", q = 6242, lvl = 21 },
+            { k = "accept", t = "Accept Last from Kra", n = "Kra", q = 6243, pa = { 6242 }, lvl = 21 },
+            { k = "turnin", t = "Turn in Last to Kra", n = "Kra", q = 6243, lvl = 21 },
+            { k = "grind", t = "Grind here", lvl = 60 },
+        },
+    })
+    FG.Import:Apply()
+    useRoute("held-skip-test")
+    local steps = FG.Routes["held-skip-test"].steps
+    onQuest[6241] = true
+    -- Held and not skipped: the quests that follow are still to come.
+    assert(not FG.Guide:IsDone(steps[3], 3), "Storm is to take while Queen is held")
+    FG.Guide:ToggleSkip(1)
+    for i = 2, 6 do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "step " .. i .. " is passed with Queen skipped and held")
+    end
+    FG.Guide:Resync()
+    assert(char.guide.step == 7, "no step left stuck: step " .. char.guide.step)
+    FG.Guide:ToggleSkip(1)
+    -- The reported state: held, unfinished, never skipped, the position past its turn-in.
+    char.guide.step = 4
+    for i = 4, 6 do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "step " .. i .. " is passed with Queen held and left behind")
+    end
+    FG.Guide:Resync(true)
+    assert(char.guide.step == 7, "no step left stuck when Queen is left behind: " .. char.guide.step)
+    -- Before the turn-in of Queen, Storm is still to take.
+    char.guide.step = 1
+    assert(not FG.Guide:IsDone(steps[3], 3), "Storm is to take while the position is before Queen's turn-in")
+    -- A character that holds Storm still gets its turn-in.
+    onQuest[6242] = true
+    char.guide.step = 4
+    assert(not FG.Guide:IsDone(steps[4], 4), "Storm's turn-in stays when Storm is held")
+    onQuest[6242] = nil
+    onQuest[6241] = nil
+    FG.Guide:CloseTab("held-skip-test")
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    print("skipped quest still held passes what follows ok")
 end)()
 
 -- The notice on the landing step, read the way the player reads it (the tooltip and the card's

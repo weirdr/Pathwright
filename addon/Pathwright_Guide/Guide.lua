@@ -303,7 +303,8 @@ local IsDone
 local function Held(step) return step.id ~= nil and (FG.ItemCount(step.id) or 0) > 0 end
 
 --- The quest's accept step was passed without accepting it (skipped by hand, left behind,
---- alternative done): its objectives and turn-in cannot be done.
+--- alternative done, or a quest it needs held unfinished and left behind, see PrerequisiteLost):
+--- its objectives and turn-in cannot be done.
 local function AcceptSkipped(step, index)
     local at = acceptIndex[step.q]
     -- A book for the library in the bags: the quest is taken with its turn-in.
@@ -340,13 +341,22 @@ local function Planned(p)
 end
 
 --- Prerequisite `p` of the quest taken at step `index` will not be done: not done nor in the log,
---- and skipped by hand, its accept passed without taking it, or (built-in guides) carried in or
+--- and skipped by hand, held unfinished while the player is already past its turn-in step (they
+--- went on without it), its accept passed without taking it, or (built-in guides) carried in or
 --- taken by an earlier guide of the chain and never done. A quest no guide plans is not judged:
 --- the game data may list prerequisites the game does not ask for (in an "any of" group, see
 --- OpenAlternatives).
 local function PrerequisiteLost(p, index)
-    if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then return false end
+    if QuestLog.IsQuestFlaggedCompleted(p) then return false end
+    -- Skipped by hand counts even while the quest is still in the log (an optional quest the player
+    -- took and gave up): what follows it is not worked toward, so it is passed, not left stuck.
     if state.skippedQuests[p] then return true end
+    if QuestLog.IsOnQuest(p) then
+        -- Still in the log, unfinished, and the player is past the step that hands it in: they went
+        -- on without it, so what follows it will not be done. Before that step it stays open.
+        local out = turninIndex[p]
+        return out ~= nil and out < index and out < state.step and not QuestLog.IsComplete(p)
+    end
     local at = acceptIndex[p]
     if at then
         if at >= index or (route.steps[at].hd and Held(route.steps[at])) then return false end
@@ -365,7 +375,7 @@ end
 local function OpenAlternatives(step, index)
     local open, count, unplanned, planned = {}, 0, {}, false
     for _, p in ipairs(step.pa) do
-        if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
+        if QuestLog.IsQuestFlaggedCompleted(p) or (QuestLog.IsOnQuest(p) and not PrerequisiteLost(p, index)) then
             open[p], count = true, count + 1
         elseif PrerequisiteLost(p, index) then
             planned = true
