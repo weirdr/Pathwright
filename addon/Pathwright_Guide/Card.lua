@@ -660,7 +660,12 @@ function Card:Render(view)
     else
         frame.planned:SetText("")
     end
-    frame.level:SetText(Skin.Hex(levelColor) .. string.format(L.level, view.level) .. "|r")
+    -- A level the card cannot read is left blank rather than formatted (that raised an error).
+    if type(view.level) == "number" then
+        frame.level:SetText(Skin.Hex(levelColor) .. string.format(L.level, view.level) .. "|r")
+    else
+        frame.level:SetText("")
+    end
     frame.level:SetShown(not frame.over)
     frame.planned:SetShown(not frame.over and frame.hasPlan)
 

@@ -6,7 +6,8 @@ under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
 
-- Dustwallow Marsh & Tanaris (43-44): a character whose level or planned level the guide card cannot read no longer gets an error on every tick that stopped the guide from moving past steps such as Rizzle's Schematics.
+- Dustwallow Marsh & Tanaris (43-44): without News for Fizzle handed in, the guide now passes Keeping Pace, Zamek's distraction and Rizzle's Schematics together, and the Keeping Pace step says why, instead of sending you to Rizzle's Schematics you cannot take.
+- The guide card no longer raises an error, which stopped the guide from moving on, when it cannot read your level or the planned level.
 - Azshara, Felwood & Winterspring (52-53): the Verifying the Corruption markers in Shatter Scar Vale (the Entropic Beast and Entropic Horror kills and the Explore the craters step) are now at 41.22, 42.66.
 - Azshara, Felwood & Winterspring (52-53): the Delivery to Archmage Xylem hand-in is now marked at Sanath Lim-yo's spot at the foot of the mountain, and its note says Sanath teleports you up, Xylem is in his tower and Nyrill at the top sends you back down; a mage hands in Magecraft to Sanath first.
 - Tanaris & Dustwallow Marsh (47-48): Report Back to Fizzlebub is now taken from Kravel Koalbeard once you have handed in Get the Gnomes Drunk or Get the Goblins Drunk, whichever you chose; before, the step could stay open without the quest being offered.
