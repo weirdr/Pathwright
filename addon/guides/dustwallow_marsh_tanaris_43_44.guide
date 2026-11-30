@@ -21,7 +21,7 @@ guide Dustwallow Marsh & Tanaris (43-44)
 faction horde
 levels 43 44
 carry 243 1117 1137 1183 1261 2864 2872 7068 95033 95296
-leave 1118 2741 3520 95033
+leave 1118 3520 95033
 next Feralas (45-46)
 
 # Brackenwall Village -------------------------------------------------------------------------------
@@ -114,9 +114,10 @@ tip Kravel's next errand, Back to Booty Bay, belongs to a later guide: leave it 
 turnin 1137
 turnin 1183
 accept 1186 1190
+tip Pozzik offers Keeping Pace once News for Fizzle is handed in to Fizzle Brassbolts.
 turnin 1186
 tip Leave Razzeric's Tweaking: no guide does it.
-note "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look" npc 4709 at 79.8,76.9
+note "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look" npc 4709 at 79.8,76.9 after 1190
 tip Zamek offers the distraction as a short quest of its own; take it and he does the rest.
 turnin 1190
 tip While Rizzle is away, his plans lie unguarded in the Brassbolts' workshop. If he is back, ask Zamek again.
@@ -139,8 +140,6 @@ bind 7733
 tip The innkeeper stands inside the inn.
 
 accept 992
-accept 2741
-tip The Super Egg-O-Matic is the machine in Gadgetzan; its Hippogryph Egg is found in Feralas in a later guide, so keep the quest.
 
 # East of Gadgetzan: the Wastewander camps ---------------------------------------------------------
 

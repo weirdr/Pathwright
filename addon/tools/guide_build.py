@@ -67,11 +67,14 @@ Options after a step, in any order:
                     words) at rank n (1 if left out): skipped, with its other steps, without it
     only <who>...   alliance, horde, class names (warrior, mage...) and race names (orc, undead,
                     tauren, troll, windshaper...): who the step is for ("only priest troll")
-    have <item> [quest]
+    after <quest>...  on a note: the quests it follows, so that it is passed when one of them
+                    will not be done (the accept steps' prerequisites, for a note of a quest)
+    have <item> [quest] [x<count>]
                     a note's item: the note is done once the bags hold it (a kill and loot). With
                     a quest (the one the item is used for), it stays done once that quest's
                     objectives are complete or it is turned in, after the item is used up. Being
-                    on the quest alone does not count
+                    on the quest alone does not count. With x<count>, the note needs that many
+                    of the item (one if left out)
     npc <npc>       the NPC of a note, or who takes a quest handed in (its name and place); on a
                     "do ... icon talk" objective, the NPC to talk to: the step is then that NPC's, so
                     the toolstrip can target them by name
@@ -354,12 +357,15 @@ def parse_opts(n, words, quiet=False):
             o["npc"] = int(words[i + 1]); i += 2
         elif w == "have":
             if i + 1 >= len(words) or not words[i + 1].isdigit():
-                fail(n, "have <item id> [quest id]")
+                fail(n, "have <item id> [quest id] [x<count>]")
             o["have"] = int(words[i + 1]); i += 2
             # The quest the item is used for: the note stays done once that quest's objective is
             # fulfilled or it is turned in (being on it alone does not count).
             if i < len(words) and words[i].isdigit():
                 o["havequest"] = int(words[i]); i += 1
+            # How many of the item the note needs (one if left out): Gorilla Fangs come ten at a time.
+            if i < len(words) and re.fullmatch(r"x[1-9][0-9]*", words[i]):
+                o["havecount"] = int(words[i][1:]); i += 1
         elif w == "mobs":
             o["mobs"] = []
             i += 1
@@ -417,6 +423,28 @@ def who(only_words):
                       and (not races or v["race"] in races))
 
 
+# The prerequisites the planner corrects (`pre_all` and `pre_any` of overrides/database/quests.toml,
+# then of the database's own edition, overrides/database/<edition>/quests.toml) replace the game
+# data's links of that quest, as `fgd build` does, so a built step carries what the planner uses.
+def _quest_links():
+    import tomllib as toml
+    edition = os.path.basename(args.db).split(".")[0]
+    fixes = {}
+    for path in (os.path.join(ROOT, "overrides", "database", "quests.toml"),
+                 os.path.join(ROOT, "overrides", "database", edition, "quests.toml")):
+        if not os.path.exists(path):
+            continue
+        with open(path, "rb") as f:
+            for q in toml.load(f).get("quest", []):
+                for kind in ("pre_all", "pre_any"):
+                    if kind in q:
+                        fixes.setdefault(q["id"], {})[kind] = list(q[kind])
+    return fixes
+
+
+QUEST_FIXES = _quest_links()
+
+
 def quest(qid, n):
     r = one("""select name, level, min_level, races_mask, classes_mask, objectives_text, zone_or_sort
                from m_quest where id=?""", qid)
@@ -425,6 +453,8 @@ def quest(qid, n):
     name, level, minl, races, classes, otext, sort = r
     pre = [o for (o,) in rows("select other_id from m_quest_link where quest_id=? and kind='pre_all'", qid)]
     pa = [o for (o,) in rows("select other_id from m_quest_link where quest_id=? and kind='pre_any'", qid)]
+    fix = QUEST_FIXES.get(qid, {})
+    pre, pa = fix.get("pre_all", pre), fix.get("pre_any", pa)
     pa = [o for o in pa if o not in pre]
     return {"id": qid, "name": name, "level": level, "min": minl, "races": int(races or 0),
             "classes": int(classes or 0), "text": " ".join((otext or "").split()), "pre": pre, "pa": pa}
@@ -586,6 +616,12 @@ for n, text in lines:
             step["hv"] = opts["have"]
             if opts.get("havequest"):
                 step["hq"] = opts["havequest"]
+            if opts.get("havecount", 1) > 1:
+                step["hn"] = opts["havecount"]
+        if opts.get("after") and word == "note":
+            # A note that only serves a quest (Zamek's distraction, for Keeping Pace): passed
+            # with it when a quest it needs will not be done.
+            step["pre"] = list(opts["after"])
         if opts.get("npc"):
             step["e"], step["id"], step["n"] = "npc", opts["npc"], name_of("npc", opts["npc"])
             place(step, None)
@@ -1360,7 +1396,7 @@ def lua(v):
     raise TypeError(v)
 
 
-ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
+ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hn", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
          "inn", "ia", "pre", "pa", "alt", "line", "sk", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "wp", "wv"]
 slug = re.sub(r"[^A-Za-z0-9]", "", guide["name"])
 path = os.path.join(args.out, slug + ".lua")

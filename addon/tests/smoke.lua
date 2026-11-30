@@ -885,7 +885,10 @@ do
             if (st.k == "turnin" and st.q == 751) or (st.k == "accept" and (st.q == 764 or st.q == 765)) then
                 found = found + 1
             end
-            assert(st.m == 1412 and st.x == 50.4 and st.y == 62.8, "Morin Cloudstalker step of quest " .. tostring(st.q) .. " at 50.4, 62.8")
+            assert(
+                st.m == 1412 and st.x == 50.4 and st.y == 62.8,
+                "Morin Cloudstalker step of quest " .. tostring(st.q) .. " at 50.4, 62.8"
+            )
         end
     end
     assert(found == 3, "the steps of quests 751, 764 and 765 were found: " .. found)
@@ -3336,7 +3339,8 @@ do
                 if st.q == 6543 and st.k == "objective" and st.o and st.id == o then return st end
             end
         end
-        local runner, scout = built("Ashenvale2122.lua", 12863), built("TheBarrensStonetalonMountainsAshenvale2428.lua", 12862)
+        local runner, scout =
+            built("Ashenvale2122.lua", 12863), built("TheBarrensStonetalonMountainsAshenvale2428.lua", 12862)
         assert(runner and scout, "the built Runner and Scout steps are there")
         local translated = {}
         for i, text in ipairs({ "Actualizacion 1: 0/1", "Actualizacion 2: 0/1", "Actualizacion 3: 0/1" }) do
@@ -4337,6 +4341,7 @@ do
             { k = "accept", t = "Accept Chain", q = 6111, pa = { 6110 }, lvl = 21 },
             { k = "accept", t = "Accept Chain 2", q = 6112, pre = { 6111 }, lvl = 21 },
             { k = "accept", t = "Accept After Earlier", q = 6113, pa = { 6101 }, lvl = 21 },
+            { k = "accept", t = "Accept Twin", q = 6115, pa = { 6110, 6198 }, lvl = 21 },
             { k = "accept", t = "Accept Unplanned", q = 6114, pa = { 6199 }, lvl = 21 },
             { k = "grind", t = "Grind", lvl = 60 },
         },
@@ -4350,11 +4355,26 @@ do
     FG.Guide:ToggleSkip(1)
     fire("QUEST_LOG_UPDATE")
     runTimers()
-    assert(char.guide.step == 5, "the chain and the earlier guide's follow-up passed, step " .. char.guide.step)
+    assert(
+        char.guide.step == 6,
+        "the chain, the twin and the earlier guide's follow-up passed, step " .. char.guide.step
+    )
     completed[6101] = true
     FG.Guide:Resync()
     assert(char.guide.step == 4, "its prerequisite done: taken again, step " .. char.guide.step)
     completed[6101] = nil
+    -- The unplanned alternative of the twin done or in the log: the quest is offered, so the step
+    -- is back; cleared again, it is passed again.
+    completed[6198] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "an unplanned alternative done: Accept Twin, step " .. char.guide.step)
+    completed[6198] = nil
+    onQuest[6198] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "an unplanned alternative in the log: Accept Twin, step " .. char.guide.step)
+    onQuest[6198] = nil
+    FG.Guide:Resync()
+    assert(char.guide.step == 6, "cleared again: passed, step " .. char.guide.step)
     FG.Guide:ToggleSkip(1)
     FG.Guide:Resync()
     assert(char.guide.step == 1, "unskipped: the chain is back, step " .. char.guide.step)
@@ -5679,9 +5699,7 @@ do
                 fn({ ended = true })
             end
         end
-        local function sentA(count, what)
-            assert(#sent == count and close(sent[count].stop.x, 0.1), what)
-        end
+        local function sentA(count, what) assert(#sent == count and close(sent[count].stop.x, 0.1), what) end
 
         FG.Pathing:SetTarget(a)
         local count = #sent
@@ -8135,7 +8153,10 @@ local function SettingsTest()
     assert(cardCheck:GetChecked(), "guide checkbox reflects auto-accept")
     cardCheck:SetChecked(false)
     cardCheck:OnClick()
-    assert(autoAccept:GetValue() == false and PathwrightDB.settings.autoAccept == false, "guide checkbox disables auto-accept")
+    assert(
+        autoAccept:GetValue() == false and PathwrightDB.settings.autoAccept == false,
+        "guide checkbox disables auto-accept"
+    )
     cardCheck:SetChecked(true)
     cardCheck:OnClick()
     assert(autoAccept:GetValue() == true, "guide checkbox enables auto-accept")
@@ -9355,6 +9376,9 @@ function PartyWaitTest()
 end
 PartyWaitTest()
 PartyWaitTest = nil
+-- The blocks below each run once as `FG.testBlock = (function() ... end)()`: an assignment, not a
+-- call starting with a parenthesis, so the formatter keeps the comment above each on its own line
+-- (a local would count against the file's 200 locals).
 local function SuiteFontTest()
     local Skin = FG.Skin
     local facade = {
@@ -9398,14 +9422,16 @@ local function SuiteFontTest()
     print("suite font ok")
 end
 SuiteFontTest()
+
 -- Imported routes may omit the current planned level, even when a later step has one.
-;
-(function()
+FG.testBlock = (function()
     local function route(current, upcoming)
-        return { steps = {
-            { k = "accept", t = "First", q = 991001, m = 1426, x = 10, y = 10, lvl = current },
-            { k = "accept", t = "Second", q = 991002, m = 1426, x = 90, y = 90, lvl = upcoming },
-        } }
+        return {
+            steps = {
+                { k = "accept", t = "First", q = 991001, m = 1426, x = 10, y = 10, lvl = current },
+                { k = "accept", t = "Second", q = 991002, m = 1426, x = 90, y = 90, lvl = upcoming },
+            },
+        }
     end
     local view
     local render = FG.Card.Render
@@ -9434,12 +9460,17 @@ SuiteFontTest()
     choose("mixed-plan")
     -- A current step without a plan: later levels are marked against the character's own level
     -- (commit aefd22b), using the later step's own planned level, never an invented one.
-    assert(view.next[1] and view.next[1].marker == playerLevel + 1, "later planned level marked against the character's")
+    assert(
+        view.next[1] and view.next[1].marker == playerLevel + 1,
+        "later planned level marked against the character's"
+    )
     assert(view.next[2] and view.next[2].index == 2, "upcoming step follows its marker")
     assert(not card.planned._shown and card.planned:GetText() == "", "mixed route hides an absent current plan")
     choose("unknown-plan")
     assert(not card.planned._shown and card.planned:GetText() == "", "missing plan hidden and cleared")
-    for _, v in ipairs(view.next) do assert(not v.marker, "no level marker invented for steps without a level") end
+    for _, v in ipairs(view.next) do
+        assert(not v.marker, "no level marker invented for steps without a level")
+    end
     assert(card.level:GetText():find(FG.Skin.Hex("text"), 1, true) == 1, "actual level neutral")
     hover(true)
     hover(false)
@@ -9456,13 +9487,15 @@ end)()
 
 -- Visits with nothing to do are passed: a flight path known already, a class trainer seen at this
 -- level with nothing left to learn, a merchant while the bags are half empty.
-;(function()
-    FG.Routes["errand-test"] = { steps = {
-        { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
-        { k = "train", t = "Train", e = "npc", id = 992, m = 1426, x = 50, y = 50 },
-        { k = "sell", t = "Sell your loot", e = "npc", id = 993, m = 1426, x = 50, y = 50 },
-        { k = "accept", t = "After", q = 991003, m = 1426, x = 60, y = 60 },
-    } }
+FG.testBlock = (function()
+    FG.Routes["errand-test"] = {
+        steps = {
+            { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
+            { k = "train", t = "Train", e = "npc", id = 992, m = 1426, x = 50, y = 50 },
+            { k = "sell", t = "Sell your loot", e = "npc", id = 993, m = 1426, x = 50, y = 50 },
+            { k = "accept", t = "After", q = 991003, m = 1426, x = 60, y = 60 },
+        },
+    }
     local profile = PathwrightDB.profiles[FG:CharacterKey()]
     local flights, wasTrained, container = profile.flights, profile.trained, C_Container
     local services, numServices, serviceInfo = {}, GetNumTrainerServices, GetTrainerServiceInfo
@@ -9518,4 +9551,388 @@ end)()
     FG.Routes["errand-test"] = nil
     useRoute(nil)
     print("errands with nothing to do ok")
+end)()
+
+-- Report Back to Fizzlebub (1122): Kravel offers it after either drinks quest, so the built step
+-- carries exactly the group 1120 and 1121 (not the Fool's Stout, 1119, handed in just before).
+FG.testBlock = (function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TanarisDustwallowMarsh4748.lua"))()
+    FG.Builtin.Register = register
+    local found
+    for _, s in ipairs(def.steps) do
+        if s.k == "accept" and s.q == 1122 then found = s end
+    end
+    assert(found and found.pre == nil and found.pa, "an any-of group, no single requirement")
+    local has = {}
+    for _, q in ipairs(found.pa) do
+        has[q] = true
+    end
+    assert(#found.pa == 2 and has[1120] and has[1121] and not has[1119], "exactly 1120 or 1121")
+    print("report back to fizzlebub built group ok")
+end)()
+
+-- The same shape as the Tanaris step: a quest handed in just before (like the Fool's Stout) that is
+-- not in the group, the accept of the planned alternative passed, and the other alternative
+-- planned by no guide. The step is passed until either alternative is done.
+FG.testBlock = (function()
+    FG.Builtin.Register({
+        name = "drinks-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Stout", q = 6120, lvl = 21 },
+            { k = "turnin", t = "Turn in Stout", q = 6120, lvl = 21 },
+            { k = "accept", t = "Accept Gnomes", q = 6121, pre = { 6120 }, lvl = 21 },
+            { k = "accept", t = "Accept Report", q = 6123, pa = { 6121, 6122 }, lvl = 21 },
+            { k = "grind", t = "Grind", lvl = 60 },
+        },
+    })
+    FG.Import:Apply()
+    completed[6120] = true
+    useRoute("drinks-test")
+    FG.Guide:ToggleSkip(3)
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "stout done, gnomes passed, none done: the report is passed, step " .. char.guide.step)
+    completed[6121] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the planned alternative done: the report is shown, step " .. char.guide.step)
+    completed[6121] = nil
+    completed[6122] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the other alternative done: the report is shown, step " .. char.guide.step)
+    completed[6122] = nil
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "cleared again: passed, step " .. char.guide.step)
+    FG.Guide:ToggleSkip(3)
+    completed[6120] = nil
+    FG.Guide:CloseTab("drinks-test")
+    useRoute(nil)
+    print("report back after either drinks quest ok")
+end)()
+
+-- The Super Egg-O-Matic is taken and handed in at the Egg-O-Matic in Gadgetzan (47-48) by a player
+-- who carries a Hippogryph Egg from Feralas: the egg does not start it, so no other guide accepts it.
+FG.testBlock = (function()
+    local function load(file)
+        local def
+        local register = FG.Builtin.Register
+        FG.Builtin.Register = function(d) def = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file))()
+        FG.Builtin.Register = register
+        return def
+    end
+    local function steps(def, kind, quest)
+        local found = {}
+        for _, s in ipairs(def.steps) do
+            if s.k == kind and s.q == quest then found[#found + 1] = s end
+        end
+        return found
+    end
+    local tanaris = load("DustwallowMarshTanaris4344.lua")
+    assert(#steps(tanaris, "accept", 2741) == 0, "Gadgetzan does not offer The Super Egg-O-Matic")
+    local feralas = load("Feralas4546.lua")
+    assert(#steps(feralas, "accept", 2741) == 0, "the egg does not start The Super Egg-O-Matic")
+    local egg
+    for _, s in ipairs(feralas.steps) do
+        if s.k == "note" and s.hv == 8564 then egg = s end
+    end
+    assert(egg, "Feralas has a note step done by the Hippogryph Egg")
+    assert(egg.m == 1444 and egg.x == 57.1 and egg.y == 76.3, "at the nests")
+    local back = load("TanarisDustwallowMarsh4748.lua")
+    local at
+    for i, s in ipairs(back.steps) do
+        if s.k == "accept" and s.q == 2741 then at = i end
+    end
+    assert(at and back.steps[at].e == "object" and back.steps[at].id == 142071, "taken at the Egg-O-Matic")
+    local nxt = back.steps[at + 1]
+    while nxt and nxt.k == "tip" do
+        at = at + 1
+        nxt = back.steps[at + 1]
+    end
+    assert(nxt and nxt.k == "turnin" and nxt.q == 2741, "handed in right after")
+    print("super egg-o-matic is taken and handed in at the machine ok")
+end)()
+
+-- Stranglethorn Vale & Swamp of Sorrows (46-47): Unbagwa offers Stranglethorn Fever only to a player
+-- who holds ten Gorilla Fangs, so the fangs are a note counted in the bags, then the quest is taken
+-- and handed in. Replayed for a player without fangs, with some, with ten, and after the hand-in.
+FG.testBlock = (function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/StranglethornValeSwampofSorrows4647.lua"))()
+    FG.Builtin.Register = register
+    for _, q in ipairs(def.carry) do assert(q ~= 349, "349 is not carried in") end
+    local fang, accept, turnin, mokk
+    for i, s in ipairs(def.steps) do
+        if s.k == "note" and s.hv == 2799 then fang = i end
+        if s.k == "accept" and s.q == 349 then accept = i end
+        if s.k == "turnin" and s.q == 349 then turnin = i end
+        if s.k == "objective" and s.q == 348 then mokk = i end
+    end
+    assert(fang and accept and turnin and mokk, "fang note, accept, hand-in and Heart of Mokk")
+    assert(def.steps[fang].hn == 10 and def.steps[fang].hq == 349, "the note needs ten fangs for 349")
+    assert(fang < accept and accept + 1 == turnin and turnin < mokk, "fangs, then Unbagwa, then Mokk")
+    -- A minimal route with the same steps (the guide's own are judged by the same rules).
+    local steps = {}
+    for i, s in ipairs(def.steps) do
+        -- Heart of Mokk is taken in Booty Bay, before the gorillas: the player has it in the log.
+        if (s.k == "accept" and s.q == 348) or (i >= fang and i <= mokk) then steps[#steps + 1] = s end
+    end
+    onQuest[348] = true
+    local first = (steps[1].q == 348) and 1 or 0
+    FG.Routes["fang-test"] = {
+        race = 2, class = 7, faction = "Horde", fromLevel = 46, toLevel = 47, time = 1, builtin = true,
+        steps = steps,
+    }
+    local function current()
+        useRoute("fang-test")
+        FG.Guide:Advance()
+        return FG.Guide:CurrentStep()
+    end
+    local last = #steps
+    assert(current() == 1 + first, "without fangs the guide stops at the fang note")
+    assert(not FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note is not done without fangs")
+    -- The partner without fangs right-clicks what the tip names: the fang note and Stranglethorn
+    -- Fever at Unbagwa (a quest step, so one mark passes the accept and the hand-in). Done before
+    -- the hand-in cases, which leave the fang note marked as visited.
+    FG.Guide:ToggleSkip(1 + first)
+    FG.Guide:ToggleSkip(2 + first)
+    assert(FG.Guide:CurrentStep() == last, "both right-clicks pass the block to the Heart of Mokk: " .. FG.Guide:CurrentStep())
+    FG.Guide:ToggleSkip(2 + first)
+    FG.Guide:ToggleSkip(1 + first)
+    assert(FG.Guide:CurrentStep() == 1 + first, "the marks are undone: " .. FG.Guide:CurrentStep())
+    bags[2799] = 5
+    assert(current() == 1 + first, "with five fangs it stays at the fang note")
+    bags[2799] = 10
+    assert(current() == 2 + first, "with ten fangs it goes to Unbagwa: " .. current())
+    -- Quest taken, not handed in: the hand-in is the step to do.
+    onQuest[349] = true
+    assert(current() == 3 + first, "with 349 in the log the hand-in is current: " .. current())
+    assert(not FG.Guide:IsDone(steps[3 + first], 3 + first), "the hand-in is not done before it is handed in")
+    onQuest[349] = nil
+    -- Taken and handed in: the fangs are gone and the quest is flagged completed.
+    bags[2799] = nil
+    completed[349] = true
+    local now = current()
+    assert(now == last, "after the hand-in the guide goes on to the Heart of Mokk: " .. now)
+    assert(FG.Guide:IsDone(steps[1 + first], 1 + first), "the fang note stays done after the hand-in")
+    completed[349] = nil
+    FG.Guide:CloseTab("fang-test")
+    useRoute(nil)
+    FG.Routes["fang-test"] = nil
+    onQuest[348] = nil
+    print("stranglethorn fangs counted ten, then Unbagwa, then Mokk ok")
+end)()
+
+-- Dustwallow Marsh & Tanaris (43-44): the Shimmering Flats chain runs in an order the game allows.
+-- News for Fizzle opens Keeping Pace, which opens Rizzle's Schematics (1194), so each accept comes
+-- after what it needs and each turn-in after its accept.
+FG.testBlock = (function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/DustwallowMarshTanaris4344.lua"))()
+    FG.Builtin.Register = register
+    local accept, turnin = {}, {}
+    for i, s in ipairs(def.steps) do
+        local seen = s.k == "accept" and accept or s.k == "turnin" and turnin
+        if seen and s.q and not seen[s.q] then seen[s.q] = i end
+    end
+    assert(turnin[1137] and accept[1190] and turnin[1137] < accept[1190], "News for Fizzle before Keeping Pace")
+    assert(accept[1190] < turnin[1190], "Keeping Pace taken before it is handed in")
+    assert(turnin[1190] < accept[1194], "Keeping Pace handed in before Rizzle's Schematics")
+    assert(accept[1194] < turnin[1194], "Rizzle's Schematics taken before it is handed in")
+    local step = def.steps[accept[1194]]
+    assert(step.pa and step.pa[1] == 1190, "Rizzle's Schematics needs Keeping Pace")
+    assert(def.steps[accept[1190]].pa[1] == 1137, "Keeping Pace needs News for Fizzle")
+    print("shimmering flats prerequisite order ok")
+end)()
+
+-- The same guide replayed for a level 45 character whose log has neither Rumors for Kravel (1117)
+-- nor News for Fizzle (1137), both in the guide's `carry`: the two turn-ins are passed as quests
+-- the character does not have, and so are the accepts and turn-ins of Keeping Pace and Rizzle's
+-- Schematics, which need them. The guide goes on to the next step it can do instead of staying on
+-- the Kravel Koalbeard turn-in or sending the player to Rizzle's Unguarded Plans.
+FG.testBlock = (function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/DustwallowMarshTanaris4344.lua"))()
+    FG.Builtin.Register = register
+    local carried = {}
+    for _, q in ipairs(def.carry) do
+        carried[q] = true
+    end
+    assert(carried[1117] and carried[1137], "both quests are carried in")
+    -- The guide is for the Horde and so was the reporter (an Orc Shaman): replay it as one, so no
+    -- Alliance variant or class step decides what is shown.
+    local race, class, faction = UnitRace, UnitClass, UnitFactionGroup
+    UnitRace = function() return "Orc", "Orc", 2 end
+    UnitClass = function() return "Shaman", "SHAMAN", 7 end
+    UnitFactionGroup = function() return "Horde" end
+    def.variants = { { race = 2, class = 7, faction = "Horde" } }
+    def.name = "shimmering-flats-replay"
+    FG.Builtin.Register(def)
+    FG.Import:Apply()
+    local wasLevel = playerLevel
+    playerLevel = 45
+    useRoute(def.name)
+    local steps = FG.Builtin.Expand(def, 1).steps
+    local index = {}
+    local function find(k, q)
+        for i, s in ipairs(steps) do
+            if s.k == k and s.q == q and not index[k .. q] then index[k .. q] = i end
+        end
+        return assert(index[k .. q], k .. " " .. q)
+    end
+    local lost = { { "accept", 1190 }, { "turnin", 1190 }, { "accept", 1194 }, { "turnin", 1194 } }
+    local gone = { { "turnin", 1117 }, { "turnin", 1137 } }
+    local first = find("turnin", 1117)
+    char.guide.step = first
+    local last
+    -- Zamek's note belongs to Keeping Pace (it only gets Rizzle's plans out): passed with it. The
+    -- guide lands on the first step after the Rizzle block, the Bulkrek Ragefist flight path.
+    local note, after
+    for i, s in ipairs(steps) do
+        if s.k == "note" and s.n == "Zamek" then note = i end
+    end
+    assert(note and note > first, "Zamek's note follows the Kravel turn-in")
+    for i, s in ipairs(steps) do
+        if not after and i > note and s.k == "flight_master" and s.n == "Bulkrek Ragefist" then after = i end
+    end
+    assert(after, "the Bulkrek Ragefist flight path follows the Rizzle block")
+    for _ = 1, 200 do
+        assert(pcall(FG.Guide.Advance, FG.Guide))
+        last = char.guide.step
+        if last >= after then break end
+    end
+    for _, w in ipairs(gone) do
+        local i = find(w[1], w[2])
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "carried quest not in the log is passed: " .. w[1] .. " " .. w[2])
+    end
+    for _, w in ipairs(lost) do
+        local i = find(w[1], w[2])
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "step of a lost chain is passed: " .. w[1] .. " " .. w[2])
+    end
+    local done, passed = FG.Guide:IsDone(steps[note], note)
+    assert(done and passed, "Zamek's note is passed with Keeping Pace")
+    assert(last == after, "the guide lands after the Rizzle block, step " .. tostring(last))
+    -- The player is told why on the step the guide lands on, through its tooltip (the passed
+    -- accepts are never shown): News for Fizzle, and that Keeping Pace and Rizzle's Schematics go.
+    local function tooltip(index)
+        local lines = {}
+        local addLine = GameTooltip.AddLine
+        GameTooltip.AddLine = function(_, text) table.insert(lines, text) end
+        FG.Guide:StepTooltip({}, index)
+        GameTooltip.AddLine = addLine
+        return table.concat(lines, "\n")
+    end
+    local shown = tooltip(last)
+    assert(shown:find("Keeping Pace", 1, true), "the landing step's tooltip names Keeping Pace: " .. shown)
+    assert(shown:find("Rizzle's Schematics", 1, true), "and Rizzle's Schematics: " .. shown)
+    assert(shown:find("News for Fizzle", 1, true), "and News for Fizzle: " .. shown)
+    assert(shown:find("passed", 1, true), "and says they were passed: " .. shown)
+    -- A character who handed in News for Fizzle takes Keeping Pace, and its step says nothing of passing it.
+    completed[1117], completed[1137], completed[1183] = true, true, true
+    local keeping = find("accept", 1190)
+    assert(not FG.Guide:IsDone(steps[keeping], keeping), "Keeping Pace is to take with News for Fizzle done")
+    local taken = tooltip(keeping)
+    assert(not taken:find("passes", 1, true) and not taken:find("passed", 1, true), "nothing of passing it: " .. taken)
+    assert(not tooltip(last):find("passed", 1, true), "and nothing passed to tell on the step after")
+    completed[1117], completed[1137], completed[1183] = nil, nil, nil
+    UnitRace, UnitClass, UnitFactionGroup = race, class, faction
+    FG.Guide:CloseTab(def.name)
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    playerLevel = wasLevel
+    print("shimmering flats chain without the carried quests ok")
+end)()
+
+-- The notice on the landing step, read the way the player reads it (the tooltip and the card's
+-- mark): a quest name with " to " in it when the game has no title, an accept passed for want of
+-- either of two quests (neither is named alone), and one note mark when the step has notes too.
+FG.testBlock = (function()
+    FG.Builtin.Register({
+        name = "notice-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Back to Booty Bay from Zed", n = "Zed", q = 6141, lvl = 21 },
+            { k = "accept", t = "Accept Crates from Kra", n = "Kra", q = 6142, lvl = 21 },
+            { k = "accept", t = "Accept Gnomes from Zed", n = "Zed", q = 6143, lvl = 21 },
+            { k = "accept", t = "Accept Goblins from Zed", n = "Zed", q = 6144, lvl = 21 },
+            { k = "accept", t = "Accept Report from Kra", n = "Kra", q = 6145, pa = { 6143, 6144 }, lvl = 21 },
+            { k = "accept", t = "Accept Cargo from Kra", n = "Kra", q = 6146, pre = { 6141 }, lvl = 21 },
+            { k = "accept", t = "Accept Pack from Zed", n = "Zed", q = 6147, lvl = 21 },
+            -- 6199 is in the data but planned by no guide.
+            { k = "accept", t = "Accept Manifest from Kra", n = "Kra", q = 6148, pa = { 6147, 6199 }, lvl = 21 },
+            { k = "accept", t = "Accept Follow-up from Kra", n = "Kra", q = 6149, pre = { 6148 }, lvl = 21 },
+            {
+                k = "grind",
+                t = "Grind here",
+                lvl = 60,
+                nt = { { l = 3, t = "Read me" }, { l = 1, t = "Good to know" } },
+            },
+        },
+    })
+    FG.Import:Apply()
+    useRoute("notice-test")
+    local function tooltip(index)
+        local lines = {}
+        local addLine = GameTooltip.AddLine
+        GameTooltip.AddLine = function(_, text) table.insert(lines, text) end
+        FG.Guide:StepTooltip({}, index)
+        GameTooltip.AddLine = addLine
+        return table.concat(lines, "\n")
+    end
+    local shown
+    local card, mini = FG.Card.Render, FG.Mini.Render
+    FG.Card.Render = function(_, view) shown = view end
+    FG.Mini.Render = FG.Card.Render
+    local function marks(text) return select(2, text:gsub("|T", "")) end
+    -- The game has no title for any of these quests: the names come from the steps' text.
+    for _, i in ipairs({ 1, 2, 3, 4, 7 }) do
+        FG.Guide:ToggleSkip(i)
+    end
+    FG.Guide:Resync()
+    assert(char.guide.step == 10, "the landing step, step " .. char.guide.step)
+    local text = tooltip(10)
+    assert(text:find("Cargo because Back to Booty Bay was never handed in", 1, true), "the whole name: " .. text)
+    assert(text:find("Report because Gnomes or Goblins was never handed in", 1, true), "both alternatives: " .. text)
+    assert(not text:find("because Gnomes was", 1, true) and not text:find("because Goblins was", 1, true), text)
+    -- One alternative open (Gnomes done) while the Report accept is passed by hand (it is not in the
+    -- log): the accept is a passed step before the landing step, so only the group judgement keeps
+    -- the notice silent. A group wrongly judged lost would name Report here.
+    completed[6143] = true
+    FG.Guide:ToggleSkip(5)
+    FG.Guide:Resync()
+    assert(char.guide.step == 10, "still the landing step, step " .. char.guide.step)
+    assert(not tooltip(10):find("Report", 1, true), "an alternative still open: no notice for it")
+    FG.Guide:ToggleSkip(5)
+    completed[6143] = nil
+    FG.Guide:Resync()
+    -- A group of a skipped planned quest and one no guide plans: both are named when the game has
+    -- a title for the unplanned one, the planned one alone (no "#id") when it has none.
+    local titleOf = C_QuestLog.GetTitleForQuestID
+    C_QuestLog.GetTitleForQuestID = function(q) return q == 6199 and "Doomed Cargo" or titleOf(q) end
+    local named = tooltip(10)
+    assert(named:find("Manifest, Follow-up because Pack or Doomed Cargo was never handed in", 1, true), named)
+    C_QuestLog.GetTitleForQuestID = titleOf
+    local unnamed = tooltip(10)
+    assert(unnamed:find("because Pack was never handed in", 1, true), unnamed)
+    assert(not unnamed:find("#", 1, true), "no quest id shown: " .. unnamed)
+    -- The card: one mark on the landing step, at the higher level (the note's red, not the notice's).
+    FG.Guide:Refresh()
+    local mark = shown.tasks[1].mark
+    assert(marks(mark) == 1, "one note mark: " .. mark)
+    assert(mark:find(":255:40:40|t", 1, true), "at the higher level: " .. mark)
+    FG.Card.Render, FG.Mini.Render = card, mini
+    FG.Guide:CloseTab("notice-test")
+    useRoute(nil)
+    table.remove(FG.Builtin.defs)
+    print("guide passed notice as the player reads it ok")
 end)()

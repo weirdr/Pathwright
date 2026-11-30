@@ -23,6 +23,9 @@ local L = {
     farmTip = T(
         "XP to earn from the mobs killed on the way to this step (since it became current). The mobs of a quest objective not finished yet do not count."
     ),
+    passedPrerequisite = T("The guide passed %s because %s was never handed in."),
+    alternatives = T("%s or %s"),
+    listSeparator = T(", "),
     pointHint = T("Left-click: the compass points at this step"),
     level = T("Lvl"),
     planned = T("planned"),
@@ -164,8 +167,10 @@ local function NoteLevel(step)
 end
 
 --- The mark of a step's notes to put after its name (" " and an inline texture), "" without notes.
-local function NoteMark(step, size)
+--- `atLeast` is a level the mark has at least (a notice of the guide's own, with or without notes).
+local function NoteMark(step, size, atLeast)
     local level = NoteLevel(step)
+    if atLeast and (not level or level < atLeast) then level = atLeast end
     if not level then return "" end
     local c = NOTE_TINT[level]
     size = size or 14
@@ -328,10 +333,17 @@ local function ParentDone(step)
     return p ~= nil and not QuestLog.IsOnQuest(p) and QuestLog.IsQuestFlaggedCompleted(p) and true or false
 end
 
+--- A guide plans quest `p`: it accepts it in this route, or (built-in guides) turns it in here or
+--- an earlier guide of the chain takes or hands it in.
+local function Planned(p)
+    return acceptIndex[p] ~= nil or (route.builtin == true and (turninIndex[p] ~= nil or plannedBefore[p] == true))
+end
+
 --- Prerequisite `p` of the quest taken at step `index` will not be done: not done nor in the log,
 --- and skipped by hand, its accept passed without taking it, or (built-in guides) carried in or
 --- taken by an earlier guide of the chain and never done. A quest no guide plans is not judged:
---- the game data may list prerequisites the game does not ask for.
+--- the game data may list prerequisites the game does not ask for (in an "any of" group, see
+--- OpenAlternatives).
 local function PrerequisiteLost(p, index)
     if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then return false end
     if state.skippedQuests[p] then return true end
@@ -340,23 +352,48 @@ local function PrerequisiteLost(p, index)
         if at >= index or (route.steps[at].hd and Held(route.steps[at])) then return false end
         return (IsDone(route.steps[at], at))
     end
-    return route.builtin == true and (turninIndex[p] ~= nil or plannedBefore[p] == true)
+    return Planned(p)
 end
 
---- An accept step whose quest cannot be taken any more: a quest it needs will not be done.
+--- Which alternatives of the "any of" group of `step` (taken at `index`) are open, as a set, and
+--- how many. An alternative done or in the log is open and does not make the group planned; one
+--- planned and not lost is open; a quest no guide plans counts as open only while no alternative
+--- is planned: the data may list a quest the game does not ask for (or the other choice of an
+--- exclusive pair) next to the ones the guide plans, and once every planned one is lost that quest
+--- never gets done. PrerequisitesLost and LostCauses both go through here so they judge the
+--- group alike.
+local function OpenAlternatives(step, index)
+    local open, count, unplanned, planned = {}, 0, {}, false
+    for _, p in ipairs(step.pa) do
+        if QuestLog.IsQuestFlaggedCompleted(p) or QuestLog.IsOnQuest(p) then
+            open[p], count = true, count + 1
+        elseif PrerequisiteLost(p, index) then
+            planned = true
+        elseif Planned(p) then
+            planned = true
+            open[p], count = true, count + 1
+        else
+            unplanned[#unplanned + 1] = p
+        end
+    end
+    if not planned then
+        for _, p in ipairs(unplanned) do
+            open[p], count = true, count + 1
+        end
+    end
+    return open, count
+end
+
+--- An accept step whose quest cannot be taken any more: a quest it needs will not be done. An
+--- "any of" group is lost when fewer alternatives are open than it needs (OpenAlternatives); a
+--- group of unplanned alternatives only is not judged.
 local function PrerequisitesLost(step, index)
     for _, p in ipairs(step.pre or {}) do
         if PrerequisiteLost(p, index) then return true end
     end
     if step.pa then
-        local need, open = math.min(step.pn or 1, #step.pa), 0
-        for _, p in ipairs(step.pa) do
-            if not PrerequisiteLost(p, index) then
-                open = open + 1
-                if open >= need then return false end
-            end
-        end
-        return true
+        local _, count = OpenAlternatives(step, index)
+        return count < math.min(step.pn or 1, #step.pa)
     end
     return false
 end
@@ -730,8 +767,10 @@ function IsDone(step, index)
     elseif step.k == "note" then
         -- Something only the player sees (built-in guides): done once marked.
         if state.marks[index or state.step] then return true end
-        -- A kill and loot (`hv`): done once the item is in the bags, so the player need not mark it.
-        if step.hv and (FG.ItemCount(step.hv) or 0) > 0 then return true end
+        -- A note that only serves a quest (`pre`): passed with it when a quest it needs is lost.
+        if step.pre and PrerequisitesLost(step, index or state.step) then return true, true end
+        -- A kill and loot (`hv`): done once the item is in the bags (`hn` of it, one if absent), so the player need not mark it.
+        if step.hv and (FG.ItemCount(step.hv) or 0) >= (step.hn or 1) then return true end
         -- The item is used for a quest (`hq`) later on (buried at Marla's Grave) and used up, so
         -- the note stays done once that quest's objective is fulfilled or it is turned in. Being
         -- on the quest alone does not count: it is taken before the kill.
@@ -1121,6 +1160,142 @@ local function Thousands(n)
     return sign .. table.concat(parts, ",")
 end
 
+--- The quests a lost accept needs that nothing in the route can bring back, each followed through
+--- accepts that are passed themselves (Rizzle's Schematics needs Keeping Pace, passed for want of
+--- News for Fizzle: the cause is News for Fizzle). The first lost prerequisite of `pre` or of a
+--- group with one quest. A group of several alternatives that is lost is blamed on all its
+--- alternatives that are not open (including one no guide plans), since any one of them would
+--- have done: none may be named alone. Empty when the accept is not lost for its prerequisites.
+local function LostCauses(step, index)
+    local function root(p)
+        local at = acceptIndex[p]
+        if at and at < index and PrerequisitesLost(route.steps[at], at) then
+            local found = LostCauses(route.steps[at], at)
+            if #found > 0 then return found end
+        end
+        return { p }
+    end
+    local list = {}
+    for _, p in ipairs(step.pre or {}) do
+        list[#list + 1] = p
+    end
+    if step.pa and #step.pa == 1 then list[#list + 1] = step.pa[1] end
+    for _, p in ipairs(list) do
+        if PrerequisiteLost(p, index) then return root(p) end
+    end
+    if step.pa and #step.pa > 1 then
+        local open, count = OpenAlternatives(step, index)
+        if count >= math.min(step.pn or 1, #step.pa) then return {} end
+        local causes, seen = {}, {}
+        for _, p in ipairs(step.pa) do
+            if not open[p] then
+                for _, c in ipairs(root(p)) do
+                    if not seen[c] then
+                        seen[c] = true
+                        causes[#causes + 1] = c
+                    end
+                end
+            end
+        end
+        return causes
+    end
+    return {}
+end
+
+--- The quest name in the text of an accept or turn-in step, without its NPC or object.
+local function NameInStep(step)
+    local text, npc = step.t, step.n
+    if not text then return nil end
+    for _, verb in ipairs({ { "Accept ", " from " }, { "Turn in ", " to " } }) do
+        if text:sub(1, #verb[1]) == verb[1] then
+            local rest = text:sub(#verb[1] + 1)
+            -- The step's own target ends the text: cut it off by name, since a quest name may
+            -- itself hold " to " or " from " (Back to Booty Bay).
+            if npc and npc ~= "" then
+                local tail = verb[2] .. npc
+                if rest:sub(-#tail) == tail and #rest > #tail then return rest:sub(1, #rest - #tail) end
+            end
+            -- Else up to the last separator (greedy).
+            local name = rest:match("^(.+)" .. verb[2])
+            if name then return name end
+        end
+    end
+    return nil
+end
+
+--- The name of quest `q` for the player: the game's, else the one in the text of a step of the
+--- route that accepts or hands it in (a quest the guide only carries has none in the game data).
+local function FindName(q)
+    local title = QuestLog.GetTitleForQuestID(q)
+    if title then return title end
+    for _, step in ipairs(route.steps) do
+        if step.q == q then
+            local name = NameInStep(step)
+            if name then return name end
+        end
+    end
+    return nil
+end
+
+--- The name of quest `q`, or "#<id>" when nothing has one.
+local function QuestName(q) return FindName(q) or ("#" .. q) end
+
+--- The names of quests joined with "or" ("A, B or C"). A quest without a name (one no guide plans
+--- can be such) is left out while at least one other has a name, so the player never reads "#<id>"
+--- when a real name can be said instead.
+local function NamesOr(qs)
+    local names = {}
+    for _, q in ipairs(qs) do
+        names[#names + 1] = FindName(q)
+    end
+    if #names == 0 then
+        for i, q in ipairs(qs) do
+            names[i] = QuestName(q)
+        end
+    end
+    if #names == 1 then return names[1] end
+    local last = table.remove(names)
+    return string.format(L.alternatives, table.concat(names, L.listSeparator), last)
+end
+
+-- Steps before the one the guide lands on that are looked at for accepts it passed.
+local PASSED_LOOKBACK = 12
+
+--- What to tell the player about the accepts the guide passed just before step `index` because a
+--- quest they need was never done: those steps are never shown, so their explanation goes on the
+--- step reached. Looks back over the steps done or passed up to the first one still to do (and at
+--- most PASSED_LOOKBACK), as the player did or passed them on the way here. Nil when none.
+local function PassedNotice(index)
+    if not route or not index then return nil end
+    local causes, order, causeQuests = {}, {}, {}
+    for i = index - 1, math.max(1, index - PASSED_LOOKBACK), -1 do
+        local step = route.steps[i]
+        local done, passed = IsDone(step, i)
+        if not done then break end
+        if passed and step.k == "accept" and step.q and PrerequisitesLost(step, i) then
+            local found = LostCauses(step, i)
+            if #found > 0 then
+                local cause = table.concat(found, ",")
+                if not causes[cause] then
+                    causes[cause] = {}
+                    causeQuests[cause] = found
+                    table.insert(order, cause)
+                end
+                table.insert(causes[cause], 1, QuestName(step.q))
+            end
+        end
+    end
+    if #order == 0 then return nil end
+    local lines = {}
+    for i = #order, 1, -1 do
+        table.insert(
+            lines,
+            string.format(L.passedPrerequisite, table.concat(causes[order[i]], ", "), NamesOr(causeQuests[order[i]]))
+        )
+    end
+    return table.concat(lines, " ")
+end
+
 --- What the guide shows for a step: its name, the line under it (quest, NPC, why), warnings and
 --- the progress when known (`withProgress`).
 local function TaskView(step, index, withProgress)
@@ -1191,7 +1366,10 @@ local function TaskView(step, index, withProgress)
     local behind = done and PartyBehind(step, passed)
     if behind then Chip(v, string.format(L.partyWaits, table.concat(behind, ", ")), "orange") end
     -- Drawn after the name (the name alone goes to the compass and the arrow).
-    v.mark = NoteMark(step)
+    -- One mark: the accepts passed just before this step, and why (they are not shown themselves),
+    -- make it at least orange.
+    local noticed = state and index == state.step and PassedNotice(index)
+    v.mark = NoteMark(step, nil, noticed and 2 or nil)
     -- Your time on its quest, the drop rate of its item, the score (Stats.lua): small, under the count.
     v.stats = FG.Stats and FG.Stats:StepLine(step)
     -- The party's progress on the same objective (Party.lua): "Name (3/8)" for each member.
@@ -1320,6 +1498,16 @@ function Guide:StepTooltip(owner, index)
         local level = math.max(1, math.min(3, tonumber(n.l) or 1))
         local c = NOTE_COLOR[level]
         GameTooltip:AddLine(NoteMark({ nt = { n } }, 12) .. " " .. (n.t or ""), c[1], c[2], c[3], true)
+    end
+    local passed = PassedNotice(index)
+    if passed then
+        GameTooltip:AddLine(
+            NoteMark({ nt = { { l = 2 } } }, 12) .. " " .. passed,
+            NOTE_COLOR[2][1],
+            NOTE_COLOR[2][2],
+            NOTE_COLOR[2][3],
+            true
+        )
     end
     if step.fx or step.fk then GameTooltip:AddLine(L.farmTip, 0.75, 0.5, 1, true) end
     for _, line in ipairs(FG.Stats and FG.Stats:TooltipLines(step) or {}) do
