@@ -54,8 +54,10 @@ accept 1120
 turnin 1120
 tip Give the stout to the Gnome Pit Boss next to Kravel and let the gnomes drink it.
 # Kravel offers Report Back to Fizzlebub after either Get the Gnomes Drunk (1120) or Get the Goblins
-# Drunk (1121), never without one of them. This guide plans only 1120: once its accept is passed and
-# 1120 is not done, the step is passed too, however the game data lists the goblin quest.
+# Drunk (1121), never without one of them. This guide plans only 1120. The step's group, 1120 or 1121,
+# comes from the 1122 override in overrides/database/forever/quests.toml (the build applies it), so
+# once the accept of 1120 is passed and neither is done the step is passed too; the Fool's Stout
+# (1119), handed in just before, is not in the group because it alone does not open the quest.
 accept 1122
 tip Report Back to Fizzlebub is handed in at Booty Bay by a later guide: keep it. Kravel offers it once Get the Gnomes Drunk or Get the Goblins Drunk is handed in.
 

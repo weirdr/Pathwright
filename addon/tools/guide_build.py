@@ -417,6 +417,28 @@ def who(only_words):
                       and (not races or v["race"] in races))
 
 
+# The prerequisites the planner corrects (`pre_all` and `pre_any` of overrides/database/quests.toml,
+# then of the database's own edition, overrides/database/<edition>/quests.toml) replace the game
+# data's links of that quest, as `fgd build` does, so a built step carries what the planner uses.
+def _quest_links():
+    import tomllib as toml
+    edition = os.path.basename(args.db).split(".")[0]
+    fixes = {}
+    for path in (os.path.join(ROOT, "overrides", "database", "quests.toml"),
+                 os.path.join(ROOT, "overrides", "database", edition, "quests.toml")):
+        if not os.path.exists(path):
+            continue
+        with open(path, "rb") as f:
+            for q in toml.load(f).get("quest", []):
+                for kind in ("pre_all", "pre_any"):
+                    if kind in q:
+                        fixes.setdefault(q["id"], {})[kind] = list(q[kind])
+    return fixes
+
+
+QUEST_FIXES = _quest_links()
+
+
 def quest(qid, n):
     r = one("""select name, level, min_level, races_mask, classes_mask, objectives_text, zone_or_sort
                from m_quest where id=?""", qid)
@@ -425,6 +447,8 @@ def quest(qid, n):
     name, level, minl, races, classes, otext, sort = r
     pre = [o for (o,) in rows("select other_id from m_quest_link where quest_id=? and kind='pre_all'", qid)]
     pa = [o for (o,) in rows("select other_id from m_quest_link where quest_id=? and kind='pre_any'", qid)]
+    fix = QUEST_FIXES.get(qid, {})
+    pre, pa = fix.get("pre_all", pre), fix.get("pre_any", pa)
     pa = [o for o in pa if o not in pre]
     return {"id": qid, "name": name, "level": level, "min": minl, "races": int(races or 0),
             "classes": int(classes or 0), "text": " ".join((otext or "").split()), "pre": pre, "pa": pa}

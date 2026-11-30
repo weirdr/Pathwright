@@ -320,7 +320,7 @@ local function PrerequisiteLost(p, index)
         if at >= index or (route.steps[at].hd and Held(route.steps[at])) then return false end
         return (IsDone(route.steps[at], at))
     end
-    return route.builtin == true and (turninIndex[p] ~= nil or plannedBefore[p] == true)
+    return Planned(p)
 end
 
 --- An accept step whose quest cannot be taken any more: a quest it needs will not be done. In an

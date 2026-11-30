@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796001283,
     next = "Stranglethorn Vale & Swamp of Sorrows (41-43)",
     carry = { 243, 669, 1136, 1137, 1270, 1276, 1373, 1420, 95141, 95143, 97332 },
     variants = {
@@ -262,7 +262,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Escort Jom-jom to Clugfist in Bolder'ok", q = 94556, o = 1, ic = "text", m = 2548, x = 64.6, y = 15, nt = { { l = 2, t = "Keep him alive on the way to Bolder'ok." } }, lvl = 42, wp = { -7279, -5466, -7313, -5504, -7313, -5546, -7329, -5563, -7329, -5596, -7338, -5604, -7413, -5538, -7429, -5538, -7488, -5496, -7479, -5488, -7479, -5413, -7354, -5288, -7354, -5271, -7288, -5196, -7288, -5163, -7271, -5129, -7213, -5071, -7163, -5071, -7129, -5046, -7088, -5046, -7063, -5021 } },
         { k = "turnin", t = "Turn in Jom-jom's Escape to Clugfist", q = 94556, n = "Clugfist", e = "npc", id = 255829, m = 2548, x = 64.25, y = 15.72, nt = { { l = 2, t = "Clugfist is indoors at the north end of Bolder'ok." } }, lvl = 42 },
         { k = "accept", t = "Accept Bloodmaster's Ring from Jezap Jinglesprocket", q = 94964, n = "Jezap Jinglesprocket", e = "npc", id = 257062, m = 2548, x = 65.58, y = 21.45, min = 36, pa = { 94962 }, lvl = 42, wp = { -6975, -5008, -6963, -5004, -7029, -5071 } },
-        { k = "accept", t = "Accept Step One: Rock from Hamur", q = 95183, n = "Hamur", e = "npc", id = 263440, m = 2548, x = 67.24, y = 21.75, min = 38, nt = { { l = 2, t = "Hamur stands south-east of Clugfist, near the ring. He offers it only once Jom-jom is safe." } }, lvl = 42 },
+        { k = "accept", t = "Accept Step One: Rock from Hamur", q = 95183, n = "Hamur", e = "npc", id = 263440, m = 2548, x = 67.24, y = 21.75, min = 38, pre = { 94556 }, nt = { { l = 2, t = "Hamur stands south-east of Clugfist, near the ring. He offers it only once Jom-jom is safe." } }, lvl = 42 },
         { k = "objective", t = "Step into the ring and defeat Mog'thar", q = 94964, o = 1, ic = "kill", m = 2548, x = 65.8, y = 19.9, nt = { { l = 2, t = "Mog'thar is a level 43 elite: fight him together." } }, lvl = 42, wp = { -7170, -5153, -7146, -5129, -7146, -5096, -7129, -5079 } },
         { k = "turnin", t = "Turn in Bloodmaster's Ring to Jezap Jinglesprocket", q = 94964, n = "Jezap Jinglesprocket", e = "npc", id = 257062, m = 2548, x = 65.58, y = 21.45, lvl = 42, wp = { -7110, -5083, -7121, -5071 } },
         { k = "accept", t = "Accept Our Ogre Friend from Jezap Jinglesprocket", q = 94733, n = "Jezap Jinglesprocket", e = "npc", id = 257062, m = 2548, x = 65.58, y = 21.45, min = 36, pa = { 94964 }, lvl = 42 },

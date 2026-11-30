@@ -885,10 +885,7 @@ do
             if (st.k == "turnin" and st.q == 751) or (st.k == "accept" and (st.q == 764 or st.q == 765)) then
                 found = found + 1
             end
-            assert(
-                st.m == 1412 and st.x == 50.4 and st.y == 62.8,
-                "Morin Cloudstalker step of quest " .. tostring(st.q) .. " at 50.4, 62.8"
-            )
+            assert(st.m == 1412 and st.x == 50.4 and st.y == 62.8, "Morin Cloudstalker step of quest " .. tostring(st.q) .. " at 50.4, 62.8")
         end
     end
     assert(found == 3, "the steps of quests 751, 764 and 765 were found: " .. found)
@@ -3339,8 +3336,7 @@ do
                 if st.q == 6543 and st.k == "objective" and st.o and st.id == o then return st end
             end
         end
-        local runner, scout =
-            built("Ashenvale2122.lua", 12863), built("TheBarrensStonetalonMountainsAshenvale2428.lua", 12862)
+        local runner, scout = built("Ashenvale2122.lua", 12863), built("TheBarrensStonetalonMountainsAshenvale2428.lua", 12862)
         assert(runner and scout, "the built Runner and Scout steps are there")
         local translated = {}
         for i, text in ipairs({ "Actualizacion 1: 0/1", "Actualizacion 2: 0/1", "Actualizacion 3: 0/1" }) do
@@ -4363,7 +4359,8 @@ do
     FG.Guide:Resync()
     assert(char.guide.step == 4, "its prerequisite done: taken again, step " .. char.guide.step)
     completed[6101] = nil
-    -- The unplanned alternative of the twin done: the quest is offered, so the step is back.
+    -- The unplanned alternative of the twin done or in the log: the quest is offered, so the step
+    -- is back; cleared again, it is passed again.
     completed[6198] = true
     FG.Guide:Resync()
     assert(char.guide.step == 5, "an unplanned alternative done: Accept Twin, step " .. char.guide.step)
@@ -5504,7 +5501,9 @@ do
                 fn({ ended = true })
             end
         end
-        local function sentA(count, what) assert(#sent == count and close(sent[count].stop.x, 0.1), what) end
+        local function sentA(count, what)
+            assert(#sent == count and close(sent[count].stop.x, 0.1), what)
+        end
 
         FG.Pathing:SetTarget(a)
         local count = #sent
@@ -7958,10 +7957,7 @@ local function SettingsTest()
     assert(cardCheck:GetChecked(), "guide checkbox reflects auto-accept")
     cardCheck:SetChecked(false)
     cardCheck:OnClick()
-    assert(
-        autoAccept:GetValue() == false and PathwrightDB.settings.autoAccept == false,
-        "guide checkbox disables auto-accept"
-    )
+    assert(autoAccept:GetValue() == false and PathwrightDB.settings.autoAccept == false, "guide checkbox disables auto-accept")
     cardCheck:SetChecked(true)
     cardCheck:OnClick()
     assert(autoAccept:GetValue() == true, "guide checkbox enables auto-accept")
@@ -9144,16 +9140,15 @@ local function SuiteFontTest()
     FG:Save("suiteSkin", nil)
     print("suite font ok")
 end
-SuiteFontTest()-- Imported routes may omit the current planned level, even when a later step has one.
+SuiteFontTest()
+-- Imported routes may omit the current planned level, even when a later step has one.
 ;
 (function()
     local function route(current, upcoming)
-        return {
-            steps = {
-                { k = "accept", t = "First", q = 991001, m = 1426, x = 10, y = 10, lvl = current },
-                { k = "accept", t = "Second", q = 991002, m = 1426, x = 90, y = 90, lvl = upcoming },
-            },
-        }
+        return { steps = {
+            { k = "accept", t = "First", q = 991001, m = 1426, x = 10, y = 10, lvl = current },
+            { k = "accept", t = "Second", q = 991002, m = 1426, x = 90, y = 90, lvl = upcoming },
+        } }
     end
     local view
     local render = FG.Card.Render
@@ -9182,17 +9177,12 @@ SuiteFontTest()-- Imported routes may omit the current planned level, even when 
     choose("mixed-plan")
     -- A current step without a plan: later levels are marked against the character's own level
     -- (commit aefd22b), using the later step's own planned level, never an invented one.
-    assert(
-        view.next[1] and view.next[1].marker == playerLevel + 1,
-        "later planned level marked against the character's"
-    )
+    assert(view.next[1] and view.next[1].marker == playerLevel + 1, "later planned level marked against the character's")
     assert(view.next[2] and view.next[2].index == 2, "upcoming step follows its marker")
     assert(not card.planned._shown and card.planned:GetText() == "", "mixed route hides an absent current plan")
     choose("unknown-plan")
     assert(not card.planned._shown and card.planned:GetText() == "", "missing plan hidden and cleared")
-    for _, v in ipairs(view.next) do
-        assert(not v.marker, "no level marker invented for steps without a level")
-    end
+    for _, v in ipairs(view.next) do assert(not v.marker, "no level marker invented for steps without a level") end
     assert(card.level:GetText():find(FG.Skin.Hex("text"), 1, true) == 1, "actual level neutral")
     hover(true)
     hover(false)
@@ -9206,18 +9196,16 @@ SuiteFontTest()-- Imported routes may omit the current planned level, even when 
     FG.Card.Render = render
     print("optional planned level ok")
 end)()
+
 -- Visits with nothing to do are passed: a flight path known already, a class trainer seen at this
 -- level with nothing left to learn, a merchant while the bags are half empty.
-;
-(function()
-    FG.Routes["errand-test"] = {
-        steps = {
-            { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
-            { k = "train", t = "Train", e = "npc", id = 992, m = 1426, x = 50, y = 50 },
-            { k = "sell", t = "Sell your loot", e = "npc", id = 993, m = 1426, x = 50, y = 50 },
-            { k = "accept", t = "After", q = 991003, m = 1426, x = 60, y = 60 },
-        },
-    }
+;(function()
+    FG.Routes["errand-test"] = { steps = {
+        { k = "flight_master", t = "Get the flight path", e = "npc", id = 991, m = 1426, x = 50, y = 50 },
+        { k = "train", t = "Train", e = "npc", id = 992, m = 1426, x = 50, y = 50 },
+        { k = "sell", t = "Sell your loot", e = "npc", id = 993, m = 1426, x = 50, y = 50 },
+        { k = "accept", t = "After", q = 991003, m = 1426, x = 60, y = 60 },
+    } }
     local profile = PathwrightDB.profiles[FG:CharacterKey()]
     local flights, wasTrained, container = profile.flights, profile.trained, C_Container
     local services, numServices, serviceInfo = {}, GetNumTrainerServices, GetTrainerServiceInfo
@@ -9274,10 +9262,10 @@ end)()
     useRoute(nil)
     print("errands with nothing to do ok")
 end)()
+
 -- Report Back to Fizzlebub (1122): Kravel offers it after either drinks quest, so the built step
--- carries an any-of group with 1120 and 1121 and no single requirement.
-;
-(function()
+-- carries exactly the group 1120 and 1121 (not the Fool's Stout, 1119, handed in just before).
+;(function()
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
@@ -9292,6 +9280,44 @@ end)()
     for _, q in ipairs(found.pa) do
         has[q] = true
     end
-    assert(has[1120] and has[1121], "either drinks quest opens it")
-    print("report back to fizzlebub needs either drinks quest ok")
+    assert(#found.pa == 2 and has[1120] and has[1121] and not has[1119], "exactly 1120 or 1121")
+    print("report back to fizzlebub built group ok")
+end)()
+
+-- The same shape as the Tanaris step: a quest handed in just before (like the Fool's Stout) that is
+-- not in the group, the accept of the planned alternative passed, and the other alternative
+-- planned by no guide. The step is passed until either alternative is done.
+;(function()
+    FG.Builtin.Register({
+        name = "drinks-test",
+        variants = { { race = 7, class = 8, faction = "Alliance" } },
+        steps = {
+            { k = "accept", t = "Accept Stout", q = 6120, lvl = 21 },
+            { k = "turnin", t = "Turn in Stout", q = 6120, lvl = 21 },
+            { k = "accept", t = "Accept Gnomes", q = 6121, pre = { 6120 }, lvl = 21 },
+            { k = "accept", t = "Accept Report", q = 6123, pa = { 6121, 6122 }, lvl = 21 },
+            { k = "grind", t = "Grind", lvl = 60 },
+        },
+    })
+    FG.Import:Apply()
+    completed[6120] = true
+    useRoute("drinks-test")
+    FG.Guide:ToggleSkip(3)
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "stout done, gnomes passed, none done: the report is passed, step " .. char.guide.step)
+    completed[6121] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the planned alternative done: the report is shown, step " .. char.guide.step)
+    completed[6121] = nil
+    completed[6122] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 4, "the other alternative done: the report is shown, step " .. char.guide.step)
+    completed[6122] = nil
+    FG.Guide:Resync()
+    assert(char.guide.step == 5, "cleared again: passed, step " .. char.guide.step)
+    FG.Guide:ToggleSkip(3)
+    completed[6120] = nil
+    FG.Guide:CloseTab("drinks-test")
+    useRoute(nil)
+    print("report back after either drinks quest ok")
 end)()
