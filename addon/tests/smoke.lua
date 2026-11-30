@@ -9246,3 +9246,19 @@ end)()
     useRoute(nil)
     print("errands with nothing to do ok")
 end)()
+
+-- Report Back to Fizzlebub (1122) needs Get the Gnomes Drunk (1120) in the Tanaris guide: the data
+-- also lists the goblin quest (1121), which the guide never does, and that left the step open.
+;(function()
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TanarisDustwallowMarsh4748.lua"))()
+    FG.Builtin.Register = register
+    local found
+    for _, s in ipairs(def.steps) do
+        if s.k == "accept" and s.q == 1122 then found = s end
+    end
+    assert(found and found.pa == nil and found.pre and found.pre[1] == 1120 and #found.pre == 1)
+    print("report back to fizzlebub needs the gnomes ok")
+end)()
