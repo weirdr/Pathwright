@@ -10,7 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Guides
 - Azshara, Felwood & Winterspring (52-53): the Delivery to Archmage Xylem hand-in is now marked at Sanath Lim-yo's spot at the foot of the mountain, and its note says Sanath teleports you up.
-- Tanaris & Dustwallow Marsh (47-48): Report Back to Fizzlebub is now taken from Kravel Koalbeard only after you have handed in Get the Gnomes Drunk, which is when he offers it; before, the step could stay open without the quest being offered.
+- Tanaris & Dustwallow Marsh (47-48): Report Back to Fizzlebub is now taken from Kravel Koalbeard once you have handed in Get the Gnomes Drunk or Get the Goblins Drunk, whichever you chose; before, the step could stay open without the quest being offered.
 - Azshara, Felwood & Winterspring (52-53): the tips for the Orgrimmar class quests now say what to do when the trainer doesn't offer them: The Hunter's Charm (one hunter reported Ormak Grimshot not offering it) and Magecraft say to right-click and skip the step, and Cenarion Aid also says the Ichor of Undeath purchase is then not needed.
 - Azshara, Felwood & Winterspring (52-53): the Betrayed tip now says A Grim Discovery is handed in to Belgrom Rockmaul in Feralas (45-46), and that without it Betrayed and the Betrayed quests that follow in Azshara are left out.
 - Azshara, Felwood & Winterspring (52-53): Betrayed is now taken from Belgrom Rockmaul only when you have handed in A Grim Discovery, which is when he offers it.
