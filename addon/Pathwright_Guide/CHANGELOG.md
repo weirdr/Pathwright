@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Felwood & Winterspring (54-56): the guide no longer asks you to take A Strange One or Trouble in Winterspring! when you already handed in Well of Corruption or Threat of the Winterfall; it passes those steps.
 - Felwood & Winterspring (54-56): the Mystery Goo step at Donova Snowden's camp now tells you how to catch up if you never started the chain for Meet at the Grave: It's a Secret to Everybody starts at A Wrecked Raft in Un'Goro Crater, then A Small Pack, then Linken at Marshal's Refuge, then Donova and Gregan Brewspewer in Feralas.
 - The leveling guides no longer send you into dungeons: Zul'Farrak in Tanaris & Dustwallow Marsh (47-48), Razorfen Downs in Dustwallow Marsh (36-37), Gnomeregan in Stranglethorn Vale (37-38), Uldaman and Blackrock Depths in Searing Gorge & Burning Steppes (51-52), Alcaz Prison in Un'Goro Crater (53-54) and Stratholme in Western & Eastern Plaguelands (56-58); their quests are left out.
 - Orc & Troll Starter (1-13): the Ukor's Lost Pack step now has a button on the toolstrip to target Ukorsbane, the spider that drops the pack.
