@@ -37,6 +37,7 @@ local DROP_LINES = 6
 local BANNER_BOTTOM, BANNER_HEIGHT, BANNER_GAP = 32, 20, 4
 
 local Skin = FG.Skin
+local hearthButtons = {}
 local strip, tags, xpBar, drop, buttons, aheadBar, dungeonBar, state
 
 local function TextColor(fs, name)
@@ -87,6 +88,10 @@ local function CreateStrip()
     strip.count = Skin:Text(strip, 12, "text2")
     strip.count:SetPoint("TOPRIGHT", strip.sep, "TOPLEFT", -10, -9)
     strip.count:SetJustifyH("RIGHT")
+    strip.hearthIcon = strip:CreateTexture(nil, "ARTWORK")
+    strip.hearthIcon:SetSize(16, 16)
+    strip.hearthIcon:SetPoint("TOPLEFT", 12, -19)
+    strip.hearthIcon:Hide()
     strip.name = Skin:Text(strip, 15, "text")
     strip.name:SetPoint("TOPLEFT", 12, -20)
     strip.name:SetPoint("RIGHT", strip.count, "LEFT", -8, 0)
@@ -418,7 +423,7 @@ end
 local function Count(v) return v.have and v.need and string.format("%d/%d", v.have, v.need) or "" end
 
 --- The tags under the strip: mobs on the way, then the other tasks (the first ones, then "+n").
-local function DrawTags(view, main)
+local function DrawTags(view, main, hearthCount)
     local list = {}
     for _, v in ipairs(view.tasks) do
         if not v.done and v ~= main then table.insert(list, v) end
@@ -471,8 +476,14 @@ local function DrawTags(view, main)
         local tag = tags.list[i]
         tag:ClearAllPoints()
         tag:SetPoint("LEFT", tags, "CENTER", x, 0)
+        local v = list[i]
+        if i <= shown and v.kind == "hearth" then
+            hearthCount = hearthCount + 1
+            FG.Card.PlaceHearthButton(hearthButtons, strip, hearthCount, v.index, "BOTTOM", x + 3, -6, 14)
+        end
         x = x + (tonumber(tag:GetWidth()) or 0) + 6
     end
+    FG.Card.HideHearthButtons(hearthButtons, hearthCount + 1)
     return n > 0
 end
 
@@ -594,8 +605,16 @@ function Mini:Render(view)
             if v.kind ~= "farm" then main = main or v end
         end
     end
+    local hearth = not view.message and main and main.kind == "hearth" and not main.done
+    strip.hearthIcon:SetShown(hearth == true)
+    strip.name:SetPoint("TOPLEFT", hearth and 32 or 12, -20)
+    if hearth then
+        strip.hearthIcon:SetTexture(main.icon)
+        FG.Card.PlaceHearthButton(hearthButtons, strip, 1, main.index, "TOPLEFT", 12, -19, 16)
+    end
     strip.index = main and main.index
     if view.message or not main then
+        FG.Card.HideHearthButtons(hearthButtons, 1)
         strip.dot:Hide()
         strip.verb:SetText("PATHWRIGHT")
         strip.name:SetText(view.message or "")
@@ -675,7 +694,7 @@ function Mini:Render(view)
     end
 
     local y = -4
-    if DrawTags(view, main) then y = y - 22 end
+    if DrawTags(view, main, hearth and 1 or 0) then y = y - 22 end
     DrawXp(y)
     DrawDrop(view, y - 8)
 

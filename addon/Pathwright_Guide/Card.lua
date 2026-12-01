@@ -103,6 +103,47 @@ end
 
 -- Rows ------------------------------------------------------------------------------
 
+-- Anchor secure hit areas to the guide itself. Its ordinary rows can still be moved,
+-- hidden and reused during combat. The secure driver hides a hit area before it can
+-- be left over another step; the next out-of-combat render places it again.
+local hearthButtons = {}
+function Card.PlaceHearthButton(pool, host, slot, index, relativePoint, x, y, size)
+    if InCombatLockdown() then return end
+    local button = pool[slot]
+    if not button then
+        button = CreateFrame("Button", nil, host, "SecureActionButtonTemplate,SecureHandlerStateTemplate")
+        button:RegisterForClicks("LeftButtonDown", "LeftButtonUp", "RightButtonUp")
+        button:SetAttribute("type1", "item")
+        button:SetAttribute("item1", "item:6948")
+        button:SetAttribute("_onstate-combat", 'if newstate == "hide" then self:Hide() end')
+        RegisterStateDriver(button, "combat", "[combat] hide; ready")
+        button:SetFrameLevel((tonumber(host:GetFrameLevel()) or 1) + 10)
+        button:SetHighlightTexture("Interface\\Buttons\\ButtonHilight-Square", "ADD")
+        button:SetScript("OnEnter", function(self)
+            GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+            GameTooltip:SetHyperlink("item:6948")
+            GameTooltip:Show()
+        end)
+        button:SetScript("OnLeave", function() GameTooltip:Hide() end)
+        button:SetScript("PostClick", function(self, mouseButton)
+            if mouseButton == "RightButton" then FG.Guide:ToggleSkip(self.index) end
+        end)
+        pool[slot] = button
+    end
+    button.index = index
+    button:ClearAllPoints()
+    button:SetPoint("TOPLEFT", host, relativePoint, x, y)
+    button:SetSize(size, size)
+    button:Show()
+end
+
+function Card.HideHearthButtons(pool, first)
+    if InCombatLockdown() then return end
+    for i = first, #pool do
+        pool[i]:Hide()
+    end
+end
+
 local function TaskRow(i)
     local row = frame.rows[i]
     if row then return row end
@@ -638,6 +679,7 @@ function Card:Render(view)
     end
     frame.message:SetShown(not sections)
     if not sections then
+        Card.HideHearthButtons(hearthButtons, 1)
         frame.zone:SetText("Pathwright")
         frame.message:SetText(view.message)
         for _, list in ipairs({ frame.rows, frame.nextRows }) do
@@ -728,6 +770,7 @@ function Card:Render(view)
     frame.autoAccept:SetPoint("TOPRIGHT", -PAD - labelWidth, y + 3)
     frame.autoAccept:SetHitRectInsets(0, -labelWidth, 0, 0)
     y = y - 14
+    local hearthCount = 0
     for i, v in ipairs(view.tasks) do
         local row = TaskRow(i)
         local tools = dock and dock.side and v.kind ~= "farm" and not v.done and dock.of[v.step] or 0
@@ -742,8 +785,13 @@ function Card:Render(view)
         row:SetPoint("TOPRIGHT", 0, y)
         row:SetHeight(h)
         row:Show()
+        if v.kind == "hearth" and not v.done then
+            hearthCount = hearthCount + 1
+            Card.PlaceHearthButton(hearthButtons, frame, hearthCount, v.index, "TOPLEFT", 10, y - 4, 20)
+        end
         y = y - h
     end
+    Card.HideHearthButtons(hearthButtons, hearthCount + 1)
     HideAll(frame.rows, #view.tasks + 1)
 
     local t = view.talent

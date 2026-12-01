@@ -349,6 +349,7 @@ UnitOnTaxi = function() return false end
 UnitIsPlayer = function() return false end
 UnitExists = function() return false end
 InCombatLockdown = function() return false end
+RegisterStateDriver = function(frame, state, condition) frame[state .. "Driver"] = condition end
 local macros = {}
 GetMacroIndexByName = function(name)
     for i, m in pairs(macros) do
@@ -2132,6 +2133,23 @@ do
     end
     local a, b = probe(0, 0)
     assert(not a and not b, "hearthstone ready: steps stay")
+    local function hearthButton(host)
+        for _, f in ipairs(frames) do
+            if f:GetParent() == host and f:IsShown() and f:GetAttribute("item1") == "item:6948" then return f end
+        end
+    end
+    local mode = FG:Get("guideMode")
+    for _, look in ipairs({ "full", "minimal" }) do
+        FG:Save("guideMode", look)
+        FG.Guide:Go(1)
+        local host = FG.Guide:UI():Frame()
+        local button = assert(hearthButton(host), look .. ": active hearth icon is clickable")
+        assert(button.index == 1 and button:GetAttribute("type1") == "item", "left click uses the Hearthstone")
+        assert(button:GetAttribute("type2") == nil and button.combatDriver == "[combat] hide; ready", "only left click uses it")
+        FG.Guide:Go(2)
+        assert(not hearthButton(host), "no Hearthstone action on a reused row")
+    end
+    FG:Save("guideMode", mode)
     a, b = probe(GetTime() - 120, 3600)
     assert(a and b, "long cooldown: steps passed")
     a, b = probe(GetTime() - 3500, 3600)
