@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796148633,
     next = "Western & Eastern Plaguelands (56-58)",
     carry = { 980, 1123, 3542, 3568, 3909, 5084, 5159, 92346 },
     variants = {
@@ -62,7 +62,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Speak to Salfa to Salfa", q = 8465, n = "Salfa", e = "npc", id = 11556, m = 1452, x = 27.73, y = 34.5, nt = { { l = 2, t = "Salfa stands guard just outside the Winterspring end of the Timbermaw tunnel." } }, lvl = 54, px = 28180, wp = { 7031, -2106, 6996, -2138, 7021, -2163, 6979, -2213, 6971, -2246, 6921, -2288 } },
         { k = "turnin", t = "Turn in The New Springs to Donova Snowden", q = 980, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, lvl = 54, px = 30980, wp = { 6900, -2285, 6863, -2329, 6838, -2329, 6788, -2379, 6746, -2379, 6729, -2388, 6588, -2529, 6563, -2529, 6554, -2538 } },
         { k = "accept", t = "Accept Strange Sources from Donova Snowden", q = 4842, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, min = 51, pa = { 980 }, lvl = 54, px = 30980 },
-        { k = "turnin", t = "Turn in The Videre Elixir to Donova Snowden", q = 3909, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, nt = { { l = 2, t = "Donova takes the Videre Elixir you got from Gregan Brewspewer in Un'Goro Crater (53-54). Without it, Gregan (Feralas 45.1,25.6) makes one from an Evoroot." } }, lvl = 54, px = 36080 },
+        { k = "turnin", t = "Turn in The Videre Elixir to Donova Snowden", q = 3909, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, nt = { { l = 2, t = "Donova takes the Videre Elixir you got from Gregan Brewspewer in Un'Goro Crater (53-54). Without it, Gregan (Feralas 45.1,25.6) makes one from an Evoroot." }, { l = 2, t = "Meet at the Grave only comes after The Videre Elixir, which is the second quest of a chain that starts with It's a Secret to Everybody from Linken, at the pool in Marshal's Refuge in Un'Goro Crater (Feralas & Un'Goro Crater, 49-50). If you never took it, this step and Meet at the Grave pass; to catch up, take it from Linken, hand it in to Donova in Winterspring for The Videre Elixir, then fetch the elixir from Gregan." } }, lvl = 54, px = 36080 },
         { k = "accept", t = "Accept Meet at the Grave from Donova Snowden", q = 3912, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, min = 47, pa = { 3909 }, nt = { { l = 2, t = "Do not drink the Videre Elixir yet: it kills you (or leaves you near death), and only in the Gadgetzan graveyard is that useful. Eat or bandage before you leave the graveyard afterwards." } }, lvl = 54, px = 36080 },
         { k = "turnin", t = "Turn in Mystery Goo to Donova Snowden", q = 5085, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, lvl = 54, px = 40430 },
         { k = "accept", t = "Accept Toxic Horrors from Donova Snowden", q = 5086, n = "Donova Snowden", e = "npc", id = 9298, m = 1452, x = 31.27, y = 45.16, min = 52, pa = { 5085 }, lvl = 54, px = 40430 },
