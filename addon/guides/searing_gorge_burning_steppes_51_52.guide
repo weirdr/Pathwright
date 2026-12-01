@@ -13,22 +13,21 @@
 # from the game data (data/forever.sqlite), checked against outof.games (Searing Gorge, area 51;
 # Burning Steppes, area 46). The quest lists are sections 16 and 17 of
 # addon/guides/horde_40_60_allocation.md.
-# Optional, for a group: The Platinum Discs (2278), at the end of Uldaman in the north of the
-# Badlands, on the way out of Kargath. Return to Thunder Bluff (2280) after it is left out.
 # Left out: The Burning Beast (81900). Its Weathered Etching stands in the Twilight camp of the
 # Gorge, but it is handed in to Bloodmage Lynnore in the Blasted Lands, which neither this guide nor
 # any later one visits. Dark Iron Legacy (3802), Ribbly Screwspigot (4136) and The Heart of the
-# Mountain (4123): done inside Blackrock Depths.
+# Mountain (4123): done inside Blackrock Depths. The Platinum Discs (2278) and Return to Thunder
+# Bluff (2280) after it: at the end of Uldaman. Commander Gor'shak (3981, Galamav the Marksman in
+# Kargath, after Disharmony of Flame): handed in to Gor'shak inside Blackrock Depths; its next
+# tasks, Disharmony of Fire (3907) and What Is Going On? (3982), are deeper in. A leveling guide
+# sends no one into a dungeon (GitHub #166).
 # Dreadmaul Rock (3821, Thal'trak Proudtusk) and Disharmony of Flame (3906, Thunderheart) are taken
 # in Kargath at the start; Overmaster Pyron stands outside the Blackrock Depths portal, on the way
-# from the Gorge into the Burning Steppes. Disharmony of Flame opens Commander Gor'shak (3981,
-# Galamav the Marksman in Kargath), handed in to Gor'shak inside Blackrock Depths: optional, for a
-# group, after the Ruins of Thaurissan. Their next tasks, Disharmony of Fire (3907) and What Is
-# Going On? (3982), are deeper in the dungeon.
+# from the Gorge into the Burning Steppes.
 # Left to the next guide: Felnok Steelspring (4808, Everlook).
 # Left as it is: the second ride from Kargath to the Burning Steppes. The Rise of the Machines
 # (4061) is given in Kargath only after Krom'Grul (3822) is handed in there, and its reavers walk
-# the Burning Steppes; the Tablet of the Seven and the optional Blackrock Depths stop share the trip.
+# the Burning Steppes; the Tablet of the Seven shares the trip.
 #
 # The route: a flight from Stonard to Kargath (Dreadmaul Rock, Disharmony of Flame) and the gate
 # into the Gorge; Thorium Point (flight path, the bounty board, Hansel and Burninate); Velarok
@@ -54,15 +53,6 @@ accept 3821
 tip Thal'trak Proudtusk paces the road at the west end of Kargath and only offers the quest when he stops. Its hand-in is in the Burning Steppes, later in this guide.
 accept 3906
 tip Thunderheart patrols around Kargath: find him or wait for him to come back. Overmaster Pyron stands by the Blackrock Depths portal inside Blackrock Mountain, on the way into the Burning Steppes: you kill him after the Gorge.
-
-# Uldaman (optional, a dungeon) --------------------------------------------------------------------
-
-accept 2278 at 44.6,12.1
-tip Optional, with a group: Uldaman is a dungeon for five players, its entrance in the north of the Badlands. The Discs of Norgannon lie in the chamber behind Archaedas, its last boss. Not going? Right-click this step: its other steps go with it.
-do 2278 at 44.6,12.1
-tip Talk to the Lore Keeper of Norgannon at the discs and hear him out to the end.
-turnin 2278 at 44.6,12.1
-tip Click the discs again. Leave the task after it, Return to Thunder Bluff: no guide follows the rest of the chain.
 
 # Into the Gorge and Thorium Point -----------------------------------------------------------------
 
@@ -215,9 +205,7 @@ map Badlands
 turnin 3822
 accept 4061
 turnin 3906
-tip Thunderheart patrols around Kargath. Leave his next task, Disharmony of Fire: Lord Incendius is deep inside Blackrock Depths.
-accept 3981
-tip Galamav the Marksman, near Thunderheart, sends you to Commander Gor'shak, a prisoner inside Blackrock Depths: optional, for a group, after the reavers.
+tip Thunderheart patrols around Kargath. Leave his next task, Disharmony of Fire, and Galamav the Marksman's Commander Gor'shak: both are done inside Blackrock Depths, a dungeon.
 
 # The reavers and the Ruins of Thaurissan ---------------------------------------------------------------
 
@@ -227,11 +215,6 @@ tip War Reavers walk the slopes just south of Flame Crest; the Greater Obsidian 
 do 4296 icon use "Transcribe the Tablet of the Seven"
 tip The tablet stands in the Ruins of Thaurissan, west of the reavers.
 turnin 4296
-
-# Blackrock Depths (optional, a dungeon) -----------------------------------------------------------
-
-turnin 3981 at 34.8,85.3 in Searing_Gorge
-tip Blackrock Depths is a dungeon for five players of about level 52-60, its portal on the lowest level of Blackrock Mountain. Commander Gor'shak is locked in a cell of the Detention Block, past High Interrogator Gerstahn: a rogue can pick the lock, or Gerstahn drops the key. Leave his next task, What Is Going On?, an escort deeper in. Not going? Right-click this step.
 
 # Kargath ---------------------------------------------------------------------------------------------
 

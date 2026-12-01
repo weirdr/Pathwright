@@ -40,10 +40,9 @@
 #   errand to Zengu in Hammerfall), handed in by Arathi Highlands, Alterac Mountains & Badlands (38-40), and
 #   Twice Misplaced Trust (97332, Wharfmaster Lozgil's package for Powderfuse Port), handed in by
 #   Riverglades (40-43).
-# Optional, for a group: The Sparklematic 5200! (2951), a Grime-Encrusted Object from the troggs
-#   and Leper Gnomes washed in the machine of the Clean Zone, inside Gnomeregan, which Scooty's
-#   transponder reaches from Booty Bay. The other two Sparklematic quests (4601, 4602) are the same
-#   one for the Alliance; the guide passes the step for those who did one.
+# Left out: The Sparklematic 5200! (2951), a Grime-Encrusted Object from the troggs and Leper
+#   Gnomes washed in the machine of the Clean Zone, inside Gnomeregan, a dungeon: a leveling guide
+#   sends no one into a dungeon (GitHub #166).
 #
 # The route: Orgrimmar (the auction house, Sovik) and the zeppelin to Grom'gol; the weeds around the
 # camp and the Vile Reef just west of it, then straight down the road south to Booty Bay for its quests, the
@@ -137,17 +136,6 @@ accept 575
 tip Drizzlik has a shop on the upper walkway on the far side of the bay.
 fpath 2858
 tip Gringer keeps his bats on the balcony at the top of the inn.
-
-# Gnomeregan (optional, a dungeon) ---------------------------------------------------------------------
-
-note "Optional, with a group: step onto the Goblin Transponder to teleport to the entrance of Gnomeregan" at 27.6,77.4
-tip Gnomeregan is a dungeon for five players of about level 29-38: easy by now, and nothing in this guide needs it. Not going? Right-click this step and the three after it.
-accept 2951 at 24.3,39.8 in Dun_Morogh
-tip The Sparklematic 5200 is a cleaning machine in the Clean Zone, inside Gnomeregan, south-west of the round hall near the start: keep to the ramps rather than jumping down. Take its quest when you reach it.
-do 2951 at 24.3,39.8 in Dun_Morogh "Inside Gnomeregan, kill the troggs and Leper Gnomes until one drops a Grime-Encrusted Object"
-tip The Caverndeep troggs and the irradiated invaders on the way in drop the most: the one you loot on the way down is enough. Each of you needs one.
-turnin 2951 at 24.3,39.8 in Dun_Morogh
-tip It costs 3 copper per wash and gives a random item for the object you put in.
 
 # Nesingwary's camp -----------------------------------------------------------------------------------
 

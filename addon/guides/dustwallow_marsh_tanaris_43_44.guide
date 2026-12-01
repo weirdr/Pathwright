@@ -131,7 +131,7 @@ map Tanaris
 fpath 7824 at 51.6,25.4
 tip Bulkrek Ragefist, the wind rider master, stands at the north edge of town.
 turnin 2864
-tip Tran'rek's Scarab Shells is for a later guide.
+tip Leave Tran'rek's Scarab Shells: it is done inside Zul'Farrak, a dungeon.
 accept 97534 at 51.1,27.9
 turnin 243
 accept 379 1690

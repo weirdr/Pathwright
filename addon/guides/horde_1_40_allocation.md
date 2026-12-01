@@ -1190,7 +1190,7 @@ guide: it is taken and handed in there.
 - 2340 Deliver the Gems (level 44, Badlands): level 44: no visit of these guides fits (an earlier guide's quest)
 - 3906 Disharmony of Flame (level 52, Badlands): level 52: no visit of these guides fits (an earlier guide's quest) (now in Searing Gorge (51-51) and Burning Steppes & Azshara (51-52))
 - 3907 Disharmony of Fire (level 56, Badlands): level 56: no visit of these guides fits (an earlier guide's quest)
-- 3981 Commander Gor'shak (level 52, Badlands): level 52: no visit of these guides fits (an earlier guide's quest) (now in Burning Steppes & Azshara (51-52))
+- 3981 Commander Gor'shak (level 52, Badlands): level 52: no visit of these guides fits (an earlier guide's quest) (left out: a dungeon quest, GitHub #166)
 - 4062 The Rise of the Machines (level 54, Badlands): level 54: no visit of these guides fits (an earlier guide's quest)
 - 4063 The Rise of the Machines (level 58, Badlands): level 58: no visit of these guides fits (an earlier guide's quest)
 - 4081 KILL ON SIGHT: Dark Iron Dwarves (level 52, Badlands): level 52: no visit of these guides fits (an earlier guide's quest)
@@ -1372,7 +1372,7 @@ guide: it is taken and handed in there.
 - 98166 Your First Horse (level 40, Dustwallow Marsh): Alliance only
 - 98233 Sword in the Slime (level 42, Dustwallow Marsh): Alliance only
 - 3861 CLUCK! (level 1, Dustwallow Marsh, Hillsbrad Foothills, The Barrens, Tirisfal Glades): not in the game client
-- 95283 The Missing Kor'kron (level 53, Dustwallow Marsh, Orgrimmar): level 53: no visit of these guides fits (an earlier guide's quest) (now in Un'Goro Crater (53-54))
+- 95283 The Missing Kor'kron (level 53, Dustwallow Marsh, Orgrimmar): level 53: no visit of these guides fits (an earlier guide's quest) (left out: a dungeon quest, GitHub #166)
 - 518 The Crown of Will (level 39, Hillsbrad Foothills): level 39: no visit of these guides fits (an earlier guide's quest)
 - 519 The Crown of Will (level 41, Hillsbrad Foothills): level 41: no visit of these guides fits (an earlier guide's quest)
 - 520 The Crown of Will (level 43, Hillsbrad Foothills): level 43: no visit of these guides fits (an earlier guide's quest)

@@ -341,10 +341,10 @@ guide: it is taken and handed in there.
 - 1691 More Wastewander Justice (level 44)
 - 3520 Screecher Spirits (level 44); Zygor takes it in guide 4, hands it in in guide 11
 - 1172 The Brood of Onyxia (level 45)
-- 2865 Scarab Shells (level 45) (now in Tanaris & Dustwallow Marsh (47-48))
+- 2865 Scarab Shells (level 45) (left out: a dungeon quest, GitHub #166)
 - 2873 Stoley's Shipment (level 45)
 - 2875 WANTED: Andre Firebeard (level 45)
-- 3042 Troll Temper (level 45) (now in Tanaris & Dustwallow Marsh (47-48))
+- 3042 Troll Temper (level 45) (left out: a dungeon quest, GitHub #166)
 - 8365 Pirate Hats Ahoy! (level 45)
 - 8366 Southsea Shakedown (level 45)
 - 2781 WANTED: Caliph Scorpidsting (level 46)
@@ -1236,7 +1236,7 @@ guide: it is taken and handed in there.
 - 95198 The Return of the King? (level 53, Dustwallow Marsh): Alliance only
 - 95262 The Secret Prison (level 53, Dustwallow Marsh): Alliance only
 - 95264 Shaw Needs To Know (level 53, Dustwallow Marsh): Alliance only
-- 95283 The Missing Kor'kron (level 53, Dustwallow Marsh): level 53: no visit of these guides fits (an earlier guide's quest) (now in Un'Goro Crater (53-54))
+- 95283 The Missing Kor'kron (level 53, Dustwallow Marsh): level 53: no visit of these guides fits (an earlier guide's quest) (left out: a dungeon quest, GitHub #166)
 - 95284 The Elite of the Elite (level 53, Dustwallow Marsh): level 53: no visit of these guides fits (an earlier guide's quest) (now in Un'Goro Crater (53-54))
 - 95285 Right Place, Wrong Time (level 53, Dustwallow Marsh): level 53: no visit of these guides fits (an earlier guide's quest) (now in Un'Goro Crater (53-54))
 - 95309 No Orc Left Behind (level 53, Dustwallow Marsh): level 53: no visit of these guides fits (an earlier guide's quest) (now in Un'Goro Crater (53-54))
@@ -1253,7 +1253,7 @@ guide: it is taken and handed in there.
 - 5246 Fragments of the Past (level 56, Eastern Plaguelands): Alliance only
 - 5247 Fragments of the Past (level 57, Eastern Plaguelands): Alliance only
 - 5248 Tormented By the Past (level 58, Eastern Plaguelands): Alliance only
-- 5251 The Archivist (level 60, Eastern Plaguelands): dungeon quest (now in Western & Eastern Plaguelands (56-58))
+- 5251 The Archivist (level 60, Eastern Plaguelands): dungeon quest (left out: a dungeon quest, GitHub #166)
 - 5263 Above and Beyond (level 60, Eastern Plaguelands): dungeon quest
 - 5282 The Restless Souls (level 60, Eastern Plaguelands): dungeon quest
 - 5463 Menethil's Gift (level 60, Eastern Plaguelands): dungeon quest
