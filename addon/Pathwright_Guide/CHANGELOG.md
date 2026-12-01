@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- The leveling guides no longer send you into dungeons: Zul'Farrak in Tanaris & Dustwallow Marsh (47-48), Razorfen Downs in Dustwallow Marsh (36-37), Gnomeregan in Stranglethorn Vale (37-38), Uldaman and Blackrock Depths in Searing Gorge & Burning Steppes (51-52), Alcaz Prison in Un'Goro Crater (53-54) and Stratholme in Western & Eastern Plaguelands (56-58); their quests are left out.
 - Orc & Troll Starter (1-13): the Ukor's Lost Pack step now has a button on the toolstrip to target Ukorsbane, the spider that drops the pack.
 - Thousand Needles (28-30): the Assassination Plot step now has a button on the toolstrip to target the Galak Messenger.
 - Addon colors: five new dark themes beside the blue one and the parchment (Ember, Twilight, Warchief, Jade, Slate), and your own: choose Custom, or type /pw colors, to pick the background, the accent and the text color; the rest is worked out from them. A theme is now applied at once, without /reload, and your own colors show on every window as you pick them.
