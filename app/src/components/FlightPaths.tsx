@@ -12,24 +12,18 @@ export const CONTINENTS: Record<number, string> = {
 interface Props {
   options: Options;
   start: StartState;
-  /** The flight paths its addon recorded, and those deduced from the quests it did. */
+  /** The flight paths its addon recorded. */
   recorded: number[];
-  inferred: number[];
   onChange: (flights: number[]) => void;
 }
 
-/**
- * The flight paths the guide takes as known, by continent: those the addon recorded (it only
- * sees a continent's from a flight master's map there), those deduced from the quests done in
- * their towns, and what is ticked by hand.
- */
-export function FlightPaths({ options, start, recorded, inferred, onChange }: Props) {
+/** Recorded flight paths and the player's manual selections. */
+export function FlightPaths({ options, start, recorded, onChange }: Props) {
   const t = useT();
   const side = start.faction === "Horde" ? "horde" : "alliance";
   const nodes = options.flights.filter((f) => f[side]);
   const known = new Set(start.flights);
   const seen = new Set(recorded);
-  const guessed = new Set(inferred);
   const continents = [...new Set(nodes.map((n) => n.continent))].sort((a, b) => a - b);
   const set = (ids: number[], on: boolean) => {
     const next = new Set(known);
@@ -42,9 +36,6 @@ export function FlightPaths({ options, start, recorded, inferred, onChange }: Pr
   return (
     <details className="flight-paths">
       <summary>{t("Points de vol connus ({n})", { n: start.flights.length })}</summary>
-      <p className="muted">
-        {t("Le jeu ne donne à l'addon que les points de vol du continent où vous ouvrez un maître de vol. Les autres sont déduits des quêtes faites dans leur ville : vérifiez-les et cochez ou décochez à la main.")}
-      </p>
       {continents.map((continent) => {
         const here = nodes.filter((n) => n.continent === continent);
         const ids = here.map((n) => n.id);
@@ -72,7 +63,6 @@ export function FlightPaths({ options, start, recorded, inferred, onChange }: Pr
                 <li key={n.id}>
                   <label>
                     <input type="checkbox" checked={known.has(n.id)} onChange={(e) => set([n.id], e.target.checked)} /> {n.name}
-                    {!seen.has(n.id) && guessed.has(n.id) && <small className="muted"> · {t("déduit des quêtes")}</small>}
                   </label>
                 </li>
               ))}

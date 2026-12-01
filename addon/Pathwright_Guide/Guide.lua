@@ -723,6 +723,7 @@ function IsDone(step, index)
         end
         return level > step.lvl or (level == step.lvl and (not step.xp or xp >= step.xp))
     elseif step.k == "fly" then
+        if not FG.Taxi.Known(step) and not state.marks[index or state.step] then return true, true end
         -- Done by its own take-off (see `Guide:Advance`): while in the air, the flights that follow
         -- in the group are not done.
         return state.marks[index or state.step] or false
@@ -738,6 +739,8 @@ function IsDone(step, index)
     elseif step.k == "bind" then
         -- Done by talking to the innkeeper, or already bound to that inn.
         return state.marks[index or state.step] or BoundHere(step)
+    elseif step.k == "flight_master" and step.e == "taxi" then
+        return state.marks[index or state.step] or FG.Taxi.Known(step)
     elseif step.k == "flight_master" or step.k == "train" or step.k == "sell" or step.k == "profession" then
         if state.marks[index or state.step] then return true end
         -- Nothing to do there: passed, which says nothing of where the character went.
@@ -1585,6 +1588,7 @@ function Guide:Refresh()
     local preferred = {}
     local function Add(index, done)
         local step = route.steps[index]
+        if FG.Taxi.Unavailable(step) then return end
         if step.bg then
             local key = ObjectiveKey(step)
             if key then
@@ -1709,7 +1713,7 @@ function Guide:Refresh()
     local level, marked, nextTurnIn = view.planned or view.level, false, nil
     while #view.next < 12 and route.steps[index] and index <= last do
         local step = route.steps[index]
-        if not step.bg and not listed[index] then
+        if not step.bg and not listed[index] and not FG.Taxi.Unavailable(step) then
             if not marked and level and step.lvl and step.lvl > level then
                 table.insert(view.next, { marker = step.lvl })
                 marked = true
@@ -1837,7 +1841,7 @@ function Guide:Advance()
         local onTaxi = UnitOnTaxi("player") and true or false
         if onTaxi and not wasOnTaxi then
             for _, index in ipairs(CurrentGroup()) do
-                if route.steps[index].k == "fly" and not state.marks[index] then
+                if route.steps[index].k == "fly" and not IsDone(route.steps[index], index) then
                     state.marks[index] = true
                     break
                 end
@@ -2091,7 +2095,16 @@ end
 
 function Guide:Go(n)
     if not route then return end
-    state.step = math.max(1, math.min(n, #route.steps + 1))
+    local index = math.max(1, math.min(n, #route.steps + 1))
+    if index < state.step then
+        while index > 1 and FG.Taxi.Unavailable(route.steps[index]) do
+            index = index - 1
+        end
+    end
+    while route.steps[index] and FG.Taxi.Unavailable(route.steps[index]) do
+        index = index + 1
+    end
+    state.step = index
     -- Arrived on a group done already: it stays shown until the player moves on.
     arrivedDone = false
     if route.steps[state.step] then
@@ -2476,7 +2489,26 @@ local function Mark(kind)
         if route.steps[index].k == kind then state.marks[index] = true end
     end
 end
-FG:On("TAXIMAP_OPENED", function() Mark("flight_master") end)
+FG:On("TAXIMAP_OPENED", function()
+    if not route then return end
+    local _, npc = FG.ParseGUID(UnitGUID("npc"))
+    for _, index in ipairs(CurrentGroup()) do
+        local step = route.steps[index]
+        if step.k == "flight_master" then
+            local learned
+            if step.e == "taxi" then
+                learned = FG.Taxi.Known(step)
+            elseif step.e == "npc" and step.id and npc then
+                learned = step.id == npc
+            elseif step.m and step.x then
+                learned = (Distance(step) or math.huge) < 60
+            else
+                learned = true
+            end
+            if learned then state.marks[index] = true end
+        end
+    end
+end)
 FG:On("TRAINER_SHOW", function()
     Mark(IsTradeskillTrainer() and "profession" or "train")
     SeeTrainer()

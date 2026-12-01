@@ -528,7 +528,10 @@ fire("ADDON_LOADED", "Pathwright_Profile")
 -- The app learns the game loaded the addon, and which version.
 assert(PathwrightDB.seen and PathwrightDB.seen.version == "0.13.0" and PathwrightDB.seen.time, "seen")
 if not profileOnly then fire("ADDON_LOADED", "Pathwright_Guide") end
+-- The old Forever cache could include every point on a continent.
+PathwrightDB.profiles = { ["Brouz-Realm"] = { flights = { [6] = true } } }
 fire("PLAYER_LOGIN")
+assert(not FG.Profile:KnowsFlight(6), "unverified Forever cache needs a new map visit")
 local char = PathwrightDB.characters["Brouz-Realm"]
 
 -- Another addon shows the guide: this one only records, and does nothing else.
@@ -1860,6 +1863,8 @@ C_TaxiMap = {
         return { { nodeID = 2, slotIndex = 7, state = 1 }, { nodeID = 6, slotIndex = 3, state = 1 } }
     end,
 }
+NumTaxiNodes = function() return 7 end
+TaxiNodeGetType = function(slot) return (slot == 3 or slot == 7) and "REACHABLE" or "NONE" end
 TakeTaxiNode = function(slot) taken = slot end
 FG.Routes["fly-test"] = {
     race = 7,
@@ -1872,7 +1877,19 @@ FG.Routes["fly-test"] = {
         { k = "fly", t = "Fly to Ironforge", e = "taxi", id = 6, n = "Ironforge", lvl = 3 },
     },
 }
+FG.Routes["missed-flight-test"] = {
+    steps = {
+        { k = "fly", t = "Fly to Ironforge", e = "taxi", id = 6, n = "Ironforge" },
+        { k = "accept", t = "Accept the next quest", q = 98701 },
+    },
+}
+useRoute("missed-flight-test")
+assert(FG.Guide:CurrentStep() == 2 and not FG.Taxi.Wanted(), "continue to the next quest over land")
 useRoute("fly-test")
+assert(FG.Guide:CurrentStep() == 2 and not FG.Taxi.Wanted(), "unconfirmed flight skipped")
+fire("TAXIMAP_OPENED")
+FG.Guide:Resync()
+assert(FG.Guide:CurrentStep() == 1, "confirmed flight available on resync")
 for _, f in ipairs(frames) do
     if f.events.TAXIMAP_OPENED and f.OnEvent then f:OnEvent("TAXIMAP_OPENED") end
 end
@@ -1901,6 +1918,7 @@ do
     FG:Save("taxiArrow", nil)
     -- A client that lists no flight points: by name, without the zone.
     local realNodes = C_TaxiMap.GetAllTaxiNodes
+    local realCount, realType = NumTaxiNodes, TaxiNodeGetType
     C_TaxiMap.GetAllTaxiNodes = function() return {} end
     NumTaxiNodes = function() return 4 end
     TaxiNodeName = function(i) return i == 3 and "Ironforge, Dun Morogh" or "Elsewhere, Far Away" end
@@ -1918,7 +1936,7 @@ do
     assert(Taxi:Show() == nil and #said == 1, "nothing once the map has closed")
     FG.Print = realPrint
     C_TaxiMap.GetAllTaxiNodes = realNodes
-    NumTaxiNodes, TaxiNodeName, TaxiNodeGetType, TaxiButton3 = nil, nil, nil, nil
+    NumTaxiNodes, TaxiNodeName, TaxiNodeGetType, TaxiButton3 = realCount, nil, realType, nil
     print("flight map arrow ok")
 end
 
@@ -4171,8 +4189,9 @@ bindLocation = "Kharanos"
 fire("CHAT_MSG_SYSTEM", "Kharanos is now your home.")
 assert(profile.bind.name == "Kharanos" and profile.bind.position.map == 1426, "hearthstone bound here")
 C_TaxiMap.GetAllTaxiNodes = function()
-    return { { nodeID = 6, state = 0 }, { nodeID = 7, state = 1 }, { nodeID = 8, state = 2 } }
+    return { { nodeID = 6, slotIndex = 1, state = 0 }, { nodeID = 7, slotIndex = 2, state = 1 }, { nodeID = 8, slotIndex = 3, state = 1 } }
 end
+TaxiNodeGetType = function(slot) return slot == 1 and "CURRENT" or slot == 2 and "REACHABLE" or "DISTANT" end
 fire("TAXIMAP_OPENED")
 assert(profile.flights[6] and profile.flights[7] and not profile.flights[8], "flight paths known")
 C_QuestLog.GetQuestObjectives = function()
@@ -7183,6 +7202,7 @@ local manyNodes = {}
 for i = 1, 200 do
     manyNodes[i] = { nodeID = i, name = "A long flight master name " .. i, slotIndex = i }
 end
+NumTaxiNodes = function() return #manyNodes end
 C_TaxiMap.GetAllTaxiNodes = function() return manyNodes end
 TaxiNodeGetType = function(slot) return slot == 1 and "CURRENT" or slot == 2 and "REACHABLE" or "DISTANT" end
 GetTaxiMapID = nil
@@ -7191,6 +7211,31 @@ taxi = lastRow("taxi")[11]
 assert(taxi.map == 1415, "Classic: continent map " .. tostring(taxi.map))
 assert(#taxi.nodes == 128 and #taxi.nodes[1] == 2, "nodes bounded, ids and states only")
 assert(taxi.nodes[1][2] == 0 and taxi.nodes[2][2] == 1 and taxi.nodes[3][2] == 2, "Classic node states")
+assert(profile.flights[1] and profile.flights[2] and not profile.flights[199], "only confirmed Classic discoveries")
+do
+    local realNodes, realType, realCount = C_TaxiMap.GetAllTaxiNodes, TaxiNodeGetType, NumTaxiNodes
+    local mapRead
+    C_TaxiMap.GetAllTaxiNodes = function(map)
+        mapRead = map
+        return {
+            { nodeID = 198, slotIndex = 10, state = 1 },
+            { nodeID = 199, slotIndex = 20, name = "Test Post, Test Zone" },
+        }
+    end
+    TaxiNodeGetType = function(slot) return slot == 20 and "REACHABLE" or nil end
+    fire("TAXIMAP_OPENED")
+    assert(mapRead == 1415 and not profile.flights[198] and profile.flights[199], "Classic map and slot state")
+    local imported = { k = "fly", e = "npc", id = 198, n = "Departure NPC", t = "Fly to Test Post" }
+    assert(FG.Taxi.Known(imported) and FG.Taxi.Slot(imported) == 20, "imported destination, not departure NPC")
+    assert(
+        not FG.Taxi.Known({ k = "fly", e = "npc", id = 199, t = "Fly to Unknown Post" }),
+        "NPC ID is not a discovery"
+    )
+    assert(not FG.Taxi.Known({ e = "taxi", id = 198 }), "missing state stays unknown")
+    NumTaxiNodes = nil
+    assert(not FG.Taxi.Slot(imported), "no Forever flight without an open slot list")
+    C_TaxiMap.GetAllTaxiNodes, TaxiNodeGetType, NumTaxiNodes = realNodes, realType, realCount
+end
 print("collector taxi ok")
 
 -- Transit: a boat ride is timed from the docked boat, a hearthstone is told apart.

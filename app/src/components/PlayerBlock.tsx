@@ -1,5 +1,5 @@
 import { type ReactNode, useState } from "react";
-import { api, type CharacterInfo, type Options, type ProfessionGoal, type StartState } from "../api";
+import { type CharacterInfo, type Options, type ProfessionGoal, type StartState } from "../api";
 import { useGameName, useT } from "../i18n";
 import { CharacterPicker } from "./CharacterPicker";
 import { Hint } from "./Hint";
@@ -116,18 +116,17 @@ const flightEdits = (character: string): { added: number[]; removed: number[] } 
     return { added: [], removed: [] };
   }
 };
-const mergeFlights = (character: string, recorded: number[], inferred: number[]) => {
+const mergeFlights = (character: string, recorded: number[]) => {
   const edits = flightEdits(character);
   const removed = new Set(edits.removed);
-  return [...new Set([...recorded, ...inferred, ...edits.added])].filter((id) => !removed.has(id)).sort((a, b) => a - b);
+  return [...new Set([...recorded, ...edits.added])].filter((id) => !removed.has(id)).sort((a, b) => a - b);
 };
 
 /** One player of the guide: who (a recorded character or a new one), and the professions it levels. */
 export function PlayerBlock({ index, player, options, characters, group, problem, onChange, onPicked, onImported, onRemove, professionExtras }: Props) {
   const t = useT();
   const gameName = useGameName();
-  // Flight paths: what the addon recorded, what the quests done deduce.
-  const [flightInfo, setFlightInfo] = useState<{ recorded: number[]; inferred: number[] }>({ recorded: player.start?.flights ?? [], inferred: [] });
+  const [recordedFlights, setRecordedFlights] = useState(player.start?.flights ?? []);
   const raceInfo = options.races.find((r) => r.key === player.race);
   const classes = options.classes.filter((c) => !raceInfo?.classes.length || raceInfo.classes.includes(c.key));
   const factions = [...new Set(options.races.map((r) => r.faction))];
@@ -139,25 +138,18 @@ export function PlayerBlock({ index, player, options, characters, group, problem
       return;
     }
     const recorded = c.profile.flights;
-    setFlightInfo({ recorded, inferred: [] });
+    setRecordedFlights(recorded);
     // The professions it has are leveled on (their curve goes through its skill).
     const added = c.professions.filter(([key]) => !player.professions.some((g) => g.key === key)).map(([key]) => ({ key, target: 300 }));
     const picked: PlayerSetup = {
       ...player,
-      start: { ...c.profile, flights: mergeFlights(c.profile.name, recorded, []) },
+      start: { ...c.profile, flights: mergeFlights(c.profile.name, recorded), flights_final: true },
       race: c.race ?? player.race,
       klass: c.class,
       level: c.profile.level,
       professions: [...player.professions, ...added],
     };
     onChange(picked);
-    api
-      .inferredFlights(c.profile)
-      .then((inferred) => {
-        setFlightInfo({ recorded, inferred });
-        onChange({ ...picked, start: { ...picked.start!, flights: mergeFlights(c.profile.name, recorded, inferred), flights_final: true } });
-      })
-      .catch(() => {});
   };
 
   const editFlights = (flights: number[]) => {
@@ -198,8 +190,7 @@ export function PlayerBlock({ index, player, options, characters, group, problem
           start={player.start}
           onPick={pick}
           options={options}
-          recorded={flightInfo.recorded}
-          inferred={flightInfo.inferred}
+          recorded={recordedFlights}
           onFlights={editFlights}
           onImported={(name) =>
             onImported(name)

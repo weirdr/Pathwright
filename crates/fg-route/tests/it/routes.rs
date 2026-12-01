@@ -3883,14 +3883,25 @@ fn an_edited_step_may_walk_into_a_closed_zone_with_a_warning() {
     assert!(edited.steps[0].warning.is_none());
 }
 
-/// A new character knows its capital's flight path, as the game gives it (GitHub #60): the
-/// races' lists (the deduction for a character met in game is tested in `job::start`).
+/// A new character knows its capital's flight path, as the game gives it (GitHub #60): the races' lists.
 #[test]
 fn a_new_character_knows_its_capitals_flight_path() {
     let overrides = Overrides::load_edition(&repo().join("overrides"), Edition::Forever).unwrap();
     let (stormwind, auberdine, rutheran) = (2, 26, 27);
     assert_eq!(overrides.start_flights(1), [stormwind]);
     assert_eq!(overrides.start_flights(4), [auberdine, rutheran]);
+}
+
+/// Planning from a recorded character uses exactly its confirmed flight points.
+#[test]
+fn recorded_character_uses_only_discovered_flights() {
+    let mut start = player("Scout", 1, "warrior", 6);
+    let plan = |start| prepare_from("human", "warrior", 10, &[], Some(start));
+    assert_eq!(plan(start.clone()).model.initial.known, 0);
+    start.flights = vec![2];
+    let known = plan(start);
+    let index = known.world.taxi_nodes.iter().position(|n| n.id == 2).unwrap();
+    assert_eq!(known.model.initial.known, 1_u128 << index);
 }
 
 /// WoW Forever's Ruins of Lordaeron is a level 15-20 dungeon though its quests say 21-22

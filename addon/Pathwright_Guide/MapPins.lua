@@ -134,7 +134,7 @@ function Provider:RefreshAllData()
     if points then DrawPath(self:GetMap(), points) end
     for i = first, #route.steps do
         local step = route.steps[i]
-        if not step.bg then
+        if not step.bg and not FG.Taxi.Unavailable(step) then
             n = n + 1
             local x, y = PositionOn(step, mapID)
             if x then

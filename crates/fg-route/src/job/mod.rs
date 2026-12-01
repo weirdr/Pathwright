@@ -285,29 +285,20 @@ pub fn prepare(conn: &Connection, overrides: &Overrides, req: &PlanRequest, prog
     check_exclusive_choices(&model, &members)?;
     // A group is planned for the member with the least XP.
     let start = members.first().copied().or(req.start.as_ref());
-    // Its race's flight paths and those of the towns it did quests in count as learned, unless
-    // the list was settled by hand.
-    let with_deduced = |s: &StartState| {
-        let found = if s.flights_final {
-            None
-        } else {
-            s.faction
-                .and_then(|side| inferred_flights(conn, side, &s.completed).ok())
-        };
-        s.with_deduced_flights(overrides.start_flights(s.race), found)
-    };
-    let starting: Option<(StartState, Vec<StartState>)> = start.map(|s| {
-        (
-            with_deduced(s),
-            members.iter().skip(1).map(|m| with_deduced(m)).collect(),
-        )
-    });
-    match &starting {
-        Some((start, mates)) => start_from(&mut model, &world, &mut params, start, mates, &mut start_notes),
-        None => model.initial.known = start::flight_bits(&world, overrides.start_flights(profile.race_id)),
+    if let Some(start) = start {
+        start_from(
+            &mut model,
+            &world,
+            &mut params,
+            start,
+            members.get(1..).unwrap_or_default(),
+            &mut start_notes,
+        );
+    } else {
+        model.initial.known = start::flight_bits(&world, overrides.start_flights(profile.race_id));
     }
     settle_objective_guide(&mut model, &world, &params, &profile)?;
-    if let Some((start, _)) = &starting {
+    if let Some(start) = start {
         // Quests of the log the model does not have: named from the database, for their abandon.
         for (id, name) in model.initial.log.iter_mut().filter(|(_, name)| name.is_empty()) {
             *name = conn
@@ -437,13 +428,13 @@ pub(crate) fn start_from(
     world: &World,
     params: &mut Params,
     start: &StartState,
-    mates: &[StartState],
+    mates: &[&StartState],
     notes: &mut Vec<String>,
 ) {
     model.initial = start.initial(model, world, params, notes);
     release_done_dungeons(model, start);
     if !mates.is_empty() {
-        group::join(model, world, start, &mates.iter().collect::<Vec<_>>(), notes);
+        group::join(model, world, start, mates, notes);
     }
 }
 

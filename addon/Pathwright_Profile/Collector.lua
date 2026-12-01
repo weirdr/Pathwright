@@ -543,41 +543,17 @@ end
 FG:On("LOOT_READY", function() Collector:ReadLoot() end)
 FG:On("LOOT_OPENED", function() Collector:ReadLoot() end)
 
--- Continent of a map (uiMapID of type 2, or the highest parent below the world).
-local function Continent(mapID)
-    local info = mapID and C_Map.GetMapInfo(mapID)
-    while info and info.mapType and info.mapType > 2 and info.parentMapID and info.parentMapID ~= 0 do
-        info = C_Map.GetMapInfo(info.parentMapID)
-    end
-    return info and info.mapID
-end
-
--- Flight masters: node IDs and states only (names come from the client data), bounded so the
--- row stays small.
-local MAX_TAXI_NODES = 128
-local TAXI_STATES = { CURRENT = 0, REACHABLE = 1 } -- TaxiNodeGetType; DISTANT, NONE: unreachable
-
-FG:On("TAXIMAP_OPENED", function()
-    if not C_TaxiMap or not C_TaxiMap.GetAllTaxiNodes then return end
-    -- Classic Era and TBC have no GetTaxiMapID: the continent's map holds all its nodes.
-    local mapID = GetTaxiMapID and GetTaxiMapID()
-    if not mapID then
-        local here = C_Map.GetBestMapForUnit("player")
-        mapID = Continent(here) or here
-    end
-    if not mapID then return end
+-- Store a bounded sample for the collector. The profile keeps every confirmed discovery.
+function Collector:RecordTaxi(mapID, entries)
     local nodes = {}
-    for _, node in ipairs(C_TaxiMap.GetAllTaxiNodes(mapID) or {}) do
-        if #nodes >= MAX_TAXI_NODES then break end
-        local state = node.state
-        if type(state) ~= "number" then
-            local kind = TaxiNodeGetType and node.slotIndex and TaxiNodeGetType(node.slotIndex)
-            state = TAXI_STATES[kind] or 2
+    for _, node in ipairs(entries) do
+        if node.nodeID then
+            nodes[#nodes + 1] = { node.nodeID, node.state or 2 }
+            if #nodes == 128 then break end
         end
-        if node.nodeID then table.insert(nodes, { node.nodeID, state }) end
     end
     if #nodes > 0 then Record("taxi", nil, nil, nil, { map = mapID, nodes = nodes }) end
-end)
+end
 
 -- Flights: from where, how long. UnitOnTaxi turns true a moment after control is lost.
 local flight -- departure of the flight in progress: { map, x, y, time }
@@ -699,7 +675,7 @@ local function TrackPosition()
     local mapID, x, y = FG.PlayerPosition()
     if not x then return end
     local now = time()
-    local sample = { map = mapID, x = x, y = y, continent = Continent(mapID), time = now }
+    local sample = { map = mapID, x = x, y = y, continent = FG.ContinentMap(mapID), time = now }
     if last and sample.continent and last.continent and sample.continent ~= last.continent then
         local from, mode = last, nil
         if cast and cast.time >= last.time - 2 then

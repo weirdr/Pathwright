@@ -195,13 +195,7 @@ FG:On("TAXIMAP_OPENED", function()
     if not FG:Get("autoFly") or IsShiftKeyDown() or not FG.Guide then return end
     local route = FG.Guide:Route()
     local step = route and route.steps[FG.Guide:CurrentStep()]
-    if not step or step.k ~= "fly" or not step.id then return end
-    if C_TaxiMap and C_TaxiMap.GetAllTaxiNodes and GetTaxiMapID then
-        for _, node in ipairs(C_TaxiMap.GetAllTaxiNodes(GetTaxiMapID()) or {}) do
-            if node.nodeID == step.id then
-                if node.state == Enum.FlightPathState.Reachable then TakeTaxiNode(node.slotIndex) end
-                return
-            end
-        end
-    end
+    if not step or step.k ~= "fly" then return end
+    local slot, reachable = FG.Taxi.Slot(step)
+    if slot and reachable then TakeTaxiNode(slot) end
 end)

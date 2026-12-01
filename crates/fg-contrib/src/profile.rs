@@ -7,9 +7,6 @@ use anyhow::Result;
 use std::collections::BTreeSet;
 use std::path::PathBuf;
 
-/// C_TaxiMap state of a flight path the character does not know.
-const UNKNOWN_FLIGHT: i64 = 2;
-
 /// The profiles of SavedVariables files (see `collector::find_saved_variables`), as JSON objects
 /// (the planner's `StartState`), most recent first; those received from other players carry
 /// `"shared": true`. Flight paths also come from the flight maps
@@ -30,14 +27,21 @@ pub fn read(files: &[PathBuf]) -> Result<Vec<serde_json::Value>> {
                 continue;
             }
             let mut json = p.to_json();
-            let mut flights: BTreeSet<i64> = p
-                .field("flights")
-                .entries()
-                .into_iter()
-                .filter(|(_, v)| !matches!(v, Val::Nil | Val::Bool(false)))
-                .map(|(id, _)| id)
-                .collect();
-            flights.extend(recorded_flights(db.field("characters").field(key)));
+            let mut flights = BTreeSet::new();
+            // Earlier addons also stored nodes with missing state. Until the first verified
+            // scan, only the individual observations can establish which nodes were usable.
+            if !p.field("flightNames").is_nil() {
+                flights.extend(
+                    p.field("flights")
+                        .entries()
+                        .into_iter()
+                        .filter(|(_, v)| matches!(v, Val::Bool(true)))
+                        .map(|(id, _)| id),
+                );
+            } else if matches!(p.field("edition").str(), Some("classic" | "tbc")) {
+                // On Forever, old collector rows can contain the same false positives as the profile.
+                flights = recorded_flights(db.field("characters").field(key));
+            }
             json["flights"] = flights.into_iter().collect();
             if json["name"].as_str().is_none_or(str::is_empty) {
                 json["name"] = key.into();
@@ -61,16 +65,32 @@ pub fn read(files: &[PathBuf]) -> Result<Vec<serde_json::Value>> {
 }
 
 /// Flight paths shown known on the flight maps the collector recorded (`taxi` events).
-fn recorded_flights(character: &Val) -> Vec<i64> {
-    character
-        .field("events")
-        .list()
-        .into_iter()
-        .filter(|e| e.get(3).str() == Some("taxi"))
-        .flat_map(|e| e.get(11).field("nodes").list())
-        .filter(|n| n.field("state").int().unwrap_or(UNKNOWN_FLIGHT) != UNKNOWN_FLIGHT)
-        .filter_map(|n| n.field("id").int())
-        .collect()
+fn recorded_flights(character: &Val) -> BTreeSet<i64> {
+    let mut flights = BTreeSet::new();
+    for row in character.field("events").list() {
+        if let Some(text) = row.str() {
+            if text.split('|').nth(2) != Some("taxi") {
+                continue;
+            }
+            let event = crate::collector::parse_row(text);
+            if let Some(nodes) = event.data.as_ref().and_then(|d| d["nodes"].as_array()) {
+                for n in nodes {
+                    if let (Some(id), Some(0 | 1)) = (n[0].as_i64(), n[1].as_i64()) {
+                        flights.insert(id);
+                    }
+                }
+            }
+        } else if row.get(3).str() == Some("taxi") {
+            for n in row.get(11).field("nodes").list() {
+                let id = n.field("id").int().or_else(|| n.get(1).int());
+                let state = n.field("state").int().or_else(|| n.get(2).int());
+                if let (Some(id), Some(0 | 1)) = (id, state) {
+                    flights.insert(id);
+                }
+            }
+        }
+    }
+    flights
 }
 
 #[cfg(test)]
@@ -89,11 +109,13 @@ mod tests {
                     { 1, 100, "taxi", false, false, false, 1411, 50, 50, 12,
                       { ["map"] = 1411, ["nodes"] = { { ["id"] = 25, ["state"] = 0 }, { ["id"] = 22, ["state"] = 2 } } } },
                     { 2, 101, "accept", 788 },
+                    "3|102|taxi||||1411||||map=1411;nodes=66:1,77:2,88:3",
+                    { 4, 103, "taxi", false, false, false, 1411, 50, 50, 12, { nodes = { { 99, 1 } } } },
                 } } },
                 ["profiles"] = {
-                    ["Brouz-Realm"] = { ["level"] = 12, ["xp"] = 3400, ["time"] = 200,
+                    ["Brouz-Realm"] = { ["edition"] = "classic", ["level"] = 12, ["xp"] = 3400, ["time"] = 200,
                         ["completed"] = { 4641, 788 }, ["log"] = {}, ["flights"] = { [23] = true } },
-                    ["Old-Realm"] = { ["level"] = 5, ["time"] = 300 },
+                    ["Old-Realm"] = { ["level"] = 5, ["time"] = 300, ["flights"] = { [33] = true, [55] = false }, ["flightNames"] = {} },
                     ["Empty-Realm"] = {},
                 },
                 ["shared"] = {
@@ -111,8 +133,9 @@ mod tests {
             "received from another player, named by its sender"
         );
         assert!(profiles[1].get("shared").is_none());
+        assert_eq!(profiles[0]["flights"], serde_json::json!([33]));
         let brouz = &profiles[1];
-        assert_eq!(brouz["flights"], serde_json::json!([23, 25]));
+        assert_eq!(brouz["flights"], serde_json::json!([25, 66, 99]));
         assert_eq!(brouz["completed"], serde_json::json!([4641, 788]));
         assert_eq!(brouz["log"], serde_json::json!([]));
     }

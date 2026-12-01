@@ -933,9 +933,15 @@ impl Scenario {
         crate::job::check_dungeon_levels(&model, &self.params, &self.profile)?;
         let mut notes = Vec::new();
         crate::job::check_exclusive_choices(&model, &members)?;
-        let mates: Vec<StartState> = members.iter().skip(1).copied().cloned().collect();
         if let Some(start) = first {
-            crate::job::start_from(&mut model, &world, &mut self.params, start, &mates, &mut notes);
+            crate::job::start_from(
+                &mut model,
+                &world,
+                &mut self.params,
+                start,
+                members.get(1..).unwrap_or_default(),
+                &mut notes,
+            );
         }
         crate::job::settle_objective_guide(&mut model, &world, &self.params, &self.profile)?;
         model.initial.abilities = model.abilities.initial(first, self.profile.from_level);

@@ -104,6 +104,7 @@ local function ProfileForApp(profile)
         if known and tonumber(id) then flights[#flights + 1] = tonumber(id) end
     end
     table.sort(flights)
+    copy.flightNames = nil
     copy.flights = flights
     return copy
 end

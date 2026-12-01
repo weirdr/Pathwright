@@ -14,9 +14,6 @@ local T = FG.T
 -- Professions (skill lines) and riding.
 local SKILL_LINES = { 171, 164, 333, 202, 182, 165, 186, 393, 197, 185, 356, 129 }
 local RIDING = 762
--- C_TaxiMap node state of a flight path the character does not know.
-local UNKNOWN_FLIGHT = Enum and Enum.FlightPathState and Enum.FlightPathState.Unreachable or 2
-
 local profile -- this character's saved profile
 
 local function CompletedQuests() return QuestLog.GetAllCompletedQuestIDs() or {} end
@@ -190,11 +187,37 @@ function Profile:Save()
     ReloadUI()
 end
 
+-- Older profiles accepted nodes without a state. Recover confirmed observations from
+-- this character's flight-map history and verify the remaining paths on the next visit.
+local function RestoreFlights(events)
+    local flights = {}
+    for _, row in ipairs(events or {}) do
+        if type(row) == "table" and row[3] == "taxi" then
+            for _, node in ipairs(row[11] and row[11].nodes or {}) do
+                local id, state = node.id or node[1], node.state or node[2]
+                if id and (state == 0 or state == 1) then flights[id] = true end
+            end
+        elseif type(row) == "string" and row:match("^%d+|%d*|taxi|") then
+            local nodes = row:match("nodes=([%d:,]+)") or ""
+            for id, state in nodes:gmatch("(%d+):(%d+)") do
+                if state == "0" or state == "1" then flights[tonumber(id)] = true end
+            end
+        end
+    end
+    return flights
+end
+
 FG:On("PLAYER_LOGIN", function()
     local key = FG:CharacterKey()
     PathwrightDB.profiles = PathwrightDB.profiles or {}
     PathwrightDB.profiles[key] = PathwrightDB.profiles[key] or {}
     profile = PathwrightDB.profiles[key]
+    if not profile.flightNames then
+        local char = PathwrightDB.characters[key]
+        -- Forever could label every continent node reachable, including in old collector rows.
+        profile.flights = FG.Edition == "forever" and {} or RestoreFlights(char and char.events)
+        profile.flightNames = {}
+    end
     Profile:Snapshot()
     -- Kept up to date while playing: the profile on disk is the one of the last minute even
     -- when the logout one fails.
@@ -209,13 +232,66 @@ FG:On("CHAT_MSG_SYSTEM", function()
     if profile then UpdateBind(true) end
 end)
 
--- Flight paths are only known from a flight master's map: remember those seen, for good.
-FG:On("TAXIMAP_OPENED", function()
-    if not profile or not C_TaxiMap or not C_TaxiMap.GetAllTaxiNodes then return end
-    local mapID = GetTaxiMapID and GetTaxiMapID() or C_Map.GetBestMapForUnit("player")
-    if not mapID then return end
-    profile.flights = profile.flights or {}
-    for _, node in ipairs(C_TaxiMap.GetAllTaxiNodes(mapID)) do
-        if node.nodeID and node.state ~= UNKNOWN_FLIGHT then profile.flights[node.nodeID] = true end
+-- Read the open map, including Classic clients that supply the state on the slot.
+local TAXI_STATES = { CURRENT = 0, REACHABLE = 1, DISTANT = 2, NONE = 2 }
+function Profile:TaxiNodes()
+    local map = GetTaxiMapID and FG.Readable(GetTaxiMapID())
+    if not map then
+        local here = C_Map and C_Map.GetBestMapForUnit and C_Map.GetBestMapForUnit("player")
+        map = FG.ContinentMap(here) or here
     end
+    local nodes = {}
+    if map and C_TaxiMap and C_TaxiMap.GetAllTaxiNodes then
+        local ok, result = pcall(C_TaxiMap.GetAllTaxiNodes, map)
+        if ok and type(result) == "table" then nodes = result end
+    end
+    local entries = {}
+    if TaxiNodeGetType and NumTaxiNodes then
+        -- On Forever the continent list can report every node as reachable. Its slot
+        -- identifies the node, but only the open flight master's list establishes discovery.
+        local bySlot = {}
+        for _, node in ipairs(nodes) do
+            local slot = FG.Readable(node.slotIndex)
+            if slot then bySlot[slot] = node end
+        end
+        for slot = 1, FG.Readable(NumTaxiNodes()) or 0 do
+            local node = bySlot[slot]
+            local name = TaxiNodeName and FG.Readable(TaxiNodeName(slot))
+            entries[slot] = {
+                nodeID = node and FG.Readable(node.nodeID),
+                slotIndex = slot,
+                name = name or (node and FG.Readable(node.name)),
+                state = TAXI_STATES[FG.Readable(TaxiNodeGetType(slot))],
+            }
+        end
+    elseif FG.Edition ~= "forever" then
+        for _, node in ipairs(nodes) do
+            entries[#entries + 1] = {
+                nodeID = FG.Readable(node.nodeID),
+                slotIndex = FG.Readable(node.slotIndex),
+                name = FG.Readable(node.name),
+                state = FG.Readable(node.state),
+            }
+        end
+    end
+    return entries, map
+end
+
+function Profile:KnowsFlight(id) return profile and profile.flights[id] == true end
+
+function Profile:RecordFlight(id, name)
+    if id then profile.flights[id] = true end
+    if name then profile.flightNames[name] = id or profile.flightNames[name] or true end
+end
+
+function Profile:KnownFlightNames() return profile and profile.flightNames end
+
+FG:On("TAXIMAP_OPENED", function()
+    local entries, map = Profile:TaxiNodes()
+    if profile then
+        for _, node in ipairs(entries) do
+            if node.state == 0 or node.state == 1 then Profile:RecordFlight(node.nodeID, node.name) end
+        end
+    end
+    if map then FG.Collector:RecordTaxi(map, entries) end
 end)

@@ -98,9 +98,9 @@ function Journey.Plan(from, to, who)
     -- flight master), one taking off there and one flown to, which alone lands (boarding is not
     -- a way to stand where one stood).
     local off, landing = {}, {}
-    for id in pairs(who.flights or {}) do
+    for id, known in pairs(who.flights or {}) do
         local point = data.nodes[id]
-        if point and (not point[5] or point[5] == who.faction) then
+        if known and point and (not point[5] or point[5] == who.faction) then
             local ground = Add(point[2], point[3], point[4])
             local up = { air = true, id = id, name = point[1], out = {}, ground = ground }
             local down = { air = true, id = id, name = point[1], out = {}, ground = ground }
@@ -511,3 +511,5 @@ FG:On("UNIT_SPELLCAST_SUCCEEDED", function(unit, _, spell)
         hearthed = { continent = continent, north = north, west = west, time = GetTime and GetTime() or 0 }
     end
 end)
+
+FG:On("TAXIMAP_OPENED", function() Journey:Forget() end)

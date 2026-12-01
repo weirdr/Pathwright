@@ -107,6 +107,15 @@ function FG.Readable(v)
     return v
 end
 
+-- Continent of a map (uiMapID of type 2, or the highest parent below the world).
+function FG.ContinentMap(mapID)
+    local info = mapID and C_Map.GetMapInfo and C_Map.GetMapInfo(mapID)
+    while info and info.mapType and info.mapType > 2 and info.parentMapID and info.parentMapID ~= 0 do
+        info = C_Map.GetMapInfo(info.parentMapID)
+    end
+    return info and info.mapID
+end
+
 --- Anchor a frame by its top left corner where it is now, so it grows and shrinks downwards
 --- (the buttons of its header stay under the mouse); returns the point to save, nil when the
 --- frame has no position yet. The game re-anchors a dragged frame to its closest corner or

@@ -16,7 +16,6 @@
 
 local FG = Pathwright
 local T = FG.T
-local Readable = FG.Readable
 local Taxi = {}
 FG.Taxi = Taxi
 
@@ -27,12 +26,91 @@ local TEXTURE = "Interface\\AddOns\\Pathwright_Guide\\Media\\TaxiArrow"
 local SIZE, ROOM = 40, 5
 --- The arrow bobs: how far up it goes (pixels), and how long one bob up and back takes (seconds).
 local BOB, PERIOD = 8, 0.9
---- C_TaxiMap node states: where the character stands, where it can fly, where it cannot.
-local UNREACHABLE = 2
-
 local L = {
     none = T("%s is not a flight you can take from here."),
 }
+
+local function Plain(name) return type(name) == "string" and name:lower():match("^%s*(.-)%s*$") or nil end
+
+local function Town(name) return name and name:match("^[^,]+") end
+
+-- Some imported guides put the departure NPC in n/id and name the destination in the instruction.
+-- Match a zone only when it identifies one flight point for this faction.
+local destinations = setmetatable({}, { __mode = "k" })
+local function FindID(name)
+    local id, best = nil, 0
+    if name then
+        local side = UnitFactionGroup("player")
+        local faction = side == "Alliance" and "A" or side == "Horde" and "H"
+        for node, info in pairs(FG.TravelData and FG.TravelData.nodes or {}) do
+            if not info[5] or info[5] == faction then
+                local full = Plain(info[1])
+                local rank = full == name and 3
+                    or Town(full) == name and 2
+                    or (full:match(",%s*(.+)$") == name and 1 or 0)
+                if rank > best then
+                    id, best = node, rank
+                elseif rank > 0 and rank == best then
+                    id = nil
+                end
+            end
+        end
+    end
+    return id
+end
+
+local function ResolveNames()
+    local names = FG.Profile:KnownFlightNames()
+    for label, node in pairs(names or {}) do
+        if node == true then
+            local id = FindID(Plain(label))
+            if id then FG.Profile:RecordFlight(id, label) end
+        end
+    end
+end
+
+FG:On("PLAYER_LOGIN", ResolveNames)
+FG:On("TAXIMAP_OPENED", ResolveNames)
+
+local function Destination(step)
+    if step.e == "taxi" then return step.id, Plain(step.n) end
+    local cached = destinations[step]
+    if cached then return cached.id, cached.name end
+    local text = Plain(step.t) or ""
+    local name = text:match("^fly to (.+)") or text:match("^along the way: fly to (.+)")
+    if name then name = name:gsub(" from your nearest flight master$", "") end
+    local id = FindID(name)
+    destinations[step] = { id = id, name = name }
+    return id, name
+end
+
+local function SameName(label, name)
+    local full = Plain(label)
+    return name and (full == name or Town(full) == name)
+end
+
+function Taxi.Unavailable(step) return step.k == "fly" and not Taxi.Known(step) end
+
+function Taxi.Known(step)
+    local id, name = Destination(step)
+    if id and FG.Profile:KnowsFlight(id) then return true end
+    for label, node in pairs(FG.Profile:KnownFlightNames() or {}) do
+        if (not id or node == true) and SameName(label, name) then return true end
+    end
+    return false
+end
+
+--- Slot and reachability on the open map. Only a reachable destination can be taken.
+function Taxi.Slot(step)
+    if not step then return nil end
+    local id, name = Destination(step)
+    for _, node in ipairs(FG.Profile:TaxiNodes()) do
+        local nodeID = node.nodeID or (node.name and (FG.Profile:KnownFlightNames() or {})[node.name])
+        if (id and nodeID == id) or ((not id or not node.nodeID) and SameName(node.name, name)) then
+            return node.slotIndex, node.state == 1, node.nodeID
+        end
+    end
+end
 
 --- The flight the guide asks for now: the first "fly" step not taken among the steps shown,
 --- else the current step when it is one, else the flight the journey to the step takes next
@@ -43,66 +121,20 @@ function Taxi.Wanted()
     if not route or not state then return nil end
     for _, index in ipairs(Guide:CurrentSteps() or {}) do
         local step = route.steps[index]
-        if step and step.k == "fly" and not (state.marks and state.marks[index]) then return step end
+        if step and step.k == "fly" and not Guide:IsDone(step, index) then return step end
     end
     local step = route.steps[Guide:CurrentStep()]
-    if step and step.k == "fly" then return step end
+    if step and step.k == "fly" and not Guide:IsDone(step, Guide:CurrentStep()) then return step end
     local stop = FG.Pathing and FG.Pathing.Stop and FG.Pathing:Stop()
     local to = stop and stop.kind == "fly" and stop.to
     if not to or not to.id then return nil end
     -- The same table while the flight is the same (what was said of it is not said again).
     local flight = Taxi.journey
     if not flight or flight.id ~= to.id then
-        flight = { k = "fly", id = to.id, n = to.name }
+        flight = { k = "fly", e = "taxi", id = to.id, n = to.name }
         Taxi.journey = flight
     end
     return flight
-end
-
---- The map the flight map shows: the game says it, else the continent the character is on
---- (Classic Era and TBC have no GetTaxiMapID: the continent's map holds all its nodes).
-local function MapID()
-    local id = GetTaxiMapID and Readable(GetTaxiMapID())
-    if id then return id end
-    if not (C_Map and C_Map.GetBestMapForUnit and C_Map.GetMapInfo) then return nil end
-    local here = Readable(C_Map.GetBestMapForUnit("player"))
-    local map = here
-    for _ = 1, 6 do
-        local info = map and C_Map.GetMapInfo(map)
-        if not info then break end
-        if info.mapType == 2 then return map end
-        map = info.parentMapID
-    end
-    return here
-end
-
---- A flight point's name without its zone ("Undercity, Tirisfal Glades" -> "undercity").
-local function Plain(name)
-    if type(name) ~= "string" then return nil end
-    return (name:match("^[^,]+") or name):lower():gsub("^%s+", ""):gsub("%s+$", "")
-end
-
---- Where a fly step's destination is on the open flight map: its slot (the number of its
---- button, what TakeTaxiNode takes) and whether it can be flown to. Nil when it is not there.
-function Taxi.Slot(step)
-    if not step then return nil end
-    local map = MapID()
-    if step.id and map and C_TaxiMap and C_TaxiMap.GetAllTaxiNodes then
-        local ok, nodes = pcall(C_TaxiMap.GetAllTaxiNodes, map)
-        for _, node in ipairs(ok and type(nodes) == "table" and nodes or {}) do
-            if node.nodeID == step.id then return node.slotIndex, node.state ~= UNREACHABLE end
-        end
-    end
-    local wanted = Plain(step.n)
-    if wanted and NumTaxiNodes and TaxiNodeName then
-        for slot = 1, tonumber(Readable(NumTaxiNodes())) or 0 do
-            if Plain(Readable(TaxiNodeName(slot))) == wanted then
-                local kind = TaxiNodeGetType and Readable(TaxiNodeGetType(slot))
-                return slot, kind == nil or kind == "REACHABLE" or kind == "CURRENT"
-            end
-        end
-    end
-    return nil
 end
 
 --- The map's own button of a node: Classic's TaxiButton<slot>, or the node's pin on the newer
@@ -158,12 +190,12 @@ function Taxi:Show(quiet)
     if not self.open or not FG:Get("taxiArrow") then return nil end
     local step = Taxi.Wanted()
     if not step then return nil end
-    local slot, reachable = Taxi.Slot(step)
-    local pin = slot and reachable and Pin(slot, step.id)
+    local slot, reachable, id = Taxi.Slot(step)
+    local pin = slot and reachable and Pin(slot, id)
     if not pin then
-        if not quiet and step.n and self.told ~= step then
+        if not quiet and (step.n or step.t) and self.told ~= step then
             self.told = step
-            FG:Print(L.none, step.n)
+            FG:Print(L.none, step.e == "taxi" and step.n or step.t)
         end
         return nil
     end
