@@ -868,7 +868,10 @@ do
     for _, st in ipairs(def.steps) do
         if st.k == "accept" and want[st.q] then
             seen = seen + 1
-            assert(st.alt and st.alt[1] == want[st.q], "breadcrumb " .. st.q .. " is passed once " .. want[st.q] .. " is done")
+            assert(
+                st.alt and st.alt[1] == want[st.q],
+                "breadcrumb " .. st.q .. " is passed once " .. want[st.q] .. " is done"
+            )
         end
     end
     assert(seen == 2, "both breadcrumbs are in the guide")
