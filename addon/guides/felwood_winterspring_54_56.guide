@@ -102,8 +102,11 @@ fpath 11139
 bind 11118
 accept 3783
 accept 5054
-accept 6603
-accept 6605
+# Both are breadcrumbs of quests the Azshara, Felwood & Winterspring (52-53) guide already handed in
+# (Threat of the Winterfall 5082 and Well of Corruption 4505): once those are done the game no
+# longer offers them, so the steps are passed (alt) instead of leaving the player stuck here.
+accept 6603 alt 5082
+accept 6605 alt 4505
 accept 6029 6030
 accept 5601
 tip These three lead to the Plaguelands; the next guide hands them in.

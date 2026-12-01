@@ -61,6 +61,8 @@ Options after a step, in any order:
     bg              an objective done along the way, while doing the steps after it
     icon <icon>     the step's icon (talk, use, kill, get, pickup, text...); not kill: no mobs
     nopre           take no prerequisite from the data (when it is wrong)
+    alt <quest>...  quests that make this accept impossible once done or in the log (a breadcrumb's
+                    quest the data does not link as exclusive): the step is passed
     after <quest>.. its real prerequisites, in place of the data's (when they are wrong)
     late            an accept taken on purpose at a later visit to its giver (no warning)
     skill <prof> [n] an accept offered only to characters with that profession (First_Aid for two
@@ -349,6 +351,13 @@ def parse_opts(n, words, quiet=False):
                 o["after"].append(int(words[i])); i += 1
             if not o["after"]:
                 fail(n, "after <quest>...")
+        elif w == "alt":
+            o["alt"] = []
+            i += 1
+            while i < len(words) and words[i].isdigit():
+                o["alt"].append(int(words[i])); i += 1
+            if not o["alt"]:
+                fail(n, "alt <quest>...")
         elif w == "icon":
             o["icon"] = words[i + 1]; i += 2
         elif w == "npc":
@@ -401,7 +410,7 @@ def parse_opts(n, words, quiet=False):
     return o
 
 
-OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "after", "icon", "npc", "mobs", "only", "have", "useitem", "spots"}
+OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "after", "alt", "icon", "npc", "mobs", "only", "have", "useitem", "spots"}
 
 
 def opts_ok(words):
@@ -705,6 +714,11 @@ for n, text in lines:
                 # (Threat of the Winterfall, taken from Donova in the guide before) is not
                 # offered the breadcrumb (Trouble in Winterspring!) any more.
                 alt += [o for (o,) in rows("select quest_id from m_quest_link where other_id=? and kind='breadcrumb' order by quest_id", q["id"]) if o not in alt]
+                # Quests the data does not link as exclusive but that stop this one from being
+                # taken (the breadcrumb's quest handed in by an earlier guide), by hand.
+                for o in opts.get("alt", []):
+                    if o not in alt:
+                        alt.append(o)
                 if alt:
                     step["alt"] = alt
                 # A profession's quest: only with that profession.
