@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796067663,
+    created = 1796103729,
     next = "Feralas (45-46)",
     carry = { 243, 1117, 1137, 1183, 1261, 2864, 2872, 7068, 95033, 95296 },
     variants = {
@@ -107,7 +107,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Rizzle's Schematics from Rizzle's Unguarded Plans", q = 1194, ic = "object", n = "Rizzle's Unguarded Plans", e = "object", id = 20805, m = 1441, x = 77.23, y = 77.4, min = 29, pa = { 1190 }, lvl = 43, px = 87174 },
         { k = "turnin", t = "Turn in Rizzle's Schematics to Pozzik", q = 1194, n = "Pozzik", e = "npc", id = 4630, m = 1441, x = 79.88, y = 76.02, nt = { { l = 2, t = "The Indurium Ore quest that follows is not in these guides." } }, lvl = 43, px = 88824, wp = { -6237, -3831, -6246, -3854, -6196, -3904 } },
         { k = "flight_master", t = "Get the flight path from Bulkrek Ragefist", n = "Bulkrek Ragefist", e = "npc", id = 7824, m = 1446, x = 51.6, y = 25.4, nt = { { l = 2, t = "Bulkrek Ragefist, the wind rider master, stands at the north edge of town." } }, lvl = 43, px = 88824, wp = { -6197, -3948, -6438, -3704, -6763, -3704, -6804, -3746, -6971, -3729, -6996, -3754, -7013, -3754 } },
-        { k = "turnin", t = "Turn in Tran'rek to Tran'rek", q = 2864, n = "Tran'rek", e = "npc", id = 7876, m = 1446, x = 51.58, y = 26.79, nt = { { l = 2, t = "Tran'rek's Scarab Shells is for a later guide." } }, lvl = 43, px = 89214, wp = { -7043, -3779, -7063, -3796, -7088, -3796 } },
+        { k = "turnin", t = "Turn in Tran'rek to Tran'rek", q = 2864, n = "Tran'rek", e = "npc", id = 7876, m = 1446, x = 51.58, y = 26.79, nt = { { l = 2, t = "Leave Tran'rek's Scarab Shells: it is done inside Zul'Farrak, a dungeon." } }, lvl = 43, px = 89214, wp = { -7043, -3779, -7063, -3796, -7088, -3796 } },
         { k = "accept", t = "Accept Gadgetzan Water Survey from Senior Surveyor Fizzledowser", q = 992, n = "Senior Surveyor Fizzledowser", e = "npc", id = 7724, m = 1446, x = 50.23, y = 27.45, min = 38, lvl = 43, px = 89214 },
         { k = "accept", t = "Accept Gritty Business from Quinn", q = 97534, n = "Quinn", e = "npc", id = 11756, m = 1446, x = 51.1, y = 27.9, min = 40, lvl = 43, px = 89214, wp = { -7138, -3685, -7163, -3713 } },
         { k = "bind", t = "Set your hearthstone with Innkeeper Fizzgrimble", n = "Innkeeper Fizzgrimble", e = "npc", id = 7733, m = 1446, x = 52.5, y = 27.94, inn = "Gadgetzan", ia = { 976 }, nt = { { l = 2, t = "The innkeeper stands inside the inn." } }, lvl = 43, px = 89214 },

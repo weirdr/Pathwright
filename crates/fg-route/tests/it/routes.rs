@@ -3155,6 +3155,48 @@ fn a_delivery_filed_under_a_dungeon_has_nothing_inside() {
     assert!(found.mandatory && found.in_dungeon(deadmines), "{found:?}");
 }
 
+/// A zone guide leaves out a quest filed under its zone but done inside a dungeon it does not run
+/// (Troll Temper, filed under Tanaris, done in Zul'Farrak, GitHub #166), and keeps it when the
+/// guide runs that dungeon too (its objective). A dungeon quest another quest of the zone needs first stays, so
+/// the chain is whole.
+#[test]
+fn a_zone_guide_leaves_out_a_dungeon_it_does_not_run() {
+    let toml = |id: i64, objective: &str, extra: &str| {
+        format!(
+            "[[quest]]\nid = {id}\nname = \"Quest {id}\"\nlevel = 18\nmin_level = 14\nraces_mask = 77\nzone = 40\nxp = 300\n\
+             starts = [{{ npc = 234 }}]\nends = [{{ npc = 234 }}]\n{extra}\
+             objectives = [{{ {objective}, amount = 1, text = \"Kill it\" }}]\n"
+        )
+    };
+    let conn = Fixture::new(Edition::Classic)
+        .file("classic_dungeons")
+        .toml(&toml(90301, "creature = 623", ""))
+        .toml(&toml(90302, "creature = 639", ""))
+        .toml(&toml(90303, "creature = 639", ""))
+        .toml(&toml(90304, "creature = 624", "pre_all = [90303]\n"))
+        .open();
+    let guide = |objectives: Vec<GuideObjective>| {
+        let request = PlanRequest {
+            objectives,
+            ..request("human", "warrior", 25, &[])
+        };
+        let p = job::prepare(&conn, &overrides(), &request, &|_| {}).unwrap();
+        let kept = |id| quest(&p, id).is_some_and(|i| p.model.quests[i as usize].zone_forced);
+        (kept(90301), kept(90302), kept(90303), kept(90304))
+    };
+    let (westfall, deadmines) = (GuideObjective::Zone(40), GuideObjective::Dungeon(1581));
+    assert_eq!(
+        guide(vec![westfall]),
+        (true, false, true, true),
+        "the Deadmines not run"
+    );
+    assert_eq!(
+        guide(vec![westfall, deadmines]),
+        (true, true, true, true),
+        "the Deadmines run"
+    );
+}
+
 /// A place to reach can take a fixed time there (`seconds`): a rogue's infiltration of a dungeon
 /// alone (The Horn of Xelthos, GitHub #125), at its entrance, not a run of the dungeon.
 #[test]

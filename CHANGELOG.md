@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- The leveling guides no longer send you into dungeons: Zul'Farrak in Tanaris & Dustwallow Marsh (47-48), Razorfen Downs in Dustwallow Marsh (36-37), Gnomeregan in Stranglethorn Vale (37-38), Uldaman and Blackrock Depths in Searing Gorge & Burning Steppes (51-52), Alcaz Prison in Un'Goro Crater (53-54) and Stratholme in Western & Eastern Plaguelands (56-58); their quests are left out.
 - Orc & Troll Starter (1-13): the Ukor's Lost Pack step now has a button on the toolstrip to target Ukorsbane, the spider that drops the pack.
 - Thousand Needles (28-30): the Assassination Plot step now has a button on the toolstrip to target the Galak Messenger.
 - Azshara (54-54): the Korsa step now warns that he can be hostile when your Timbermaw standing is too low (players' reports), and says to skip both his quests, Thinning Their Forces and Later, Satyr.
