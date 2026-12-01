@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796103769,
+    created = 1796165178,
     next = "Azshara (54-54)",
     carry = { 3518, 3541, 3568, 3909, 4120, 4494, 5084, 5158, 97378 },
     variants = {
@@ -146,7 +146,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in The Strength of Corruption to Talo Thornhoof", q = 4120, n = "Talo Thornhoof", e = "npc", id = 7776, m = 1444, x = 76.18, y = 43.83, nt = { { l = 2, t = "Talo Thornhoof stands inside the big tent." } }, lvl = 54, px = 16354 },
         { k = "objective", t = "Get the Videre Elixir from Gregan Brewspewer in northern Feralas", q = 3909, o = 1, ic = "get", n = "Videre Elixir", e = "item", id = 11243, c = 1, m = 1444, x = 45.1, y = 25.6, mobs = { "Gregan Brewspewer" }, mi = { 7775 }, nt = { { l = 2, t = "Gregan camps in the hills of northern Feralas, a ride north from Camp Mojache, and makes the elixir from an Evoroot. Donova Snowden in Winterspring takes it in Felwood & Winterspring (54-56). Do not drink it." } }, lvl = 54, px = 16527, wp = { -4397, 147, -4396, 171, -4413, 188, -4413, 221, -4454, 271, -4463, 296, -4463, 379, -4479, 404, -4479, 479, -4463, 513, -4463, 538, -4521, 596, -4521, 771, -4596, 863, -4604, 913, -4654, 963, -4654, 988, -4671, 1004, -4663, 1138, -4671, 1146, -4671, 1188, -4654, 1204, -4654, 1379, -4646, 1388, -4646, 1746, -4671, 1771, -4671, 1929, -4571, 2038, -4496, 2046, -4454, 2088, -4429, 2088, -4388, 2113, -4263, 2113, -4246, 2096, -4021, 2096, -3988, 2079, -3904, 2079, -3846, 2129, -3804, 2129, -3796, 2146, -3771, 2154, -3729, 2154, -3671, 2213, -3613, 2221, -3571, 2263, -3579, 2279 } },
         { k = "turnin", t = "Turn in Mirrorscale to Melor Stonehoof", q = 97378, n = "Melor Stonehoof", e = "npc", id = 3441, m = 1456, x = 61.54, y = 80.92, lvl = 54, px = 21227 },
-        { k = "accept", t = "Accept Assisting Arch Druid Runetotem from Innkeeper Pala", q = 3762, n = "Innkeeper Pala", e = "npc", id = 6746, m = 1456, x = 45.81, y = 64.71, min = 47, alt = { 936, 3784 }, nt = { { l = 2, t = "If you took this errand from the innkeeper of Orgrimmar instead, skip this step." } }, lvl = 54, px = 21227, wp = { -1413, -126, -1388, -104, -1388, -63, -1379, -46 } },
+        { k = "accept", t = "Accept Assisting Arch Druid Runetotem from Innkeeper Pala", q = 3762, n = "Innkeeper Pala", e = "npc", id = 6746, m = 1456, x = 45.81, y = 64.71, min = 47, alt = { 936, 3784, 3761 }, nt = { { l = 2, t = "If you took this errand from the innkeeper of Orgrimmar instead, skip this step." } }, lvl = 54, px = 21227, wp = { -1413, -126, -1388, -104, -1388, -63, -1379, -46 } },
         { k = "accept", t = "Accept The New Frontier from Bluff Runner Windstrider", q = 1000, n = "Bluff Runner Windstrider", e = "npc", id = 10881, m = 1456, x = 44.33, y = 58.76, min = 54, alt = { 1004, 1018 }, lvl = 54, px = 21227 },
         { k = "turnin", t = "Turn in Delivery to Magatha to Magatha Grimtotem", q = 3518, n = "Magatha Grimtotem", e = "npc", id = 4046, m = 1456, x = 69.85, y = 30.91, lvl = 54, px = 23777, wp = { -1259, 54, -1204, 29, -1196, 38, -1204, 29, -1179, -29, -1179, -88, -1113, -146, -1096, -188 } },
         { k = "accept", t = "Accept Magatha's Payment to Jediga from Magatha Grimtotem", q = 3562, n = "Magatha Grimtotem", e = "npc", id = 4046, m = 1456, x = 69.85, y = 30.91, min = 45, pa = { 3518 }, nt = { { l = 2, t = "Magatha's Payment to Jediga is handed in by the next guide, in Azshara." } }, lvl = 54, px = 23777 },

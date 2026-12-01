@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990051,
+    created = 1796165178,
     next = "The Barrens & Stonetalon Mountain (15-21)",
     carry = { 93739, 94913, 98024 },
     variants = {
@@ -57,7 +57,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in The Deathstalkers' Report to High Executor Hadrec", q = 449, n = "High Executor Hadrec", e = "npc", id = 1952, m = 1421, x = 43.42, y = 40.86, nt = { { l = 2, t = "High Executor Hadrec is downstairs in the crypt." } }, lvl = 13, px = 1315 },
         { k = "accept", t = "Accept Speak with Renferrel from High Executor Hadrec", q = 3221, n = "High Executor Hadrec", e = "npc", id = 1952, m = 1421, x = 43.42, y = 40.86, min = 10, pa = { 449 }, lvl = 13, px = 1315 },
         { k = "accept", t = "Accept The Dead Fields from High Executor Hadrec", q = 437, n = "High Executor Hadrec", e = "npc", id = 1952, m = 1421, x = 43.42, y = 40.86, min = 10, lvl = 13, px = 1315 },
-        { k = "accept", t = "Accept Lost Deathstalkers from High Executor Hadrec", q = 428, n = "High Executor Hadrec", e = "npc", id = 1952, m = 1421, x = 43.42, y = 40.86, min = 10, lvl = 13, px = 1315 },
+        { k = "accept", t = "Accept Lost Deathstalkers from High Executor Hadrec", q = 428, n = "High Executor Hadrec", e = "npc", id = 1952, m = 1421, x = 43.42, y = 40.86, min = 10, alt = { 429 }, lvl = 13, px = 1315 },
         { k = "turnin", t = "Turn in Speak with Renferrel to Apothecary Renferrel", q = 3221, n = "Apothecary Renferrel", e = "npc", id = 1937, m = 1421, x = 42.8, y = 40.86, lvl = 13, px = 1405 },
         { k = "turnin", t = "Turn in Delivery to Silverpine Forest to Apothecary Renferrel", q = 445, n = "Apothecary Renferrel", e = "npc", id = 1937, m = 1421, x = 42.8, y = 40.86, lvl = 13, px = 2030 },
         { k = "accept", t = "Accept Zinge's Delivery from Apothecary Renferrel", q = 1359, n = "Apothecary Renferrel", e = "npc", id = 1937, m = 1421, x = 42.8, y = 40.86, min = 10, pa = { 3221 }, lvl = 13, px = 2030 },

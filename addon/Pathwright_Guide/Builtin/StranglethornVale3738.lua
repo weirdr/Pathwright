@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796103758,
+    created = 1796165178,
     next = "Arathi Highlands, Alterac Mountains & Badlands (38-40)",
     carry = { 1106, 1115, 1136, 1180, 1240, 1270, 1276, 1373, 1712, 1714, 5762, 5763, 79007 },
     variants = {
@@ -59,7 +59,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Buy 1 Green Hills of Stranglethorn - Page 27 at the auction house (optional)", q = 342, o = 3, ic = "buy", n = "Green Hills of Stranglethorn - Page 27", e = "item", id = 2751, c = 1, by = true, m = 1454, x = 55.9, y = 62.71, bg = true, nt = { { l = 1, t = "For Chapter IV: buying them saves the farming. Skip it to farm them instead." } }, lvl = 37, px = 0 },
         { k = "accept", t = "Accept Chief Engineer Scooty from Sovik", q = 2842, n = "Sovik", e = "npc", id = 3413, m = 1454, x = 75.49, y = 25.36, min = 20, nt = { { l = 2, t = "Sovik is in the building next to Nogg, in the Valley of Honor. He sends you to Scooty in Booty Bay." } }, lvl = 37, px = 0 },
         { k = "accept", t = "Accept Hunt for Yenniku from Nimboya", q = 581, n = "Nimboya", e = "npc", id = 2497, m = 1434, x = 32.16, y = 27.72, min = 30, lvl = 37, px = 0 },
-        { k = "accept", t = "Accept Trollbane from Nimboya", q = 638, n = "Nimboya", e = "npc", id = 2497, m = 1434, x = 32.16, y = 27.72, min = 32, nt = { { l = 2, t = "Nimboya stands in the north part of the camp. Trollbane only sends you to Zengu in Hammerfall: keep it, Arathi Highlands, Alterac Mountains & Badlands (38-40) hands it in." } }, lvl = 37, px = 0 },
+        { k = "accept", t = "Accept Trollbane from Nimboya", q = 638, n = "Nimboya", e = "npc", id = 2497, m = 1434, x = 32.16, y = 27.72, min = 32, alt = { 639 }, nt = { { l = 2, t = "Nimboya stands in the north part of the camp. Trollbane only sends you to Zengu in Hammerfall: keep it, Arathi Highlands, Alterac Mountains & Badlands (38-40) hands it in." } }, lvl = 37, px = 0 },
         { k = "turnin", t = "Turn in The Troll Witchdoctor to Kin'weelay", q = 1240, n = "Kin'weelay", e = "npc", id = 2519, m = 1434, x = 32.27, y = 27.71, nt = { { l = 2, t = "Kin'weelay stands by the Bubbling Cauldron in Grom'gol. Leave Marg Speaks, which the cauldron offers next: a later guide takes it." } }, lvl = 37, px = 2750 },
         { k = "accept", t = "Accept The Vile Reef from Kin'weelay", q = 629, n = "Kin'weelay", e = "npc", id = 2519, m = 1434, x = 32.27, y = 27.71, min = 30, lvl = 37, px = 2750 },
         { k = "accept", t = "Accept Weed Whacked from Gemmil", q = 97453, n = "Gemmil", e = "npc", id = 269166, m = 1434, x = 32.78, y = 28.44, min = 33, nt = { { l = 2, t = "Gemmil is a child standing inside the camp." } }, lvl = 37, px = 2750, wp = { -12348, 162, -12379, 138, -12371, 138 } },
