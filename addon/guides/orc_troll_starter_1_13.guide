@@ -260,7 +260,7 @@ turnin 96873
 train 5880
 turnin 97904
 tip Lau'Tiki fishes on the dock south of Sen'jin Village.
-accept 96876 at 52.0,56.0
+accept 96876 at 52.0,56.0 mobs 266851
 tip Ukorsbane, a level 8 elite spider, prowls the Ridgeshade valley just north of Ukor. Kill him together: he drops Ukor's Lost Pack, which starts the quest.
 turnin 96876
 route off
