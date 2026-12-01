@@ -2404,6 +2404,7 @@ end
 
 -- The guides shipped (Builtin\*.lua): each one registers, and each of its variants is a route
 -- whose steps are of a kind the guide knows, with a place, and hand in only quests taken before.
+-- None sends the player into a dungeon (GitHub #166): no step of a quest done inside one.
 do
     local before = #FG.Builtin.defs
     local list = io.popen("ls addon/Pathwright_Guide/Builtin")
@@ -2425,6 +2426,13 @@ do
         fly = true,
         hearth = true,
     }
+    -- Quests done inside dungeons that the guides used to offer as optional steps: Zul'Farrak,
+    -- Razorfen Downs, Uldaman, Blackrock Depths, Gnomeregan, Alcaz Prison and Stratholme.
+    local inDungeon = {}
+    for _, q in ipairs({ 2865, 3042, 3523, 2278, 3981, 2951, 95309, 95454, 96369, 96335, 96332, 96334 }) do
+        inDungeon[q] = true
+    end
+    inDungeon[95483], inDungeon[5251], inDungeon[5262] = true, true, true
     -- Walks (guide_build.py): every guide has some.
     local wantWalks = true
     local count, walked = 0, 0
@@ -2441,6 +2449,7 @@ do
             for n, s in ipairs(r.steps) do
                 local where = def.name .. " variant " .. v .. " step " .. n
                 assert(kinds[s.k], where .. ": kind " .. tostring(s.k))
+                assert(not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
                 assert(s.t and s.lvl, where .. ": text and level")
                 assert(s.k == "grind" or s.k == "note" or (s.m and s.x and s.y), where .. ": place")
                 assert(s.wv == nil, where .. ": wv resolved")
