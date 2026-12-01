@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Felwood & Winterspring (54-56): the Release the kitten step now has a button on the toolstrip to use Winna's Kitten Carrier.
 - Felwood & Winterspring (54-56) and other guides: a quest that only leads to a later one (Trouble in Winterspring! leads to Threat of the Winterfall) is now passed once you have taken or finished the later quest, instead of stopping the guide at it.
 - Felwood & Winterspring (54-56): the guide no longer asks you to take A Strange One or Trouble in Winterspring! when you already handed in Well of Corruption or Threat of the Winterfall; it passes those steps.
 - Felwood & Winterspring (54-56): the Mystery Goo step at Donova Snowden's camp now tells you how to catch up if you never started the chain for Meet at the Grave: It's a Secret to Everybody starts at A Wrecked Raft in Un'Goro Crater, then A Small Pack, then Linken at Marshal's Refuge, then Donova and Gregan Brewspewer in Feralas.
