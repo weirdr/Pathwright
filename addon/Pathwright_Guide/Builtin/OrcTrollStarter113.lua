@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796096496,
     next = "Silverpine Forest (13-15)",
     variants = {
         { race = 2, class = 1, faction = "Horde" },
@@ -221,7 +221,7 @@ Pathwright.Builtin.Register({
         { k = "train", t = "Train with Un'Thuwa", n = "Un'Thuwa", e = "npc", id = 5880, m = 1411, x = 56.31, y = 75.11, lvl = 9, px = 4331, only = { 5, 12 } },
         { k = "turnin", t = "Turn in Bloodtalon Matriarch to Xar'Ti", q = 97223, n = "Xar'Ti", e = "npc", id = 7953, m = 1411, x = 55.28, y = 75.49, lvl = 9, px = 4916, wv = { { { 5, 12 }, { -839, -4940 } } } },
         { k = "turnin", t = "Turn in Camping 101: Fishing to Lau'Tiki", q = 97904, n = "Lau'Tiki", e = "npc", id = 5941, m = 1411, x = 53.25, y = 81.59, nt = { { l = 2, t = "Lau'Tiki fishes on the dock south of Sen'jin Village." } }, lvl = 9, px = 5186, wp = { -853, -4885, -963, -4779 } },
-        { k = "accept", t = "Accept Ukor's Lost Pack from Ukor's Lost Pack", q = 96876, n = "Ukor's Lost Pack", e = "item", id = 275722, m = 1411, x = 52, y = 56, min = 5, nt = { { l = 2, t = "Ukorsbane, a level 8 elite spider, prowls the Ridgeshade valley just north of Ukor. Kill him together: he drops Ukor's Lost Pack, which starts the quest." } }, lvl = 9, px = 5186, wp = { -1068, -4778, -1071, -4796, -529, -4796, -496, -4763, -396, -4763, -354, -4738, -279, -4738, -254, -4713 } },
+        { k = "accept", t = "Accept Ukor's Lost Pack from Ukor's Lost Pack", q = 96876, n = "Ukor's Lost Pack", e = "item", id = 275722, m = 1411, x = 52, y = 56, mobs = { "Ukorsbane" }, mi = { 266851 }, min = 5, nt = { { l = 2, t = "Ukorsbane, a level 8 elite spider, prowls the Ridgeshade valley just north of Ukor. Kill him together: he drops Ukor's Lost Pack, which starts the quest." } }, lvl = 9, px = 5186, wp = { -1068, -4778, -1071, -4796, -529, -4796, -496, -4763, -396, -4763, -354, -4738, -279, -4738, -254, -4713 } },
         { k = "turnin", t = "Turn in Ukor's Lost Pack to Ukor", q = 96876, n = "Ukor", e = "npc", id = 6786, m = 1411, x = 51.65, y = 68.41, lvl = 9, px = 6061, wp = { -166, -4712, -188, -4688, -313, -4688, -321, -4696 } },
         { k = "turnin", t = "Turn in Break a Few Eggs to Cook Torka", q = 815, n = "Cook Torka", e = "npc", id = 3191, m = 1411, x = 51.21, y = 42.47, lvl = 9, pl = 10, px = 261, wp = { -603, -4693, -588, -4679, -529, -4679, -521, -4688, -254, -4688, -246, -4679, -221, -4679, -188, -4646, -154, -4646, -138, -4629, -46, -4629, -38, -4621, 46, -4629, 63, -4646, 246, -4646, 263, -4663 } },
         { k = "turnin", t = "Turn in From The Wreckage.... to Gar'Thok", q = 825, n = "Gar'Thok", e = "npc", id = 3139, m = 1411, x = 51.95, y = 43.48, lvl = 10, px = 961 },

@@ -6583,6 +6583,24 @@ do
     assert(#FG.Toolstrip.Actions({ { q = 1536 } }) == 0, "nor the item of a quest not in the log")
     carried[7767] = 0
     assert(#FG.Toolstrip.Actions({ { q = 1534 } }) == 0, "nor one not carried")
+    -- Ukor's Lost Pack is started by an item Ukorsbane drops: the accept step offers his target button.
+    do
+        local def
+        local register = FG.Builtin.Register
+        FG.Builtin.Register = function(d) def = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/OrcTrollStarter113.lua"))()
+        FG.Builtin.Register = register
+        local found
+        for _, step in ipairs(def.steps) do
+            if step.k == "accept" and step.q == 96876 then found = step end
+        end
+        assert(found, "the Ukor's Lost Pack accept step")
+        local kill
+        for _, a in ipairs(FG.Toolstrip.Actions({ found })) do
+            if a.kind == "kill" then kill = a end
+        end
+        assert(kill and kill.name == "Ukorsbane", "a target button for Ukorsbane on the accept step")
+    end
     -- An item a step names (ui) is offered when carried, whatever the quest hands out.
     carried[7767] = 1
     GetItemSpell = function() return "Break" end

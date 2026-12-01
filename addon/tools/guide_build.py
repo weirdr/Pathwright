@@ -720,6 +720,10 @@ for n, text in lines:
                 if parent and parent > 0:
                     step["pq"] = parent
             emit(step, n, opts, lambda v, a=filt, b=qf: a(v) and b(v))
+            # The mobs given (an item that starts the quest, dropped by a mob): the target buttons.
+            if opts.get("mobs") is not None:
+                step["mobs"] = [name_of("npc", i) for i in opts["mobs"]]
+                step["mi"] = list(opts["mobs"])
             if kind in ("npc", "object"):
                 place(step, place_of(kind, eid, area, q["id"]))
             if "m" not in step and len(steps) > 1:
