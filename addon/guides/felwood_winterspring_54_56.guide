@@ -155,7 +155,7 @@ turnin 6605
 accept 4506
 accept 4521
 tip Trull's owlbeasts are in Winterspring: they come later in the guide.
-note "Release the kitten from Winna's Kitten Carrier by the corrupted moonwell in the Ruins of Constellas" at 32.4,66.5
+note "Release the kitten from Winna's Kitten Carrier by the corrupted moonwell in the Ruins of Constellas" at 32.4,66.5 useitem 12565
 tip Wait for the corrupted saber to follow you, then walk it back to Winna.
 do 4506 at 34.2,52.3 icon talk "Bring the corrupted saber back to Winna Hazzard and release it to her"
 turnin 4506

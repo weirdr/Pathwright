@@ -6682,6 +6682,14 @@ do
     FG:Set("questItemButton", realButton)
     carried[7767] = 0
     assert(#FG.Toolstrip.Actions({ { ui = 7767 } }) == 0, "not carried: not offered")
+    -- Winna's Kitten Carrier: the note step names it, so it is offered with no quest in the log.
+    carried[12565] = 1
+    local kitten = FG.Toolstrip.Actions({ { k = "note", ui = 12565 } })
+    assert(kitten[1] and kitten[1].link == "item:12565", "Winna's Kitten Carrier on its note step")
+    FG:Set("questItemButton", false)
+    assert(#FG.Toolstrip.Actions({ { k = "note", ui = 12565 } }) == 0, "setting off: carrier not offered")
+    FG:Set("questItemButton", realButton)
+    carried[12565] = 0
     GetQuestLogIndexByID, C_QuestLog.GetLogIndexForQuestID, FG.QuestItems = realIndex, realFind, realItems
     FG.ItemCount, FG.ItemInfo, GetItemSpell = realCount, realInfo, realSpell
     print("toolstrip quest item ok")

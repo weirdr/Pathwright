@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165693,
+    created = 1796166538,
     next = "Western & Eastern Plaguelands (56-58)",
     carry = { 980, 1123, 3542, 3568, 3909, 5084, 5159, 92346 },
     variants = {
@@ -99,7 +99,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Corrupted Sabers from Winna Hazzard", q = 4506, n = "Winna Hazzard", e = "npc", id = 9996, m = 1448, x = 34.21, y = 52.34, min = 49, pa = { 4505 }, lvl = 54, px = 81900 },
         { k = "accept", t = "Accept Wild Guardians from Trull Failbane", q = 4521, n = "Trull Failbane", e = "npc", id = 10306, m = 1448, x = 34.73, y = 52.79, min = 52, nt = { { l = 2, t = "Trull's owlbeasts are in Winterspring: they come later in the guide." } }, lvl = 54, px = 81900 },
         { k = "flight_master", t = "Get the flight path from Brakkar", n = "Brakkar", e = "npc", id = 11900, m = 1448, x = 34.44, y = 53.96, lvl = 54, px = 81900, wp = { 5110, -355, 5096, -454, 5063, -488, 5063, -513, 5038, -538, 5046, -563, 5054, -554, 5029, -538, 5029, -479, 4996, -446 } },
-        { k = "note", t = "Release the kitten from Winna's Kitten Carrier by the corrupted moonwell in the Ruins of Constellas", m = 1448, x = 32.4, y = 66.5, nt = { { l = 2, t = "Wait for the corrupted saber to follow you, then walk it back to Winna." } }, lvl = 54, px = 81900, wp = { 5065, -339, 4979, -429, 4938, -396, 4904, -396, 4896, -388, 4904, -379, 4913, -388, 4904, -396, 4888, -396, 4863, -421, 4821, -421, 4796, -446, 4804, -479, 4821, -496, 4821, -538, 4829, -546, 4829, -696, 4771, -754, 4721, -754, 4638, -688, 4638, -646, 4629, -629, 4579, -579, 4579, -413, 4588, -404 } },
+        { k = "note", t = "Release the kitten from Winna's Kitten Carrier by the corrupted moonwell in the Ruins of Constellas", m = 1448, x = 32.4, y = 66.5, ui = 12565, nt = { { l = 2, t = "Wait for the corrupted saber to follow you, then walk it back to Winna." } }, lvl = 54, px = 81900, wp = { 5065, -339, 4979, -429, 4938, -396, 4904, -396, 4896, -388, 4904, -379, 4913, -388, 4904, -396, 4888, -396, 4863, -421, 4821, -421, 4796, -446, 4804, -479, 4821, -496, 4821, -538, 4829, -546, 4829, -696, 4771, -754, 4721, -754, 4638, -688, 4638, -646, 4629, -629, 4579, -579, 4579, -413, 4588, -404 } },
         { k = "objective", t = "Bring the corrupted saber back to Winna Hazzard and release it to her", q = 4506, o = 1, ic = "talk", m = 1448, x = 34.2, y = 52.3, lvl = 54, px = 81900 },
         { k = "turnin", t = "Turn in Corrupted Sabers to Winna Hazzard", q = 4506, n = "Winna Hazzard", e = "npc", id = 9996, m = 1448, x = 34.21, y = 52.34, lvl = 54, px = 87350 },
         { k = "accept", t = "Accept A Strange Red Key from Blood Red Key", q = 5202, n = "Blood Red Key", e = "item", id = 13140, m = 1448, x = 36.5, y = 56, min = 49, nt = { { l = 2, t = "The Blood Red Key is a rare drop from the Jaedenar satyrs and demons inside Shadow Hold, the cave at the south end of Jaedenar." } }, lvl = 54, px = 87350 },
