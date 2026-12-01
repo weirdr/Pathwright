@@ -190,6 +190,7 @@ local function RefreshRewardArrow()
     local button = best and _G["QuestInfoRewardsFrameQuestInfoItem" .. best]
     if not button then return end
     arrow = arrow or UIParent:CreateTexture(nil, "OVERLAY")
+    FG.Skin:Track(arrow)
     arrow:SetParent(button)
     arrow:SetDrawLayer("OVERLAY", 7)
     arrow:SetTexture("Interface\\Buttons\\UI-MicroStream-Green")

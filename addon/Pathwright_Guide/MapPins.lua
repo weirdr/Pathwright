@@ -39,6 +39,7 @@ function PWStepPinMixin:OnAcquired(x, y, n, text, kind, shown)
     elseif kind == "spot" then
         self.Dot:SetVertexColor(shown and 1 or 0.75, shown and 0.82 or 0.75, shown and 0 or 0.75)
     else
+        FG.Skin:Track(self.Dot, true)
         self.Dot:SetVertexColor(unpack(FG.Skin.worldColors.blue))
     end
 end

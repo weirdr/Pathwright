@@ -22,14 +22,19 @@
             { "key": "lockFrames", "kind": "bool", "default": false, "label": "Verrouiller les fenêtres", "help": "Empêche de déplacer les fenêtres de l'addon par erreur." },
             {
               "key": "uiTheme",
-              "reload": true,
               "kind": "select",
               "default": "dark",
               "label": "Couleurs de l'addon",
-              "help": "Celles de l'application : sombres, ou parchemin (un fond clair jauni, des textes foncés). Pris en compte après /reload.",
+              "help": "Le thème des fenêtres de l'addon : six sombres, le parchemin (un fond clair jauni, des textes foncés), ou vos propres couleurs (Personnalisé, ou /pw colors). Appliqué aussitôt.",
               "options": [
-                { "value": "dark", "label": "Sombre" },
-                { "value": "parchemin", "label": "Parchemin" }
+                { "value": "dark", "label": "Bleu nuit" },
+                { "value": "ember", "label": "Braise" },
+                { "value": "twilight", "label": "Crépuscule" },
+                { "value": "warchief", "label": "Chef de guerre" },
+                { "value": "jade", "label": "Jade" },
+                { "value": "slate", "label": "Ardoise" },
+                { "value": "parchemin", "label": "Parchemin" },
+                { "value": "custom", "label": "Personnalisé" }
               ]
             },
             { "key": "suiteSkin", "reload": true, "kind": "bool", "default": false, "label": "Style de la suite d'interface", "help": "Avec ElvUI, EllesmereUI ou SpartanUI : leur style à la place de celui de Pathwright. Pris en compte après /reload." },
@@ -237,7 +242,7 @@
         {
           "label": "Les couleurs",
           "choices": [
-            { "label": "Sombre", "help": "Celles de l'application.", "default": true, "values": { "uiTheme": "dark" } },
+            { "label": "Bleu nuit", "help": "Celles de l'application.", "default": true, "values": { "uiTheme": "dark" } },
             { "label": "Parchemin", "help": "Un fond clair jauni, des textes foncés.", "values": { "uiTheme": "parchemin" } }
           ]
         }
@@ -393,7 +398,14 @@
     "Verrouiller les fenêtres": { "en": "Lock the windows", "de": "Fenster sperren", "es": "Bloquear las ventanas", "pt": "Travar as janelas", "ru": "Закрепить окна", "ko": "창 고정", "zhCN": "锁定窗口", "zhTW": "鎖定視窗" },
     "Empêche de déplacer les fenêtres de l'addon par erreur.": { "en": "Keeps the addon's windows from being moved by mistake.", "de": "Verhindert, dass die Fenster des Addons versehentlich verschoben werden.", "es": "Evita mover las ventanas del addon por error.", "pt": "Impede mover as janelas do addon por engano.", "ru": "Не даёт случайно сдвинуть окна аддона.", "ko": "애드온 창이 실수로 움직이지 않게 합니다.", "zhCN": "防止误拖动插件窗口。", "zhTW": "防止誤拖動插件視窗。" },
     "Couleurs de l'addon": { "en": "Addon colors", "de": "Farben des Addons", "es": "Colores del addon", "pt": "Cores do addon", "ru": "Цвета аддона", "ko": "애드온 색상", "zhCN": "插件配色", "zhTW": "插件配色" },
-    "Celles de l'application : sombres, ou parchemin (un fond clair jauni, des textes foncés). Pris en compte après /reload.": { "en": "The app's: dark, or parchment (a light yellowed background, dark texts). Applied after /reload.", "de": "Die der App: dunkel oder Pergament (heller, vergilbter Hintergrund, dunkle Texte). Wirksam nach /reload.", "es": "Los de la aplicación: oscuros o pergamino (un fondo claro amarillento, textos oscuros). Se aplica tras /reload.", "pt": "Os do aplicativo: escuras ou pergaminho (um fundo claro amarelado, textos escuros). Aplicado após /reload.", "ru": "Как в приложении: тёмные или пергамент (светлый пожелтевший фон, тёмный текст). Применяется после /reload.", "ko": "앱과 같은 색상: 어두운 색 또는 양피지(누렇게 바랜 밝은 배경, 어두운 글자). /reload 후 적용됩니다.", "zhCN": "与应用相同：深色或羊皮纸（泛黄的浅色背景、深色文字）。/reload 后生效。", "zhTW": "與應用程式相同：深色或羊皮紙（泛黃的淺色背景、深色文字）。/reload 後生效。" },
+    "Le thème des fenêtres de l'addon : six sombres, le parchemin (un fond clair jauni, des textes foncés), ou vos propres couleurs (Personnalisé, ou /pw colors). Appliqué aussitôt.": { "en": "The theme of the addon's windows: six dark ones, parchment (a light yellowed background, dark texts), or your own colors (Custom, or /pw colors). Applied at once.", "de": "Das Thema der Addon-Fenster: sechs dunkle, Pergament (heller, vergilbter Hintergrund, dunkle Texte) oder eigene Farben (Eigene, oder /pw colors). Wirkt sofort.", "es": "El tema de las ventanas del addon: seis oscuros, pergamino (fondo claro amarillento, textos oscuros) o tus propios colores (Personalizado, o /pw colors). Se aplica al instante.", "pt": "O tema das janelas do addon: seis escuros, pergaminho (fundo claro amarelado, textos escuros) ou suas próprias cores (Personalizado, ou /pw colors). Aplicado na hora.", "ru": "Тема окон аддона: шесть тёмных, пергамент (светлый желтоватый фон, тёмный текст) или свои цвета (Своя, или /pw colors). Применяется сразу.", "ko": "애드온 창의 테마: 어두운 테마 여섯 가지, 양피지(밝고 누런 배경, 어두운 글자), 또는 직접 고른 색(사용자 지정, 또는 /pw colors). 바로 적용됩니다.", "zhCN": "插件窗口的主题：六种深色主题、羊皮纸（浅黄背景、深色文字），或你自己的颜色（自定义，或 /pw colors）。立即生效。", "zhTW": "插件視窗的主題：六種深色主題、羊皮紙（淺黃背景、深色文字），或你自己的顏色（自訂，或 /pw colors）。立即生效。" },
+    "Bleu nuit": { "en": "Night blue", "de": "Nachtblau", "es": "Azul noche", "pt": "Azul-noite", "ru": "Ночная синева", "ko": "밤하늘 파랑", "zhCN": "夜蓝", "zhTW": "夜藍" },
+    "Braise": { "en": "Ember", "de": "Glut", "es": "Ascua", "pt": "Brasa", "ru": "Угли", "ko": "잉걸불", "zhCN": "余烬", "zhTW": "餘燼" },
+    "Crépuscule": { "en": "Twilight", "de": "Zwielicht", "es": "Crepúsculo", "pt": "Crepúsculo", "ru": "Сумерки", "ko": "황혼", "zhCN": "暮光", "zhTW": "暮光" },
+    "Chef de guerre": { "en": "Warchief", "de": "Kriegshäuptling", "es": "Jefe de guerra", "pt": "Chefe guerreiro", "ru": "Вождь", "ko": "대족장", "zhCN": "大酋长", "zhTW": "大酋長" },
+    "Jade": { "en": "Jade", "de": "Jade", "es": "Jade", "pt": "Jade", "ru": "Нефрит", "ko": "비취", "zhCN": "翡翠", "zhTW": "翡翠" },
+    "Ardoise": { "en": "Slate", "de": "Schiefer", "es": "Pizarra", "pt": "Ardósia", "ru": "Сланец", "ko": "슬레이트", "zhCN": "石板", "zhTW": "石板" },
+    "Personnalisé": { "en": "Custom", "de": "Eigene", "es": "Personalizado", "pt": "Personalizado", "ru": "Своя", "ko": "사용자 지정", "zhCN": "自定义", "zhTW": "自訂" },
     "Sombre": { "en": "Dark", "de": "Dunkel", "es": "Oscuro", "pt": "Escuro", "ru": "Тёмная", "ko": "어두운", "zhCN": "深色", "zhTW": "深色" },
     "Parchemin": { "en": "Parchment", "de": "Pergament", "es": "Pergamino", "pt": "Pergaminho", "ru": "Пергамент", "ko": "양피지", "zhCN": "羊皮纸", "zhTW": "羊皮紙" },
     "Style de la suite d'interface": { "en": "UI suite style", "de": "Stil der UI-Suite", "es": "Estilo de la suite de interfaz", "pt": "Estilo da suíte de interface", "ru": "Стиль набора интерфейса", "ko": "UI 모음 스타일", "zhCN": "界面套件风格", "zhTW": "介面套件風格" },

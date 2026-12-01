@@ -126,6 +126,7 @@ local function Arrow()
     arrow:SetSize(SIZE, SIZE)
     arrow:SetFrameStrata("TOOLTIP")
     arrow.texture = arrow:CreateTexture(nil, "OVERLAY")
+    FG.Skin:Track(arrow.texture)
     arrow.texture:SetAllPoints()
     arrow.texture:SetTexture(TEXTURE)
     -- It bobs, up a little and back, for as long as it shows: placed anew each frame along a

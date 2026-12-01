@@ -1561,11 +1561,11 @@ local DIFFICULTY = { { 1, 0.1, 0.1 }, { 1, 0.5, 0.25 }, { 1, 1, 0 }, { 0.25, 0.7
 --- The parts of a score on the bars: the color at the top and at the bottom of each. `old`: what
 --- was scored before these rules, of which no part is known.
 local PARTS = {
-    { key = "old", top = { 0.55, 0.6, 0.7 }, bottom = { 0.3, 0.34, 0.42 } },
-    { key = "base", top = { 0.42, 0.48, 1 }, bottom = { 0.15, 0.2, 0.72 } },
-    { key = "speed", top = { 0.32, 0.82, 0.96 }, bottom = { 0.07, 0.48, 0.62 } },
-    { key = "luck", top = { 0.53, 0.95, 0.67 }, bottom = { 0.16, 0.6, 0.33 } },
-    { key = "lost", top = { 1, 0.58, 0.5 }, bottom = { 0.72, 0.2, 0.12 } },
+    { key = "old", color = "muted" },
+    { key = "base", color = "blue" },
+    { key = "speed", color = "cyan" },
+    { key = "luck", color = "green" },
+    { key = "lost", color = "red" },
 }
 
 local B = {
@@ -1603,9 +1603,19 @@ local function Thousands(n)
     return (out:gsub("^,", ""))
 end
 
+-- The fades drawn from the theme: texture -> { top, bottom, a1, a2 }, drawn again when the theme
+-- changes (the colors given as functions are worked out again then).
+local faded = setmetatable({}, { __mode = "k" })
+
 --- A two-color fade on a texture, top to bottom; flat (their mean) where the client has none.
+--- `top` and `bottom`: r, g, b, or a function giving them from the theme, which then follows it.
 local function Fade(texture, top, bottom, a1, a2)
     a1, a2 = a1 or 1, a2 or a1 or 1
+    if type(top) == "function" or type(bottom) == "function" then faded[texture] = { top, bottom, a1, a2 } end
+    if type(top) == "function" then top = top() end
+    if type(bottom) == "function" then bottom = bottom() end
+    -- Its white ground and its fade are its own: not a color of the theme to follow.
+    FG.Skin:Own(texture)
     local ok = GRADIENTS
         and CreateColor
         and texture.SetGradient
@@ -1622,6 +1632,33 @@ local function Fade(texture, top, bottom, a1, a2)
         texture:SetColorTexture(r, g, b, (a1 + a2) / 2)
     end
 end
+
+FG.Skin:OnApply(function()
+    for texture, f in pairs(faded) do
+        Fade(texture, f[1], f[2], f[3], f[4])
+    end
+end)
+
+--- The fade of a part of a quest's points: its theme color, lighter above and darker below.
+local function PartTop(part)
+    return function() return FG.Skin.Tone(part.color, 0.28) end
+end
+local function PartBottom(part)
+    return function() return FG.Skin.Tone(part.color, -0.3) end
+end
+
+-- The window's shades, from the theme: its ground deeper at the top and tinted with the theme's
+-- strong color at the bottom; the detail's pane deeper still, down to the accent; a tile.
+local SHADE = {
+    windowTop = function() return FG.Skin.Deep(0.45) end,
+    windowBottom = function() return FG.Skin.Blend("bg", "blue", 0.2) end,
+    paneTop = function() return FG.Skin.Deep(0.7) end,
+    paneBottom = function() return FG.Skin.Blend("accent", "accent", 0) end,
+    tileTop = function() return FG.Skin.Blend("bg", "accent", 0.35) end,
+    tileBottom = function() return FG.Skin.Blend("xpTrack", "xpTrack", 0) end,
+    buttonTop = function() return FG.Skin.Tone("blue", 0.28) end,
+    buttonBottom = function() return FG.Skin.Tone("blue", -0.3) end,
+}
 
 --- A wash of a skin color fading to the right (flat and lighter without gradients).
 local function Wash(texture, color, a1, a2)
@@ -1785,6 +1822,7 @@ end
 
 local function Solid(parent, layer, r, g, b, a)
     local t = parent:CreateTexture(nil, layer or "ARTWORK")
+    FG.Skin:Track(t)
     t:SetColorTexture(r, g, b, a or 1)
     return t
 end
@@ -1803,12 +1841,13 @@ local function Bar(parent, width)
     local bar = CreateFrame("Frame", nil, parent)
     bar.width = width
     bar:SetSize(width, 10)
-    bar.track = Solid(bar, "BACKGROUND", 0.016, 0.035, 0.071, 1)
+    bar.track = FG.Skin:Fill(bar, "BACKGROUND", "xpTrack", 1)
     bar.track:SetAllPoints()
     bar.pieces = {}
     for i, part in ipairs(PARTS) do
         local piece = bar:CreateTexture(nil, "ARTWORK")
-        Fade(piece, part.top, part.bottom)
+        FG.Skin:Track(piece)
+        Fade(piece, PartTop(part), PartBottom(part))
         piece:SetHeight(8)
         bar.pieces[i] = piece
     end
@@ -1854,6 +1893,7 @@ local function BoardRow(i)
     r:SetSize(LIST_W - 12, ROW_H)
     r:SetPoint("TOPLEFT", 1, -(i - 1) * ROW_H)
     r.wash = r:CreateTexture(nil, "BACKGROUND")
+    FG.Skin:Track(r.wash)
     r.wash:SetAllPoints()
     r.rank = Text(r, 11, "muted", 22)
     r.rank:SetPoint("LEFT", 9, 0)
@@ -2152,7 +2192,7 @@ local function CloseButton(board)
 end
 
 --- The pieces of this window that the feedback window (Feedback.lua) is made of too.
-FG.Panel = { Text = Text, Solid = Solid, Fade = Fade, Wash = Wash, CloseButton = CloseButton }
+FG.Panel = { Text = Text, Solid = Solid, Fade = Fade, Wash = Wash, CloseButton = CloseButton, Shade = SHADE }
 
 --- Make `handle` a thing dragged with the mouse held: `moved(dx, dy)` is called as it goes, with
 --- how far the mouse is from where it was pressed (right and down are positive), in the
@@ -2192,6 +2232,7 @@ local function Grip(board)
     grip:SetPoint("BOTTOMRIGHT", -1, 1)
     grip:SetFrameLevel((board:GetFrameLevel() or 1) + 10)
     local art = grip:CreateTexture(nil, "OVERLAY")
+    FG.Skin:Track(art)
     art:SetAllPoints()
     art:SetTexture("Interface\\ChatFrame\\UI-ChatIM-SizeGrabber-Up")
     local accent = FG.Skin.colors.accent
@@ -2266,10 +2307,12 @@ local function BuildBoard()
     -- The window fades from near black down to indigo; its title carries a wash of the accent.
     if GRADIENTS then
         board.fade = board:CreateTexture(nil, "BACKGROUND", nil, 1)
+        FG.Skin:Track(board.fade)
         board.fade:SetPoint("TOPLEFT", 1, -1)
         board.fade:SetPoint("BOTTOMRIGHT", -1, 1)
-        Fade(board.fade, { 0.02, 0.035, 0.07 }, { 0.11, 0.157, 0.29 }, 0.94, 0.94)
+        Fade(board.fade, SHADE.windowTop, SHADE.windowBottom, 0.94, 0.94)
         board.wash = board:CreateTexture(nil, "BACKGROUND", nil, 2)
+        FG.Skin:Track(board.wash)
         board.wash:SetPoint("TOPLEFT", 1, -1)
         board.wash:SetPoint("TOPRIGHT", -1, -1)
         board.wash:SetHeight(TITLE_H - 1)
@@ -2323,7 +2366,7 @@ local function BuildBoard()
     board.list = CreateFrame("Frame", nil, board)
     board.list:SetPoint("TOPLEFT", 0, top - HEAD_H)
     board.list:SetWidth(LIST_W)
-    board.mark = Solid(board.list, "ARTWORK", 0.137, 0.204, 0.31, 1)
+    board.mark = FG.Skin:Fill(board.list, "ARTWORK", "edge", 1)
     board.mark:SetWidth(5)
     board.mark.host = board.list
     board.mark:Hide()
@@ -2338,7 +2381,8 @@ local function BuildBoard()
     local lx = 10
     for _, part in ipairs(PARTS) do
         local swatch = board.legend:CreateTexture(nil, "ARTWORK")
-        Fade(swatch, part.top, part.bottom)
+        FG.Skin:Track(swatch)
+        Fade(swatch, PartTop(part), PartBottom(part))
         swatch:SetSize(8, 8)
         swatch:SetPoint("LEFT", lx, 0)
         local label = Text(board.legend, 10, "muted")
@@ -2357,8 +2401,9 @@ local function BuildBoard()
     pane:SetWidth(PANE_W)
     pane.rows = {}
     pane.back = pane:CreateTexture(nil, "BACKGROUND", nil, 3)
+    FG.Skin:Track(pane.back)
     pane.back:SetAllPoints()
-    Fade(pane.back, { 0.008, 0.02, 0.043 }, FG.Skin.colors.accent, 0.45, 0.1)
+    Fade(pane.back, SHADE.paneTop, SHADE.paneBottom, 0.45, 0.1)
     -- What it says of the player: hidden as one when the tab has nobody.
     local content = CreateFrame("Frame", nil, pane)
     content:SetAllPoints()
@@ -2380,8 +2425,9 @@ local function BuildBoard()
     for i, label in ipairs({ B.base, B.speed, B.luck, B.deaths }) do
         local tile = CreateFrame("Frame", nil, content)
         tile.back = tile:CreateTexture(nil, "BACKGROUND", nil, 4)
+        FG.Skin:Track(tile.back)
         tile.back:SetAllPoints()
-        Fade(tile.back, { 0.2, 0.275, 0.44 }, { 0.016, 0.035, 0.07 }, 0.55, 0.6)
+        Fade(tile.back, SHADE.tileTop, SHADE.tileBottom, 0.55, 0.6)
         tile.label = Text(tile, 10, "muted")
         tile.label:SetPoint("TOPLEFT", 6, -5)
         tile.label:SetText(label)
@@ -2439,7 +2485,7 @@ local function BuildBoard()
     pane.quests = CreateFrame("Frame", nil, content)
     pane.quests:SetPoint("TOPLEFT", 10, -PANE_TOP)
     pane.quests:SetPoint("BOTTOMRIGHT", -8, PANE_BOTTOM)
-    pane.mark = Solid(pane.quests, "ARTWORK", 0.137, 0.204, 0.31, 1)
+    pane.mark = FG.Skin:Fill(pane.quests, "ARTWORK", "edge", 1)
     pane.mark:SetWidth(5)
     pane.mark.host = pane.quests
     pane.mark:Hide()

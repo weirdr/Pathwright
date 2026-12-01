@@ -130,6 +130,7 @@ function Options.GuideFilters(parent, name, changed, themed)
             return fs
         end
         local fs = bar:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+        FG.Skin:Track(fs)
         fs:SetText(text)
         return fs
     end
@@ -251,6 +252,7 @@ local function GuideRow(parent)
     local row = CreateFrame("Frame", nil, parent)
     row:SetHeight(ROW)
     row.lit = row:CreateTexture(nil, "BACKGROUND")
+    FG.Skin:Track(row.lit)
     row.lit:SetAllPoints()
     row.lit:SetColorTexture(1, 0.82, 0, 0.08)
     row.delete = Options.Button(row, T("Delete"), 80, function()
@@ -283,11 +285,13 @@ local function GuideRow(parent)
     end, T("Several players of this group guide are of your race and class: which one you are"))
     row.who:SetPoint("RIGHT", row.restart, "LEFT", -4, 0)
     row.name = row:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    FG.Skin:Track(row.name)
     row.name:SetPoint("TOPLEFT", 8, -4)
     row.name:SetPoint("RIGHT", row.who, "LEFT", -8, 0)
     row.name:SetJustifyH("LEFT")
     row.name:SetWordWrap(false)
     row.details = row:CreateFontString(nil, "ARTWORK", "GameFontDisableSmall")
+    FG.Skin:Track(row.details)
     row.details:SetPoint("TOPLEFT", 8, -21)
     row.details:SetPoint("RIGHT", row.who, "LEFT", -8, 0)
     row.details:SetJustifyH("LEFT")
@@ -334,6 +338,7 @@ Options:AddBlock(function(parent)
     filters:SetPoint("TOPLEFT", 0, -32)
     filters:SetPoint("TOPRIGHT", 0, -32)
     local empty = block:CreateFontString(nil, "ARTWORK", "GameFontHighlight")
+    FG.Skin:Track(empty)
     empty:SetPoint("TOPLEFT", filters, "BOTTOMLEFT", 0, -8)
     empty:SetPoint("RIGHT", block, "RIGHT", -6, 0)
     empty:SetJustifyH("LEFT")
@@ -347,6 +352,7 @@ Options:AddBlock(function(parent)
         Options:Refresh()
     end)
     local pages = block:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
+    FG.Skin:Track(pages)
     prev:SetPoint("BOTTOMLEFT", 0, 0)
     pages:SetPoint("LEFT", prev, "RIGHT", 10, 0)
     nextPage:SetPoint("LEFT", pages, "RIGHT", 10, 0)
@@ -543,6 +549,190 @@ local function AskReload()
     end)
 end
 
+-- The player's own theme --------------------------------------------------------------------
+-- A small window in the addon's look: the ground, the accent and the texts of the theme "Custom",
+-- each picked with the game's color picker or typed as "rrggbb", a strip showing the result. With
+-- the theme "Custom" chosen, every window takes the colors as they are picked (Skin:Apply).
+local COLOR_ROWS = {
+    { key = "customBg", label = T("Background"), help = T("Windows and the guide's card") },
+    { key = "customAccent", label = T("Accent"), help = T("The top line, the tab chosen, the step under way") },
+    { key = "customText", label = T("Text"), help = T("Names and figures; the quieter texts follow it") },
+}
+local colorsFrame
+
+--- The strip: the theme the three colors make (Skin.CustomPalette), ground, accent line and texts.
+local function PreviewColors()
+    local f = colorsFrame
+    local p = FG.Skin.CustomPalette(FG:Get("customBg"), FG:Get("customAccent"), FG:Get("customText"))
+    f.preview.bg:SetColorTexture(p.bg[1], p.bg[2], p.bg[3], 1)
+    f.preview.edge:SetColorTexture(p.edge[1], p.edge[2], p.edge[3], 1)
+    f.preview.top:SetColorTexture(p.blue[1], p.blue[2], p.blue[3], 1)
+    f.preview.title:SetTextColor(p.text[1], p.text[2], p.text[3])
+    f.preview.sub:SetTextColor(p.text2[1], p.text2[2], p.text2[3])
+    f.preview.link:SetTextColor(p.accent[1], p.accent[2], p.accent[3])
+    for _, row in ipairs(f.rows) do
+        local hex = FG.Skin.ParseHex(FG:Get(row.key)) or FG.defaults[row.key]
+        row.swatch.color:SetColorTexture(
+            tonumber(hex:sub(1, 2), 16) / 255,
+            tonumber(hex:sub(3, 4), 16) / 255,
+            tonumber(hex:sub(5, 6), 16) / 255,
+            1
+        )
+        if not row.box:HasFocus() then row.box:SetText("#" .. hex:upper()) end
+    end
+end
+
+--- One of the three colors chosen: saved when it is a color (its default: nothing saved).
+function Options:SetCustomColor(key, text)
+    local hex, ours = FG.Skin.ParseHex(text), false
+    for _, row in ipairs(COLOR_ROWS) do
+        ours = ours or row.key == key
+    end
+    if not hex or not ours then return false end
+    FG:Save(key, hex ~= FG.defaults[key] and hex or nil)
+    if colorsFrame then PreviewColors() end
+    return true
+end
+
+--- The game's color picker on one of the three colors (its two forms: the newer clients' set-up
+--- call, the older ones' fields).
+local function PickColor(key)
+    local hex = FG.Skin.ParseHex(FG:Get(key)) or FG.defaults[key]
+    local r, g, b = tonumber(hex:sub(1, 2), 16) / 255, tonumber(hex:sub(3, 4), 16) / 255, tonumber(hex:sub(5, 6), 16) / 255
+    local picker = ColorPickerFrame
+    if not picker then return end
+    local function Take(red, green, blue)
+        Options:SetCustomColor(key, string.format("%02x%02x%02x", red * 255 + 0.5, green * 255 + 0.5, blue * 255 + 0.5))
+    end
+    local function Changed()
+        local red, green, blue = picker:GetColorRGB()
+        Take(red, green, blue)
+    end
+    local function Cancelled() Take(r, g, b) end
+    if picker.SetupColorPickerAndShow then
+        picker:SetupColorPickerAndShow({ r = r, g = g, b = b, hasOpacity = false, swatchFunc = Changed, cancelFunc = Cancelled })
+    else
+        picker.hasOpacity, picker.func, picker.cancelFunc = false, Changed, Cancelled
+        picker:SetColorRGB(r, g, b)
+        picker:Hide()
+        picker:Show()
+    end
+end
+
+local function CreateColors()
+    local Skin = FG.Skin
+    local f = CreateFrame("Frame", "PathwrightColors", FG.UIRoot, "BackdropTemplate")
+    colorsFrame = f
+    f:SetSize(380, 292)
+    f:SetPoint("CENTER")
+    f:SetFrameStrata("DIALOG")
+    f:SetToplevel(true)
+    f:SetClampedToScreen(true)
+    FG:Draggable(f)
+    f.title = Skin:Text(f, 15, "text")
+    f.title:SetPoint("TOPLEFT", 14, -12)
+    f.title:SetText(T("Your colors"))
+    f.close = Skin:CloseButton(f)
+    f.rows = {}
+    for i, def in ipairs(COLOR_ROWS) do
+        local row = { key = def.key }
+        local y = -44 - (i - 1) * 46
+        row.swatch = CreateFrame("Button", nil, f)
+        row.swatch:SetSize(30, 30)
+        row.swatch:SetPoint("TOPLEFT", 14, y)
+        row.swatch.edge = Skin:Fill(row.swatch, "BACKGROUND", "muted", 1)
+        row.swatch.edge:SetAllPoints()
+        row.swatch.color = row.swatch:CreateTexture(nil, "ARTWORK")
+        FG.Skin:Track(row.swatch.color)
+        row.swatch.color:SetPoint("TOPLEFT", 1, -1)
+        row.swatch.color:SetPoint("BOTTOMRIGHT", -1, 1)
+        row.swatch:SetScript("OnClick", function() PickColor(def.key) end)
+        row.label = Skin:Text(f, 12, "text")
+        row.label:SetPoint("TOPLEFT", row.swatch, "TOPRIGHT", 10, -1)
+        row.label:SetText(def.label)
+        row.help = Skin:Text(f, 10, "muted")
+        row.help:SetPoint("TOPLEFT", row.label, "BOTTOMLEFT", 0, -3)
+        row.help:SetWidth(210)
+        row.help:SetJustifyH("LEFT")
+        row.help:SetText(def.help)
+        row.box = Skin:Input(f, 84)
+        row.box:SetPoint("TOPRIGHT", -14, y - 5)
+        row.box:SetAutoFocus(false)
+        row.box:SetMaxLetters(7)
+        local function Typed()
+            if not Options:SetCustomColor(def.key, row.box:GetText()) then PreviewColors() end
+            row.box:ClearFocus()
+        end
+        row.box:SetScript("OnEnterPressed", Typed)
+        row.box:SetScript("OnEscapePressed", function()
+            row.box:ClearFocus()
+            PreviewColors()
+        end)
+        row.box:HookScript("OnEditFocusLost", function() Options:SetCustomColor(def.key, row.box:GetText()) end)
+        f.rows[i] = row
+    end
+    -- What the three make.
+    local preview = CreateFrame("Frame", nil, f)
+    preview:SetPoint("TOPLEFT", 14, -186)
+    preview:SetPoint("TOPRIGHT", -14, -186)
+    preview:SetHeight(52)
+    preview.edge = preview:CreateTexture(nil, "BACKGROUND")
+    FG.Skin:Track(preview.edge)
+    preview.edge:SetAllPoints()
+    preview.bg = preview:CreateTexture(nil, "BORDER")
+    FG.Skin:Track(preview.bg)
+    preview.bg:SetPoint("TOPLEFT", 1, -1)
+    preview.bg:SetPoint("BOTTOMRIGHT", -1, 1)
+    preview.top = preview:CreateTexture(nil, "ARTWORK")
+    FG.Skin:Track(preview.top)
+    preview.top:SetPoint("TOPLEFT", 1, -1)
+    preview.top:SetPoint("TOPRIGHT", -1, -1)
+    preview.top:SetHeight(3)
+    preview.title = Skin:Text(preview, 13, "text")
+    preview.title:SetPoint("TOPLEFT", 10, -10)
+    preview.title:SetText(T("Arathi Highlands"))
+    preview.sub = Skin:Text(preview, 11, "text2")
+    preview.sub:SetPoint("TOPLEFT", preview.title, "BOTTOMLEFT", 0, -4)
+    preview.sub:SetText(T("Step 137 / 207"))
+    preview.link = Skin:Text(preview, 11, "accent")
+    preview.link:SetPoint("BOTTOMRIGHT", -10, 10)
+    preview.link:SetText(T("+ 8 steps..."))
+    f.preview = preview
+    f.note = Skin:Text(f, 10, "muted")
+    f.note:SetPoint("BOTTOMLEFT", 14, 44)
+    f.note:SetPoint("BOTTOMRIGHT", -14, 44)
+    f.note:SetJustifyH("LEFT")
+    f.note:SetText(T("With the Custom theme chosen, every window takes these colors as you pick them."))
+    f.reset = Skin:Button(f, T("Reset"), 90, function()
+        for _, def in ipairs(COLOR_ROWS) do
+            FG:Save(def.key, nil)
+        end
+        PreviewColors()
+    end)
+    f.reset:SetPoint("BOTTOMLEFT", 14, 14)
+    -- The colors show only with the theme "Custom": one click chooses it.
+    f.apply = Skin:Button(f, T("Use these colors"), 150, function()
+        if FG:Get("uiTheme") ~= "custom" then FG:Save("uiTheme", "custom") end
+    end)
+    f.apply:SetPoint("BOTTOMRIGHT", -14, 14)
+    Skin:Style(f, "window", { f.title })
+    f:SetScale(FG:Get("scale") or 1)
+    if UISpecialFrames then table.insert(UISpecialFrames, "PathwrightColors") end
+    f:Hide()
+end
+
+--- Open the window of the player's own colors, or close it (`open`: open it).
+function Options:ToggleColors(open)
+    if not colorsFrame then CreateColors() end
+    if colorsFrame:IsShown() and not open then return colorsFrame:Hide() end
+    colorsFrame:Show()
+    PreviewColors()
+end
+
+function Options:ColorsShown() return colorsFrame ~= nil and colorsFrame:IsShown() and true or false end
+
+Options.AskReload = AskReload
+
 --- Save a setting chosen in the options (its default: nothing saved).
 local function Write(option, v)
     if option.kind == "number" then
@@ -553,6 +743,8 @@ local function Write(option, v)
     writing = option.key
     FG:Save(option.key, v)
     writing = nil
+    -- The player's own theme: its colors are chosen in their window.
+    if option.key == "uiTheme" and v == "custom" then Options:ToggleColors(true) end
     if option.reload then AskReload() end
 end
 

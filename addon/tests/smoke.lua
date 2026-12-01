@@ -8199,7 +8199,8 @@ local function SettingsTest()
     Option("Pathwright_pathMode"):SetValueToDefault()
     -- Applied after a /reload only: said in its help; the game's dialog offers to reload, once for
     -- changes made together.
-    assert(controls.uiTheme.data.tooltip:find("/reload", 1, true), "the help says /reload")
+    assert(controls.suiteSkin.data.tooltip:find("/reload", 1, true), "the help says /reload")
+    assert(not controls.uiTheme.data.tooltip:find("/reload", 1, true), "a theme is applied at once")
     runTimers()
     calls.StaticPopup_Show = nil
     local asked = 0
@@ -8213,6 +8214,7 @@ local function SettingsTest()
     Option("Pathwright_uiTheme"):SetValue("parchemin")
     Option("Pathwright_suiteSkin"):SetValue(not FG:Get("suiteSkin"))
     assert(PathwrightDB.settings.uiTheme == "parchemin" and asked == 0, "theme saved, asked after the changes")
+    assert(FG.Skin.theme == "parchemin" and FG.Skin.light, "and applied at once")
     runTimers()
     assert(asked == 1, "asked once: " .. asked)
     StaticPopupDialogs.PATHWRIGHT_RELOAD.OnAccept()
@@ -8222,6 +8224,172 @@ local function SettingsTest()
     Option("Pathwright_suiteSkin"):SetValueToDefault()
     runTimers()
     StaticPopup_Show = record("StaticPopup_Show")
+    -- The themes: each one has every color of the first, readable texts on its ground.
+    do
+        local Skin = FG.Skin
+        local keys = {}
+        for key in pairs(Skin.Palettes.dark) do
+            keys[#keys + 1] = key
+        end
+        for _, name in ipairs({ "dark", "ember", "twilight", "warchief", "jade", "slate", "parchemin" }) do
+            local palette = Skin.Palette(name)
+            assert(palette == Skin.Palettes[name], "a theme of ours: " .. name)
+            for _, key in ipairs(keys) do
+                local c = palette[key]
+                assert(type(c) == "table" and #c == 3, name .. " has no " .. key)
+            end
+            for _, ink in ipairs({ "text", "text2", "muted", "accent", "gold", "green", "orange", "red" }) do
+                local gap = math.abs(Skin.Luma(palette[ink]) - Skin.Luma(palette.bg))
+                assert(gap >= 0.25, name .. ": " .. ink .. " too close to the ground, " .. gap)
+            end
+            assert((palette.light == true) == (name == "parchemin"), name .. ": light or dark")
+        end
+        assert(Skin.Palette("no such theme") == Skin.Palettes.dark, "an unknown theme: the first one")
+        -- Every choice of the setting is a theme, and the other way round.
+        local choices = 0
+        for _, choice in ipairs(FG.settingOptions.uiTheme.options) do
+            choices = choices + 1
+            assert(choice.value == "custom" or Skin.Palettes[choice.value], "no palette for " .. choice.value)
+        end
+        assert(choices == 8, "six dark themes, the parchment and the player's own: " .. choices)
+        -- A color as typed.
+        assert(Skin.ParseHex("#1C1C1C") == "1c1c1c" and Skin.ParseHex(" abc ") == "aabbcc")
+        assert(Skin.ParseHex("12345") == nil and Skin.ParseHex("zzzzzz") == nil and Skin.ParseHex(nil) == nil)
+        -- The player's own: the three colors, the rest worked out from them.
+        local own = Skin.CustomPalette("101418", "e0903a", "f2f2f2")
+        for _, key in ipairs(keys) do
+            assert(type(own[key]) == "table" and #own[key] == 3, "custom has no " .. key)
+        end
+        assert(not own.light and math.abs(own.bg[1] - 0x10 / 255) < 1e-9 and math.abs(own.blue[1] - 0xe0 / 255) < 1e-9)
+        assert(Skin.Luma(own.edge) > Skin.Luma(own.bg) and Skin.Luma(own.muted) < Skin.Luma(own.text), "edges and quiet texts between the two")
+        -- A light ground: a light theme, the parchment's inks for what the colors say.
+        local pale = Skin.CustomPalette("f4ecd8", "8a4512", "2a2219")
+        assert(pale.light == true and pale.green == Skin.Palettes.parchemin.green, "a light custom theme")
+        -- Texts as dark as the ground cannot be read: made light; an accent lost in it: pulled out.
+        local hidden = Skin.CustomPalette("101418", "12161a", "181c20")
+        assert(Skin.Luma(hidden.text) > 0.9, "the text is made readable")
+        assert(Skin.Luma(hidden.blue) - Skin.Luma(hidden.bg) > 0.2, "the accent too")
+        -- Nonsense saved: the defaults.
+        local odd = Skin.CustomPalette("nope", nil, 12)
+        assert(math.abs(odd.bg[1] - 0x10 / 255) < 1e-9 and math.abs(odd.text[1] - 0xf2 / 255) < 1e-9, "defaults for what is not a color")
+    end
+    -- A theme is applied at once: the colors are one table changed in place, and what was
+    -- painted with one of them is painted again, by hand or through the skin's helpers.
+    do
+        local Skin = FG.Skin
+        local function region()
+            local t = {}
+            function t:SetColorTexture(r, g, b, alpha) self.color = { r, g, b, alpha } end
+            function t:SetTextColor(r, g, b, alpha) self.ink = { r, g, b, alpha } end
+            function t:SetVertexColor(r, g, b, alpha) self.tint = { r, g, b, alpha } end
+            function t:SetFontObject() end
+            function t:SetJustifyH() end
+            function t:SetWordWrap() end
+            function t:GetFont() end
+            function t:SetFont() end
+            return t
+        end
+        local parent = {}
+        function parent:CreateTexture() return region() end
+        function parent:CreateFontString() return region() end
+        local function same(c, color) return math.abs(c[1] - color[1]) < 1e-6 and math.abs(c[2] - color[2]) < 1e-6 and math.abs(c[3] - color[3]) < 1e-6 end
+        local colors, accent = Skin.colors, Skin.colors.accent
+        local shownReload = 0
+        StaticPopup_Show = function(which)
+            if which == "PATHWRIGHT_RELOAD" then shownReload = shownReload + 1 end
+        end
+        assert(Skin.theme == "dark" and same(colors.bg, Skin.Palettes.dark.bg), "the first theme")
+        local bar = Skin:Fill(parent, "ARTWORK", "accent", 0.5)
+        local label = Skin:Text(parent, 11, "text2")
+        local byHand = Skin:Track(region())
+        byHand:SetColorTexture(colors.green[1], colors.green[2], colors.green[3], 1)
+        local mixed = Skin:Track(region())
+        mixed:SetColorTexture(0.123, 0.456, 0.789, 1)
+        local icon = Skin:Track(region())
+        icon:SetVertexColor(1, 1, 1, 1)
+        local old = { colors.gold[1], colors.gold[2], colors.gold[3] }
+        local ember = Skin.Palettes.ember
+        FG:Save("uiTheme", "ember")
+        runTimers()
+        assert(Skin.theme == "ember" and Skin.colors == colors and colors.accent == accent, "the same tables, new numbers")
+        assert(same(colors.bg, ember.bg) and same(accent, ember.accent), "the theme's colors")
+        assert(same(bar.color, ember.accent) and bar.color[4] == 0.5, "a fill follows, with its alpha")
+        assert(same(label.ink, ember.text2), "a text follows")
+        assert(same(byHand.color, ember.green), "what was painted by hand with a theme color follows")
+        assert(mixed.color[1] == 0.123, "a color that is none of the theme's is left alone")
+        assert(icon.tint[1] == 1 and icon.tint[2] == 1, "an icon's white tint is not the theme's text")
+        assert(shownReload == 0, "a dark theme after a dark one: no reload asked")
+        -- Painted later with another of the theme's colors: followed under its new name.
+        byHand:SetColorTexture(colors.red[1], colors.red[2], colors.red[3], 1)
+        -- Numbers copied when the addon loaded: given the theme's.
+        local stale = Skin:Track(region())
+        stale:SetColorTexture(old[1], old[2], old[3], 1)
+        assert(same(stale.color, ember.gold), "old numbers are corrected")
+        FG:Save("uiTheme", "jade")
+        runTimers()
+        assert(same(byHand.color, Skin.Palettes.jade.red) and same(stale.color, Skin.Palettes.jade.gold), "and followed after")
+        -- Shades worked out from the theme (the leaderboard's and the feedback window's fades),
+        -- and what draws itself from them is told of each change.
+        local jade = Skin.Palettes.jade
+        assert(same(Skin.Blend("bg", "blue", 0), jade.bg) and same(Skin.Blend("bg", "blue", 1), jade.blue), "a blend's ends")
+        assert(Skin.Luma(Skin.Deep(0.5)) < Skin.Luma(jade.bg), "deeper than the ground on a dark theme")
+        assert(Skin.Luma(Skin.Tone("green", 0.3)) > Skin.Luma(jade.green) and Skin.Luma(Skin.Tone("green", -0.3)) < Skin.Luma(jade.green))
+        local told = 0
+        Skin:OnApply(function() told = told + 1 end)
+        local own = Skin:Own(region())
+        own:SetColorTexture(colors.text[1], colors.text[2], colors.text[3], 1)
+        FG:Save("uiTheme", "slate")
+        runTimers()
+        assert(told == 1, "told once of the change: " .. told)
+        assert(same(own.color, jade.text), "what draws itself is not repainted")
+        FG:Save("uiTheme", "jade")
+        runTimers()
+        -- The world's colors keep the first theme's light inks, with the theme's accents.
+        assert(same(Skin.worldColors.text, Skin.Palettes.dark.text) and same(Skin.worldColors.accent, Skin.Palettes.jade.accent))
+        -- The player's own colors show as they are picked, with the theme "Custom".
+        FG:Save("uiTheme", "custom")
+        FG.Options:SetCustomColor("customAccent", "3fd65a")
+        assert(Skin.theme == "custom" and math.abs(colors.blue[1] - 0x3f / 255) < 1e-6, "custom colors applied at once")
+        FG.Options:SetCustomColor("customAccent", "e0903a")
+        -- A light ground after a dark one changes what is made once: the reload is offered.
+        FG:Save("uiTheme", "parchemin")
+        runTimers()
+        assert(Skin.light and shownReload == 1, "light after dark: reload offered, " .. shownReload)
+        FG:Save("uiTheme", nil)
+        runTimers()
+        assert(Skin.theme == "dark" and not Skin.light and same(colors.bg, Skin.Palettes.dark.bg), "back to the first theme")
+        assert(same(bar.color, Skin.Palettes.dark.accent), "and its colors")
+        StaticPopup_Show = record("StaticPopup_Show")
+    end
+    -- The player's own theme: choosing it opens its colors (no reload asked: the window has its
+    -- button); a color typed is saved, its default is not.
+    do
+        local shown = 0
+        StaticPopup_Show = function(which)
+            if which == "PATHWRIGHT_RELOAD" then shown = shown + 1 end
+        end
+        Option("Pathwright_uiTheme"):SetValue("custom")
+        runTimers()
+        assert(PathwrightDB.settings.uiTheme == "custom" and shown == 0, "custom saved, no reload asked: " .. shown)
+        assert(FG.Skin.theme == "custom", "and applied")
+        assert(FG.Options:ColorsShown(), "its colors open")
+        assert(FG.Options:SetCustomColor("customAccent", "#3FD65A"), "a color typed")
+        assert(PathwrightDB.settings.customAccent == "3fd65a" and FG:Get("customAccent") == "3fd65a")
+        assert(not FG.Options:SetCustomColor("customAccent", "green"), "not a color: refused")
+        assert(FG:Get("customAccent") == "3fd65a", "and the color kept")
+        assert(not FG.Options:SetCustomColor("uiTheme", "3fd65a"), "only the three colors")
+        assert(FG.Options:SetCustomColor("customAccent", "E0903A") and PathwrightDB.settings.customAccent == nil, "its default: nothing saved")
+        local custom = FG.Skin.Palette("custom")
+        assert(math.abs(custom.blue[1] - 0xe0 / 255) < 1e-9, "the palette is the saved colors'")
+        FG.Options:ToggleColors()
+        assert(not FG.Options:ColorsShown(), "closed again")
+        SlashCmdList.PATHWRIGHT("colors")
+        assert(FG.Options:ColorsShown(), "/pw colors opens it")
+        FG.Options:ToggleColors()
+        Option("Pathwright_uiTheme"):SetValueToDefault()
+        runTimers()
+        StaticPopup_Show = record("StaticPopup_Show")
+    end
     -- The language: the game's, then each language.
     local languages = controls.locale.data.options()
     assert(languages[1].value == "" and languages[1].label:find("Français", 1, true), "the game's first")
