@@ -5,6 +5,8 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Addon colors: five new dark themes beside the blue one and the parchment (Ember, Twilight, Warchief, Jade, Slate), and your own: choose Custom, or type /pw colors, to pick the background, the accent and the text color; the rest is worked out from them. A theme is now applied at once, without /reload, and your own colors show on every window as you pick them.
+- The Start over questions of the Guides window and the words beside the planned level ("1.8 levels ahead", "on track") are now translated: they were shown in English in every language.
 - Azshara (54-54): the Korsa step now warns that he can be hostile when your Timbermaw standing is too low (players' reports), and says to skip both his quests, Thinning Their Forces and Later, Satyr.
 - Un'Goro Crater (53-54): if you leave Pawn Captures Queen unfinished, the guide no longer sends you to turn in Calm Before the Storm, or to the quests after it, in Orgrimmar.
 

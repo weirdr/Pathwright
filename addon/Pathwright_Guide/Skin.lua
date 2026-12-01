@@ -1,6 +1,8 @@
--- Look of the addon's frames, decided in one place: Pathwright's own (dark blue cards, the app's
--- colors) or, with the setting `suiteSkin`, the style of a loaded UI suite (ElvUI, EllesmereUI,
--- SpartanUI); skins registered through PathwrightAPI apply on top. Read when frames are created:
+-- Look of the addon's frames, decided in one place: Pathwright's own (a theme's colors, the
+-- setting `uiTheme`) or, with the setting `suiteSkin`, the style of a loaded UI suite (ElvUI,
+-- EllesmereUI, SpartanUI); skins registered through PathwrightAPI apply on top. A theme is
+-- applied at once (Skin:Apply): the colors are one table changed in place, and every texture and
+-- text painted with one of them is repainted. The suite's style is read when frames are created:
 -- changing it needs a /reload.
 --
 -- Frame kinds: "window" (the guide: full card or minimal strip), "panel" (secondary boxes: quest
@@ -74,31 +76,342 @@ local LIGHT = {
     },
 }
 for name, hexes in pairs(LIGHT) do
-    local palette = { blue = PALETTES.dark.blue, cyan = PALETTES.dark.cyan }
+    local palette = { blue = PALETTES.dark.blue, cyan = PALETTES.dark.cyan, light = true }
     for key, hex in pairs(hexes) do
         palette[key] = rgb(hex)
     end
     PALETTES[name] = palette
 end
 
--- The setting `uiTheme` (from the app's Config.lua), read once: changing it needs a /reload.
-Skin.theme = PALETTES[FG:Get("uiTheme")] and FG:Get("uiTheme") or "dark"
-Skin.light = Skin.theme ~= "dark"
-Skin.colors = PALETTES[Skin.theme]
-
--- Over the game world (the compass, the arrow, the mark over an NPC, the map's pins): the dark
--- theme's colors, light inks that read on any ground, the parchment's amber in place of blue.
-local WORLD_AMBER = { blue = "c46a1c", cyan = "f2b445", accent = "f0a948", lightBlue = "f5c76a" }
-local world = {}
-for key, c in pairs(PALETTES.dark) do
-    world[key] = c
+-- More dark themes, each a ground and its own accents where the first has blue (`blue`: the step
+-- under way, the top line; `accent`: links, the tab chosen; `cyan`: a second accent). The colors
+-- that say something (gold, green, orange, red) keep their meaning and shift a little.
+local DARK = {
+    -- Neutral charcoal, one orange accent.
+    ember = {
+        bg = "1c1c1c", edge = "454545", line = "333333", blue = "f26a1b", cyan = "ffb347", accent = "ff9a52",
+        text = "f0f0f0", text2 = "c4c4c4", muted = "949494", dim = "6e6e6e", gold = "ffc233", green = "3fd65a",
+        orange = "ff9040", red = "ff6b57", purple = "c58cff", lightBlue = "ffc48a", xpTrack = "0e0e0e", xp = "f26a1b",
+    },
+    -- Near-black indigo, violet and blue.
+    twilight = {
+        bg = "0c0c1b", edge = "34346a", line = "1f1f42", blue = "7c4dff", cyan = "4f8dff", accent = "b79cff",
+        text = "f1efff", text2 = "c2bfe0", muted = "8f8cb5", dim = "6a6790", gold = "ffd166", green = "4ade80",
+        orange = "ff9d57", red = "ff6b7a", purple = "c58cff", lightBlue = "9cc2ff", xpTrack = "06060f", xp = "9d6bff",
+    },
+    -- Dark oxblood, crimson and brass.
+    warchief = {
+        bg = "170c0c", edge = "552525", line = "331919", blue = "b3261e", cyan = "d9a441", accent = "ff8a70",
+        text = "f7eeea", text2 = "d6bfb8", muted = "a68a83", dim = "7d645e", gold = "f0c14b", green = "5fd67f",
+        orange = "ff9d4d", red = "ff7a6b", purple = "d19cff", lightBlue = "ffc2a8", xpTrack = "0b0505", xp = "d43d2f",
+    },
+    -- Deep forest, a teal accent kept apart from the green of what is done.
+    jade = {
+        bg = "0b1614", edge = "2a4a47", line = "172d2b", blue = "14806f", cyan = "7fb2ff", accent = "5fd9c4",
+        text = "eef7f4", text2 = "b9cfca", muted = "84a39d", dim = "5f7d77", gold = "f2cf5b", green = "7be05a",
+        orange = "ff9d4d", red = "ff7566", purple = "c5a3ff", lightBlue = "9be8da", xpTrack = "050c0b", xp = "2fbf9f",
+    },
+    -- Graphite, a single gold accent.
+    slate = {
+        bg = "121416", edge = "3a4047", line = "262a2f", blue = "d9a520", cyan = "9aa7b3", accent = "f0c64f",
+        text = "f4f5f6", text2 = "c2c7cc", muted = "8d949b", dim = "666d74", gold = "f0c64f", green = "4fd68a",
+        orange = "ff9550", red = "ff6f61", purple = "c3a6ff", lightBlue = "c9d3dc", xpTrack = "090a0b", xp = "d9a520",
+    },
+}
+for name, hexes in pairs(DARK) do
+    local palette = {}
+    for key, hex in pairs(hexes) do
+        palette[key] = rgb(hex)
+    end
+    PALETTES[name] = palette
 end
-if Skin.theme == "parchemin" then
-    for key, hex in pairs(WORLD_AMBER) do
-        world[key] = rgb(hex)
+Skin.Palettes = PALETTES
+
+--- "rrggbb" as typed by a player ("#1C1C1C", "1c1c1c", "abc"), nil when it is not a color.
+function Skin.ParseHex(text)
+    local hex = type(text) == "string" and text:gsub("^%s*#?", ""):gsub("%s+$", ""):lower() or ""
+    if #hex == 3 and hex:match("^%x%x%x$") then hex = hex:gsub("%x", "%0%0") end
+    if #hex ~= 6 or not hex:match("^%x%x%x%x%x%x$") then return nil end
+    return hex
+end
+
+local function Mix(a, b, t) return { a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t } end
+
+--- How light a color is, 0 to 1.
+local function Luma(c) return 0.299 * c[1] + 0.587 * c[2] + 0.114 * c[3] end
+Skin.Luma = Luma
+
+--- The player's own theme from three colors ("rrggbb": the ground, the accent, the texts): the
+--- edges, lines and quieter texts are worked out from them; the colors that say something are
+--- the dark themes' on a dark ground, the parchment's on a light one. A text too close to the
+--- ground to be read becomes white or near black, so that a theme cannot hide its own texts.
+function Skin.CustomPalette(bgHex, accentHex, textHex)
+    local bg = rgb(Skin.ParseHex(bgHex) or "101418")
+    local accent = rgb(Skin.ParseHex(accentHex) or "e0903a")
+    local text = rgb(Skin.ParseHex(textHex) or "f2f2f2")
+    local light = Luma(bg) > 0.5
+    if math.abs(Luma(text) - Luma(bg)) < 0.4 then text = light and { 0.1, 0.1, 0.1 } or { 0.96, 0.96, 0.96 } end
+    -- An accent as dark (or as light) as the ground would vanish on it: pulled toward the text.
+    if math.abs(Luma(accent) - Luma(bg)) < 0.15 then accent = Mix(accent, text, 0.45) end
+    local base = light and PALETTES.parchemin or PALETTES.dark
+    return {
+        light = light or nil,
+        bg = bg,
+        edge = Mix(bg, text, 0.24),
+        line = Mix(bg, text, 0.13),
+        blue = accent,
+        cyan = Mix(accent, text, 0.5),
+        accent = Mix(accent, text, 0.3),
+        text = text,
+        text2 = Mix(text, bg, 0.25),
+        muted = Mix(text, bg, 0.45),
+        dim = Mix(text, bg, 0.6),
+        gold = base.gold,
+        green = base.green,
+        orange = base.orange,
+        red = base.red,
+        purple = base.purple,
+        lightBlue = Mix(accent, text, 0.5),
+        xpTrack = Mix(bg, light and text or { 0, 0, 0 }, light and 0.12 or 0.5),
+        xp = accent,
+    }
+end
+
+--- The palette of theme `name` ("custom": from the player's three colors), the first one's when
+--- it is unknown.
+function Skin.Palette(name)
+    if name == "custom" then
+        return Skin.CustomPalette(FG:Get("customBg"), FG:Get("customAccent"), FG:Get("customText"))
+    end
+    return PALETTES[name] or PALETTES.dark
+end
+
+-- The setting `uiTheme` (from the app's Config.lua). `Skin.colors` is a table of its own, never
+-- a theme's: a change of theme writes the new colors into it (Skin:Apply), so that whoever kept
+-- the table, or one of its colors, has the new ones.
+local chosen = FG:Get("uiTheme")
+Skin.theme = (chosen == "custom" or PALETTES[chosen]) and chosen or "dark"
+Skin.colors = {}
+Skin.worldColors = {}
+local world = Skin.worldColors
+-- The colors as they were when the addon loaded: a file that copied their numbers then still
+-- paints with them, and is given the theme's instead (Track).
+local loaded = {}
+
+local COLOR_KEYS = {
+    "bg", "edge", "line", "text", "text2", "muted", "dim", "blue", "accent", "cyan", "gold", "green", "orange", "red",
+    "purple", "lightBlue", "xpTrack", "xp",
+}
+
+--- Write the colors of `from` into `into`, color by color, keeping its tables.
+local function Pour(into, from)
+    for _, key in ipairs(COLOR_KEYS) do
+        local c, t = from[key], into[key]
+        if not t then
+            t = {}
+            into[key] = t
+        end
+        t[1], t[2], t[3] = c[1], c[2], c[3]
     end
 end
-Skin.worldColors = world
+
+-- Over the game world (the compass, the arrow, the mark over an NPC, the map's pins): the first
+-- theme's light inks, which read on any ground, with the theme's own accents in place of its
+-- blue (the parchment's amber; a custom theme's accent, lightened when it is a dark one).
+local WORLD_AMBER = { blue = "c46a1c", cyan = "f2b445", accent = "f0a948", lightBlue = "f5c76a" }
+
+--- The colors of theme `name` into `Skin.colors` and the world's.
+local function Load(name)
+    local palette = Skin.Palette(name)
+    Pour(Skin.colors, palette)
+    Skin.light = palette.light == true
+    Pour(world, PALETTES.dark)
+    if name == "parchemin" then
+        for key, hex in pairs(WORLD_AMBER) do
+            local c = rgb(hex)
+            world[key][1], world[key][2], world[key][3] = c[1], c[2], c[3]
+        end
+    elseif name ~= "dark" then
+        for _, key in ipairs({ "blue", "cyan", "accent", "lightBlue" }) do
+            local c = Skin.colors[key]
+            -- Seen against the world, not the theme's ground: never darker than a mid tone.
+            if Luma(c) < 0.45 then c = Mix(c, { 1, 1, 1 }, 0.4) end
+            world[key][1], world[key][2], world[key][3] = c[1], c[2], c[3]
+        end
+    end
+end
+Load(Skin.theme)
+Pour(loaded, Skin.colors)
+
+-- What is painted with the theme ----------------------------------------------------------------
+-- A texture or a text given one of the theme's colors is remembered with the color's name, by
+-- what it was last painted with: its color (SetColorTexture), its tint (SetVertexColor), its ink
+-- (SetTextColor), a frame's ground and edge. The name is told from the numbers, so that the many
+-- places that paint by hand (a row turning green, a button under the mouse) are followed too. A
+-- color that is none of the theme's (a mix, a class color) is left to whoever painted it.
+local tracked = setmetatable({}, { __mode = "k" })
+local gradients = setmetatable({}, { __mode = "k" })
+local repainting = false
+local PAINTS = { "SetColorTexture", "SetVertexColor", "SetTextColor", "SetBackdropColor", "SetBackdropBorderColor" }
+
+local function Near(c, r, g, b)
+    return math.abs(c[1] - r) < 0.002 and math.abs(c[2] - g) < 0.002 and math.abs(c[3] - b) < 0.002
+end
+
+--- The name of the color r, g, b in `colors` (`prefer`: the name it had, when it still is).
+local function NameIn(colors, r, g, b, prefer)
+    if prefer and Near(colors[prefer], r, g, b) then return prefer end
+    for _, key in ipairs(COLOR_KEYS) do
+        if Near(colors[key], r, g, b) then return key end
+    end
+    return nil
+end
+
+local function Painted(region, method, r, g, b, a)
+    local rec = tracked[region]
+    if repainting or not rec or rec.own then return end
+    if type(r) ~= "number" or type(g) ~= "number" or type(b) ~= "number" then
+        rec[method] = nil
+        return
+    end
+    -- A tint of plain white or black resets an icon: not the theme's text or ground.
+    if method == "SetVertexColor" and ((r == 1 and g == 1 and b == 1) or (r == 0 and g == 0 and b == 0)) then
+        rec[method] = nil
+        return
+    end
+    local was = rec[method]
+    local key, inWorld, stale
+    if rec.world then
+        -- Over the game world: the world's colors, else the theme's.
+        key, inWorld = NameIn(world, r, g, b, was and was.world and was.key), true
+        if not key then
+            key, inWorld = NameIn(Skin.colors, r, g, b, was and not was.world and was.key), false
+        end
+    else
+        key, inWorld = NameIn(Skin.colors, r, g, b, was and was.key), false
+        if not key then
+            -- Numbers copied when the addon loaded: the color they were then.
+            key, stale = NameIn(loaded, r, g, b), true
+        end
+    end
+    if not key then
+        rec[method] = nil
+        return
+    end
+    rec[method] = { key = key, world = inWorld, alpha = a }
+    if stale then
+        local c = (inWorld and world or Skin.colors)[key]
+        if not Near(c, r, g, b) then
+            repainting = true
+            if a == nil then region[method](region, c[1], c[2], c[3]) else region[method](region, c[1], c[2], c[3], a) end
+            repainting = false
+        end
+    end
+end
+
+--- The color `a` mixed with `b` by `t` (names of the theme's colors, or r, g, b tables): shades
+--- worked out from the theme, for the fades of the leaderboard and of the feedback window.
+function Skin.Blend(a, b, t)
+    a = type(a) == "table" and a or Skin.colors[a]
+    b = type(b) == "table" and b or Skin.colors[b]
+    return Mix(a, b, t)
+end
+
+--- The theme's ground, deeper by `t`: toward black on a dark theme, a little toward the text's
+--- ink on a light one (which stays light).
+function Skin.Deep(t)
+    if Skin.light then return Mix(Skin.colors.bg, Skin.colors.text, t * 0.18) end
+    return Mix(Skin.colors.bg, { 0, 0, 0 }, t)
+end
+
+--- A color of the theme lighter (`t` above 0) or darker (below).
+function Skin.Tone(name, t)
+    local c = Skin.colors[name]
+    if t >= 0 then return Mix(c, { 1, 1, 1 }, t) end
+    return Mix(c, { 0, 0, 0 }, -t)
+end
+
+--- `region` draws its colors itself (a fade): what it is painted with is not followed.
+function Skin:Own(region)
+    self:Track(region)
+    tracked[region].own = true
+    return region
+end
+
+local appliers = {}
+--- Call `fn` after each change of theme, once the colors are the new ones: for what draws
+--- itself from them (fades).
+function Skin:OnApply(fn) appliers[#appliers + 1] = fn end
+
+--- Follow what `region` (a texture, a text, a frame with a backdrop) is painted with: when it
+--- is a color of the theme, it changes with the theme. `inWorld`: its colors are the world's.
+--- Safe to call again.
+function Skin:Track(region, inWorld)
+    if not region or tracked[region] then return region end
+    tracked[region] = { world = inWorld == true or self.colors == world or nil }
+    for _, method in ipairs(PAINTS) do
+        if region[method] then
+            if hooksecurefunc then
+                hooksecurefunc(region, method, function(r, ...) Painted(r, method, ...) end)
+            else
+                local plain = region[method]
+                region[method] = function(r, ...)
+                    plain(r, ...)
+                    Painted(r, method, ...)
+                end
+            end
+        end
+    end
+    return region
+end
+
+--- The setting's theme, or the player's own colors, changed: every color takes its new numbers,
+--- and what was painted with one is painted again. The windows then redraw (the setting's other
+--- listeners), which repaints what follows their state.
+function Skin:Apply(name)
+    name = (name == "custom" or PALETTES[name]) and name or "dark"
+    local wasLight = Skin.light
+    Skin.theme = name
+    Load(name)
+    repainting = true
+    for region, rec in pairs(tracked) do
+        for _, method in ipairs(PAINTS) do
+            local paint = rec[method]
+            if paint then
+                local c = (paint.world and world or Skin.colors)[paint.key]
+                if paint.alpha == nil then
+                    pcall(region[method], region, c[1], c[2], c[3])
+                else
+                    pcall(region[method], region, c[1], c[2], c[3], paint.alpha)
+                end
+            end
+        end
+    end
+    repainting = false
+    for texture, how in pairs(gradients) do
+        if how.accent then
+            how.skin:AccentLine(texture)
+        else
+            how.skin:Gradient(texture, how.color, how.a1, how.a2)
+        end
+    end
+    Skin:Restyle()
+    for _, fn in ipairs(appliers) do
+        pcall(fn)
+    end
+    if FG.GuideBrowser and FG.GuideBrowser:IsShown() then FG.GuideBrowser:Fill() end
+    if FG.Stats and FG.Stats.board and FG.Stats.board:IsShown() and FG.Stats.FillBoard then FG.Stats:FillBoard() end
+    -- A light ground after a dark one (or the reverse) also changes the outlines of the texts
+    -- over the world and the arrow's drawing, which are made once.
+    if wasLight ~= Skin.light and FG.Options and FG.Options.AskReload then FG.Options.AskReload() end
+end
+
+FG:OnSetting("uiTheme", function(name) Skin:Apply(name) end)
+for _, key in ipairs({ "customBg", "customAccent", "customText" }) do
+    FG:OnSetting(key, function()
+        if Skin.theme == "custom" then Skin:Apply("custom") end
+    end)
+end
 
 --- The same methods with the world's colors and shadowed texts (outlined on the parchment,
 --- whose compass has a lighter veil).
@@ -128,7 +441,7 @@ Skin.WHITE = WHITE
 
 --- A flat texture of a color of `Skin.colors` (or r, g, b), with alpha.
 function Skin:Fill(parent, layer, color, alpha)
-    local t = parent:CreateTexture(nil, layer or "ARTWORK")
+    local t = self:Track(parent:CreateTexture(nil, layer or "ARTWORK"))
     local c = type(color) == "table" and color or self.colors[color]
     t:SetColorTexture(c[1], c[2], c[3], alpha or 1)
     return t
@@ -138,6 +451,9 @@ end
 --- client has no gradients.
 function Skin:Gradient(texture, color, a1, a2)
     local c = type(color) == "table" and color or self.colors[color]
+    -- Drawn again with the theme's colors when it changes; its white ground is its own.
+    if type(color) == "string" then gradients[texture] = { skin = self, color = color, a1 = a1, a2 = a2 } end
+    if tracked[texture] then tracked[texture].own = true end
     texture:SetColorTexture(1, 1, 1, 1)
     local ok = CreateColor
         and texture.SetGradient
@@ -153,6 +469,8 @@ end
 
 --- The app's blue to cyan line (the top of the guide).
 function Skin:AccentLine(texture)
+    gradients[texture] = { skin = self, accent = true }
+    if tracked[texture] then tracked[texture].own = true end
     texture:SetColorTexture(1, 1, 1, 1)
     local b, c = self.colors.blue, self.colors.cyan
     local ok = CreateColor
@@ -256,7 +574,7 @@ end
 
 --- A font string of `size` in a color of `Skin.colors`, left-justified on one line.
 function Skin:Text(parent, size, color, layer)
-    local fs = parent:CreateFontString(nil, layer or "OVERLAY")
+    local fs = self:Track(parent:CreateFontString(nil, layer or "OVERLAY"))
     fs:SetFontObject(self.FontObject(size))
     local c = self.colors[color or "text"]
     fs:SetTextColor(c[1], c[2], c[3])
@@ -271,10 +589,10 @@ end
 --- An edge of one pixel and a ground inside it, on `frame`; returns both textures.
 local function Boxed(frame)
     local c = Skin.colors
-    local edge = frame:CreateTexture(nil, "BACKGROUND")
+    local edge = Skin:Track(frame:CreateTexture(nil, "BACKGROUND"))
     edge:SetAllPoints()
     edge:SetColorTexture(c.edge[1], c.edge[2], c.edge[3], 1)
-    local fill = frame:CreateTexture(nil, "BORDER")
+    local fill = Skin:Track(frame:CreateTexture(nil, "BORDER"))
     fill:SetPoint("TOPLEFT", 1, -1)
     fill:SetPoint("BOTTOMRIGHT", -1, 1)
     fill:SetColorTexture(c.bg[1], c.bg[2], c.bg[3], 1)
@@ -359,6 +677,7 @@ function Skin:Input(parent, width)
     box:SetSize(width, 20)
     box.edge, box.fill = Boxed(box)
     box:SetFontObject(self.FontObject(11))
+    self:Track(box)
     box:SetTextColor(c.text[1], c.text[2], c.text[3])
     box:SetTextInsets(6, 6, 0, 0)
     box:SetScript("OnEditFocusGained", function() box.edge:SetColorTexture(c.accent[1], c.accent[2], c.accent[3], 1) end)
@@ -378,6 +697,7 @@ function Skin:Check(parent)
         mark:ClearAllPoints()
         mark:SetPoint("TOPLEFT", 4, -4)
         mark:SetPoint("BOTTOMRIGHT", -4, 4)
+        self:Track(mark)
         mark:SetVertexColor(c.accent[1], c.accent[2], c.accent[3], 1)
     end
     b:SetScript("OnEnter", function() b.edge:SetColorTexture(c.accent[1], c.accent[2], c.accent[3], 1) end)
@@ -412,7 +732,7 @@ local function Base(frame, kind)
         -- A gold ring around the item, as the guide's quest items.
         if field(frame, "icon") then frame.icon:SetTexCoord(0.08, 0.92, 0.08, 0.92) end
         if not field(frame, "ring") then
-            frame.ring = frame:CreateTexture(nil, "BACKGROUND")
+            frame.ring = Skin:Track(frame:CreateTexture(nil, "BACKGROUND"))
             frame.ring:SetPoint("TOPLEFT", -2, 2)
             frame.ring:SetPoint("BOTTOMRIGHT", 2, -2)
             frame.ring:SetColorTexture(c.gold[1], c.gold[2], c.gold[3], 1)
@@ -432,6 +752,15 @@ local suites = {}
 local function Refresh()
     for _, entry in ipairs(Skin.frames) do
         Skin:Style(entry.frame, entry.kind, entry.fonts, true)
+    end
+end
+
+--- The theme changed: the frames in Pathwright's own style take its ground and edge (those a UI
+--- suite styled keep the suite's).
+function Skin:Restyle()
+    for _, entry in ipairs(self.frames) do
+        local styled = done[entry.frame]
+        if styled and styled.base then pcall(Base, entry.frame, entry.kind) end
     end
 end
 

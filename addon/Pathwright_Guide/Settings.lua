@@ -37,6 +37,12 @@ FG.SettingsTexts = nil
 -- Not in the schema: its choices are the fonts installed, known in game only.
 FG.defaults.uiFont = ""
 
+-- The player's own theme (the choice "Custom" of `uiTheme`, Skin.CustomPalette): its ground, its
+-- accent and its texts, as "rrggbb". Not in the schema: chosen in their own window (Options.lua).
+FG.defaults.customBg = "101418"
+FG.defaults.customAccent = "e0903a"
+FG.defaults.customText = "f2f2f2"
+
 -- Settings only changed in game, outside the options.
 -- The whole addon's UI (a key binding shows or hides it), for the session only.
 FG.defaults.uiShown = true

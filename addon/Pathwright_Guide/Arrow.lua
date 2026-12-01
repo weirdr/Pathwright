@@ -20,7 +20,7 @@ local L = {
 
 -- Amber on the parchment theme, blue otherwise.
 local TEXTURE = "Interface\\AddOns\\Pathwright_Guide\\Media\\"
-    .. (FG.Skin.theme == "parchemin" and "ChevronParchment" or "Chevron")
+    .. (FG.Skin.light and "ChevronParchment" or "Chevron")
 local FRAMES, COLS = 64, 8
 local SIZE = 64
 local ARRIVED = 8 -- yards
@@ -96,9 +96,11 @@ local function Create()
     frame:SetPoint(unpack(point or { "TOP", UIParent, "TOP", 0, -70 }))
 
     frame.arrow = frame:CreateTexture(nil, "ARTWORK")
+    Skin:Track(frame.arrow)
     frame.arrow:SetTexture(TEXTURE)
     frame.arrow:SetAllPoints()
     frame.check = frame:CreateTexture(nil, "ARTWORK")
+    Skin:Track(frame.check)
     frame.check:SetTexture("Interface\\RaidFrame\\ReadyCheck-Ready")
     frame.check:SetSize(36, 36)
     frame.check:SetPoint("CENTER")

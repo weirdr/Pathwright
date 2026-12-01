@@ -444,6 +444,10 @@ SlashCmdList.PATHWRIGHT = function(msg)
     if type(msg) == "string" and msg:lower():match("^%s*party") and FG.Party and FG.Party.Say then
         return FG.Party:Say()
     end
+    -- "/pw colors": the three colors of the player's own theme (the guide part: Options.lua).
+    if type(msg) == "string" and msg:lower():match("^%s*colou?rs") and FG.Options and FG.Options.ToggleColors then
+        return FG.Options:ToggleColors()
+    end
     -- "/pw feedback": tell us what went wrong (the guide part).
     if type(msg) == "string" and msg:lower():match("^%s*feedback") and FG.Feedback then return FG.Feedback:Toggle() end
     FG.Options:Open()

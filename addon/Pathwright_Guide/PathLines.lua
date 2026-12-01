@@ -146,6 +146,7 @@ local function Dot(i)
     local d = dots[i]
     if not d then
         d = mini:CreateTexture(nil, "OVERLAY")
+        FG.Skin:Track(d)
         d:SetTexture(DOT)
         d:SetVertexColor(GREEN[1], GREEN[2], GREEN[3])
         dots[i] = d
