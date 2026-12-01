@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796067663,
+    created = 1796165178,
     next = "Un'Goro Crater (53-54)",
     carry = { 3568, 3908, 4120, 4808, 97378 },
     variants = {

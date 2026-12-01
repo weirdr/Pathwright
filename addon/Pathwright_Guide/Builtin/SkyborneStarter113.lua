@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796165178,
     next = { Horde = "Silverpine Forest (13-15)" },
     variants = {
         { race = 95, class = 1, faction = "Alliance" },
@@ -99,7 +99,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Aggressive Encroachment to Valreaa Valewind", q = 92473, n = "Valreaa Valewind", e = "npc", id = 257551, m = 2521, x = 42.41, y = 25.17, lvl = 5, px = 1232, wp = { 3837, 2100, 4021, 1913 } },
         { k = "turnin", t = "Turn in Foul Matriarch to Aetheen of the Gales", q = 92470, n = "Aetheen of the Gales", e = "npc", id = 251366, m = 2521, x = 42.76, y = 23.66, lvl = 5, px = 1782, wp = { 4023, 1872, 4038, 1854 } },
         { k = "accept", t = "Accept The Next Step from Aetheen of the Gales", q = 92472, n = "Aetheen of the Gales", e = "npc", id = 251366, m = 2521, x = 42.76, y = 23.66, min = 3, pre = { 92470 }, lvl = 5, px = 1782 },
-        { k = "accept", t = "Accept The Adventurer from Aetheen of the Gales", q = 96638, n = "Aetheen of the Gales", e = "npc", id = 251366, m = 2521, x = 42.76, y = 23.66, min = 4, pa = { 92470 }, alt = { 96627, 96628, 96630, 96652, 96656, 96659 }, lvl = 5, px = 1782 },
+        { k = "accept", t = "Accept The Adventurer from Aetheen of the Gales", q = 96638, n = "Aetheen of the Gales", e = "npc", id = 251366, m = 2521, x = 42.76, y = 23.66, min = 4, pa = { 92470 }, alt = { 96627, 96628, 96630, 96652, 96656, 96659, 96101 }, lvl = 5, px = 1782 },
         { k = "turnin", t = "Turn in Call of Earth to Windshaper Boro", q = 92466, n = "Windshaper Boro", e = "npc", id = 251374, m = 2521, x = 42.79, y = 23.58, lvl = 5, px = 2135, only = { 9 } },
         { k = "accept", t = "Accept Call of Earth from Windshaper Boro", q = 92467, n = "Windshaper Boro", e = "npc", id = 251374, m = 2521, x = 42.79, y = 23.58, min = 3, pre = { 92466 }, lvl = 5, px = 2135, only = { 9 } },
         { k = "objective", t = "Drink the Earth Sapta at the Rise of Spirits", q = 92467, o = 1, ic = "use", m = 2521, x = 49.7, y = 23.8, lvl = 5, px = 2135, only = { 9 }, wp = { 4082, 1851, 4088, 1754, 4013, 1679, 4013, 1596, 4004, 1588, 4004, 1529, 4013, 1513, 4054, 1471 } },

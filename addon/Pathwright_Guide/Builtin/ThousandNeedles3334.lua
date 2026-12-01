@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795991558,
+    created = 1796165178,
     next = "Desolace (34-36)",
     carry = { 96, 1112, 1136, 1146, 1361, 1432, 1712, 1714, 79007 },
     variants = {
@@ -99,7 +99,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Parts of the Swarm to Korran", q = 1148, n = "Korran", e = "npc", id = 3428, m = 1413, x = 51.07, y = 29.63, lvl = 33, px = 46441, wp = { -836, -3729, -846, -3746, -863, -3746, -871, -3729, -796, -3654, -771, -3646, -613, -3488, -613, -3146, -596, -3129, -596, -3004, -538, -2938, -538, -2821, -521, -2813, -521, -2663, -413, -2554 }, wv = { { { 4, 15, 21, 27 }, { -1345, -4048, -1354, -4038, -1354, -3938, -1363, -3929, -1354, -3713, -1121, -3479, -1121, -3446, -1104, -3429, -1104, -3404, -1063, -3363, -1063, -3196, -929, -3054, -913, -3054, -563, -2704, -538, -2663, -529, -2663, -421, -2554 } } } },
         { k = "accept", t = "Accept Parts of the Swarm from Korran", q = 1184, n = "Korran", e = "npc", id = 3428, m = 1413, x = 51.07, y = 29.63, min = 28, pa = { 1148 }, lvl = 33, px = 46441 },
         { k = "turnin", t = "Turn in Regthar Deathgate to Regthar Deathgate", q = 1361, n = "Regthar Deathgate", e = "npc", id = 3389, m = 1413, x = 45.34, y = 28.41, nt = { { l = 2, t = "Regthar Deathgate stands at the watch post west of the Crossroads, a short ride along the road toward Stonetalon." } }, lvl = 33, px = 47091, wp = { -389, -2552, -338, -2504, -338, -2413, -304, -2379 } },
-        { k = "accept", t = "Accept The Kolkar of Desolace from Regthar Deathgate", q = 1362, n = "Regthar Deathgate", e = "npc", id = 3389, m = 1413, x = 45.34, y = 28.41, min = 30, nt = { { l = 2, t = "Keep it: Desolace (34-36) takes it to Felgur Twocuts at Ghost Walker Post." } }, lvl = 33, px = 47091 },
+        { k = "accept", t = "Accept The Kolkar of Desolace from Regthar Deathgate", q = 1362, n = "Regthar Deathgate", e = "npc", id = 3389, m = 1413, x = 45.34, y = 28.41, min = 30, alt = { 1365 }, nt = { { l = 2, t = "Keep it: Desolace (34-36) takes it to Felgur Twocuts at Ghost Walker Post." } }, lvl = 33, px = 47091 },
         { k = "turnin", t = "Turn in Parts of the Swarm to Belgrom Rockmaul", q = 1184, n = "Belgrom Rockmaul", e = "npc", id = 4485, m = 1454, x = 75.23, y = 34.24, nt = { { l = 2, t = "Nogg is in the Valley of Honor." } }, lvl = 33, px = 48441 },
         { k = "note", t = "Buy an Elixir of Water Breathing or two at the auction house, for the Vile Reef (optional)", n = "Auctioneer Thathung", e = "npc", id = 8673, m = 1454, x = 55.9, y = 62.71, nt = { { l = 2, t = "The Saltscale murlocs live under the sea: without a way to breathe you must keep coming up for air." } }, lvl = 33, px = 48441, wp = { 1954, -4736, 1904, -4688, 1904, -4629, 1896, -4613, 1921, -4588, 1854, -4521, 1779, -4521, 1738, -4479, 1738, -4446, 1713, -4404, 1696, -4404, 1671, -4429 } },
         { k = "train", t = "Train with Grezz Ragefist", n = "Grezz Ragefist", e = "npc", id = 3353, m = 1454, x = 79.79, y = 31.42, lvl = 33, px = 48441, only = { 1, 7, 13, 17, 24 }, wp = { 1687, -4465, 1671, -4446, 1679, -4404, 1704, -4396, 1738, -4429, 1738, -4471, 1796, -4538, 1854, -4546, 1871, -4563, 1896, -4563, 1921, -4588, 1896, -4613, 1963, -4679, 1971, -4771, 1963, -4788 } },

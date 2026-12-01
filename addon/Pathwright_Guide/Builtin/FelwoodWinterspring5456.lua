@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165002,
+    created = 1796165693,
     next = "Western & Eastern Plaguelands (56-58)",
     carry = { 980, 1123, 3542, 3568, 3909, 5084, 5159, 92346 },
     variants = {
@@ -72,7 +72,7 @@ Pathwright.Builtin.Register({
         { k = "bind", t = "Set your hearthstone with Innkeeper Vizzie", n = "Innkeeper Vizzie", e = "npc", id = 11118, m = 1452, x = 61.36, y = 38.83, inn = "Everlook", ia = { 2255 }, lvl = 54, px = 40430, wp = { 6717, -4714 } },
         { k = "accept", t = "Accept The Everlook Report from Gregor Greystone", q = 6029, n = "Gregor Greystone", e = "npc", id = 10431, m = 1452, x = 61.35, y = 38.97, min = 50, lvl = 54, px = 40430 },
         { k = "accept", t = "Accept Duke Nicholas Zverenhoff from Gregor Greystone", q = 6030, n = "Gregor Greystone", e = "npc", id = 10431, m = 1452, x = 61.35, y = 38.97, min = 50, lvl = 54, px = 40430 },
-        { k = "accept", t = "Accept Sister Pamela from Jessica Redpath", q = 5601, n = "Jessica Redpath", e = "npc", id = 11629, m = 1452, x = 61.28, y = 38.98, min = 50, nt = { { l = 2, t = "These three lead to the Plaguelands; the next guide hands them in." } }, lvl = 54, px = 40430 },
+        { k = "accept", t = "Accept Sister Pamela from Jessica Redpath", q = 5601, n = "Jessica Redpath", e = "npc", id = 11629, m = 1452, x = 61.28, y = 38.98, min = 50, alt = { 5149 }, nt = { { l = 2, t = "These three lead to the Plaguelands; the next guide hands them in." } }, lvl = 54, px = 40430 },
         { k = "accept", t = "Accept A Strange One from Harlo Wigglesworth", q = 6605, n = "Harlo Wigglesworth", e = "npc", id = 11755, m = 1452, x = 61.12, y = 38.43, min = 49, alt = { 4505 }, lvl = 54, px = 40430 },
         { k = "accept", t = "Accept Trouble in Winterspring! from Meggi Peppinrocker", q = 6603, n = "Meggi Peppinrocker", e = "npc", id = 11754, m = 1452, x = 60.66, y = 38.17, min = 52, alt = { 5082 }, lvl = 54, px = 40430 },
         { k = "accept", t = "Accept Ka-Boom! from Book", q = 84399, ic = "object", n = "Book", e = "object", id = 463214, m = 1452, x = 60.7, y = 37.7, min = 1, nt = { { l = 2, t = "The Book lies in the tavern. Looting it gives you Ka-Boom!, for the librarian in Undercity: the next guide hands it in with the other books." } }, lvl = 54, px = 40430 },

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1795990056,
+    created = 1796165178,
     next = "Thousand Needles (33-34)",
     carry = { 63, 529, 546, 567, 1112, 1136, 1146, 1361, 1432, 1791, 79007 },
     variants = {
@@ -64,7 +64,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Stone Tokens from Keeper Bel'varil", q = 556, n = "Keeper Bel'varil", e = "npc", id = 2437, m = 1424, x = 61.5, y = 20.93, min = 30, nt = { { l = 2, t = "Keeper Bel'varil and Magus Wordeen Voidglare stand indoors, side by side." } }, lvl = 30, px = 5698, wp = { -31, -942 } },
         { k = "accept", t = "Accept Prison Break In from Magus Wordeen Voidglare", q = 544, n = "Magus Wordeen Voidglare", e = "npc", id = 2410, m = 1424, x = 61.6, y = 20.85, min = 30, lvl = 30, px = 5698 },
         { k = "accept", t = "Accept Key to the City from Magus Wordeen Voidglare", q = 93680, n = "Magus Wordeen Voidglare", e = "npc", id = 2410, m = 1424, x = 61.6, y = 20.85, min = 30, lvl = 30, px = 5698 },
-        { k = "accept", t = "Accept The Hammer May Fall from Tallow", q = 676, n = "Tallow", e = "npc", id = 2770, m = 1424, x = 61.87, y = 19.57, min = 30, nt = { { l = 2, t = "Tallow, in Tarren Mill, sends you to Hammerfall in Arathi Highlands, the second half of this guide: keep it." } }, lvl = 30, px = 5698 },
+        { k = "accept", t = "Accept The Hammer May Fall from Tallow", q = 676, n = "Tallow", e = "npc", id = 2770, m = 1424, x = 61.87, y = 19.57, min = 30, alt = { 677 }, nt = { { l = 2, t = "Tallow, in Tarren Mill, sends you to Hammerfall in Arathi Highlands, the second half of this guide: keep it." } }, lvl = 30, px = 5698 },
         { k = "turnin", t = "Turn in The Windwatcher to Bath'rah the Windwatcher", q = 1791, n = "Bath'rah the Windwatcher", e = "npc", id = 6176, m = 1416, x = 80.5, y = 66.92, nt = { { l = 2, t = "Bath'rah camps by the ruins on the east bank of the river, north-east of Tarren Mill." } }, lvl = 30, px = 5948, only = { 1, 7, 13, 17, 24 }, wp = { -17, -913, -21, -938, 96, -1063, 96, -1154, 263, -1321, 263, -1421, 254, -1429 } },
         { k = "accept", t = "Accept Cyclonian from Bath'rah the Windwatcher", q = 1712, n = "Bath'rah the Windwatcher", e = "npc", id = 6176, m = 1416, x = 80.5, y = 66.92, min = 30, pa = { 1791 }, lvl = 30, px = 5948, only = { 1, 7, 13, 17, 24 } },
         { k = "accept", t = "Accept Essence of the Exile from Bath'rah's Cauldron", q = 1714, ic = "object", n = "Bath'rah's Cauldron", e = "object", id = 89931, m = 1416, x = 79.32, y = 66.8, min = 30, pq = 1712, nt = { { l = 2, t = "Keep both: Bath'rah's cauldron takes the Exiles' charms for the Essence of the Exile, and the Bloodscalp Tusks of Cyclonian come from Stranglethorn Vale. Arathi Highlands, Alterac Mountains & Badlands (38-40) finishes them." } }, lvl = 30, px = 5948, only = { 1, 7, 13, 17, 24 } },

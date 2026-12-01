@@ -710,6 +710,10 @@ for n, text in lines:
                 alt = [o for (o,) in rows("""select l.other_id from m_quest_link l join m_quest o on o.id=l.other_id
                                              where l.quest_id=? and l.kind='exclusive' and o.name=?
                                              order by l.other_id""", q["id"], q["name"])]
+                # The quest a breadcrumb leads to counts too: a player who took or finished it
+                # (Threat of the Winterfall, taken from Donova in the guide before) is not
+                # offered the breadcrumb (Trouble in Winterspring!) any more.
+                alt += [o for (o,) in rows("select quest_id from m_quest_link where other_id=? and kind='breadcrumb' order by quest_id", q["id"]) if o not in alt]
                 # Quests the data does not link as exclusive but that stop this one from being
                 # taken (the breadcrumb's quest handed in by an earlier guide), by hand.
                 for o in opts.get("alt", []):
