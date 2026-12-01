@@ -854,6 +854,28 @@ do
         "Break Sharptusk! is planned at a level that can take it"
     )
 end
+-- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
+-- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
+-- Winterfall) were handed in by the guide before it (#170).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
+    FG.Builtin.Register = register
+    local want = { [6605] = 4505, [6603] = 5082 }
+    local seen = 0
+    for _, st in ipairs(def.steps) do
+        if st.k == "accept" and want[st.q] then
+            seen = seen + 1
+            assert(
+                st.alt and st.alt[1] == want[st.q],
+                "breadcrumb " .. st.q .. " is passed once " .. want[st.q] .. " is done"
+            )
+        end
+    end
+    assert(seen == 2, "both breadcrumbs are in the guide")
+end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
 do
