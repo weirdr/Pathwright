@@ -10,6 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Guides
 - Orc & Troll Starter (1-13): the Ukor's Lost Pack step now has a button on the toolstrip to target Ukorsbane, the spider that drops the pack.
+- Thousand Needles (28-30): the Assassination Plot step now has a button on the toolstrip to target the Galak Messenger.
 - Azshara (54-54): the Korsa step now warns that he can be hostile when your Timbermaw standing is too low (players' reports), and says to skip both his quests, Thinning Their Forces and Later, Satyr.
 - Un'Goro Crater (53-54): if you leave Pawn Captures Queen unfinished, the guide no longer sends you to turn in Calm Before the Storm, or to the quests after it, in Orgrimmar.
 - A quest offered only during another quest (Finding the Antidote, during Need for a Cure) is now passed once that other quest is done: the guide no longer sends you to a giver who does not offer it.
