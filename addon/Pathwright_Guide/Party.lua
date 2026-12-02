@@ -252,6 +252,9 @@ Party.users = {} -- who was heard running the addon, by name (Names)
 local taken = {} -- name -> { [questID] = true }: the quests a member said it took
 local offered = {} -- questID -> GetTime() a member shared it at
 local waiting = {} -- questID -> true: taken in a fight, shared after it
+local escort = {} -- name -> { [questID] = "r" | "d" | "w" }: what a member said of an escort (EscortWaits)
+local escortAsked = {} -- questID -> GetTime() the members were first asked at
+local escortAskedLast = {} -- questID -> GetTime() they were last asked at
 
 --- A player's name without its realm, as one word and its first word alone: on WoW Forever a
 --- character's own game names it by its first word and the others by its whole name, so two
@@ -296,6 +299,22 @@ function Party:Heard(name, message)
         self:Hello()
         return true
     end
+    -- Escorts (no ":" in these: an older version of the addon reads "id:counts" as progress).
+    local asked = message:match("^E%?(%d+)$")
+    if asked then
+        self:EscortTell(tonumber(asked))
+        return true
+    end
+    local quest, state = message:match("^E(%d+)([rdw])$")
+    if quest then
+        quest = tonumber(quest)
+        for _, key in ipairs({ bare, first }) do
+            escort[key] = escort[key] or {}
+            escort[key][quest] = state
+        end
+        if FG.Escort then FG.Escort.Changed(quest) end
+        return true
+    end
     local kind, id = message:match("^([AP]):(%d+)$")
     if not kind then return false end
     id = tonumber(id)
@@ -321,6 +340,66 @@ function Party:Everyone()
         if not self:Uses(name) then return false end
     end
     return #members > 0
+end
+
+-- Escorts: accepted by all once every member can take it ----------------------------------------
+--
+-- An escort is often offered only once another quest is handed in to the same NPC: accepted
+-- while a member is still handing that one in, it leaves without the member. So nobody leads:
+-- each member asks the others ("E?id") and says where it stands ("Eid" then a letter): "r", the
+-- quest giver offers it the quest or it has it; "d", it is not to be waited for (the quest is
+-- done, or the member would not take it by itself); "w", it would take it and was not offered it
+-- yet. A member says "r" by itself the moment it is offered the quest: the last one to say so
+-- accepts it, and so do the others on hearing it. Automation.lua judges (FG.Escort.State) and
+-- is told when an answer comes in (FG.Escort.Changed).
+
+-- A member has this long to answer: one who does not (an older version of the addon) holds nobody.
+local ESCORT_ANSWER = 3
+-- The members are asked again at most this often while one is waited for.
+local ESCORT_ASK_EVERY = 5
+
+--- Tell the party where we stand on escort `questID` (`state`, or what Automation.lua judges).
+function Party:EscortTell(questID, state)
+    state = state or (FG.Escort and FG.Escort.State(questID))
+    if questID and state then Tell("E" .. questID .. state) end
+end
+
+--- The members waited for before accepting escort `questID`, by name (empty: accept it). Those
+--- running the addon and here only: one offline or out of sight would not join it, and one
+--- without the addon cannot say. Asks the members when one has not said, or is waited for.
+function Party:EscortWaits(questID)
+    local out, unknown = {}, false
+    local now = GetTime()
+    local late = escortAsked[questID] and now - escortAsked[questID] >= ESCORT_ANSWER
+    for i = 1, GetNumSubgroupMembers and GetNumSubgroupMembers() or 0 do
+        local unit = "party" .. i
+        local name = Readable(UnitName(unit))
+        local here = not (UnitIsConnected and UnitIsConnected(unit) == false)
+            and not (UnitIsVisible and UnitIsVisible(unit) == false)
+        if type(name) == "string" and name ~= "" and here and self:Uses(name) then
+            local bare, first = Names(name)
+            local state = (escort[bare] and escort[bare][questID]) or (escort[first] and escort[first][questID])
+            if state == "w" then
+                out[#out + 1] = name
+            elseif not state then
+                unknown = true
+                if not late then out[#out + 1] = name end
+            end
+        end
+    end
+    if (#out > 0 or unknown) and now - (escortAskedLast[questID] or -ESCORT_ASK_EVERY) >= ESCORT_ASK_EVERY then
+        escortAskedLast[questID] = now
+        escortAsked[questID] = escortAsked[questID] or now
+        Tell("E?" .. questID)
+        -- A member who does not answer holds nobody: judged again once it had the time to.
+        if unknown and not late and C_Timer then
+            C_Timer.After(ESCORT_ANSWER + 0.1, function()
+                if FG.Escort then FG.Escort.Changed(questID) end
+            end)
+        end
+    end
+    table.sort(out)
+    return out
 end
 
 local helloSoon = false
@@ -466,8 +545,11 @@ end)
 FG:On("GROUP_ROSTER_UPDATE", function()
     if not IsInGroup() then
         Party.users, taken, offered, waiting = {}, {}, {}, {}
+        escort, escortAsked, escortAskedLast = {}, {}, {}
         return
     end
+    -- A newcomer is given the time to answer about an escort.
+    escortAsked, escortAskedLast = {}, {}
     AskUsers()
 end)
 
