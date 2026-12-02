@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796240496,
+    created = 1796241643,
     next = "Western & Eastern Plaguelands (56-58)",
     carry = { 980, 1123, 3542, 3568, 3909, 5084, 5159, 92346 },
     variants = {
@@ -158,7 +158,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Violence Into Verdure from Ketharas", q = 93747, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pa = { 95568 }, lvl = 55, px = 19565 },
         { k = "accept", t = "Accept The Bounty of Nature from Ketharas", q = 93759, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pre = { 94479, 95568, 95569 }, lvl = 55, px = 19565 },
         { k = "accept", t = "Accept Woods Workshop from Ketharas", q = 96796, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pa = { 94479 }, lvl = 55, px = 19565 },
-        { k = "note", t = "Plant the Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine", m = 2482, x = 70, y = 78, nt = { { l = 2, t = "The rusting war machines stand in the foothills around the cave; use the Bag of Enchanted Seeds next to each." } }, lvl = 55, px = 19565, wp = { 4409, -3470, 4404, -3479, 4421, -3488, 4496, -3413 } },
+        { k = "note", t = "Plant the Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine", m = 2482, x = 70, y = 78, ui = 269944, nt = { { l = 2, t = "The rusting war machines stand in the foothills around the cave; use the Bag of Enchanted Seeds next to each." } }, lvl = 55, px = 19565, wp = { 4409, -3470, 4404, -3479, 4421, -3488, 4496, -3413 } },
         { k = "objective", t = "Hyjal Venison Cut x2", q = 93759, o = 1, ic = "get", n = "Hyjal Venison Cut", e = "item", id = 251641, c = 2, m = 2482, x = 63.44, y = 81.61, spots = { { m = 2482, x = 74.26, y = 31.62 }, { m = 2482, x = 56.88, y = 86.7 }, { m = 2482, x = 75.44, y = 74.7 } }, mobs = { "Hyjal Stag", "Predatory Hyjal Stag" }, mi = { 248041, 256809 }, lvl = 55, px = 20666 },
         { k = "objective", t = "Scarlet Dart Tuber x6", q = 93759, o = 2, ic = "pickup", n = "Scarlet Dart Tuber", e = "item", id = 267289, c = 6, m = 2482, x = 71.59, y = 73.08, spots = { { m = 2482, x = 66.18, y = 69.45 }, { m = 2482, x = 58.38, y = 75.55 }, { m = 2482, x = 73.25, y = 79.81 } }, nt = { { l = 1, t = "Loot them from object 626685." }, { l = 2, t = "Only untainted Hyjal Stags give the venison; the tubers grow in the green places nearby." } }, lvl = 55, px = 20666, wp = { 4415, -3126, 4613, -3338 } },
         { k = "turnin", t = "Turn in Violence Into Verdure to Ketharas", q = 93747, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, lvl = 55, px = 22116, wp = { 4613, -3409, 4538, -3488, 4413, -3488, 4404, -3479 } },
