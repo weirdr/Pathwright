@@ -244,7 +244,7 @@ tip The Hyjal Owl Eggs sit in abandoned nests at the foot of the trees around th
 turnin 94479
 turnin 95568 95569
 accept 93747 93759 96796
-note "Plant the Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine" at 70.0,78.0
+note "Plant the Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine" at 70.0,78.0 useitem 269944
 tip The rusting war machines stand in the foothills around the cave; use the Bag of Enchanted Seeds next to each.
 do 93759
 tip Only untainted Hyjal Stags give the venison; the tubers grow in the green places nearby.

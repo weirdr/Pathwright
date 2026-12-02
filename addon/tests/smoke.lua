@@ -6976,6 +6976,15 @@ do
     assert(#FG.Toolstrip.Actions({ { k = "note", ui = 12565 } }) == 0, "setting off: carrier not offered")
     FG:Set("questItemButton", realButton)
     carried[12565] = 0
+    -- Bag of Enchanted Seeds: the planting step names it, so it is offered with no quest in the log.
+    carried[269944] = 1
+    local seeds = FG.Toolstrip.Actions({ { k = "note", ui = 269944 } })
+    assert(seeds[1] and seeds[1].link == "item:269944", "Bag of Enchanted Seeds on its note step")
+    FG:Set("questItemButton", false)
+    assert(#FG.Toolstrip.Actions({ { k = "note", ui = 269944 } }) == 0, "setting off: seeds not offered")
+    FG:Set("questItemButton", realButton)
+    carried[269944] = 0
+    assert(#FG.Toolstrip.Actions({ { k = "note", ui = 269944 } }) == 0, "not carried: seeds not offered")
     GetQuestLogIndexByID, C_QuestLog.GetLogIndexForQuestID, FG.QuestItems = realIndex, realFind, realItems
     FG.ItemCount, FG.ItemInfo, GetItemSpell = realCount, realInfo, realSpell
     print("toolstrip quest item ok")
