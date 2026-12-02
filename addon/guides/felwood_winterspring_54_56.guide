@@ -274,13 +274,13 @@ tip Leave Nami's next task, the crate, until the mail is done: it is on a two-ho
 turnin 93197
 accept 93406
 do 93406 bg
-do 4521.1
-tip The Raging Owlbeasts roam the hills north of Everlook.
 do 93406 at 67.0,42.3
 tip Only the plain Ice Thistle Yetis carry the Missing Mail, not the Rogue ones, Matriarchs or Patriarchs: on the hills north and east of Everlook, in the vale behind, and in and around the cave to the south-east.
 turnin 93406
 accept 93269
 tip Sebelia, the innkeeper of the summit camp on Mount Hyjal, takes the post: you are on your way there.
+do 4521.1
+tip The Raging Owlbeasts roam the hills north of Everlook.
 accept 92009 late
 tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
 map Moonglade

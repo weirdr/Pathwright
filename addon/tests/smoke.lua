@@ -928,6 +928,24 @@ do
     end
     assert(seen == 2, "both breadcrumbs are in the guide")
 end
+-- Unfrozen Deliveries (93406) slows the player until it is handed in, so Felwood & Winterspring
+-- (54-56) turns it in before the Raging Owlbeasts (#190); its Missing Mail still comes first.
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
+    FG.Builtin.Register = register
+    local turnin, owl, mail
+    for i, st in ipairs(def.steps) do
+        if st.k == "turnin" and st.q == 93406 then turnin = i end
+        if st.k == "objective" and st.q == 4521 and st.o == 1 and not owl and i > 170 then owl = i end
+        if st.k == "objective" and st.q == 93406 then mail = i end
+    end
+    assert(turnin and owl and mail, "the steps are in the guide")
+    assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
+    assert(#def.steps == 175, "the guide keeps its steps")
+end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
 do

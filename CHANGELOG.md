@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Felwood & Winterspring (54-56): Unfrozen Deliveries is handed in as soon as the Missing Mail is collected, before the Raging Owlbeasts, so its slowing effect ends sooner.
 - Tauren Starter (1-13): the guide no longer sends you to Veren Tallstrider for Gathering Leather, or to buy Light Leather for it, unless you have Skinning; the quest needs it. Other guides now skip any quest that needs a profession you do not have, and what you would buy for it: Liquid Stone in Arathi Highlands, Alterac Mountains & Badlands (38-40) now needs Alchemy.
 - Felwood & Winterspring (54-56): the Plant the Enchanted Seeds step now has a button on the toolstrip to use the Bag of Enchanted Seeds.
 - Felwood & Winterspring (54-56): the Release the kitten step now has a button on the toolstrip to use Winna's Kitten Carrier.
