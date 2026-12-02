@@ -5,6 +5,8 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Buy food, water and ammo: food and water now go by tier. Only the best tier you can use at your level is bought: never an item above your level, and never a lower tier when the merchant has nothing better. Everything of that tier in your bags counts toward the amount to keep, whichever item it is: with 23 of one level 45 water and 40 to keep, 17 of another level 45 water are bought, not 40. Food and water the addon has no list of (another merchant's, a mage's) are recognized too.
+- Accept quests automatically: a new setting, "Escorts: alone or as party leader" (on by default). An escort or event quest, which starts as soon as it is taken, is accepted by itself only when you play alone or lead a party whose every member uses Pathwright; the other members wait for the leader to start it. Turned off, these quests are never accepted by themselves. It covers every such quest of the game, in any guide; handing quests in is unchanged.
 - Felwood & Winterspring (54-56): the Release the kitten step now has a button on the toolstrip to use Winna's Kitten Carrier.
 - Felwood & Winterspring (54-56) and other guides: a quest that only leads to a later one (Trouble in Winterspring! leads to Threat of the Winterfall) is now passed once you have taken or finished the later quest, instead of stopping the guide at it.
 - Felwood & Winterspring (54-56): the guide no longer asks you to take A Strange One or Trouble in Winterspring! when you already handed in Well of Corruption or Threat of the Winterfall; it passes those steps.

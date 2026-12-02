@@ -5,12 +5,33 @@ local FG = Pathwright
 
 local function Skip() return IsShiftKeyDown() end
 
+--- Whether taking quest `questID` starts an escort or an event at once, the game asking the rest
+--- of the party to join: the game's own list of them (StatsData.lua, for any guide), or the
+--- guide's step saying so (a guide the app made).
+local function StartsAtOnce(questID)
+    local list = FG.StatsData and FG.StatsData.shared
+    if questID and list and list:find("|" .. questID .. "|", 1, true) then return true end
+    return FG.Guide ~= nil and FG.Guide:IsEscort(questID)
+end
+
+--- Whether an escort or an event may be started by itself (the setting `autoAcceptEscort`): by a
+--- player alone, or by the leader of a party whose every member runs the addon. The others wait
+--- for the leader to start it: taken by each one, it would start before the party is ready, or
+--- once a player. Never in a raid.
+local function MayStart()
+    if not FG:Get("autoAcceptEscort") then return false end
+    if not (IsInGroup and IsInGroup()) then return true end
+    if IsInRaid and IsInRaid() then return false end
+    if not (UnitIsGroupLeader and UnitIsGroupLeader("player")) then return false end
+    return FG.Party ~= nil and FG.Party.Everyone ~= nil and FG.Party:Everyone()
+end
+
 --- Whether a quest may be accepted automatically: with "only the guide's quests", one the guide
---- still takes. Never an escort or an event: it starts at once, in a group the others would not
---- have time to turn in the quest before it.
+--- still takes. An escort or an event starts at once: only for who may start it (MayStart).
+--- Handing a quest in is never held back.
 local function Wanted(questID)
     if not FG:Get("autoAccept") then return false end
-    if FG.Guide ~= nil and FG.Guide:IsEscort(questID) then return false end
+    if StartsAtOnce(questID) and not MayStart() then return false end
     if FG:Get("routeQuestsOnly") then return FG.Guide ~= nil and FG.Guide:WantsQuest(questID) end
     return true
 end
