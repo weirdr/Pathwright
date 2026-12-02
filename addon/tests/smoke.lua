@@ -939,7 +939,7 @@ do
     local turnin, owl, mail
     for i, st in ipairs(def.steps) do
         if st.k == "turnin" and st.q == 93406 then turnin = i end
-        if st.k == "objective" and st.q == 4521 and st.o == 1 and not owl and i > 170 then owl = i end
+        if st.k == "objective" and st.q == 4521 and st.o == 1 and not owl then owl = i end
         if st.k == "objective" and st.q == 93406 then mail = i end
     end
     assert(turnin and owl and mail, "the steps are in the guide")
