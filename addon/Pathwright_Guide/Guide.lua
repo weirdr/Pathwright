@@ -2173,6 +2173,22 @@ function Guide:IsEscort(questID)
     return at ~= nil and route.steps[at].es == true
 end
 
+--- Whether the guide still takes a quest of this title: the game's prompt to join a quest a
+--- party member started names the quest and nothing else. By the game's title of each quest the
+--- guide still takes; by the step's own text when the game does not have the title yet.
+function Guide:WantsTitle(title)
+    if not route or type(title) ~= "string" or title == "" then return false end
+    for questID, at in pairs(acceptIndex) do
+        if self:WantsQuest(questID) then
+            local name = FG.Readable(QuestLog.GetTitleForQuestID(questID))
+            if name == title then return true end
+            local text = route.steps[at].t
+            if not name and type(text) == "string" and text:find(title, 1, true) then return true end
+        end
+    end
+    return false
+end
+
 --- Fields of the guide state that belong to the route in use: the step shown, the steps
 --- marked by their index, the quests marked done by hand, and whether the quests well below the
 --- character's level are done too (`lowLevel`, chosen when starting the guide over).
