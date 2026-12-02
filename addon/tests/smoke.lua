@@ -4120,6 +4120,160 @@ do
 end
 print("merchant supplies without GetItemCount ok")
 
+-- Merchant supplies, food and water: only the best tier the character can use is bought, never
+-- an item above its level nor one of a tier below; every item of that tier in the bags counts
+-- toward the amount to keep, whichever it is.
+do
+    local saved = {
+        level = playerLevel, class = UnitClass, money = GetMoney, get = FG.Get, count = FG.ItemCount, info = FG.ItemInfo,
+        instant = FG.ItemInfoInstant, spell = GetItemSpell, spellInfo = GetSpellInfo, cSpell = C_Spell, container = C_Container,
+        cItemSpell = C_Item and C_Item.GetItemSpell,
+    }
+    if C_Item then C_Item.GetItemSpell = nil end
+    C_Spell = nil
+    GetSpellInfo = function(id) return id == 433 and "Food" or id == 430 and "Drink" or id == 167152 and "Refreshment" or nil end
+    -- Items the addon has no list of: another water and another food of level 45, a food of
+    -- level 55, a potion, and one the game has not loaded yet.
+    local items = {
+        [99001] = { "Starfall Dew", 45, "Drink" },
+        [99002] = { "Roasted Quail", 45, "Food" },
+        [99003] = { "Sunfruit", 55, "Food" },
+        [99004] = { "Minor Potion", 5, "Healing Potion" },
+        [99005] = { "Late Loaf", 45, "Food" },
+        [99007] = { "Conjured Feast", 45, "Refreshment" },
+    }
+    local loaded = { [99001] = true, [99002] = true, [99003] = true, [99004] = true, [99007] = true }
+    FG.ItemInfoInstant = function(id) return id, nil, nil, nil, 134400, items[id] and 0 or 12, 0 end
+    FG.ItemInfo = function(id)
+        local it = items[id]
+        if it and loaded[id] then return it[1], nil, 1, 1, it[2] end
+        if not it then return "item " .. tostring(id) end
+        return nil
+    end
+    GetItemSpell = function(id) return items[id] and items[id][3] or nil end
+    local bags, class, want = {}, "MAGE", { suppliesFood = 40, suppliesWater = 40 }
+    FG.ItemCount = function(id) return bags[id] or 0 end
+    C_Container = {
+        GetContainerNumSlots = function(bag) return bag == 0 and 40 or 0 end,
+        GetContainerItemInfo = function(_, slot)
+            local n = 0
+            for id, count in pairs(bags) do
+                n = n + 1
+                if n == slot then return { itemID = id, stackCount = count } end
+            end
+            return nil
+        end,
+    }
+    UnitClass = function() return "Class", class end
+    GetMoney = function() return 10000000 end
+    FG.Get = function(self, k)
+        if k == "autoSupplies" then return true end
+        if want[k] ~= nil then return want[k] end
+        if k == "autoSellJunk" or k == "autoRepair" then return false end
+        return saved.get(self, k)
+    end
+    local sold, bought
+    GetMerchantNumItems = function() return #sold end
+    GetMerchantItemID = function(i) return sold[i].id end
+    GetMerchantItemMaxStack = function() return 20 end
+    C_MerchantFrame = {
+        GetItemInfo = function(i) return { price = sold[i].price or 100, stackCount = sold[i].each or 1, numAvailable = sold[i].left or -1 } end,
+    }
+    BuyMerchantItem = function(i, n) bought[sold[i].id] = (bought[sold[i].id] or 0) + (n or 1) end
+    local function visit(level, stock, carried)
+        playerLevel, sold, bags, bought = level, stock, carried or {}, {}
+        fire("MERCHANT_SHOW")
+        runTimers()
+        fire("MERCHANT_CLOSED")
+        return bought
+    end
+    local function none(t)
+        for _ in pairs(t) do
+            return false
+        end
+        return true
+    end
+
+    -- 23 of one water of level 45, 40 to keep: 17 of the merchant's other water of that tier.
+    local got = visit(50, { { id = 8766 } }, { [99001] = 23 })
+    assert(got[8766] == 17, "17 more water, not 40: " .. tostring(got[8766]))
+    -- The same the other way round: the merchant's water is one we have no list of.
+    got = visit(50, { { id = 99001 } }, { [8766] = 23 })
+    assert(got[99001] == 17, "an unlisted water is bought to the same amount: " .. tostring(got[99001]))
+    -- Food of the tier, whatever it is: bread, meat and one we have no list of all count.
+    got = visit(50, { { id = 99002 } }, { [8950] = 30, [8952] = 5 })
+    assert(got[99002] == 5 and got[8766] == nil, "35 of the tier carried: 5 more, " .. tostring(got[99002]))
+    got = visit(50, { { id = 8950 } }, { [99002] = 40 })
+    assert(none(got), "the amount is there already: nothing")
+    -- A merchant with nothing of the best tier: nothing, however little is carried.
+    got = visit(50, { { id = 4601 }, { id = 1645 }, { id = 159 } }, {})
+    assert(none(got), "food and water of a lower tier are never bought")
+    -- Never an item above the character's level: at 44 the level 35 water, and the level 45
+    -- water in the bags, which cannot be drunk, does not count.
+    got = visit(44, { { id = 8766 }, { id = 1645 } }, { [8766] = 10 })
+    assert(got[1645] == 40 and got[8766] == nil, "the water of its level: " .. tostring(got[1645]))
+    -- Food of a lower tier in the bags does not count toward the amount of the best one.
+    got = visit(50, { { id = 8950 } }, { [4601] = 60 })
+    assert(got[8950] == 40, "lower food carried is not the tier's: " .. tostring(got[8950]))
+    -- What is neither food nor water is never bought, at any level.
+    got = visit(10, { { id = 99004 }, { id = 4541 } }, {})
+    assert(got[99004] == nil and got[4541] == 40, "a potion is not food")
+    -- A merchant selling a tier above those every game has: that one, and the food of level 45
+    -- carried is then of a tier below.
+    got = visit(58, { { id = 99003 }, { id = 8950 } }, { [8950] = 30 })
+    assert(got[99003] == 40 and got[8950] == nil, "the higher tier this merchant sells: " .. tostring(got[99003]))
+    -- Without it, level 45 is the best there is: 10 more.
+    got = visit(58, { { id = 8950 } }, { [8950] = 30 })
+    assert(got[8950] == 10, "the last common tier above level 45: " .. tostring(got[8950]))
+    -- Sold five at a time: whole lots, never above the amount to keep.
+    got = visit(50, { { id = 8950, each = 5, price = 500 } }, { [8952] = 33 })
+    assert(got[8950] == 5, "7 missing, sold by five: one lot, " .. tostring(got[8950]))
+    -- A merchant with few left sells only those.
+    got = visit(50, { { id = 8950, left = 6 } }, {})
+    assert(got[8950] == 6, "a limited stock: " .. tostring(got[8950]))
+    -- Two items of the tier here: the one already carried, which stacks.
+    got = visit(50, { { id = 8950 }, { id = 8952 } }, { [8952] = 12 })
+    assert(got[8952] == 28 and got[8950] == nil, "the one carried: " .. tostring(got[8952]))
+    -- What restores health and mana at once counts as food and as water, and is not bought.
+    got = visit(50, { { id = 8950 }, { id = 8766 }, { id = 99007 } }, { [99007] = 25 })
+    assert(got[8950] == 15 and got[8766] == 15 and got[99007] == nil, "a mage's table counts for both: " .. tostring(got[8950]))
+    -- A warrior buys no water.
+    class = "WARRIOR"
+    got = visit(50, { { id = 8766 }, { id = 8950 } }, {})
+    assert(got[8766] == nil and got[8950] == 40, "no water without mana")
+    class = "MAGE"
+    -- Nothing to keep: nothing bought.
+    want.suppliesFood = 0
+    got = visit(50, { { id = 8950 } }, {})
+    assert(none(got), "no food asked for")
+    want.suppliesFood = 40
+    -- An item the game has not loaded yet is waited for, then everything is bought once.
+    sold, bags, bought, playerLevel = { { id = 99005 }, { id = 8766 } }, {}, {}, 50
+    fire("MERCHANT_SHOW")
+    assert(none(bought), "nothing before the item is known")
+    loaded[99005] = true
+    runTimers()
+    assert(bought[99005] == 40 and bought[8766] == 40, "bought once it is: " .. tostring(bought[99005]))
+    runTimers()
+    assert(bought[99005] == 40 and bought[8766] == 40, "and only once")
+    fire("MERCHANT_CLOSED")
+    -- The window closed before the item loads: nothing is bought behind the player's back.
+    loaded[99005] = nil
+    items[99006] = { "Later Loaf", 45, "Food" }
+    sold, bought = { { id = 99006 } }, {}
+    fire("MERCHANT_SHOW")
+    fire("MERCHANT_CLOSED")
+    loaded[99006] = true
+    runTimers()
+    assert(none(bought), "not after the window is closed")
+
+    playerLevel, UnitClass, GetMoney, FG.Get, FG.ItemCount, FG.ItemInfo = saved.level, saved.class, saved.money, saved.get, saved.count, saved.info
+    FG.ItemInfoInstant, GetItemSpell, GetSpellInfo, C_Spell, C_Container = saved.instant, saved.spell, saved.spellInfo, saved.cSpell, saved.container
+    if C_Item then C_Item.GetItemSpell = saved.cItemSpell end
+    GetMerchantNumItems, GetMerchantItemID, GetMerchantItemMaxStack, C_MerchantFrame, BuyMerchantItem = nil, nil, nil, nil, nil
+end
+print("merchant food and water tiers ok")
+
 -- Skins: a skin registered through the public API styles every frame made so far.
 local skinned = {}
 PathwrightAPI.RegisterSkin("Test", function(frame, kind) skinned[kind] = (skinned[kind] or 0) + 1 end)
@@ -5190,11 +5344,63 @@ assert(taken(9002), "a quest of the guide is taken")
 FG.Guide:ToggleSkip(3) -- right click on its step
 assert(not taken(9003), "a quest marked done by hand is not taken")
 assert(not taken(9999), "a quest out of the guide is not taken")
-assert(not taken(9004), "an escort of the guide is not taken")
-FG:Save("routeQuestsOnly", false)
-assert(not taken(9004), "an escort is not taken with every quest either")
-assert(taken(9999), "a quest out of the guide is taken with every quest")
-FG:Save("routeQuestsOnly", nil)
+-- An escort or an event starts as soon as it is taken (the guide's step says so, or the game's
+-- list of them, for any guide): taken by itself only by a player alone, or by the leader of a
+-- party whose every member runs the addon. The others wait for the leader to start it.
+do
+    local data, inGroup, inRaid, leader, members, unitName = FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName
+    local users = FG.Party.users
+    FG.StatsData = { escort = "|9005|", shared = "|9005|9006|", quests = {} }
+    assert(FG:Get("autoAcceptEscort") == true, "on unless the player turns it off")
+    assert(taken(9004), "alone: an escort of the guide is taken")
+    FG:Save("routeQuestsOnly", false)
+    assert(taken(9005) and taken(9006), "alone: the game's escorts and events too, in any guide")
+    assert(taken(9999), "a quest out of the guide is taken with every quest")
+    -- The setting off: never by itself, alone or not.
+    FG:Save("autoAcceptEscort", false)
+    assert(not taken(9004) and not taken(9005) and not taken(9006), "off: an escort is never taken by itself")
+    assert(taken(9999), "the other quests still are")
+    FG:Save("autoAcceptEscort", nil)
+    -- In a party of two.
+    local leading, names = false, { party1 = "Thrag" }
+    IsInGroup = function() return true end
+    GetNumSubgroupMembers = function() return 1 end
+    UnitIsGroupLeader = function(unit) return unit == "player" and leading end
+    UnitName = function(unit) return names[unit] or unitName(unit) end
+    FG.Party.users = { Thrag = true, thrag = true }
+    FG.Party:Heard("Thrag", "!")
+    assert(FG.Party:Everyone(), "the other member runs the addon")
+    assert(not taken(9004) and not taken(9005) and not taken(9006), "not the leader: waits for the leader to start it")
+    assert(taken(9999), "a quest that is no escort is taken by everyone")
+    leading = true
+    assert(taken(9004) and taken(9005) and taken(9006), "the leader of a party of the addon's users starts it")
+    -- A member without the addon: the leader does not start it by itself either.
+    FG.Party.users = {}
+    assert(not FG.Party:Everyone())
+    assert(not taken(9005), "a member without the addon: not started by itself")
+    FG.Party.users = { Thrag = true, thrag = true }
+    FG.Party:Heard("Thrag", "!")
+    -- Never in a raid.
+    IsInRaid = function() return true end
+    assert(not taken(9005), "never in a raid")
+    IsInRaid = inRaid
+    -- Handing in is not held back: a complete escort is handed in by a member who does not lead.
+    leading = false
+    local gossip = C_GossipInfo
+    local handed
+    C_GossipInfo = {
+        GetActiveQuests = function() return { { questID = 9005, isComplete = true } } end,
+        GetAvailableQuests = function() return {} end,
+        SelectActiveQuest = function(q) handed = q end,
+        SelectAvailableQuest = function() end,
+    }
+    fire("GOSSIP_SHOW")
+    assert(handed == 9005, "an escort done is handed in by anyone")
+    C_GossipInfo = gossip
+    FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName = data, inGroup, inRaid, leader, members, unitName
+    FG.Party.users = users
+    FG:Save("routeQuestsOnly", nil)
+end
 -- Classic and TBC have no quests taken on sight (no QuestGetAutoAccept).
 local autoAccept = QuestGetAutoAccept
 QuestGetAutoAccept = nil
