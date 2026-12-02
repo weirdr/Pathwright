@@ -316,6 +316,14 @@ local function AcceptSkipped(step, index)
         and IsDone(route.steps[at], at)
 end
 
+--- The step's profession (`line`, `sk`) is not known at the rank it asks: the character cannot take
+--- the quest.
+local function ProfessionMissing(step)
+    if not (step and step.line and step.sk) then return false end
+    local rank = FG.ProfessionSkill(step.line)
+    return rank == nil or rank < step.sk
+end
+
 --- The quest of an accept step is not offered to who knows the spell `ns` already (the recipe a
 --- Camping 101 quest teaches): the character has it.
 local function SpellKnown(step)
@@ -686,13 +694,16 @@ function IsDone(step, index)
         -- Its parent quest is done: its giver offered it only during that quest.
         if ParentDone(step) then return true, true end
         -- Profession quest (optional): skipped without the skill it needs.
-        if step.line and step.sk then
-            local rank = FG.ProfessionSkill(step.line)
-            return rank == nil or rank < step.sk
-        end
+        if ProfessionMissing(step) then return true, true end
         return false
     elseif step.k == "objective" then
         if QuestLog.IsQuestFlaggedCompleted(q) then return true end
+        -- Something to buy for a profession quest placed before its accept (the accept is ahead,
+        -- so AcceptSkipped cannot tell): not to be bought when the quest cannot be taken.
+        local at = acceptIndex[q]
+        if at and at > (index or state.step) and not QuestLog.IsOnQuest(q) and ProfessionMissing(route.steps[at]) then
+            return true, true
+        end
         if AcceptSkipped(step, index or state.step) then return true, true end
         -- A quest taken before this guide (a built-in guide's "carry") that the character has not.
         if route.builtin and not acceptIndex[q] and not QuestLog.IsOnQuest(q) then return true, true end
@@ -2397,10 +2408,7 @@ function Guide:QuestsPassed(r, name)
             end
             passed = open < need
         end
-        if not passed and s.line and s.sk then
-            local rank = FG.ProfessionSkill(s.line)
-            passed = rank == nil or rank < s.sk
-        end
+        if not passed and ProfessionMissing(s) then passed = true end
         passed = passed or SpellKnown(s) or ParentDone(s)
         acceptPassed[q] = passed
         return passed
