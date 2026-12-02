@@ -29,10 +29,42 @@ fn the_profiles_of_released_addons_are_read() {
         assert_eq!(p["name"], "Brouz-Realm", "{what}");
         assert_eq!((p["level"].as_i64(), p["race"].as_i64()), (Some(4), Some(7)), "{what}");
         assert_eq!(p["class"], "MAGE", "{what}");
-        assert_eq!(p["flights"], serde_json::json!([2, 12]), "{what}: the known ones");
+        // The flight rule (profile.rs): the `true` nodes of a profile with `flightNames`; none on
+        // Forever without it, where the nodes cannot be told from false positives.
+        let text = std::fs::read_to_string(&file).unwrap();
+        let known = if text.contains("flightNames") {
+            serde_json::json!([2, 12])
+        } else if text.contains(r#"edition="forever""#) {
+            serde_json::json!([])
+        } else {
+            panic!("{what}: state the expected flights of this fixture");
+        };
+        assert_eq!(p["flights"], known, "{what}: the known ones");
         assert_eq!(p["completed"], serde_json::json!([179, 233]), "{what}");
         assert_eq!(p["bind"]["name"], "Kharanos", "{what}");
     }
+}
+
+/// What the addon writes today carries `flightNames`: the released fixtures are never rewritten,
+/// so the profile of the 0.14.0 one is read as the addon saves it now, with the table added.
+#[test]
+fn the_flights_of_a_profile_with_flight_names_are_read() {
+    let dir = std::env::temp_dir().join(format!("fg-saved-flights-{}", std::process::id()));
+    std::fs::create_dir_all(&dir).unwrap();
+    let mut read_any = false;
+    for file in fixtures() {
+        let text = std::fs::read_to_string(&file).unwrap();
+        if text.contains("flightNames") || !text.contains("flights={") {
+            continue;
+        }
+        let now = dir.join(file.file_name().unwrap());
+        std::fs::write(&now, text.replacen("flights={", "flightNames={},flights={", 1)).unwrap();
+        let profiles = profile::read(std::slice::from_ref(&now)).unwrap();
+        assert_eq!(profiles[0]["flights"], serde_json::json!([2, 12]), "{}", file.display());
+        read_any = true;
+    }
+    std::fs::remove_dir_all(&dir).unwrap();
+    assert!(read_any, "no fixture without flightNames to carry the table");
 }
 
 #[test]
