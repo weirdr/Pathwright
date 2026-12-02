@@ -5469,8 +5469,8 @@ FG.Guide:ToggleSkip(3) -- right click on its step
 assert(not taken(9003), "a quest marked done by hand is not taken")
 assert(not taken(9999), "a quest out of the guide is not taken")
 -- An escort or an event starts as soon as it is taken (the guide's step says so, or the game's
--- list of them, for any guide): taken by itself only by a player alone, or by the leader of a
--- party whose every member runs the addon. The others wait for the leader to start it.
+-- list of them, for any guide): taken by itself by a player alone; in a party, by every member
+-- once each one running the addon can take it. Nobody leads.
 do
     local data, inGroup, inRaid, leader, members, unitName =
         FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName
@@ -5486,31 +5486,130 @@ do
     assert(not taken(9004) and not taken(9005) and not taken(9006), "off: an escort is never taken by itself")
     assert(taken(9999), "the other quests still are")
     FG:Save("autoAcceptEscort", nil)
-    -- In a party of two.
-    local leading, names = false, { party1 = "Thrag" }
+    -- In a party of two, neither leading: each waits until the other can take it, then both do.
+    local names = { party1 = "Thrag" }
     IsInGroup = function() return true end
     GetNumSubgroupMembers = function() return 1 end
-    UnitIsGroupLeader = function(unit) return unit == "player" and leading end
+    UnitIsGroupLeader = function() return false end
     UnitName = function(unit) return names[unit] or unitName(unit) end
     FG.Party.users = { Thrag = true, thrag = true }
     FG.Party:Heard("Thrag", "!")
-    assert(FG.Party:Everyone(), "the other member runs the addon")
-    assert(not taken(9004) and not taken(9005) and not taken(9006), "not the leader: waits for the leader to start it")
     assert(taken(9999), "a quest that is no escort is taken by everyone")
-    leading = true
-    assert(taken(9004) and taken(9005) and taken(9006), "the leader of a party of the addon's users starts it")
-    -- A member without the addon: the leader does not start it by itself either.
+    local frame, clock, time, sent, chat = QuestFrame, 5000, GetTime, {}, C_ChatInfo
+    QuestFrame = { IsShown = function() return true end }
+    GetTime = function() return clock end
+    C_ChatInfo = { SendAddonMessage = function(_, message) sent[#sent + 1] = message end }
+    local function said(message)
+        for _, m in ipairs(sent) do
+            if m == message then return true end
+        end
+        return false
+    end
+    assert(not taken(9005), "the member has not said it can take it: not accepted")
+    assert(said("E?9005"), "the members are asked")
+    -- Still handing in what it needs: waited for.
+    FG.Party:Heard("Thrag", "E9005w")
+    assert(calls.AcceptQuest == nil and not taken(9005), "a member not offered the quest yet is waited for")
+    -- The quest giver offers it to the member: it says so, and our open window accepts it.
+    calls.AcceptQuest = nil
+    FG.Party:Heard("Thrag", "E9005r")
+    assert(calls.AcceptQuest ~= nil, "accepted as soon as the member can take it, by one who does not lead")
+    assert(taken(9005), "and from then on")
+    -- The last one offered the quest accepts it at once: the others have said they can.
+    FG.Party:Heard("Thrag", "E9004r")
+    assert(taken(9004), "the last one ready accepts it")
+    -- Nothing is accepted behind a closed window.
+    FG.Party:Heard("Thrag", "E9006w")
+    assert(not taken(9006))
+    QuestFrame = { IsShown = function() return false end }
+    calls.AcceptQuest = nil
+    FG.Party:Heard("Thrag", "E9006r")
+    assert(calls.AcceptQuest == nil, "the window is closed: nothing is accepted")
+    QuestFrame = { IsShown = function() return true end }
+    assert(taken(9006), "taken when the window is opened again")
+    -- A member who does not answer (an older version of the addon) holds nobody for long.
+    FG.StatsData.shared = "|9005|9006|9007|9008|9009|9014|"
+    runTimers()
+    assert(not taken(9007), "no answer yet: waited for")
+    clock = clock + 2
+    assert(not taken(9007), "still within the time to answer")
+    clock = clock + 2
+    calls.AcceptQuest = nil
+    runTimers()
+    assert(calls.AcceptQuest ~= nil, "no answer in time: accepted by the timer")
+    -- A member who is not to be waited for (the quest done, or one it would not take by itself).
+    FG.Party:Heard("Thrag", "E9014d")
+    assert(taken(9014), "a member who has done it holds nobody")
+    -- A member offline or out of sight would not join it: not waited for.
+    local connected, visible = UnitIsConnected, UnitIsVisible
+    FG.Party:Heard("Thrag", "E9008w")
+    assert(not taken(9008))
+    UnitIsVisible = function(unit) return unit ~= "party1" end
+    assert(taken(9008), "a member out of sight holds nobody")
+    UnitIsVisible = visible
+    UnitIsConnected = function(unit) return unit ~= "party1" end
+    assert(taken(9008), "nor one offline")
+    UnitIsConnected = connected
+    -- A member without the addon cannot say: only those running it are waited for.
     FG.Party.users = {}
     assert(not FG.Party:Everyone())
-    assert(not taken(9005), "a member without the addon: not started by itself")
+    assert(taken(9009), "a member without the addon holds nobody")
     FG.Party.users = { Thrag = true, thrag = true }
     FG.Party:Heard("Thrag", "!")
+    -- Asked about an escort: where we stand.
+    -- (FG.QuestLog reads the game's functions when asked: ours are set over them, then taken off.)
+    local has, done = {}, {}
+    FG.QuestLog.IsOnQuest = function(q) return has[q] or false end
+    FG.QuestLog.IsQuestFlaggedCompleted = function(q) return done[q] or false end
+    FG.StatsData.shared = "|9005|9006|9010|9011|9012|9013|"
+    sent = {}
+    FG.Party:Heard("Thrag", "E?9010")
+    assert(said("E9010w"), "not offered yet: to wait for")
+    sent = {}
+    assert(not taken(9010), "offered to us, the member not ready: held")
+    assert(said("E9010r"), "and said to the party")
+    sent = {}
+    FG.Party:Heard("Thrag", "E?9010")
+    assert(said("E9010r"), "answered so from then on")
+    has[9011], done[9012] = true, true
+    sent = {}
+    FG.Party:Heard("Thrag", "E?9011")
+    FG.Party:Heard("Thrag", "E?9012")
+    assert(said("E9011r") and said("E9012d"), "in the log: ready; done: not to wait for")
+    -- One we would not take by ourselves: not to wait for.
+    FG:Save("autoAccept", false)
+    sent = {}
+    FG.Party:Heard("Thrag", "E?9013")
+    assert(said("E9013d"), "accepting by hand: nobody waits for us")
+    FG:Save("autoAccept", nil)
+    -- Offered in a quest giver's list of quests, it is said too, and not opened while waiting.
+    local gossipWas = C_GossipInfo
+    C_GossipInfo = {
+        GetActiveQuests = function() return {} end,
+        GetAvailableQuests = function() return { { questID = 9013 } } end,
+        SelectActiveQuest = function() end,
+        SelectAvailableQuest = function() error("not opened while a member is waited for") end,
+    }
+    sent = {}
+    fire("GOSSIP_SHOW")
+    assert(said("E9013r"), "seen in the list: said")
+    -- The member says it is ready while the list is open: the quest is opened from it.
+    local opened
+    C_GossipInfo.SelectAvailableQuest = function(q) opened = q end
+    GossipFrame = { IsShown = function() return true end }
+    FG.Party:Heard("Thrag", "E9013r")
+    assert(opened == 9013, "opened from the list once the member is ready")
+    GossipFrame = nil
+    C_GossipInfo = gossipWas
+    FG.QuestLog.IsOnQuest, FG.QuestLog.IsQuestFlaggedCompleted = nil, nil
+    QuestFrame, GetTime, C_ChatInfo = frame, time, chat
+    FG.StatsData.shared = "|9005|9006|"
+    assert(taken(9005) and taken(9006), "both ready: taken")
     -- Never in a raid.
     IsInRaid = function() return true end
     assert(not taken(9005), "never in a raid")
     IsInRaid = inRaid
-    -- Handing in is not held back: a complete escort is handed in by a member who does not lead.
-    leading = false
+    -- Handing in is not held back: a complete escort is handed in whoever is waited for.
     local gossip = C_GossipInfo
     local handed
     C_GossipInfo = {

@@ -3,6 +3,8 @@
 
 local FG = Pathwright
 
+local QuestLog = FG.QuestLog
+
 local function Skip() return IsShiftKeyDown() end
 
 --- Whether taking quest `questID` starts an escort or an event at once, the game asking the rest
@@ -14,29 +16,78 @@ local function StartsAtOnce(questID)
     return FG.Guide ~= nil and FG.Guide:IsEscort(questID)
 end
 
---- Whether an escort or an event may be started by itself (the setting `autoAcceptEscort`): by a
---- player alone, or by the leader of a party whose every member runs the addon. The others wait
---- for the leader to start it: taken by each one, it would start before the party is ready, or
---- once a player. Never in a raid.
-local function MayStart()
+-- Told at most this often that an escort waits for a member (seconds).
+local WAIT_NOTICE = 30
+local noticed = {}
+
+--- Whether an escort or an event may be accepted by itself (the setting `autoAcceptEscort`): by
+--- a player alone at once; in a party, once every member running the addon who is here can take
+--- it too (Party:EscortWaits: a member still handing in the quest it needs would be left
+--- behind). Nobody leads: each member waits for the others, and all accept it when the last one
+--- is offered it. Never in a raid.
+local function MayStart(questID)
     if not FG:Get("autoAcceptEscort") then return false end
     if not (IsInGroup and IsInGroup()) then return true end
     if IsInRaid and IsInRaid() then return false end
-    if not (UnitIsGroupLeader and UnitIsGroupLeader("player")) then return false end
-    return FG.Party ~= nil and FG.Party.Everyone ~= nil and FG.Party:Everyone()
+    local party = FG.Party
+    if not party then return true end
+    local waits = party.EscortWaits and party:EscortWaits(questID) or {}
+    if #waits == 0 then return true end
+    local now = GetTime()
+    if now - (noticed[questID] or -WAIT_NOTICE) >= WAIT_NOTICE then
+        noticed[questID] = now
+        FG:Print(
+            FG.T("Escort not accepted yet: waiting for %s to be offered the quest. Accept it yourself to start now."),
+            table.concat(waits, ", ")
+        )
+    end
+    return false
 end
 
---- Whether a quest may be accepted automatically: with "only the guide's quests", one the guide
---- still takes. An escort or an event starts at once: only for who may start it (MayStart).
---- Handing a quest in is never held back.
-local function Wanted(questID)
+--- Whether a quest would be accepted automatically, the escorts' own rule aside: with "only the
+--- guide's quests", one the guide still takes.
+local function Takes(questID)
     if not FG:Get("autoAccept") then return false end
-    if StartsAtOnce(questID) and not MayStart() then return false end
     if FG:Get("routeQuestsOnly") then return FG.Guide ~= nil and FG.Guide:WantsQuest(questID) end
     return true
 end
 
-FG:On("GOSSIP_SHOW", function()
+--- Whether a quest may be accepted automatically. An escort or an event starts at once: only
+--- for who may start it (MayStart). Handing a quest in is never held back.
+local function Wanted(questID)
+    if not Takes(questID) then return false end
+    return not StartsAtOnce(questID) or MayStart(questID)
+end
+
+-- The escorts and events a quest giver offered us: the other members wait for that before they
+-- accept one (Party:EscortWaits).
+local offered = {}
+
+--- A quest giver offers quest `questID`: said to the party when it is an escort or an event.
+local function Offered(questID)
+    if type(questID) ~= "number" or questID <= 0 or offered[questID] or not StartsAtOnce(questID) then return end
+    offered[questID] = true
+    if FG.Party and FG.Party.EscortTell then FG.Party:EscortTell(questID, "r") end
+end
+
+-- What Party.lua, loaded after this file, asks of it about escorts.
+local Escort = {}
+FG.Escort = Escort
+
+--- Where we stand on an escort a member asks about: "r" (we can take it: offered, or in the
+--- log), "d" (not to be waited for: done, or not one we would take by ourselves), "w" (we would
+--- take it and no quest giver offered it yet: the quest it needs is still to hand in).
+function Escort.State(questID)
+    if offered[questID] or QuestLog.IsOnQuest(questID) then return "r" end
+    if QuestLog.IsQuestFlaggedCompleted(questID) then return "d" end
+    if not FG:Get("autoAcceptEscort") or not Takes(questID) then return "d" end
+    return "w"
+end
+
+local function Gossip()
+    for _, q in ipairs(C_GossipInfo.GetAvailableQuests()) do
+        Offered(q.questID)
+    end
     if Skip() then return end
     if FG:Get("autoTurnIn") then
         for _, q in ipairs(C_GossipInfo.GetActiveQuests()) do
@@ -52,9 +103,12 @@ FG:On("GOSSIP_SHOW", function()
             return
         end
     end
-end)
+end
 
-FG:On("QUEST_GREETING", function()
+local function Greeting()
+    for i = 1, GetNumAvailableQuests() do
+        Offered((select(5, GetAvailableQuestInfo(i))))
+    end
     if Skip() then return end
     if FG:Get("autoTurnIn") then
         for i = 1, GetNumActiveQuests() do
@@ -75,9 +129,10 @@ FG:On("QUEST_GREETING", function()
             return
         end
     end
-end)
+end
 
-FG:On("QUEST_DETAIL", function()
+local function Detail()
+    Offered(GetQuestID())
     if Skip() then return end
     -- Quests taken on sight came with Cataclysm: Classic and TBC have neither the case nor the function.
     if QuestGetAutoAccept and QuestGetAutoAccept() then
@@ -85,7 +140,42 @@ FG:On("QUEST_DETAIL", function()
     elseif Wanted(GetQuestID()) then
         AcceptQuest()
     end
+end
+
+-- The quest giver's window last opened: judged again when a member says it can take an escort
+-- we held back, while that window is still shown.
+local view
+FG:On("GOSSIP_SHOW", function()
+    view = "gossip"
+    Gossip()
 end)
+FG:On("QUEST_GREETING", function()
+    view = "greeting"
+    Greeting()
+end)
+FG:On("QUEST_DETAIL", function()
+    view = "detail"
+    Detail()
+end)
+
+local function Shown(name)
+    local frame = _G[name]
+    return frame ~= nil and frame.IsShown ~= nil and frame:IsShown() and true or false
+end
+
+--- A member answered about escort `questID`, or had the time to: our open window is judged
+--- again, and the escort accepted when nobody is waited for any more.
+function Escort.Changed(questID)
+    if not (IsInGroup and IsInGroup()) then return end
+    if view == "detail" then
+        local panel = QuestFrameDetailPanel == nil or Shown("QuestFrameDetailPanel")
+        if Shown("QuestFrame") and panel and GetQuestID() == questID then Detail() end
+    elseif view == "gossip" then
+        if Shown("GossipFrame") then Gossip() end
+    elseif view == "greeting" then
+        if Shown("QuestFrame") and Shown("QuestFrameGreetingPanel") then Greeting() end
+    end
+end
 
 -- An item that starts a quest the guide takes (a note, a head, a flask dropped by a mob): used as
 -- soon as it is in the bags, which opens its quest, accepted above like any other. Not in combat
