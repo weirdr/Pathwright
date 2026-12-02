@@ -875,6 +875,34 @@ do
         end
     end
     assert(seen == 2, "both breadcrumbs are in the guide")
+    -- The Enchanted Seeds and the Sacred Stag Bundle are their quests' objectives at the Mount Hyjal
+    -- guide's places, and each gives exactly one item button (no `useitem` beside the quest's item).
+    local realIndex, realFind, realItems = GetQuestLogIndexByID, C_QuestLog.GetLogIndexForQuestID, FG.QuestItems
+    local realCount, realInfo, realSpell = FG.ItemCount, FG.ItemInfo, GetItemSpell
+    GetQuestLogIndexByID = nil
+    C_QuestLog.GetLogIndexForQuestID = function() return 4 end
+    FG.QuestItems = { [93747] = 269944, [95611] = 269998 }
+    FG.ItemCount = function() return 1 end
+    FG.ItemInfo = function(id) return "Item " .. tostring(id), nil, nil, nil, nil, nil, nil, nil, nil, 134 end
+    GetItemSpell = function() return "Use" end
+    for q, place in pairs({ [93747] = { 66.2, 78.8 }, [95611] = { 66.6, 84.2 } }) do
+        local found
+        for _, st in ipairs(def.steps) do
+            if st.k == "objective" and st.q == q then found = st end
+        end
+        assert(found, "quest " .. q .. " has an objective step")
+        assert(
+            math.abs(found.x - place[1]) < 0.5 and math.abs(found.y - place[2]) < 0.5,
+            "quest " .. q .. " objective place"
+        )
+        local items = 0
+        for _, a in ipairs(FG.Toolstrip.Actions({ found })) do
+            if a.kind == "item" then items = items + 1 end
+        end
+        assert(items == 1, "exactly one item button for quest " .. q)
+    end
+    GetQuestLogIndexByID, C_QuestLog.GetLogIndexForQuestID, FG.QuestItems = realIndex, realFind, realItems
+    FG.ItemCount, FG.ItemInfo, GetItemSpell = realCount, realInfo, realSpell
 end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.

@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Felwood & Winterspring (54-56): the Enchanted Seeds and Sacred Stag Bundle steps are now the quests' own objectives, so they complete by themselves and show a toolstrip button for the Bag of Enchanted Seeds and the Sacred Stag Bundle; they point to the spots the Mount Hyjal guide uses (taken from that guide and the route data, not yet checked in the game).
 - Felwood & Winterspring (54-56): the Release the kitten step now has a button on the toolstrip to use Winna's Kitten Carrier.
 - Felwood & Winterspring (54-56) and other guides: a quest that only leads to a later one (Trouble in Winterspring! leads to Threat of the Winterfall) is now passed once you have taken or finished the later quest, instead of stopping the guide at it.
 - Felwood & Winterspring (54-56): the guide no longer asks you to take A Strange One or Trouble in Winterspring! when you already handed in Well of Corruption or Threat of the Winterfall; it passes those steps.
