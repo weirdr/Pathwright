@@ -876,6 +876,27 @@ do
     end
     assert(seen == 2, "both breadcrumbs are in the guide")
 end
+-- The Bury the Sacred Stag Bundle step of Felwood & Winterspring (54-56) points at the shrine,
+-- 66.6, 84.2 on Mount Hyjal, not at Ketharas, who stands at 73.3, 81.9 (#185).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
+    FG.Builtin.Register = register
+    local found = 0
+    for _, st in ipairs(def.steps) do
+        if st.t == "Bury the Sacred Stag Bundle at Ketharas' shrine" then
+            found = found + 1
+            assert(st.m == 2482, "the shrine is on Mount Hyjal")
+            assert(
+                math.abs(st.x - 66.6) <= 0.2 and math.abs(st.y - 84.2) <= 0.2,
+                "the shrine step is at 66.6, 84.2, not " .. st.x .. ", " .. st.y
+            )
+        end
+    end
+    assert(found == 1, "the shrine step is in the guide once")
+end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
 do
