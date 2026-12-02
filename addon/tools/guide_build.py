@@ -725,6 +725,11 @@ for n, text in lines:
                 m = re.match(r"^Camping 101: (.+)$", q["name"])
                 if m and m.group(1) in PROFESSION_LINES:
                     step["line"], step["sk"] = PROFESSION_LINES[m.group(1)], 1
+                # Any other quest the data gives a skill for (Gathering Leather asks for Skinning)
+                # is offered only with it, at the rank the data gives, or 1 when it gives none.
+                (need_line, need_rank) = one("select coalesce(required_skill_id, 0), coalesce(required_skill_value, 0) from m_quest where id=?", q["id"])
+                if need_line in PROFESSION_LINES.values() and "line" not in step:
+                    step["line"], step["sk"] = need_line, max(need_rank, 1)
                 if opts.get("skill"):
                     step["line"], step["sk"] = opts["skill"]
                 # Not offered once the character knows a spell (a negative required_spell: the

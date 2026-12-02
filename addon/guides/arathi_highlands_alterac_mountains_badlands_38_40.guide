@@ -57,6 +57,8 @@
 #   Helgrum (1420, Stonard), Frostmaw (1136, Thunder Bluff) and The Black Shield (1276, Thunder
 #   Bluff), all in Stranglethorn Vale & Swamp of Sorrows (41-43); Into the Field (243, Gadgetzan) and
 #   News for Fizzle (1137, Tanaris).
+# Liquid Stone (715) is for Alchemists only (the builder reads the skill from the data): without
+#   Alchemy its potion buys, the accept and the hand-in are passed.
 # Bought, not farmed, all at the Undercity auction house at the start: the Liferoot of Cyclonian;
 #   Frost Oil, a Gyrochronatom, a Healing Potion, a Lesser Invisibility Potion and Patterned Bronze
 #   Bracers for Lotwil's and Lucien's engineering quests; Blue Pearls (from Stranglethorn Vale) for
@@ -355,7 +357,7 @@ accept 1108
 accept 710 713
 tip Lotwil paces around his machine; Lucien stands next to it. The Frost Oil and the other crafted things were on the Undercity auction house list at the start of the guide.
 turnin 713
-tip No Frost Oil? Then skip Gyro... What?, Liquid Stone and This Is Going to Be Hard: they all follow it.
+tip No Frost Oil? Then skip Gyro... What? and This Is Going to Be Hard: they follow it. Liquid Stone is for alchemists: without Alchemy the guide skips it and the potions bought for it.
 accept 714
 turnin 714
 accept 715
