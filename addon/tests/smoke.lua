@@ -854,6 +854,58 @@ do
         "Break Sharptusk! is planned at a level that can take it"
     )
 end
+-- Gathering Leather (768) is for Skinners: its accept carries the Skinning line, so the accept, the
+-- Light Leather buy step and the hand-in are passed without Skinning and kept with it (#180).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TaurenStarter113.lua"))()
+    FG.Builtin.Register = register
+    local accept
+    for _, st in ipairs(def.steps) do
+        if st.k == "accept" and st.q == 768 then accept = st end
+    end
+    assert(accept, "the Tauren starter accepts Gathering Leather")
+    assert(accept.line == 393 and accept.sk == 1, "Gathering Leather asks for Skinning")
+    local buy, turnin
+    for i, st in ipairs(def.steps) do
+        if st.q == 768 and st.k == "objective" and st.by then buy = i end
+        if st.q == 768 and st.k == "turnin" then turnin = i end
+    end
+    assert(buy and turnin, "the buy step and the hand-in belong to quest 768")
+    FG.Routes["builtin-skinning-test"] = {
+        builtin = true,
+        race = 7,
+        class = 8,
+        faction = "Horde",
+        fromLevel = 1,
+        toLevel = 60,
+        time = 1,
+        steps = def.steps,
+    }
+    useRoute("builtin-skinning-test")
+    local steps = FG.Guide:Route().steps
+    local accept768
+    for i, st in ipairs(steps) do
+        if st.k == "accept" and st.q == 768 then accept768 = i end
+    end
+    local saved, savedLevel = FG.ProfessionSkill, playerLevel
+    -- At the level the steps are planned for: further on they would be passed as outdated.
+    playerLevel = 11
+    FG.ProfessionSkill = function() return nil end
+    for _, i in ipairs({ buy, accept768, turnin }) do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "without Skinning step " .. i .. " of Gathering Leather is passed")
+    end
+    assert(FG.Guide:Purchases()[2318] == nil, "no Light Leather to buy without Skinning")
+    FG.ProfessionSkill = function() return 1 end
+    assert(not FG.Guide:IsDone(steps[accept768], accept768), "a Skinner still takes Gathering Leather")
+    assert(not FG.Guide:IsDone(steps[buy], buy), "a Skinner still buys the Light Leather")
+    assert(FG.Guide:Purchases()[2318] == 12, "the Light Leather is on a Skinner's list")
+    FG.ProfessionSkill, playerLevel = saved, savedLevel
+    FG.Routes["builtin-skinning-test"] = nil
+end
 -- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
 -- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
 -- Winterfall) were handed in by the guide before it (#170).
@@ -2167,7 +2219,10 @@ do
         local host = FG.Guide:UI():Frame()
         local button = assert(hearthButton(host), look .. ": active hearth icon is clickable")
         assert(button.index == 1 and button:GetAttribute("type1") == "item", "left click uses the Hearthstone")
-        assert(button:GetAttribute("type2") == nil and button.combatDriver == "[combat] hide; ready", "only left click uses it")
+        assert(
+            button:GetAttribute("type2") == nil and button.combatDriver == "[combat] hide; ready",
+            "only left click uses it"
+        )
         FG.Guide:Go(2)
         assert(not hearthButton(host), "no Hearthstone action on a reused row")
     end
@@ -4125,13 +4180,24 @@ print("merchant supplies without GetItemCount ok")
 -- toward the amount to keep, whichever it is.
 do
     local saved = {
-        level = playerLevel, class = UnitClass, money = GetMoney, get = FG.Get, count = FG.ItemCount, info = FG.ItemInfo,
-        instant = FG.ItemInfoInstant, spell = GetItemSpell, spellInfo = GetSpellInfo, cSpell = C_Spell, container = C_Container,
+        level = playerLevel,
+        class = UnitClass,
+        money = GetMoney,
+        get = FG.Get,
+        count = FG.ItemCount,
+        info = FG.ItemInfo,
+        instant = FG.ItemInfoInstant,
+        spell = GetItemSpell,
+        spellInfo = GetSpellInfo,
+        cSpell = C_Spell,
+        container = C_Container,
         cItemSpell = C_Item and C_Item.GetItemSpell,
     }
     if C_Item then C_Item.GetItemSpell = nil end
     C_Spell = nil
-    GetSpellInfo = function(id) return id == 433 and "Food" or id == 430 and "Drink" or id == 167152 and "Refreshment" or nil end
+    GetSpellInfo = function(id)
+        return id == 433 and "Food" or id == 430 and "Drink" or id == 167152 and "Refreshment" or nil
+    end
     -- Items the addon has no list of: another water and another food of level 45, a food of
     -- level 55, a potion, and one the game has not loaded yet.
     local items = {
@@ -4177,7 +4243,9 @@ do
     GetMerchantItemID = function(i) return sold[i].id end
     GetMerchantItemMaxStack = function() return 20 end
     C_MerchantFrame = {
-        GetItemInfo = function(i) return { price = sold[i].price or 100, stackCount = sold[i].each or 1, numAvailable = sold[i].left or -1 } end,
+        GetItemInfo = function(i)
+            return { price = sold[i].price or 100, stackCount = sold[i].each or 1, numAvailable = sold[i].left or -1 }
+        end,
     }
     BuyMerchantItem = function(i, n) bought[sold[i].id] = (bought[sold[i].id] or 0) + (n or 1) end
     local function visit(level, stock, carried)
@@ -4236,7 +4304,10 @@ do
     assert(got[8952] == 28 and got[8950] == nil, "the one carried: " .. tostring(got[8952]))
     -- What restores health and mana at once counts as food and as water, and is not bought.
     got = visit(50, { { id = 8950 }, { id = 8766 }, { id = 99007 } }, { [99007] = 25 })
-    assert(got[8950] == 15 and got[8766] == 15 and got[99007] == nil, "a mage's table counts for both: " .. tostring(got[8950]))
+    assert(
+        got[8950] == 15 and got[8766] == 15 and got[99007] == nil,
+        "a mage's table counts for both: " .. tostring(got[8950])
+    )
     -- A warrior buys no water.
     class = "WARRIOR"
     got = visit(50, { { id = 8766 }, { id = 8950 } }, {})
@@ -4267,10 +4338,13 @@ do
     runTimers()
     assert(none(bought), "not after the window is closed")
 
-    playerLevel, UnitClass, GetMoney, FG.Get, FG.ItemCount, FG.ItemInfo = saved.level, saved.class, saved.money, saved.get, saved.count, saved.info
-    FG.ItemInfoInstant, GetItemSpell, GetSpellInfo, C_Spell, C_Container = saved.instant, saved.spell, saved.spellInfo, saved.cSpell, saved.container
+    playerLevel, UnitClass, GetMoney, FG.Get, FG.ItemCount, FG.ItemInfo =
+        saved.level, saved.class, saved.money, saved.get, saved.count, saved.info
+    FG.ItemInfoInstant, GetItemSpell, GetSpellInfo, C_Spell, C_Container =
+        saved.instant, saved.spell, saved.spellInfo, saved.cSpell, saved.container
     if C_Item then C_Item.GetItemSpell = saved.cItemSpell end
-    GetMerchantNumItems, GetMerchantItemID, GetMerchantItemMaxStack, C_MerchantFrame, BuyMerchantItem = nil, nil, nil, nil, nil
+    GetMerchantNumItems, GetMerchantItemID, GetMerchantItemMaxStack, C_MerchantFrame, BuyMerchantItem =
+        nil, nil, nil, nil, nil
 end
 print("merchant food and water tiers ok")
 
@@ -4392,7 +4466,11 @@ bindLocation = "Kharanos"
 fire("CHAT_MSG_SYSTEM", "Kharanos is now your home.")
 assert(profile.bind.name == "Kharanos" and profile.bind.position.map == 1426, "hearthstone bound here")
 C_TaxiMap.GetAllTaxiNodes = function()
-    return { { nodeID = 6, slotIndex = 1, state = 0 }, { nodeID = 7, slotIndex = 2, state = 1 }, { nodeID = 8, slotIndex = 3, state = 1 } }
+    return {
+        { nodeID = 6, slotIndex = 1, state = 0 },
+        { nodeID = 7, slotIndex = 2, state = 1 },
+        { nodeID = 8, slotIndex = 3, state = 1 },
+    }
 end
 TaxiNodeGetType = function(slot) return slot == 1 and "CURRENT" or slot == 2 and "REACHABLE" or "DISTANT" end
 fire("TAXIMAP_OPENED")
@@ -5348,7 +5426,8 @@ assert(not taken(9999), "a quest out of the guide is not taken")
 -- list of them, for any guide): taken by itself only by a player alone, or by the leader of a
 -- party whose every member runs the addon. The others wait for the leader to start it.
 do
-    local data, inGroup, inRaid, leader, members, unitName = FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName
+    local data, inGroup, inRaid, leader, members, unitName =
+        FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName
     local users = FG.Party.users
     FG.StatsData = { escort = "|9005|", shared = "|9005|9006|", quests = {} }
     assert(FG:Get("autoAcceptEscort") == true, "on unless the player turns it off")
@@ -5397,7 +5476,8 @@ do
     fire("GOSSIP_SHOW")
     assert(handed == 9005, "an escort done is handed in by anyone")
     C_GossipInfo = gossip
-    FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName = data, inGroup, inRaid, leader, members, unitName
+    FG.StatsData, IsInGroup, IsInRaid, UnitIsGroupLeader, GetNumSubgroupMembers, UnitName =
+        data, inGroup, inRaid, leader, members, unitName
     FG.Party.users = users
     FG:Save("routeQuestsOnly", nil)
 end
@@ -8596,7 +8676,10 @@ local function SettingsTest()
             assert(type(own[key]) == "table" and #own[key] == 3, "custom has no " .. key)
         end
         assert(not own.light and math.abs(own.bg[1] - 0x10 / 255) < 1e-9 and math.abs(own.blue[1] - 0xe0 / 255) < 1e-9)
-        assert(Skin.Luma(own.edge) > Skin.Luma(own.bg) and Skin.Luma(own.muted) < Skin.Luma(own.text), "edges and quiet texts between the two")
+        assert(
+            Skin.Luma(own.edge) > Skin.Luma(own.bg) and Skin.Luma(own.muted) < Skin.Luma(own.text),
+            "edges and quiet texts between the two"
+        )
         -- A light ground: a light theme, the parchment's inks for what the colors say.
         local pale = Skin.CustomPalette("f4ecd8", "8a4512", "2a2219")
         assert(pale.light == true and pale.green == Skin.Palettes.parchemin.green, "a light custom theme")
@@ -8606,7 +8689,10 @@ local function SettingsTest()
         assert(Skin.Luma(hidden.blue) - Skin.Luma(hidden.bg) > 0.2, "the accent too")
         -- Nonsense saved: the defaults.
         local odd = Skin.CustomPalette("nope", nil, 12)
-        assert(math.abs(odd.bg[1] - 0x10 / 255) < 1e-9 and math.abs(odd.text[1] - 0xf2 / 255) < 1e-9, "defaults for what is not a color")
+        assert(
+            math.abs(odd.bg[1] - 0x10 / 255) < 1e-9 and math.abs(odd.text[1] - 0xf2 / 255) < 1e-9,
+            "defaults for what is not a color"
+        )
     end
     -- A theme is applied at once: the colors are one table changed in place, and what was
     -- painted with one of them is painted again, by hand or through the skin's helpers.
@@ -8627,7 +8713,11 @@ local function SettingsTest()
         local parent = {}
         function parent:CreateTexture() return region() end
         function parent:CreateFontString() return region() end
-        local function same(c, color) return math.abs(c[1] - color[1]) < 1e-6 and math.abs(c[2] - color[2]) < 1e-6 and math.abs(c[3] - color[3]) < 1e-6 end
+        local function same(c, color)
+            return math.abs(c[1] - color[1]) < 1e-6
+                and math.abs(c[2] - color[2]) < 1e-6
+                and math.abs(c[3] - color[3]) < 1e-6
+        end
         local colors, accent = Skin.colors, Skin.colors.accent
         local shownReload = 0
         StaticPopup_Show = function(which)
@@ -8646,7 +8736,10 @@ local function SettingsTest()
         local ember = Skin.Palettes.ember
         FG:Save("uiTheme", "ember")
         runTimers()
-        assert(Skin.theme == "ember" and Skin.colors == colors and colors.accent == accent, "the same tables, new numbers")
+        assert(
+            Skin.theme == "ember" and Skin.colors == colors and colors.accent == accent,
+            "the same tables, new numbers"
+        )
         assert(same(colors.bg, ember.bg) and same(accent, ember.accent), "the theme's colors")
         assert(same(bar.color, ember.accent) and bar.color[4] == 0.5, "a fill follows, with its alpha")
         assert(same(label.ink, ember.text2), "a text follows")
@@ -8662,13 +8755,22 @@ local function SettingsTest()
         assert(same(stale.color, ember.gold), "old numbers are corrected")
         FG:Save("uiTheme", "jade")
         runTimers()
-        assert(same(byHand.color, Skin.Palettes.jade.red) and same(stale.color, Skin.Palettes.jade.gold), "and followed after")
+        assert(
+            same(byHand.color, Skin.Palettes.jade.red) and same(stale.color, Skin.Palettes.jade.gold),
+            "and followed after"
+        )
         -- Shades worked out from the theme (the leaderboard's and the feedback window's fades),
         -- and what draws itself from them is told of each change.
         local jade = Skin.Palettes.jade
-        assert(same(Skin.Blend("bg", "blue", 0), jade.bg) and same(Skin.Blend("bg", "blue", 1), jade.blue), "a blend's ends")
+        assert(
+            same(Skin.Blend("bg", "blue", 0), jade.bg) and same(Skin.Blend("bg", "blue", 1), jade.blue),
+            "a blend's ends"
+        )
         assert(Skin.Luma(Skin.Deep(0.5)) < Skin.Luma(jade.bg), "deeper than the ground on a dark theme")
-        assert(Skin.Luma(Skin.Tone("green", 0.3)) > Skin.Luma(jade.green) and Skin.Luma(Skin.Tone("green", -0.3)) < Skin.Luma(jade.green))
+        assert(
+            Skin.Luma(Skin.Tone("green", 0.3)) > Skin.Luma(jade.green)
+                and Skin.Luma(Skin.Tone("green", -0.3)) < Skin.Luma(jade.green)
+        )
         local told = 0
         Skin:OnApply(function() told = told + 1 end)
         local own = Skin:Own(region())
@@ -8680,7 +8782,10 @@ local function SettingsTest()
         FG:Save("uiTheme", "jade")
         runTimers()
         -- The world's colors keep the first theme's light inks, with the theme's accents.
-        assert(same(Skin.worldColors.text, Skin.Palettes.dark.text) and same(Skin.worldColors.accent, Skin.Palettes.jade.accent))
+        assert(
+            same(Skin.worldColors.text, Skin.Palettes.dark.text)
+                and same(Skin.worldColors.accent, Skin.Palettes.jade.accent)
+        )
         -- The player's own colors show as they are picked, with the theme "Custom".
         FG:Save("uiTheme", "custom")
         FG.Options:SetCustomColor("customAccent", "3fd65a")
@@ -8692,7 +8797,10 @@ local function SettingsTest()
         assert(Skin.light and shownReload == 1, "light after dark: reload offered, " .. shownReload)
         FG:Save("uiTheme", nil)
         runTimers()
-        assert(Skin.theme == "dark" and not Skin.light and same(colors.bg, Skin.Palettes.dark.bg), "back to the first theme")
+        assert(
+            Skin.theme == "dark" and not Skin.light and same(colors.bg, Skin.Palettes.dark.bg),
+            "back to the first theme"
+        )
         assert(same(bar.color, Skin.Palettes.dark.accent), "and its colors")
         StaticPopup_Show = record("StaticPopup_Show")
     end
@@ -8713,7 +8821,10 @@ local function SettingsTest()
         assert(not FG.Options:SetCustomColor("customAccent", "green"), "not a color: refused")
         assert(FG:Get("customAccent") == "3fd65a", "and the color kept")
         assert(not FG.Options:SetCustomColor("uiTheme", "3fd65a"), "only the three colors")
-        assert(FG.Options:SetCustomColor("customAccent", "E0903A") and PathwrightDB.settings.customAccent == nil, "its default: nothing saved")
+        assert(
+            FG.Options:SetCustomColor("customAccent", "E0903A") and PathwrightDB.settings.customAccent == nil,
+            "its default: nothing saved"
+        )
         local custom = FG.Skin.Palette("custom")
         assert(math.abs(custom.blue[1] - 0xe0 / 255) < 1e-9, "the palette is the saved colors'")
         FG.Options:ToggleColors()
