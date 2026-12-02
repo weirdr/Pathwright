@@ -5650,8 +5650,47 @@ assert(opened({ 0 }) == 1, "a quest without ID is opened")
 calls.ConfirmAcceptQuest = nil
 FG:Save("routeQuestsOnly", false)
 fire("QUEST_ACCEPT_CONFIRM", "Friend", "Shared Escort")
-assert(not calls.ConfirmAcceptQuest, "a shared escort is not confirmed")
+assert(not calls.ConfirmAcceptQuest, "out of a party, nothing is confirmed")
 FG:Save("routeQuestsOnly", nil)
+-- A party member started an escort: the game's question whether to join it is answered yes.
+do
+    local inGroup, inRaid, confirm, hide, titleOf = IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID
+    local hidden
+    ConfirmAcceptQuest = record("ConfirmAcceptQuest")
+    StaticPopup_Hide = function(which) hidden = which end
+    IsInGroup = function() return true end
+    local function joined(title)
+        calls.ConfirmAcceptQuest, hidden = nil, nil
+        fire("QUEST_ACCEPT_CONFIRM", "Thrag", title)
+        return calls.ConfirmAcceptQuest ~= nil
+    end
+    -- With every quest: any quest a member started.
+    FG:Save("routeQuestsOnly", false)
+    assert(joined("Shared Escort"), "joined with every quest")
+    assert(hidden == "QUEST_ACCEPT", "the game's own window is put away")
+    FG:Save("routeQuestsOnly", nil)
+    -- With the guide's quests only: one the guide still takes, known by its title.
+    C_QuestLog.GetTitleForQuestID = function(q) return q == 9004 and "The Long Walk" or q == 9003 and "Skipped One" or nil end
+    assert(joined("The Long Walk"), "the guide's escort is joined")
+    assert(not joined("Shared Escort"), "a quest out of the guide is not")
+    assert(not joined("Skipped One"), "nor one marked done by hand")
+    -- The game has no title for it yet: the step's own text tells.
+    C_QuestLog.GetTitleForQuestID = function() return nil end
+    assert(joined("Escort"), "known by the step's text")
+    assert(not joined("Something Else"))
+    C_QuestLog.GetTitleForQuestID = function(q) return q == 9004 and "The Long Walk" or nil end
+    -- The settings: accepting by hand, or the escorts' setting off.
+    FG:Save("autoAcceptEscort", false)
+    assert(not joined("The Long Walk"), "the escorts' setting off: asked")
+    FG:Save("autoAcceptEscort", nil)
+    FG:Save("autoAccept", false)
+    assert(not joined("The Long Walk"), "accepting by hand: asked")
+    FG:Save("autoAccept", nil)
+    -- Never in a raid.
+    IsInRaid = function() return true end
+    assert(not joined("The Long Walk"), "never in a raid")
+    IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID = inGroup, inRaid, confirm, hide, titleOf
+end
 GetQuestID = questID
 print("guide quests only ok")
 

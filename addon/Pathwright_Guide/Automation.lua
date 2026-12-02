@@ -177,6 +177,28 @@ function Escort.Changed(questID)
     end
 end
 
+-- A party member started an escort or an event: the game asks whether to join it. Answered yes
+-- by itself, as the quest would have been accepted (the settings `autoAccept` and
+-- `autoAcceptEscort`; with "only the guide's quests", a quest the guide still takes, known here
+-- by its title alone). The member whose quest giver's window was closed when the others accepted
+-- it is not left behind. Never in a raid.
+local function HidePrompt()
+    if StaticPopup_Hide then StaticPopup_Hide("QUEST_ACCEPT") end
+end
+
+FG:On("QUEST_ACCEPT_CONFIRM", function(_, title)
+    if not FG:Get("autoAccept") or not FG:Get("autoAcceptEscort") or not ConfirmAcceptQuest then return end
+    if not (IsInGroup and IsInGroup()) or (IsInRaid and IsInRaid()) then return end
+    if FG:Get("routeQuestsOnly") then
+        local guide = FG.Guide
+        if not (guide and guide.WantsTitle and guide:WantsTitle(FG.Readable(title))) then return end
+    end
+    ConfirmAcceptQuest()
+    -- The game's own window for the question, shown before or after us.
+    HidePrompt()
+    if C_Timer then C_Timer.After(0, HidePrompt) end
+end)
+
 -- An item that starts a quest the guide takes (a note, a head, a flask dropped by a mob): used as
 -- soon as it is in the bags, which opens its quest, accepted above like any other. Not in combat
 -- (the game refuses), nor at a merchant, the bank, the mail, a trade or the auction house, where
