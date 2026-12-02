@@ -854,6 +854,36 @@ do
         "Break Sharptusk! is planned at a level that can take it"
     )
 end
+-- Gathering Leather (768) is for Skinners: its accept carries the Skinning line, so the accept, the
+-- Light Leather buy step and the hand-in are passed without Skinning and kept with it (#180).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TaurenStarter113.lua"))()
+    FG.Builtin.Register = register
+    local accept
+    for _, st in ipairs(def.steps) do
+        if st.k == "accept" and st.q == 768 then accept = st end
+    end
+    assert(accept, "the Tauren starter accepts Gathering Leather")
+    assert(accept.line == 393 and accept.sk == 1, "Gathering Leather asks for Skinning")
+    local route = { builtin = true, steps = def.steps }
+    local buy, turnin
+    for i, st in ipairs(def.steps) do
+        if st.q == 768 and st.k == "objective" then buy = i end
+        if st.q == 768 and st.k == "turnin" then turnin = i end
+    end
+    assert(buy and turnin, "the buy step and the hand-in belong to quest 768")
+    local saved = FG.ProfessionSkill
+    for _, case in ipairs({ { nil, true }, { 1, false } }) do
+        FG.ProfessionSkill = function() return case[1] end
+        local rank = FG.ProfessionSkill(accept.line)
+        assert((rank == nil or rank < accept.sk) == case[2], "Skinning decides whether 768 is passed")
+    end
+    FG.ProfessionSkill = saved
+    assert(route.steps[buy].q == accept.q, "the buy step shares the accept's quest, so it follows it")
+end
 -- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
 -- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
 -- Winterfall) were handed in by the guide before it (#170).

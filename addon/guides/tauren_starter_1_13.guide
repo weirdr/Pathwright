@@ -25,8 +25,9 @@
 #   starter's last quest (95349).
 # Race-only quests: none to tell apart (this guide is for Tauren only); the class quests are kept
 #   for their class by the builder.
-# The auction house: Light Leather for Gathering Leather (768) is offered at Thunder Bluff's
-#   auction house; skinners can skin it instead.
+# Gathering Leather (768) is for Skinners only (the builder reads the skill from the data), so
+#   without Skinning its three steps are passed. The auction house sells the Light Leather for it;
+#   skinners can skin it instead.
 #
 # The route: Camp Narache (1-6); Bloodhoof Village and five loops around it (the west plains and
 # Palemane Rock; the Winterhoof well, the southern gnolls and harpies and Malah Longwind; the
@@ -300,7 +301,7 @@ accept 744
 accept 97485
 tip Eylah Sunhorn stands on the west side of the central mesa.
 ah 768.1 npc 8674
-tip Twelve Light Leather cost little here, for Gathering Leather. Skinners can skin it from the beasts of Mulgore instead.
+tip Twelve Light Leather cost little here, for Gathering Leather, a quest for Skinners. You can skin it from the beasts of Mulgore instead.
 accept 768
 fpath 2995
 tip Tal stands on the tower in the middle of the city.
