@@ -250,7 +250,7 @@ do 93759
 tip Only untainted Hyjal Stags give the venison; the tubers grow in the green places nearby.
 turnin 93747 93759
 accept 95611
-note "Bury the Sacred Stag Bundle at Ketharas' shrine" at 73.3,81.9
+note "Bury the Sacred Stag Bundle at Ketharas' shrine" at 66.6,84.2
 turnin 95611
 accept 90487
 
