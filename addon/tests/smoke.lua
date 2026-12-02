@@ -944,7 +944,7 @@ do
     end
     assert(turnin and owl and mail, "the steps are in the guide")
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
-    assert(#def.steps == 175, "the guide keeps its steps")
+    assert(#def.steps == 181, "the guide keeps its steps")
 end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
