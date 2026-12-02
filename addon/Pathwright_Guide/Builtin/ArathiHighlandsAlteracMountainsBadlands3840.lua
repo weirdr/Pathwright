@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796230356,
     next = "Riverglades (40-43)",
     carry = { 638, 1106, 1136, 1270, 1276, 1373, 1712, 1714, 95141, 97332 },
     variants = {
@@ -209,7 +209,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Indurium from Martek the Exiled", q = 1108, n = "Martek the Exiled", e = "npc", id = 4618, m = 1418, x = 42.32, y = 52.71, min = 28, pa = { 1106 }, lvl = 39, px = 67603 },
         { k = "accept", t = "Accept Study of the Elements: Rock from Lotwil Veriatus", q = 710, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, min = 35, lvl = 39, px = 67603, wp = { -6764, -3132, -6771, -3088, -6646, -2954 } },
         { k = "accept", t = "Accept Coolant Heads Prevail from Lotwil Veriatus", q = 713, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, min = 35, nt = { { l = 2, t = "Lotwil paces around his machine; Lucien stands next to it. The Frost Oil and the other crafted things were on the Undercity auction house list at the start of the guide." } }, lvl = 39, px = 67603 },
-        { k = "turnin", t = "Turn in Coolant Heads Prevail to Lotwil Veriatus", q = 713, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, nt = { { l = 2, t = "No Frost Oil? Then skip Gyro... What?, Liquid Stone and This Is Going to Be Hard: they all follow it." } }, lvl = 39, px = 70453 },
+        { k = "turnin", t = "Turn in Coolant Heads Prevail to Lotwil Veriatus", q = 713, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, nt = { { l = 2, t = "No Frost Oil? Then skip Gyro... What? and This Is Going to Be Hard: they follow it. Liquid Stone is for alchemists: without Alchemy the guide skips it and the potions bought for it." } }, lvl = 39, px = 70453 },
         { k = "accept", t = "Accept Gyro... What? from Lotwil Veriatus", q = 714, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, min = 35, pa = { 713 }, lvl = 39, px = 70453 },
         { k = "turnin", t = "Turn in Gyro... What? to Lotwil Veriatus", q = 714, n = "Lotwil Veriatus", e = "npc", id = 2921, m = 1418, x = 25.8, y = 45.15, lvl = 39, px = 73303 },
         { k = "accept", t = "Accept Liquid Stone from Lucien Tosselwrench", q = 715, n = "Lucien Tosselwrench", e = "npc", id = 2920, m = 1418, x = 25.84, y = 44.67, min = 35, pa = { 714 }, line = 171, sk = 1, lvl = 39, px = 73303 },
