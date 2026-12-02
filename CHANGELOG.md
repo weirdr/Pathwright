@@ -9,8 +9,8 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Felwood & Winterspring (54-56): the Enchanted Seeds and Sacred Stag Bundle steps are now the quests' own objectives, so they complete by themselves and show a toolstrip button for the Bag of Enchanted Seeds and the Sacred Stag Bundle; they point to the spots the Mount Hyjal guide uses (taken from that guide and the route data, not yet checked in the game).
 - Tauren Starter (1-13): the guide no longer sends you to Veren Tallstrider for Gathering Leather, or to buy Light Leather for it, unless you have Skinning; the quest needs it. Other guides now skip any quest that needs a profession you do not have, and what you would buy for it: Liquid Stone in Arathi Highlands, Alterac Mountains & Badlands (38-40) now needs Alchemy.
-- Felwood & Winterspring (54-56): the Plant the Enchanted Seeds step now has a button on the toolstrip to use the Bag of Enchanted Seeds.
 - Felwood & Winterspring (54-56): the Release the kitten step now has a button on the toolstrip to use Winna's Kitten Carrier.
 - Felwood & Winterspring (54-56) and other guides: a quest that only leads to a later one (Trouble in Winterspring! leads to Threat of the Winterfall) is now passed once you have taken or finished the later quest, instead of stopping the guide at it.
 - Felwood & Winterspring (54-56): the guide no longer asks you to take A Strange One or Trouble in Winterspring! when you already handed in Well of Corruption or Threat of the Winterfall; it passes those steps.

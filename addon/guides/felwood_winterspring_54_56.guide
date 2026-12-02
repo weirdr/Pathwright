@@ -244,13 +244,14 @@ tip The Hyjal Owl Eggs sit in abandoned nests at the foot of the trees around th
 turnin 94479
 turnin 95568 95569
 accept 93747 93759 96796
-note "Plant the Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine" at 70.0,78.0 useitem 269944
-tip The rusting war machines stand in the foothills around the cave; use the Bag of Enchanted Seeds next to each.
+do 93747 at 66.2,78.8 "Use the Bag of Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine"
+tip The ballista stands west of the cave, the flying machine south of it and the catapult further west.
 do 93759
 tip Only untainted Hyjal Stags give the venison; the tubers grow in the green places nearby.
 turnin 93747 93759
 accept 95611
-note "Bury the Sacred Stag Bundle at Ketharas' shrine" at 73.3,81.9
+do 95611 at 66.6,84.2 "Bury the Sacred Stag Bundle at the shrine"
+tip Use the Sacred Stag Bundle between the two standing stones south-west of the cave.
 turnin 95611
 accept 90487
 
