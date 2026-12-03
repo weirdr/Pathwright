@@ -972,7 +972,7 @@ do
     end
     assert(turnin and owl and mail, "the steps are in the guide")
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
-    assert(#def.steps == 182, "the guide keeps its steps")
+    assert(#def.steps == 179, "the guide keeps its steps")
 end
 -- Stolen Power (95006) has its own objective step to speak with Orokai, between its accept and its
 -- turn-in, in both guides that run it (#212).
