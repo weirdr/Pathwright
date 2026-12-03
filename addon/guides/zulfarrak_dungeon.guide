@@ -1,0 +1,219 @@
+# Zul'Farrak (dungeon guide): every quest a Horde character can do in Zul'Farrak, the troll city in
+# the north-west of Tanaris, in one guide: taken at its giver, done inside, handed in. Not a
+# leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/zulfarrak_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 1176, plus the quests whose givers, takers, objects or drops are inside (areas 1176
+# and 978), the quests of their chains, and the quests whose text names the dungeon or one of its
+# bosses. Givers, objectives, prerequisites, drops and places are the data's; the steps done outside
+# and their tips are those of our zone guides (the Hinterlands, Tanaris, Dustwallow Marsh, Durotar,
+# Mulgore, the Alterac Mountains). Not checked against a quest database or in the game.
+#
+# What is in (10 dungeon quests, 8 of them for every class, and the 10 quests that lead to them or
+# follow them):
+# - Given in Gadgetzan: Troll Temper (3042), Scarab Shells (2865) with its introduction Tran'rek
+#   (2864, from Krazek in Booty Bay), Divino-matic Rod (2768).
+# - The Prophecy of Mosh'aru (3527), with Screecher Spirits (3520, done in Feralas) before it.
+# - Gahz'rilla (2770), from the Shimmering Flats: its Sacred Mallet is taken from Qiaga the Keeper
+#   and tempered at the altar of Jintha'Alor, both in the Hinterlands, before the dungeon.
+# - Tiara of the Deep (2846), with Tabetha's Task (2861) before it.
+# - The Spider God (2936), with the Shadra chain that leads to it from its start: Venom Bottles
+#   (2933), Undamaged Venom Sac (2934), Consult Master Gadrin (2935).
+# - Zum'rah's Head (96775), from the Earthen Ring's camp in Mulgore.
+# - Mages: A Lesson in Literacy (82084), whose quill is in the Hinterlands, resin in Feralas and
+#   papyrus inside the dungeon.
+# - Rogues: The Talisman of Kazdor (80411), with Fool Me Twice (80526) before it and the errands
+#   that follow it to their end (Best Laid Plans 80453, One Last Drop 80454, Biding Our Time 80455:
+#   talking and carrying only).
+#
+# Where it stops:
+# - Summoning Shadra (2937) and Venom to the Undercity (2938) follow The Spider God: Shadra is a
+#   level 55 elite called in the Hinterlands. The Hinterlands zone guide does them.
+# - The Ancient Egg (4787) follows The Prophecy of Mosh'aru: the egg is in Jintha'Alor, and the
+#   chain then goes into the Sunken Temple (The God Hakkar 3528). The Tanaris and Hinterlands zone
+#   guides do it.
+#
+# Left out:
+# - Alliance quests: Nekrum's Medallion (2991) with its chain, The Witch Doctor's Head (96770), The
+#   Brassbolts Brothers (2769, the Ironforge introduction to Gahz'rilla).
+# - Wildmane the Elder (8676): seasonal (the Lunar Festival), and removed in the data.
+# - Sandfury, Skullsplitter, and Bloodscalp Coins (8239): a repeatable hand-in of Zul'Gurub, a raid.
+#
+# Prerequisites: none is left to the addon. Every chain is taken from its start, so no accept waits
+# on a quest outside the guide. Best Laid Plans, One Last Drop and Biding Our Time have no
+# prerequisite in the data: `after` gives them (as the Alterac Mountains guide does).
+#
+# The route: the quests of Kalimdor that must be held before the Eastern Kingdoms (Screecher Spirits
+# at Steamwheedle Port, Gahz'rilla at the Shimmering Flats), the camp in Mulgore and Orgrimmar; the
+# Eastern Kingdoms (Undercity for mages, Ravenholdt Manor for rogues, the Hinterlands and Tarren
+# Mill for the Shadra chain and the mallet, Booty Bay last); back in Kalimdor Sen'jin Village,
+# Tabetha in Dustwallow Marsh, Feralas, Steamwheedle Port and Gadgetzan; the dungeon; then the
+# hand-ins, from Gadgetzan outwards, the Eastern Kingdoms last (mages and rogues only).
+#
+# Inside, the steps that fill up along the way come first, then the bosses in the order the data
+# places them (Theka the Martyr, Witch Doctor Zum'rah, Hydromancer Velratha, Sergeant Bly);
+# Gahz'rilla has no place in the data and is put after Velratha.
+
+guide Zul'Farrak
+faction horde
+levels 44 50
+dungeon
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Tanaris
+accept 3520
+tip The quests of this first part are taken far from the dungeon. Right-click a step to leave one out: its other steps are passed with it. Yeh'kinya stands at Steamwheedle Port. Screecher Spirits is done in Feralas, later in the guide: keep Yeh'kinya's Bramble.
+
+map Thousand Needles
+accept 2770
+tip Wizzle Brassbolts is at the Mirage Raceway. The quest's Sacred Mallet comes from the Hinterlands, so take it before you cross the sea.
+
+map Mulgore
+accept 96775
+tip Mazu'kon is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff. He has this from level 42.
+
+map Orgrimmar
+accept 2861
+tip Deino, the mage trainer in the Valley of Spirits, gives Tabetha's Task to every class.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 82084 only mage
+tip Mages only: Owen Thadd wants a quill from the Hinterlands, resin from Feralas and papyrus from inside Zul'Farrak. He has this from level 42.
+
+map Alterac Mountains
+accept 80526 only rogue
+tip Rogues only: Fahrad is at Ravenholdt Manor, in the hills between Hillsbrad and the Alterac Mountains, north of Durnholde Keep. He has this from level 45.
+turnin 80526 only rogue
+accept 80411 only rogue
+tip The Talisman of Kazdor is inside Zul'Farrak, and the quest says the job must be done alone.
+
+map The Hinterlands
+accept 2933
+tip The Venom Bottles stand in Zun'watha, the Witherbark camp south of the road, and in Hiri'watha east of it: clicking one gives the quest.
+
+map Hillsbrad Foothills
+turnin 2933
+tip Apothecary Lydon is in Tarren Mill.
+accept 2934
+
+map The Hinterlands
+do 2934
+tip The Witherbark Broodguards are the spiders around Shadra'Alor. The sac drops from about one in seven.
+do 82084.1 only mage
+tip Mages only: the owlbeasts of the Hinterlands (Vicious, Primitive and Savage) carry the Pristine Owlbeast Quill.
+do 2770.1
+tip Qiaga the Keeper is a level 50 elite at the top of the Altar of Zul, with a second elite beside her: bring help. She carries the Sacred Mallet.
+do 2770.2 at 59.6,77.6 icon use "Use the Sacred Mallet at the altar of Jintha'Alor"
+tip Jintha'Alor is the troll city of elites in the south-east: the altar is at its very top, the one Vile Priestess Hexx walks around. Using the mallet there tempers it into the Mallet of Zul'Farrak, which calls Gahz'rilla inside the dungeon.
+
+map Hillsbrad Foothills
+turnin 2934
+accept 2935
+
+map Stranglethorn Vale
+accept 2864
+tip Krazek, in Booty Bay, only sends you to Tran'rek in Gadgetzan, who gives Scarab Shells with or without it: leave this step out if Booty Bay is not on your way.
+
+# The quests to bring: back in Kalimdor ---------------------------------------------------------------
+
+map Durotar
+turnin 2935
+tip Master Gadrin is in Sen'jin Village.
+accept 2936
+
+map Dustwallow Marsh
+turnin 2861
+tip Tabetha lives in a hut in the middle of the marsh.
+accept 2846
+
+map Feralas
+do 3520 mobs 5308 at 46.9,48.3
+tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears. More screechers fly north of the dock on the Forgotten Coast, around 45,40.
+do 82084.2 only mage
+tip Mages only: the Zukk'ash silithids of the Writhing Deep carry the resin.
+
+map Tanaris
+turnin 3520
+accept 3527
+turnin 2864
+tip Tran'rek is in Gadgetzan.
+accept 2865
+accept 3042
+accept 2768
+
+# Inside ----------------------------------------------------------------------------------------------
+
+enter Zul'Farrak
+tip A dungeon for five players, in the north-west of Tanaris. Everything up to the way out is done inside.
+do 3042
+tip The Sandfury trolls drop the Troll Temper: Shadowcasters, Witch Doctors, Shadowhunters and Soul Eaters.
+do 2865
+tip The Scarabs drop the shells.
+do 82084.3 only mage
+tip Mages only: the Farraki Papyrus is on the Zul'Farrak Zombies and in the Shallow Graves.
+do 3527.1
+tip Theka the Martyr carries the First Mosh'aru Tablet.
+do 2936
+tip The Tablet of Theka stands in the room of Theka the Martyr: read it.
+do 96775
+tip Witch Doctor Zum'rah carries the head.
+do 2846
+tip Hydromancer Velratha carries the Tiara of the Deep.
+do 3527.2
+tip Hydromancer Velratha also carries the Second Mosh'aru Tablet.
+do 2770.3
+tip The Mallet of Zul'Farrak calls Gahz'rilla, who carries the Electrified Scale.
+do 2768
+tip Sergeant Bly carries the Divino-matic Rod.
+do 80411 only rogue
+tip Rogues only: the talisman is in the Spellbound War Chest. The quest says to do the job alone.
+exit
+
+# Handing in: Kalimdor --------------------------------------------------------------------------------
+
+map Tanaris
+turnin 2865
+turnin 3042
+turnin 2768
+turnin 3527
+tip Yeh'kinya's next quest, The Ancient Egg, leads to the Hinterlands and then into the Sunken Temple: this guide stops here.
+
+map Thousand Needles
+turnin 2770
+
+map Dustwallow Marsh
+turnin 2846
+
+map Mulgore
+turnin 96775
+
+map Durotar
+turnin 2936
+tip Master Gadrin's next quest, Summoning Shadra, is a level 55 elite in the Hinterlands: this guide stops here.
+
+# Handing in: the Eastern Kingdoms (mages and rogues) -------------------------------------------------
+
+map Undercity
+turnin 82084 only mage
+
+map Alterac Mountains
+turnin 80411 only rogue
+accept 80453 only rogue after 80411
+turnin 80453 only rogue
+tip Zan Shivsproket works in the basement of the manor.
+accept 80454 only rogue after 80453
+tip The Modified Talisman goes to a dead drop near Pyrewood Village, in Silverpine Forest.
+
+map Silverpine Forest
+turnin 80454 only rogue
+tip Rogues only: the Dead Drop is near Pyrewood Village, in the south of Silverpine.
+accept 80455 only rogue after 80454
+
+map Alterac Mountains
+turnin 80455 only rogue

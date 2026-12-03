@@ -1,0 +1,141 @@
+# Alcaz Prison (dungeon guide): every quest a Horde character can do in the Alcaz Prison, a custom
+# dungeon of this client on Alcaz Island, off the north-east coast of Dustwallow Marsh, in one
+# guide: taken at its giver, done inside, handed in. Not a leveling guide and not a boss guide: it
+# follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/alcaz_prison_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16620, the quests of their chains, and the quests whose name or text names the prison
+# or Alcaz. Givers, objectives, prerequisites and drops are the data's; the lead-in steps and their
+# tips are those of our Dustwallow Marsh zone guide. Not checked against a quest database or in the
+# game.
+#
+# The data on this dungeon is thin, and the guide says so where it matters:
+# - The entrance is not in the data (no `dungeon` row, no spawn inside). The guide puts it at
+#   75.2,14.3 in Dustwallow Marsh: the north end of the trail of Dead Orcs (Kor'kron Elite, npc
+#   264663) that runs from Sergeant Ulka's camp (70.3,18.9) east and then north across the island.
+#   A reading of the data, not a known place: check it in the game.
+# - Commander Folkar (260386) and Mason Connery (264770) have no place and give or take no quest in
+#   the data. The Honor of the Kor'kron (95454), Bad News for Folkar (96369), Thrall Needs to Know
+#   (95483), The Man in the Iron Chains (96335) and More Valuable Than Gold (96337) have no giver in
+#   the data ("no known quest giver"); 96369 and 96335 have no taker either. The guide gives them to
+#   Folkar and to Connery, as their texts say ("Report back to Commander Folkar", "the note provided
+#   by Mason Connery"), inside the prison, where No Orc Left Behind sends the character to find
+#   Folkar.
+# - The data's objectives are incomplete: A Little Payback (96332) has only the head (its text also
+#   asks for 15 Strashaz Soldiers and 8 Strashaz Enchantresses), No Orc Left Behind (95309) has none
+#   (its text: find Commander Folkar), and The Honor of the Kor'kron (95454) has a kill of Blazeroar
+#   where its text asks to find Varian Wrynn and read the note on the ground. The steps' texts are
+#   the quests' own.
+#
+# What is in (9 dungeon quests and the 3 that lead to them):
+# - The Kor'kron of Alcaz Island, from its start: The Missing Kor'kron (95283, from Eitrigg in
+#   Orgrimmar), The Elite of the Elite (95284), Right Place, Wrong Time (95285), then Sergeant Ulka's
+#   three dungeon quests: No Orc Left Behind (95309), A Little Payback (96332) and Blood Red Bandanas
+#   (96334, handed in to Eitrigg).
+# - What follows No Orc Left Behind: The Honor of the Kor'kron (95454), Bad News for Folkar (96369)
+#   and Thrall Needs to Know (95483, handed in to Thrall).
+# - The prisoner's chain, for both factions: The Man in the Iron Chains (96335), More Valuable Than
+#   Gold (96337, which ends at Connery's Trunk in Westfall and rewards the Document Box), and State
+#   Secrets (96376, Nazgrel in Orgrimmar takes the box).
+#
+# Left out:
+# - Alliance quests: The Secret Prison (95262), Somber News (95263), A Bit of Wet Work (96381), The
+#   Dragon's Journal (96772), and Renzik's State Secrets (96377).
+# - Rix Xizzix's State Secrets (96379, Booty Bay): the same quest as Nazgrel's for the same Document
+#   Box (the three exclude each other). The guide does the Horde one; the Stranglethorn Vale zone
+#   guide offers Rix's.
+#
+# Prerequisites: none is left to the addon: every chain is taken from its start.
+#
+# The route: Eitrigg in Orgrimmar, Nazeer Bloodpike in Brackenwall Village, Sergeant Ulka on Alcaz
+# Island. The data hands No Orc Left Behind in to Sergeant Ulka, and the quest after it needs it
+# handed in, so the prison is entered twice: a first visit to find Commander Folkar, out to the
+# sergeant, then the run itself. Afterwards Ulka, the trunk in Westfall for the Document Box, and
+# Orgrimmar last (Eitrigg, Thrall, Nazgrel).
+#
+# Inside, the data gives no places: the steps are grouped by quest, the kill-and-collect quests
+# first.
+
+guide Alcaz Prison
+faction horde
+levels 48 53
+dungeon
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Orgrimmar
+accept 95283
+tip Eitrigg stands in Thrall's chamber in Grommash Hold.
+
+map Dustwallow Marsh
+turnin 95283
+accept 95284
+turnin 95284
+tip Sergeant Ulka is on Alcaz Island, off the coast north-east of the marsh: swim across. The Strashaz naga who hold the island are level 59-61 elites, so keep away from them.
+accept 95285
+do 95285 icon talk npc 260383 "Speak with Sergeant Ulka"
+turnin 95285
+accept 95309
+accept 96332
+accept 96334
+
+# ---- Inside: find Commander Folkar ----
+
+enter Alcaz Prison at 75.2,14.3 in Dustwallow_Marsh
+tip A dungeon for a group. The game data does not place its entrance: this spot is the end of the trail of dead Kor'kron that leads from Sergeant Ulka east and then north across the island. Look around if the way in is not here.
+do 95309 icon text "Find Commander Folkar"
+tip This first visit is only for him: the quest that follows is given once Sergeant Ulka has this one. What you kill and loot on the way counts for A Little Payback and Blood Red Bandanas.
+exit
+
+turnin 95309
+tip The game data hands this in to Sergeant Ulka. If Commander Folkar took it inside, this step is already done.
+
+# ---- Inside: the run ----
+
+enter Alcaz Prison at 75.2,14.3 in Dustwallow_Marsh
+accept 95454 npc 260386
+tip Commander Folkar, where you found him. The data names no giver for this quest: it follows No Orc Left Behind, and its report goes back to Folkar.
+do 96332.1 mobs 255995 "Kill 15 Strashaz Soldiers"
+do 96332.2 mobs 255373 "Kill 8 Strashaz Enchantresses"
+do 96332.3
+tip Tidemistress Ca'zass carries her head.
+do 96334
+tip The human guards of the prison drop the bandanas: Alcaz Jailers and Chaplains, Defias Mercenaries, Truthfinders and Bounty Hunters, Renegade Conjurers, and the bosses Overseer Wrex, Katerina the Cleaner and The Questioner.
+accept 96335 npc 264770 late
+tip Mason Connery, a prisoner. The data names no giver for this quest: its text has him ask for the key to his shackles.
+do 96335
+tip The Questioner carries the Ornate Shackle Key.
+turnin 96335 npc 264770
+accept 96337 npc 264770
+tip He gives Mason's Note with it. His treasure is far away, in Westfall: keep the note.
+do 95454 icon text "Find Varian Wrynn and read the note on the ground"
+tip The game data ties this to Blazeroar, one of the prison's bosses.
+turnin 95454 npc 260386
+accept 96369 npc 260386
+turnin 96369 npc 260386
+tip Commander Folkar again. The data names neither a giver nor a taker for The Honor of the Kor'kron and Bad News for Folkar: if the first one's hand-in or the second one's start is elsewhere (the note on the ground, for one), follow the quest log.
+accept 95483 npc 260386
+tip Folkar sends you to Thrall.
+exit
+
+# ---- Handing in ----
+
+turnin 96332
+
+map Westfall
+do 96337 at 43.4,67.9
+tip The Loose Floorboard has no place in the data: look near Connery's Trunk, in Moonbrook, in the south-west of Westfall. Westfall is Alliance land: keep clear of Sentinel Hill.
+turnin 96337
+tip Connery's Trunk. Take the Document Box as the reward.
+
+map Orgrimmar
+turnin 96334
+tip Eitrigg, in Thrall's chamber.
+turnin 95483
+accept 96376
+tip Nazgrel, in the same chamber, takes the Document Box. He offers this once More Valuable Than Gold is done.
+do 96376 at 32.3,35.8 icon text "Give Nazgrel the Document Box"
+turnin 96376

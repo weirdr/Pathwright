@@ -1,0 +1,212 @@
+# Scholomance (dungeon guide): every quest a Horde character can do inside Scholomance, taken at its
+# giver, done inside and handed in, with the chain that makes the key. Not a leveling guide and not
+# a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/scholomance_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 2057, plus the quests whose givers, takers, objective targets or drops are inside
+# (dungeon_spawn, area 2057; the data has nothing for the areas 6066 and 10011-10079), and a search
+# of the quest names and texts for the dungeon and its bosses. Givers, objectives, prerequisites and
+# drop sources are the data's; the places inside named in the tips are those of dungeon_spawn and of
+# the quest texts. Not checked against a quest database or in the game.
+#
+# In the guide (17 quests):
+# - The key: Scholomance (838), Skeletal Fragments (964), Mold Rhymes With... (5514, Gadgetzan),
+#   Fire Plume Forged (5802, Un'Goro Crater), Araj's Scarab (5804, Andorhal) and The Key to
+#   Scholomance (5511), all from the Bulwark. Done as the Western Plaguelands zone guide does them.
+# - Barov Family Fortune (5341): Alexi Barov at the Bulwark; four deeds inside. Then The Last Barov
+#   (5342), which ends the chain outside: Weldon Barov at Chillwind Camp.
+# - Plagued Hatchlings (5529) and Dawn's Gambit (4771): Betina Bigglezink at Light's Hope Chapel.
+# - Eva Sarkhoff's chain at the gate of the dungeon, one visit each: Doctor Theolen Krastinov, the
+#   Butcher (5382), Krastinov's Bag of Horrors (5515) and Kirtonos the Herald (5384). Then, outside,
+#   The Human, Ras Frostwhisper (5461, a keepsake from Stromgarde) and The Dying, Ras Frostwhisper
+#   (5462, to Light's Hope Chapel), where this guide stops: the next quest is inside Stratholme.
+# - The Lich, Ras Frostwhisper (5466): the end of that chain, from Magistrate Marduke.
+# - The Darkreaver Menace (8258): shamans only, from Sagorne Creststrider in Orgrimmar.
+#
+# Lead-ins left to the addon (it passes the accept, and the quest's steps, for a character who has
+# not done them):
+# - Scholomance (838) follows All Along the Watchtowers (5098), the Bulwark's own story: the Western
+#   Plaguelands zone guide does it.
+# - Dawn's Gambit follows Betina Bigglezink (5531) and Leonid Barthalomew (5522), which follow Egg
+#   Collection (4735), a Blackrock Spire quest. The Eastern Plaguelands zone guide has 5522 and 5531.
+# - The Lich, Ras Frostwhisper follows Soulbound Keepsake (5465), after Menethil's Gift (5463, 5464)
+#   inside Stratholme: the Eastern Plaguelands zone guide does those. It is taken before the first
+#   visit, so that a character who already holds it needs one run only; a character who does the
+#   whole chain here comes back for it after Stratholme.
+# - The Darkreaver Menace follows Material Assistance (7667): two diamonds to buy or find.
+#
+# Left out:
+# - Healthy Dragon Scale (5582, from a scale the hatchlings drop), Leggings of Arcana (5067),
+#   Breastplate of Bloodthirst (5068), Libram of Focus (7484), The Ultimate Deception (8829), Crypt
+#   Fiend Parts (9125), Again Into the Great Ossuary (7669): not in the client. Krastinov's Bag of
+#   Horrors (5383), The Darkreaver Menace (7668), A Light in Dark Places (9319, 9386), Libram of
+#   Focus (7479): removed.
+# - Barov Family Fortune (5343), The Key to Scholomance (5505), Judgment and Redemption (7647), The
+#   Darkreaver Menace (97169): Alliance only.
+# - The epic mount chains: Imp Delivery (7629, the warlock's Dreadsteed; the Burning Steppes zone
+#   guide has it) and Justice and Retribution (97185, the paladin's charger; the data has no source
+#   for its Spirit of Retribution).
+# - The dungeon armor set chains of Mokvar and Bodley (An Earnest Proposition, Just Compensation,
+#   Anthion's Parting Words, Saving the Best for Last, The Left and The Right Piece of Lord
+#   Valthalak's Amulet, in all their class versions).
+# - Legplates of the Chromatic Defier (5167): its Skin of Shadow drops here, but its Chromatic
+#   Carapace is in Blackrock Spire.
+# - In Demand - Plague Records (96087, Pix Xizzix in Booty Bay): one record is on Darkmaster
+#   Gandling, the other two are on bosses of Stratholme. A quest of two dungeons.
+# - Cryptstalker Armor Doesn't Make Itself... (9124): a Naxxramas armor quest. Craftsman's Writ:
+#   Potion of Demonslaying (94316): an alchemist's order, not a quest of the dungeon.
+#
+# The route: the Bulwark for the key chain and the Barov quest (with Orgrimmar for the shaman's quest
+# on the trip to Gadgetzan and Un'Goro), Light's Hope Chapel, then Caer Darrow, at the gate. Three
+# visits, with Eva Sarkhoff between them. The data does not tell the order in which a group meets
+# the bosses, so the steps inside are grouped by quest, the kills that fill up along the way first.
+# Then the hand-ins: the Bulwark and Chillwind Camp, Stromgarde and back to Caer Darrow, Light's Hope
+# Chapel, Orgrimmar.
+
+guide Scholomance
+faction horde
+levels 55 60
+dungeon
+
+# ---- The key and the Bulwark ------------------------------------------------------------------------
+
+map Tirisfal Glades
+accept 838
+tip High Executor Derrington, at the Bulwark, gives it after All Along the Watchtowers. This chain makes the Skeleton Key that opens the door of Scholomance.
+accept 5341
+tip Alexi Barov is at the Bulwark. His four deeds lie inside Scholomance.
+turnin 838
+accept 964
+
+map Western Plaguelands
+do 964
+tip Every skeleton of the Plaguelands farms and of Andorhal can drop Skeletal Fragments.
+
+map Tirisfal Glades
+turnin 964
+accept 5514
+tip Krinkle Goodsteel, in Gadgetzan, asks 15 gold for the mold.
+
+map Orgrimmar
+accept 8258 only shaman
+tip Sagorne Creststrider, in the Valley of Wisdom, gives it after Material Assistance, for which he wants an Azerothian Diamond and a Pristine Black Diamond. He hands you the Divination Scryer.
+
+map Tanaris
+turnin 5514
+tip Krinkle Goodsteel is the smith of Gadgetzan. He takes 15 gold.
+accept 5802
+
+map Un'Goro Crater
+do 5802 at 48.9,47.0 icon use "Use the Skeleton Key Mold by the lava lake at the top of Fire Plume Ridge"
+tip The mold needs 2 Thorium Bars in your bags.
+
+map Tirisfal Glades
+turnin 5802
+accept 5804
+
+map Western Plaguelands
+do 5804 at 45.3,69.2
+tip Araj the Summoner, a level 61 elite, stands in the middle of the ruins of Andorhal with a crowd of undead around him: bring a group. The scarab is in the phylactery he leaves behind.
+
+map Tirisfal Glades
+turnin 5804
+accept 5511
+turnin 5511
+tip The Skeleton Key is the reward.
+
+# ---- The quests to bring ----------------------------------------------------------------------------
+
+map Eastern Plaguelands
+accept 5529
+tip Betina Bigglezink is at Light's Hope Chapel.
+accept 4771
+tip She gives it after Betina Bigglezink, the errand that follows Leonid Barthalomew and Egg Collection, a Blackrock Spire quest.
+
+map Western Plaguelands
+accept 5382
+tip Eva Sarkhoff stands at the gate of Scholomance, on the island of Caer Darrow.
+accept 5466
+tip Magistrate Marduke, at the gate of Scholomance too, gives it after Soulbound Keepsake, at the end of the chain that starts with Eva Sarkhoff's quests and goes through Stratholme.
+
+# ---- Inside: the first visit ------------------------------------------------------------------------
+
+enter Scholomance
+tip A dungeon for five players. The Skeleton Key opens its door.
+do 5529
+tip The Plagued Hatchlings are in the rooms around Rattlegore.
+do 5341.4 icon pickup
+do 5341.3 icon pickup
+do 5341.2 icon pickup
+tip The Deed to Caer Darrow lies in the room of Lord Alexei Barov, next to Doctor Theolen Krastinov.
+do 5341.1 icon pickup
+tip The Deed to Brill lies next to Ras Frostwhisper.
+do 4771
+tip Place Dawn's Gambit in the Viewing Room, then defeat Vectus.
+do 8258 only shaman
+tip Use the Divination Scryer in the basement of the Great Ossuary and defeat the spirits it calls: Death Knight Darkreaver then comes, and drops his head.
+do 5382
+tip Kill Doctor Theolen Krastinov, then burn the two remains in his room.
+do 5466
+tip Use the Soulbound Keepsake on Ras Frostwhisper, then kill him: only his human form drops the head.
+exit
+
+map Western Plaguelands
+turnin 5382
+accept 5515
+
+# ---- Inside: the second visit -----------------------------------------------------------------------
+
+enter Scholomance
+do 5515
+tip Jandice Barov drops the bag.
+exit
+
+map Western Plaguelands
+turnin 5515
+accept 5384
+tip Eva Sarkhoff gives you the Blood of Innocents.
+
+# ---- Inside: the third visit ------------------------------------------------------------------------
+
+enter Scholomance
+do 5384
+tip Place the Blood of Innocents in the Brazier of the Herald, on the porch: Kirtonos the Herald comes.
+exit
+
+# ---- Handing in -------------------------------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5384
+turnin 5466
+accept 5461
+
+map Tirisfal Glades
+turnin 5341
+accept 5342
+
+map Western Plaguelands
+do 5342
+tip Weldon Barov is a level 60 elite in Chillwind Camp, the Alliance's camp south of Andorhal, among its guards: bring a group.
+
+map Tirisfal Glades
+turnin 5342
+
+map Arathi Highlands
+do 5461
+tip The Keepsakes of Remembrance lie in the ruins of Stromgarde.
+
+map Western Plaguelands
+turnin 5461
+accept 5462
+
+map Eastern Plaguelands
+turnin 5462
+tip Leonid Barthalomew the Revered is at Light's Hope Chapel. He then offers Menethil's Gift, a Stratholme quest; the chain comes back to Scholomance after it, with The Lich, Ras Frostwhisper.
+turnin 5529
+turnin 4771
+
+map Orgrimmar
+turnin 8258 only shaman

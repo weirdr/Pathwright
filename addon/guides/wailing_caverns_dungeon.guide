@@ -1,0 +1,112 @@
+# Wailing Caverns (dungeon guide): every quest a Horde character can do in the Wailing Caverns, taken
+# at its giver, done inside and handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/wailing_caverns_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 718, plus the quests with a giver, a taker, an objective target or a drop inside, and
+# a search of the quest names and objective texts for the dungeon and its bosses. Givers, objectives,
+# prerequisites, drops and places are the data's; the tips for the givers are those of the Barrens
+# zone guide. Not checked against a quest database or in the game.
+#
+# Area 718 is both the instance and the caves in front of its portal. In the data the beasts of the
+# outer caves are placed in the Barrens (Deviate Coilers, Creepers, Stalkers, Stinglashes, Slayers,
+# Lurkers, Devouring Ectoplasms, Mad Magglish, fifteen Serpentbloom plants), the ones inside in the
+# dungeon's own map.
+#
+# In the guide (9 quests):
+# - Deviate Eradication (1487): its four kinds of beast live only inside.
+# - Leaders of the Fang (914), with the two errands that lead to it: Hamuul Runetotem (1489, from
+#   Tonga Runetotem at the Crossroads) and Nara Wildmane (1490), both in Thunder Bluff.
+# - Serpentbloom (962), Deviate Hides (1486) and Smart Drinks (1491): the plants, the hides and the
+#   essence are found inside and in the caves before the portal; a group fills them on its way.
+# - The Glowing Shard (6981), from the shard that Mutanus the Devourer drops, and In Nightmares
+#   (3369), which carries it on to Thunder Bluff and ends the chain.
+#
+# Lead-ins left to the addon (it passes the accept, with its steps, for a character who never did
+# them):
+# - Altered Beings (880) before Hamuul Runetotem: the end of the oasis chain of the Crossroads (The
+#   Forgotten Pools 870, The Stagnant Oasis 877, Altered Beings 880), a story of the Barrens that the
+#   Barrens zone guide does.
+# - Raptor Horns (865) before Smart Drinks: raptors south of Ratchet, in the Barrens zone guide.
+#
+# Left out:
+# - Trouble at the Docks (959): Mad Magglish hides only in the caves before the portal, never
+#   inside. The Barrens zone guide does it.
+# - Not in the game (removed or client 0): When Dreams Turn to Nightmares (999), Waking Naralex
+#   (1500), the old copy of The Glowing Shard (3366), Your Fortune Awaits You... (7944, the Darkmoon
+#   Faire chest, seasonal as well).
+# - Alliance only: In Nightmares (3370, to Darnassus). Crocolisk Hunting (385) is a Loch Modan quest
+#   whose meat the Deviate Crocolisks happen to drop.
+#
+# The route: Ratchet (Smart Drinks), the Crossroads (Tonga Runetotem), Thunder Bluff (Hamuul, Nara
+# Wildmane, Apothecary Zamah), then Nalpak and Ebru in the cave above the mouth of the caverns, and
+# in. Inside, the quests that fill up along the way come first, then the four leaders in the order
+# of their places in the data (Lady Anacondra and Lord Cobrahn in the west, Lord Pythas and Lord
+# Serpentis in the east), then the shard of Mutanus. Afterwards: Nalpak and Ebru, Ratchet (Mebok,
+# and Sputtervalve for the shard), Falla Sagewind on the hill above the caverns, Thunder Bluff.
+
+guide Wailing Caverns
+faction horde
+levels 15 26
+dungeon
+
+# ---- The quests to bring ----
+
+map The Barrens
+accept 1491
+tip Mebok Mizzyrix is in the middle of Ratchet. He gives it to those who brought him the Raptor Horns.
+accept 1489
+tip Tonga Runetotem, at the Crossroads, sends you to Hamuul Runetotem in Thunder Bluff once Altered Beings, the last of his oasis quests, is done.
+
+map Thunder Bluff
+turnin 1489
+accept 1490
+turnin 1490
+accept 914
+tip Nara Wildmane, on the Elder Rise, wants the gems of the four leaders of the Druids of the Fang.
+accept 962
+tip Apothecary Zamah is in the Pools of Vision, the cave under the Spirit Rise.
+
+map The Barrens
+accept 1486 1487
+tip Nalpak and Ebru sit in the cave above the mouth of the Wailing Caverns, in the hills south-west of the Crossroads.
+
+# ---- Inside ----
+
+enter Wailing Caverns
+tip A dungeon for five players. The portal is at the end of the caves behind the mouth of the caverns.
+do 1487
+tip Seven each of Deviate Ravagers, Vipers, Shamblers and Dreadfangs. All four live only inside the dungeon.
+do 1486
+tip Every deviate beast drops hides, inside and in the caves before the portal.
+do 962
+tip The Serpentbloom plants grow all through the dungeon, and in the caves before the portal.
+do 1491
+tip The Evolving Ectoplasms inside drop the Wailing Essence, as do the Devouring Ectoplasms of the caves before the portal.
+do 914.2
+tip Lady Anacondra carries the Gem of Anacondra.
+do 914.1
+tip Lord Cobrahn carries the Gem of Cobrahn.
+do 914.3
+tip Lord Pythas carries the Gem of Pythas.
+do 914.4
+tip Lord Serpentis carries the Gem of Serpentis.
+accept 6981
+tip Mutanus the Devourer drops the Glowing Shard. Use the shard to take the quest.
+exit
+
+# ---- Handing in ----
+
+turnin 1486 1487
+turnin 1491
+do 6981
+tip Sputtervalve, in Ratchet, tells you who knows more about the shard.
+turnin 6981
+tip Falla Sagewind stands on the hill above the caverns.
+accept 3369
+map Thunder Bluff
+turnin 914
+turnin 962
+turnin 3369

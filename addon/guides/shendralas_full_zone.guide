@@ -1,0 +1,256 @@
+# Shen'dralas (full zone guide): every quest a Horde character can do in Shen'dralas, the WoW Forever
+# zone south of the Magram Village of Desolace (the Valley of Bones, the temple, the Forlorn Gardens),
+# in one guide, at any level from 35 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/shendralas_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16651, plus the quests whose givers, takers, objects or drops are in Shen'dralas.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# Desolace & Shen'dralas (43-43), the leveling guide, whose Shen'dralas part this guide contains
+# whole. Not checked against a quest database or in the game.
+#
+# The centaur clans: the Gelkis and the Magram are enemies, and each has its own chain in the Valley
+# of Bones. A character follows the clan they sided with in Desolace; the guide writes both chains
+# and the addon passes the one whose lead-in was never done.
+# - The Gelkis chain (the leveling guide's): Valley of Bones (93034, from Uthek the Wise, after
+#   Ongeku 1373), Ravaging Ravagers (93035), Outing Outcasts (93037), Facing the Truth (93041), Test
+#   Your Theory (93045), Saving Our Own (93058), Bone Burying (93062), Checking Things Out (93122),
+#   Going Home (93125) and Khan Jehn (93128).
+# - The Magram chain: Valley of Bones (92841, from Warug, after A Conqueror's Crown 92743), Mountain
+#   of Bones (92844), Outcast Necromancers (92846), Corrupting Tears (92847), Proof of Concept
+#   (92873), No Mercy for the Weak (92893), Bone Raising (92894), Bristleback Retreat (93066),
+#   Long-Term Solutions (93072), Threat of Starvation (93129), Return to Orgrul (93188) and Khan Jehn
+#   (93196).
+# Test Your Theory (93045) follows A Cleansing Cry (93044) in the data, but A Cleansing Cry is an
+#   Alliance quest (its race mask), while Test Your Theory and the Horde-only quests after it are
+#   Horde quests. The guide takes 93045 right after Facing the Truth (after 93041).
+#
+# What it adds to the leveling guide:
+# - The Magram chain, whole (the leveling guide sides with the Gelkis).
+# - Ghost-o-plasm Round Up (6134) and Valley of Bones (93034, 92841) are taken here, in a first part.
+# - The chain of Woodwyrd, to its end: Rot and Regret (93404, the vial is inside Maraudon), Passing
+#   the Blame (93601), Agamaggan's Blood (93604, inside Razorfen Downs) and Not on Squealing Terms
+#   (93606). The two dungeon quests are kept because the chain of the zone cannot go on without
+#   them; the chain is the guide's last part.
+#
+# Left out:
+# - A Cleansing Cry (93044) and Down the Scarlet Path (261): Alliance only.
+# - Phantasmal Problems (93451), Corpsefeeder's Carapace (93574) and Forlorn Necklace (93609): the
+#   data marks them incomplete, with no giver and no item that starts them (93451 doubles 93450; the
+#   necklace has no source at all). A tip names the carapace, which the Corpsefeeders drop.
+# - The quests of Desolace itself (the first clan quests, Khan Hratha, the pylon pieces aside): the
+#   Desolace guide does them.
+#
+# The route: first the quests to bring, from Desolace (Ghost Walker Post, the Gelkis Village or the
+# Magram Village); the north of the Valley of Bones (Nerlokh and Orgrul, the necromancers, the
+# bones, the ghosts); the Magram's rituals and the western pylon; the eastern pylon and the
+# Bristleback Retreat; the Magram Front and Mordent Evenshade; back across Desolace for the pylon
+# pieces and Uthek's ritual; the valley again (the sieve, the bones, the captives, the pylons); the
+# temple, the Forlorn Gardens, the Outcast Hideaway and the wilds; the last hand-ins in the zone,
+# then Khan Jehn in the Magram Village; and last the chain of Woodwyrd, through Maraudon and
+# Razorfen Downs.
+
+guide Shen'dralas
+faction horde
+levels 35 49
+zone
+
+# The quests to bring: Desolace -----------------------------------------------------------------------
+
+map Desolace
+accept 6134
+tip The quests of this first part are taken outside Shen'dralas and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself. Hornizz Brimbuzzle is at Ghost Walker Post.
+accept 93034
+tip Uthek the Wise, in the Gelkis Village, gives it after Ongeku: the Gelkis side of the centaur war. The Gelkis and the Magram each have a chain in the Valley of Bones; you follow the clan you sided with.
+accept 92841
+tip Warug, in the Magram Village, gives it after A Conqueror's Crown: the Magram side of the centaur war.
+
+# The north of the Valley of Bones: Nerlokh and Orgrul --------------------------------------------------
+
+map Shen'dralas
+turnin 93034
+tip Nerlokh, a Gelkis scout, waits at the entrance of the Valley of Bones, south of the Magram Village.
+accept 93035 93037
+turnin 92841
+tip Orgrul stands at the northern entrance of the Valley of Bones, south of the Magram Village.
+accept 92844 92846
+do 93035 bg at 33.1,27.1 mobs 11561 "Kill 6 Undead Ravagers"
+do 93037 at 25.0,25.6 mobs 11559 "Kill Outcast Necromancers until one drops a Necromantic Garb"
+tip The Outcast Necromancers are the weaker necromancers near the entrance, not the Magram ones.
+do 92846 at 25.0,25.6 mobs 11559 "Kill 6 Outcast Necromancers"
+note "Keep killing necromancers until one drops a Tattered Journal" at 25.0,25.6 have 260347 93644
+tip The Magram necromancers deeper in the valley drop it too.
+accept 93644 at 25.0,25.6 icon get "Open the Tattered Journal: it starts a quest"
+do 93644 at 25.0,25.6
+do 92844 at 32.4,24.0 icon pickup "Gather the Gently Cursed Bones Orgrul asks for"
+tip Valley Bones lie all over the ground here. The data does not say what gives the cursed bones: these are the likely source.
+do 93035 at 33.1,27.1 mobs 11561 "Kill 6 Undead Ravagers"
+turnin 93035 93037
+accept 93041
+do 93041 at 31.3,24.3 icon pickup "Take the Accursed Skull from the jaws of a goliath skeleton"
+do 6134
+tip Set a Ghost Magnet down between the two Dead Goliaths, step back and kill the spectres it draws.
+turnin 92844 92846
+accept 92847
+
+# The Magram's rituals and the western pylon -------------------------------------------------------------
+
+do 92847 at 47.9,32.8 icon pickup "Bring 3 Petrified Bark and 3 Imbued Tears"
+tip Petrified Trees stand in the middle of the valley. The data does not say where the Imbued Tears come from: read the quest.
+turnin 92847
+accept 92873
+do 92873 at 68.4,84.6 in Desolace
+tip Use the Rudimentary Necromancy Staff near Orgrul: it raises Nascent Undead Ravagers; kill them for their bones.
+turnin 92873
+accept 92893 92894
+do 92894 icon use "Raise 10 Haggard Bones with the Enhanced Necromancy Staff"
+tip Use the Enhanced Necromancy Staff on the Haggard Bones stuck in the ground of the valley; killing them counts too.
+do 92893
+tip The Gelkis Captives are held deeper in the valley, among the Magram necromancers. The Corpsefeeders of the valley, level 45 elites, may drop a Corpsefeeder's Carapace: Kog'thug the Brave, at the Bristleback Retreat, is the one it is for.
+accept 92914
+tip The pylon stands on the hill west of the road.
+turnin 92893 92894
+accept 93066
+
+# The eastern pylon, the Bristleback Retreat, the Magram Front, Mordent Evenshade ---------------------
+
+do 92914 at 72.7,23.1
+do 93066
+tip The quilboar of the Bristleback Retreat camp around the eastern pylon.
+turnin 93066
+tip Hagiak holds the Magram Front, on the far side of the valley.
+accept 93072 93129
+turnin 92914 93644
+accept 96010
+do 93072.3 at 25.0,25.6
+tip The Outcast Necromancers are the ones by the northern entrance: kill them on the way out to Desolace.
+
+# Back across Desolace: the pylon pieces, the Gelkis ---------------------------------------------------
+
+map Desolace
+do 96010.1
+tip The fragment sits among the Magram tents, guarded.
+turnin 6134
+turnin 93041
+accept 93045 after 93041
+tip Uthek gives you a Draenethyst Crystal.
+do 96010.2
+tip The shard is in the Gelkis Village, guarded.
+do 93045 at 42.2,82.2
+tip Uthek's Staff lies by the pond east of the village: join the crystal to it and dispel the skull beside it.
+
+# The Valley of Bones again: the sieve, the bones, the captives, the pylons ---------------------------
+
+map Shen'dralas
+turnin 93045
+accept 93058 93062
+turnin 96010
+accept 96018
+do 96018.1 at 46.1,78.1
+tip Climb to the top floor of the temple; the sieve rests there.
+do 93062 icon use "Lay 8 Haggard Bones to rest with Uthek's Draenethyst Staff"
+tip Use Uthek's Draenethyst Staff on the Haggard Bones stuck in the ground of the valley.
+do 93058 at 50.0,25.2 "Free 5 Gelkis Captives in the Valley of Bones"
+tip The captives are held deeper in the valley, among the Magram necromancers.
+do 96018.2 at 43.5,34.2
+tip Catch the floating mana sparks with the sieve on the way north; many drift around 45,55.
+do 96018.3 at 73.0,23.3
+turnin 93058 93062
+accept 93122
+turnin 96018
+accept 93016
+turnin 93016
+accept 93394
+
+# The temple of Shen'dralas and the Forlorn Gardens ------------------------------------------------------
+
+turnin 93394
+accept 99257 93450 93341
+do 93450 at 42.1,78.8 icon use "Take the unfinished sword from Vindael's anvil and carry it into the spirit world: it comes back as the Phantasmal Blade"
+tip How the sword crosses over is not documented; most likely you die and release with it in your bags.
+turnin 93450
+accept 93546
+do 93546 bg
+do 93341 at 70.2,79.7
+turnin 93341
+accept 93362 93594
+do 93362
+turnin 93594
+tip Woodwyrd stands in the Forlorn Gardens. His own quest leads into Maraudon: the guide takes it last.
+do 93546
+turnin 93362
+turnin 93546
+accept 96060
+
+# The Outcast Hideaway --------------------------------------------------------------------------------
+
+do 93072.1 bg
+do 93072.2 bg
+do 93129
+tip The Centaur Supplies stand among the tents of the Outcast Hideaway, the outcast camp west of the temple.
+do 93072.1
+do 93072.2
+do 93122 at 34.9,74.8
+tip Rokren is held in a tent of the hideaway.
+accept 93125
+do 93125 at 34.1,77.9 icon text "Escort Rokren out of the Outcast Hideaway"
+tip The outcasts attack on the way out; keep them off Rokren.
+
+# The wilds north of the temple -------------------------------------------------------------------------
+
+do 96060 bg at 46.2,53.4 icon use "Finish off 8 beasts of Shen'dralas with the Phantasmal Blade"
+tip The Prowlers sometimes swallow a collar: keep it, it starts a quest.
+do 99257
+tip The Decrepit Pylon Protectors walk near the western pylon.
+do 96060 at 46.2,53.4 icon use "Finish off 8 beasts of Shen'dralas with the Phantasmal Blade"
+accept 93568 at 46.2,53.4 icon get "Open the Partially Digested Collar: it starts a quest"
+do 93568 at 46.2,53.4
+turnin 93568
+tip Liranne stands north of the temple.
+turnin 99257 96060
+accept 99258
+do 99258 at 57.2,77.1 "Throw the Depleted Crystal Heart into an Unstable Mana Rift and defeat what comes out"
+tip The protector from the rift is elite.
+turnin 99258
+
+# The last hand-ins in the zone: Hagiak, Nerlokh, Orgrul -------------------------------------------------
+
+turnin 93072 93129
+accept 93188
+turnin 93122 93125
+accept 93128
+turnin 93188
+accept 93196
+
+# Khan Jehn: the Magram Village and Uthek ---------------------------------------------------------------
+
+map Desolace
+do 93128 at 66.0,80.4 mobs 5601 "Kill Khan Jehn in the Magram Village"
+tip Khan Jehn is in the middle of the Magram Village; the Magram are hostile to the Gelkis' friends, so clear a path to him.
+do 93196 at 73.8,73.9 icon use "Resurrect Khan Jehn with the Ultimate Necromancy Staff"
+tip The ritual site is in a tent by the lake in the middle of the Magram Village.
+turnin 93196
+turnin 93128
+
+# The chain of Woodwyrd: Maraudon and Razorfen Downs ---------------------------------------------------
+
+map Shen'dralas
+accept 93404 late
+tip Woodwyrd, in the Forlorn Gardens, gives it after Word of the Woods. The rest of the guide needs two dungeons: stop here if you have no group.
+do 93404.2 at 27.8,56.0 in Desolace icon pickup "Find a Vial of Earth Song Water inside Maraudon"
+tip The vial is inside the Maraudon dungeon, west of the Valley of Spears in Desolace: this step needs a group.
+do 93404.1 at 69.5,72.0 icon use "Extinguish Woodwyrd with the Vial of Earth Song Water"
+turnin 93404
+accept 93601
+turnin 93601
+tip Kog'thug the Brave is at the Bristleback Retreat, in the north-east of the zone.
+accept 93604
+do 93604 at 49.9,92.9 in The_Barrens "Get the Virulent Blood of Agamaggan inside Razorfen Downs"
+tip The blood is inside the Razorfen Downs dungeon, at the southern end of the Barrens: this step needs a group. The Blood of Agamaggan of Razorfen Kraul does not count.
+turnin 93604
+accept 93606
+do 93606 at 66.4,69.7 icon pickup "Pick 5 Vibrant Flowers in the Forlorn Gardens for the Benevolent Bouquet"
+turnin 93606
+tip Quolga the Wise is at the north end of the Bristleback Retreat.

@@ -1,0 +1,1098 @@
+# The Barrens (full zone guide): every quest a Horde character can do in the Barrens, in one guide, at
+# any level from 10 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/the_barrens_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 17, plus the quests whose givers, takers, objects or drops are in the Barrens (the
+# Wailing Caverns, Razorfen Kraul and Razorfen Downs quests with a part outside the dungeons among
+# them). Givers, objectives, prerequisites and places are the data's. The route through the zone is
+# that of The Barrens & Stonetalon Mountain (15-21) and of the Barrens part of The Barrens,
+# Stonetalon Mountains & Ashenvale (24-28), the leveling guides, with their fixes and tips. Not
+# checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The quests they left out or left to others: the second Chen's Empty Keg (821), Dig Rat Stew (862,
+#   cooks), Root Samples (866, herbalists), The Tear of the Moons (857), Isha Awak (874, 873), A New
+#   Ore Sample (1153), Wrongly Blamed, Justly Corrected (97250), Melor Sends Word (1130), The Ashenvale
+#   Hunt (6382, 6383), The Swarm Grows (1145, 1146) and Parts of the Swarm (1148, 1184), Regthar
+#   Deathgate and The Kolkar of Desolace (1361, 1362), The Runed Scroll's Horde Presence (3514, a
+#   group quest), The Warsong Reports with its three scouts (6543), ... and that note you found (79007).
+# - The breadcrumbs into the zone: Conscript of the Horde (840), Sergra Darkthorn (860), The Barrens
+#   Oases (886), Journey to the Crossroads (854 for Tauren, 98024 for the Skyborne), Ak'Zeloth (809),
+#   The Spirits of Stonetalon (1061), Sample for Helbrim (1358).
+# - The goblins' errands that pass through Ratchet: Wharfmaster Dizzywig and Parts for Kravel (1111,
+#   1112), Goblin Sponsorship (1178, 1180, 1181), Stinky's Escape (1270), Marvon's Workshop and
+#   Volcanic Activity (4147, 4502), Seeking Spiritual Aid and its return to Felwood (5158, 5159).
+# - The caves of the Wailing Caverns outside the dungeon: Deviate Hides (1486), Trouble at the Docks
+#   (959), Smart Drinks (1491), and In Nightmares (3369) for who found the Glowing Shard inside.
+# - Razorfen Downs from the outside: A Host of Evil (6626) and An Unholy Alliance (6521), both elite.
+# - Dungeon quests given in the zone, taken and left to the dungeon: Deviate Eradication (1487,
+#   Wailing Caverns), Blueleaf Tubers (1221, Razorfen Kraul), Zapper Fuel (4146, the Sunken Temple),
+#   and for warlocks The Orb of Soran'ruk (1740, Blackfathom Deeps and Shadowfang Keep), for warriors
+#   Brutal Armor (1838, whose phlogiston is in Razorfen Kraul).
+# - Class quests: shamans (Call of Fire 1522-1527, Call of Water 1528 to 96), warriors (Veteran Uzzek
+#   to Forged Steel 1505-1503, Trial at the Field of Giants 1823-1825, The Affray 1718-1791), rogues
+#   (The Shattered Hand 1963-1858, Plundering the Plunderers 2379-2381, Mission: Possible But Not
+#   Probable 2460-2480), warlocks (the succubus 1507-1513, the felhunter 2996, 1801, 1805, 1795, the
+#   felsteed 3631, 4490, Menara Voidrender 4737, 1796, 4967), mages (Laughing Sisters and the
+#   Nether-lace Garment 1945, 1946), druids (Body and Heart 6002, the cure for poison 6126-6130).
+# - Race quests: the wind rider errands of Orcs and Trolls (6365, 6384-6386) and of Tauren (6361-6364).
+#
+# A quest taken outside the zone often follows another one (Neeru Fireblade before Ak'Zeloth, Load
+# Lightening before Goblin Sponsorship, the Glowing Shard before In Nightmares, the Small Scroll of
+# Razorfen Kraul before An Unholy Alliance): the guide does not do those. The addon passes such a
+# quest, and its steps, for a character who never did its lead-in.
+#
+# Where a chain leaves the zone it is followed to the hand-in outside and through the plain errands
+# after it; it stops where the next quest is another zone's own hunt. Stopped there: Journey to
+# Tarren Mill (1065, after Forsaken Aid), Steelsnap (1131), The Swarm Grows' kills (1147), Delivery to
+# the Gnomes (1114), the fourth Goblin Sponsorship (1182), Bloodpetal Zapper (4148), Dousing the
+# Flames of Protection (5165), Felgur Twocuts' Desolace quests (1365), Jin'Zil's Forest Magic (1058), Gerenzo
+# Wrenchwhistle (1096), Leaders of the Fang (914, inside Wailing Caverns), Cyclonian (1712) and
+# Stepping Stones (79192), which leads on to Stonetalon and Loch Modan.
+#
+# Left out:
+# - Battleground quests of the Horde Warbringer, of Nizook Boof and of Mor'shan Rampart (Battle of
+#   Warsong Gulch, Conquering Arathi Basin, Invaders of Alterac Valley, Conflict at Darkspear Islands,
+#   The Battle for Darkspear Islands!, For Great Honor) and the Outrider Care Packages, which ask for
+#   Warsong Outriders reputation: won in PvP.
+# - Removed or not in the client: the third Chen's Empty Keg (822), Mangletooth's blood shard blessings
+#   (889, 5042-5046), Flawed Power Stone (926), Water Sapta (972), Membership Card Renewal (3646),
+#   Mending Old Wounds (9267), the old Glowing Shard (3366), the Lunar Festival elders and the
+#   Midsummer flames (seasonal).
+# - Sign Me Up! (95819) and Shipping Label (98248): level 60 errands of a custom service at the
+#   Crossroads (the first asks for a reputation, the second's label has no source in the data).
+# - Quests done wholly inside a dungeon: The Glowing Shard (6981, a drop of Mutanus), Leaders of the
+#   Fang (914), Serpentbloom (962), Willix the Importer (1144), A Vengeful Fate (1102), Going, Going,
+#   Guano! (1109), Bring the End (3341), Extinguishing the Idol (3525), The Coldbringer's Eye (97196).
+# - Goblin Engineering and Gnome Engineering (3633, 3637, Tinkerwiz in Ratchet): the choice of an
+#   engineering specialisation, offered by every engineering trainer and paid in crafted goods.
+# - Warlocks: Hearts of the Lovers (65593, whose Isaac Pearson is in Ratchet) belongs to the Undercity
+#   succubus chain, exclusive with the Orgrimmar one this guide follows; the Silverpine Forest zone
+#   guide has it. Jorah Annison's Tome of the Cabal (1803: Hillsbrad and Thousand Needles), the rest
+#   of the Enchanted Gold Bloodrobe (4781-4786: Booty Bay, Desolace, Arathi) and the Orb of Orahil
+#   (1799, 4961-4976: Dustwallow Marsh and a choice between two shards) are chains of other zones.
+# - Warriors: Brutal Hauberk and the three smiths' quests after it (1848, 1839-1846) follow Brutal
+#   Armor, which the guide leaves to Razorfen Kraul.
+# - Report to Kadrak from Malaka'jin (6542): the same quest as Thork's (6541), taken here.
+# - Alliance quests (the human and gnome warlocks' errands to Ratchet and Takar the Seer).
+#
+# The route: first the quests to bring (the far ones, the Eastern Kingdoms, Thunder Bluff, Orgrimmar,
+# Razor Hill). Far Watch Post; the Crossroads; the Razormane camps north-east of it; Ratchet and the
+# pirates; the west and north (the Forgotten Pools, Barak, the harpies, Vrang and Walton, the
+# Samophlange); Ratchet and the far north (Echeyakee, Wenikee, the drill site, the Venture Co.
+# tower); one trip to Orgrimmar (Thunder Bluff for Tauren); Ratchet, the raptors, the Stagnant Oasis
+# and Camp Taurajo; the first trip into Stonetalon (the Grimtotem, Malaka'jin, the spider eggs,
+# Windshear Crag); Camp Taurajo's quilboars, the Lushwater Oasis and Regthar's counterattack; the
+# north-east (Ishamuhale, Chol'aruk, the Boulder Lode Mine, Kadrak); Camp Taurajo and the south (the
+# Field of Giants, Gann and Bael Modan, the Razormane camps, Razorfen Downs); the Crossroads;
+# Ratchet, Northwatch Hold and Isha Awak; the Wailing Caverns; the second trip into Stonetalon;
+# Ratchet and the Crossroads. Then the hand-ins: Thunder Bluff (the timed spores first), Orgrimmar,
+# the Eastern Kingdoms, Kalimdor (Mor'shan Rampart, Ashenvale, Stonetalon Peak, Desolace, Thousand
+# Needles, Un'Goro, Felwood, Moonglade), and back to the Barrens for the last ones.
+
+guide The Barrens
+faction horde
+levels 10 33
+zone
+leave 1487 1221 1740 4146 1838
+
+# The quests to bring: the far ones ------------------------------------------------------------------
+
+map Felwood
+accept 5158
+tip The quests of this first part are taken outside the Barrens and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Greta Mosshoof, at the Emerald Sanctuary, gives it after Collection of the Corrupt Water.
+
+map Un'Goro Crater
+accept 4147
+tip Larion, at Marshal's Refuge, gives it after Larion and Muigin.
+
+map Thousand Needles
+accept 1111
+tip Kravel Koalbeard stands in the camp of the Mirage Raceway, on the Shimmering Flats.
+accept 1178
+tip Pozzik, at the same raceway, gives it after Load Lightening.
+
+map Dustwallow Marsh
+accept 1270
+tip "Stinky" Ignatz hides in the marsh north of Brackenwall Village. Clear the raptors around him first. If he is not there, someone is escorting him: wait for him.
+do 1270 at 48.9,24.6
+tip Follow Stinky south to the bogbean leaves and keep the raptors off him. He must live.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 1358
+tip Apothecary Zinge, in the Apothecarium, gives it after Zinge's Delivery.
+accept 6521
+tip Varimathras, in the Royal Quarter, gives it for the Small Scroll that Charlga Razorflank drops inside Razorfen Kraul.
+accept 1805
+tip Warlocks: Jorah Annison, in the Magic Quarter, gives it after his first Tome of the Cabal.
+
+map Wetlands
+do 1805
+tip Warlocks: the Dragonmaw Shadowwarders and Bonewarders, in the orc camps of the Wetlands, drop the Rods of Channeling.
+
+# The quests to bring: Thunder Bluff, Camp Taurajo and Moonglade ------------------------------------
+
+map Thunder Bluff
+accept 860
+tip Melor Stonehoof, on Hunter Rise, gives it after The Hunter's Way.
+accept 886
+tip Arch Druid Hamuul Runetotem is on Elder Rise.
+accept 6002
+tip Druids: Turak Runetotem, on Elder Rise, gives it after Back to Thunder Bluff. The Moonkin Stone is in the Barrens.
+accept 6126
+tip Druids: Turak Runetotem again. It sends you to Moonglade.
+
+map The Barrens
+accept 854
+tip Tauren only: Kirge Sternhorn stands in Camp Taurajo. Take it before anything at the Crossroads.
+
+map Moonglade
+turnin 6126
+tip Druids: Dendrite Starblaze is in Nighthaven.
+accept 6127
+
+# The quests to bring: Orgrimmar and Razor Hill ------------------------------------------------------
+
+map Orgrimmar
+accept 1061
+tip Zor Lonetree stands in the Valley of Wisdom, in the west of the city.
+accept 1522 1528
+tip Shamans: Searn Firewarder is with the shaman trainers in the Valley of Wisdom. Call of Fire is offered at level 10, Call of Water at level 20.
+accept 98024
+tip Skyborne only: Thrall is in Grommash Hold.
+accept 1361
+tip Nazgrel stands in Grommash Hold (Belgrom Rockmaul, in the Valley of Honor, offers the same quest).
+accept 809
+tip Neeru Fireblade is in his tent in the Cleft of Shadow. He offers it to those who brought him Margoz's message in Durotar.
+accept 1505 1823 1718
+tip Warriors: Sorek is the warrior trainer in the Valley of Honor. He has three errands to the Barrens, at levels 10, 20 and 30.
+accept 1507 2996
+tip Warlocks: Gan'rul Bloodeye is in the Cleft of Shadow. Devourer of Souls is offered at level 20, Seeking Strahad at level 30.
+accept 3631 4737 4967
+tip Warlocks: Zevrost, beside Gan'rul, sends you to Strahad Farsan (level 40) and to Menara Voidrender (levels 31 and 35), who both live north of Ratchet.
+turnin 1507
+accept 1508
+turnin 1508
+tip Zankaja is in the Valley of Spirits.
+accept 1509
+accept 1963
+tip Rogues: Therzok is in a tent in the Cleft of Shadow. Orc and Troll rogues only.
+accept 2379
+tip Rogues: Shenthul is in the Cleft of Shadow.
+turnin 2379
+accept 2382
+accept 2460
+do 2460 icon talk "Watch Shenthul salute you, then /salute him back"
+tip Rogues: target Shenthul and type /salute once he has saluted you.
+turnin 2460
+accept 2458
+tip Keep the Flare Gun: you need it at the Venture Co. tower in the north of the Barrens.
+accept 1945
+tip Mages: Deino, in the Valley of Spirits, gives it after Waters of Xavian.
+
+map Ashenvale
+do 1945
+tip Mages: the Laughing Sisters are the dryads of Raynewood Retreat, in the middle of Ashenvale.
+
+map Durotar
+accept 840
+tip Takrin Pathseeker stands by the road in Razor Hill.
+
+# Far Watch Post ---------------------------------------------------------------------------------------
+
+map The Barrens
+turnin 840
+tip From Razor Hill take the road west over the bridge: Far Watch Post is the first Horde camp in the Barrens.
+accept 842
+turnin 1505
+tip Warriors: Uzzek is at Far Watch Post.
+accept 1498
+turnin 1522
+tip Shamans: Kranal Fiss stands on the plain west of Far Watch Post.
+accept 1524
+
+map Durotar
+turnin 1524
+tip Shamans: Telf Joolam is on top of the hill south of the road, just over the bridge into Durotar.
+accept 1525
+do 1525.2
+tip Shamans: the Burning Blade Cultists of Dustwind Cave, beside the ravine north of Razor Hill, drop the Reagent Pouch.
+do 1498
+tip Warriors: the Thunder Lizards and Lightning Hides of Thunder Ridge, in the north-west of Durotar, drop the Singed Scales.
+
+map The Barrens
+turnin 1498
+accept 1502
+do 809 at 62.3,20.1 icon talk "Talk to Ak'Zeloth at Far Watch Post"
+turnin 809
+accept 924
+do 924 at 48.0,19.1
+tip Pick up a Flawed Power Stone from the table beside Ak'Zeloth: it crumbles after 30 minutes. Ride west along the road, then climb Dreadmist Peak from its north side and use the stone at the Altar of Fire on top.
+do 6127
+tip Druids: fill the sampler at the pool on top of Dreadmist Peak.
+
+# The Crossroads --------------------------------------------------------------------------------------
+
+turnin 842
+turnin 860
+accept 844
+turnin 854
+turnin 98024
+accept 871 5041 6541
+tip Report to Kadrak waits for the ride north to Mor'shan Rampart, later on.
+accept 869
+turnin 1509
+tip Warlocks: Gazrog stands in the middle of the Crossroads.
+accept 1510
+turnin 886
+accept 870
+turnin 6127
+accept 6128
+tip Druids: Tonga Runetotem wants 5 Earthroot (picked by herbalists, or bought) and 5 Kodo Horns.
+accept 867
+turnin 1358
+accept 848 1492
+tip Keep the Secure Crate for Ratchet.
+accept 4921 899
+tip Mankrik's wife lies far to the south; the tusks come from the Bristleback quilboars around Camp Taurajo.
+accept 97003
+tip Gur'ak stands at the north edge of the Crossroads. Chol'aruk is a level 20 elite.
+turnin 1945
+tip Mages: Kil'hala is the tailor of the Crossroads.
+accept 1946
+turnin 1946
+accept 6365
+tip Orc and Troll only. Zargh's meats go to Devrak, a few steps away.
+accept 6361
+tip Tauren only: Jahan Hawkwing's hides go to Devrak too.
+fpath 3615
+turnin 6365
+accept 6384
+turnin 6361
+accept 6362
+bind 3934
+
+# East of the Crossroads: Thun'grim and Grub ---------------------------------------------------------
+
+accept 862 skill Cooking 15
+tip Grub cooks at the farm just east of the Crossroads. The Dig Rats live in the dig site of Bael Modan, far to the south.
+turnin 1502
+tip Warriors: Thun'grim Firegaze sits on the hill east of the Crossroads.
+accept 1503
+
+# The Razormane north-east of the Crossroads -----------------------------------------------------------
+
+do 869 bg
+tip Any Sunscale raptor drops a head, almost every time. Kill them wherever you meet them.
+do 844 bg at 50.2,25.6
+tip The plainstriders (big walking birds) are everywhere on the plains around the Crossroads.
+do 6128.2 bg
+tip Druids: the Barrens Kodos and Lost Barrens Kodos drop the horns.
+accept 819 at 55.7,27.3 icon get "Look for Chen's Empty Keg on the ground and click it: it starts a quest"
+tip The keg appears at one of several spots: by the Razormane camp east of the road, near Echeyakee's lair, at the Lushwater and Stagnant oases... If it isn't here, look again as you pass the other spots.
+do 871
+tip The Razormane camps lie a short way north-east of the Crossroads, on both sides of the road. The Thornweavers cast entangling roots: kill them first.
+do 1525.1 mobs 3267 3268 at 54.8,26.2
+tip Shamans: the Razormane Water Seekers and Thornweavers of the same camps drop the Fire Tar.
+do 1503
+tip Warriors: the Stolen Iron Chest stands in the Razormane camp east of the road.
+turnin 1503
+turnin 871
+accept 872
+turnin 844
+accept 845
+do 872
+tip Kreenig Snarlsnout's camp is further east, at the foot of the hills. Kreenig walks between the huts: pull his Defenders away before you fight him.
+do 5041
+tip The Crossroads' Supply Crates are brown boxes stacked in the same camp.
+turnin 924
+do 845 bg
+tip Any zhevra (striped horse) drops hooves: kill them on the way south.
+
+# Ratchet -----------------------------------------------------------------------------------------------
+
+fpath 16227
+accept 887 895 92706
+tip Gazlowe is upstairs in the big house in the middle of Ratchet; the WANTED poster is by the bank. Bruuz is a level 20 elite shark.
+turnin 1178
+accept 1180
+tip Keep it for Wharfmaster Lozgil in Booty Bay.
+accept 894 1483
+tip Sputtervalve. Keep the Control Console Operating Manual: it goes to the console in the north. Ziz Fizziks is in Stonetalon Mountains.
+accept 97253
+turnin 2382
+tip Rogues: Wrenix the Wretched. Take the E.C.A.C. and the Thieves' Tools from Wrenix's Gizmotronic Apparatus next to him.
+accept 2381
+accept 865 1069
+tip Mebok Mizzyrix is in the middle of town. The raptor horns come from the south, the spider eggs from Stonetalon Mountains.
+accept 866 skill Herbalism
+turnin 1270
+accept 959
+tip Crane Operator Bigglefuzz works the crane on the docks.
+turnin 819
+accept 821
+tip Brewmaster Drohn wants lion tusks, plainstrider kidneys and a thunder lizard horn next.
+turnin 1492 1111
+accept 1112
+tip Wharfmaster Dizzywig is on the docks. Keep the parts for Kravel in Thousand Needles.
+accept 896
+turnin 4147
+tip Liv Rizzlefix works in Marvon's workshop.
+accept 891
+tip Captain Thalo'thas Brightsun stands at the south end of town.
+
+# The warlocks' tower north of Ratchet ------------------------------------------------------------------
+
+turnin 2996
+tip Warlocks: Strahad Farsan and Menara Voidrender stand by the tower on the hill just north of Ratchet.
+accept 1801
+tip Keep it for Jorah Annison in Undercity.
+turnin 1805
+accept 1795
+do 1795
+tip Warlocks: use the Tome of the Cabal in the summoning circle beside Strahad and beat the felhunter that comes.
+turnin 1795
+turnin 3631
+accept 4490
+turnin 4490
+turnin 4737
+accept 1796
+do 1796 at 62.5,35.5 icon get "Bring Menara Voidrender Robes of Arcana"
+tip Warlocks: tailors make the Robes of Arcana. The rest of her robe is gathered far from the Barrens: the guide stops here.
+turnin 1796
+turnin 4967
+tip Warlocks: leave the orb quests Menara and her acolytes offer next, the guide does not follow them.
+
+# The Southsea pirates and the coast --------------------------------------------------------------------
+
+do 866 bg
+tip Herbalists: every herb you pick in the Barrens can hold a Root Sample.
+do 821.1 bg
+tip Every lion of the Barrens can drop a tusk.
+do 821.2 bg
+tip The Plainstrider Kidneys are rare: about one plainstrider in nine has one. Kill them as you ride.
+do 1963
+tip Rogues: Tazan, a troll, is with the pirates on the hill south of Ratchet.
+do 97253
+tip The piles of Complicated Parts lie in the upper pirate camp, on the hill just south of Ratchet.
+do 887
+do 895
+tip Baron Longshore wears a red coat and walks among the tents on the beach. The pirates stand close together: pull them one at a time.
+do 2381 at 65.0,45.4
+tip Rogues: pick the lock of the chests by the pirate ship. Polly, a level 50 parrot, flies in after the first: use the E.C.A.C. on her at once, then take the Southsea Treasure.
+turnin 5158
+tip Islen Waterseer camps on the coast south of Ratchet.
+accept 5159
+tip Keep the cleansed water for Greta Mosshoof in Felwood.
+turnin 1528
+accept 1530
+turnin 1718
+tip Warriors: Fray Island lies off the coast south of Ratchet: wade over the sandbar from the beach.
+accept 1719
+do 1719.2 at 68.6,48.7
+do 1719.1
+tip Step on the grate in the middle of the crowd behind Klannoc: challengers come one at a time, then Big Will (level 33). You have ten minutes from accepting.
+turnin 1719
+accept 1791
+tip Keep it: Bath'rah the Windwatcher is in the Alterac Mountains.
+turnin 97253
+turnin 2381
+turnin 887
+accept 890
+turnin 895
+turnin 890
+accept 892
+turnin 892
+accept 888
+tip Drizzlik's Emporium and the Fragile crate are in the lower pirate camp, on the beach south of Ratchet: fetched on the next ride south.
+
+# The west of the Barrens: the Forgotten Pools, Barak and the harpies ----------------------------------
+
+turnin 872 5041
+turnin 845
+accept 903
+accept 855 850
+tip Regthar Deathgate stands in the bunkers west of the Crossroads, along the road.
+turnin 1361
+accept 1362
+tip Keep it for Felgur Twocuts at Ghost Walker Post, in Desolace.
+do 903 bg at 43.2,33.7
+tip The Savannah Prowlers are the lions with dark manes.
+do 870 at 45.1,22.5
+tip Swim in the pool next to the bubbling rock at the Forgotten Pools.
+do 848 at 45.0,23.1
+tip The Laden Mushrooms grow around the Forgotten Pools. Keep the spores until the end: Apothecary Helbrim turns them into a timed errand to Thunder Bluff.
+do 855 bg
+tip Every Kolkar centaur can drop bracers: those of Barak's camp now, those of the Stagnant Oasis later.
+do 850
+tip Barak Kodobane rides with two guards in the Kolkar camp west of the pools. Kill the guards first.
+do 867 at 40.8,17.3
+tip The Witchwing harpies are in the hills to the north-west. The Windcallers cast: kill them first.
+accept 95494 95507
+tip Vrang Wildgore is in a hut at the foot of the hills north of the harpies.
+do 95507
+tip The Sprung Traps (silver metal traps) lie on the slopes around Vrang's hut.
+do 95494 at 44.7,15.3
+tip The hides drop from the big lions, Savannah Patriarchs and Matriarchs: the Patriarchs walk near Vrang's hut.
+turnin 95494 95507
+accept 95495
+turnin 95495
+tip Walton lives on top of the ridge west of Vrang's hut.
+accept 95621
+do 95621
+tip Corporal Adamore and his Kul Tiras marines camp by a wrecked caravan south of Walton's ridge. They help each other: pull them one by one from the edge of the camp.
+turnin 95621
+accept 95508
+do 95508
+tip Terry Longdrink and his marines come up the ridge as soon as you accept. Stay close to Walton and fight beside him; kill the marines first.
+turnin 95508
+
+# The Samophlange ---------------------------------------------------------------------------------------
+
+turnin 894
+tip The control console stands in the Venture Co. camp in the north, east of Wenikee's hill.
+accept 900
+do 900
+tip Close the three valves around the console. A goblin or two may come at you as you do.
+turnin 900
+accept 901
+do 901
+tip Tinkerer Sniggles is in the hut at the edge of the camp: he carries the key.
+turnin 901
+accept 902
+turnin 850
+accept 851
+turnin 867
+accept 875
+turnin 870
+accept 877
+turnin 903
+accept 881
+tip Keep the Horn of Echeyakee: you blow it at his lair.
+turnin 869
+accept 3281
+do 6128
+tip Druids: bring Tonga the 5 Earthroot and the 5 Kodo Horns.
+turnin 6128
+accept 6129
+do 6129
+tip Druids: use the Curative Animal Salve on ten Sickly Gazelles. They graze north of the road that crosses the Crossroads.
+
+# Ratchet, then the far north ---------------------------------------------------------------------------
+
+turnin 902
+accept 3921
+do 881 at 55.9,17.2 icon use
+tip Echeyakee's lair is a field of kodo bones north-east of the Crossroads. Blow the Horn of Echeyakee there: the white lion stalks in, hidden.
+turnin 3921
+tip Wenikee Boltbucket camps on a hill in the far north, west of the Venture Co. sites.
+accept 3922
+do 3922
+tip The Tool Buckets stand all over the Venture Co. drill site to the north-east, by the towers.
+accept 858
+tip Wizzlecrank's Shredder stands at the edge of the drill site.
+do 858
+tip Supervisor Lugwizzle walks around the drill site: kill him for the Ignition Key.
+turnin 858
+accept 863
+do 863 at 55.3,7.7
+tip Goblins come at Wizzlecrank on the way out of the site: keep them off him.
+turnin 2458
+tip Rogues: the Venture Co. tower stands east of the road, north of the Sludge Fen. In sight of it, fire the Flare Gun twice, then walk up to Taskmaster Fizzule and /salute him.
+accept 2478
+do 2478.5 "Pick Foreman Silixiz's pocket for Silixiz's Tower Key"
+tip Foreman Silixiz is at the foot of the tower: pick his pocket in stealth for the key, without fighting him.
+do 2478.1
+do 2478.3
+do 2478.2
+tip Inside the tower: the Mutated Drones are on the ground floor, the Patrollers and Lookouts higher up. The poison has weakened them all: open each fight from stealth.
+do 2478.4
+tip Grand Foreman Puzik Gallywix, an elite, waits at the top of the tower: rest first.
+do 2478.6 at 54.8,5.6 icon get "Pick the lock of Gallywix's Lockbox and take the Cache of Zanzil's Altered Mixture"
+tip The lockbox sits by Gallywix at the top of the tower: use Pick Lock on it.
+turnin 3922
+accept 3923
+tip Keep the Broken and Battered Samophlange for Rilli Greasygob in Orgrimmar.
+do 875
+tip The Harpy Lieutenant Rings drop from the Witchwing Slayers, in the west of the harpy hills.
+turnin 881
+accept 905
+turnin 875
+accept 876
+
+# Orgrimmar (Thunder Bluff for Tauren) ----------------------------------------------------------------
+
+map Orgrimmar
+turnin 6384
+tip Orc and Troll only: Innkeeper Gryshka is in the inn of the Valley of Strength.
+accept 6385
+turnin 6385
+tip Doras is at the top of the wind rider tower.
+accept 6386
+turnin 3923
+accept 3924
+tip Rilli Greasygob is in the Valley of Honor. The manual's cover and pages come from the Boulder Lode Mine in the north of the Barrens.
+turnin 1963
+accept 1858
+do 1858 at 54.0,68.0 icon use "Pick Gamon's pocket for Tazan's key, then open Tazan's Satchel"
+tip Orc and Troll rogues: Gamon, a drunk, sits in the inn of the Valley of Strength. Pick his pocket for the key, then open the satchel.
+turnin 1858
+turnin 2478
+accept 2479
+tip Rogues: keep it for Serge Hinott in Tarren Mill, who cures the Touch of Zanzil.
+
+map Durotar
+turnin 1525
+tip Shamans: back to Telf Joolam on his hill, just over the bridge into Durotar.
+accept 1526
+do 1526
+tip Drink the Fire Sapta to see the Minor Manifestation of Fire at the top of the hill, kill it for the Glowing Ember, then put the ember in the brazier of the shrine.
+turnin 1526
+accept 1527
+
+map Thunder Bluff
+turnin 6362
+tip Tauren only: Ahanu is the leather merchant on the central rise.
+accept 6363
+turnin 6363
+tip Tal is at the top of the wind rider tower.
+accept 6364
+
+# Ratchet, the pirates again, the raptors and the Stagnant Oasis --------------------------------------
+
+map The Barrens
+turnin 1527
+tip Shamans: bring the Torch of Eternal Flame to Kranal Fiss, west of Far Watch Post.
+turnin 6386 6364
+turnin 863
+do 888
+do 865 bg at 57.4,52.3
+tip Only the Sunscale Scytheclaws (purple raptors, south and west of Northwatch) drop the horns.
+do 3281
+tip The Stolen Silver lies in a raptor nest in the hills south-west of the Stagnant Oasis.
+do 877
+tip Use the Dried Seeds at the Bubbling Fissure, under the water of the Stagnant Oasis.
+do 851
+tip Verog the Dervish shows up after enough Kolkar are killed at the Stagnant Oasis.
+do 905
+tip Kill Sunscale raptors for their feathers, then use them on the blue, red and yellow nests in the raptor grounds south-west of the oasis.
+do 4921 icon talk
+tip Mankrik's wife lies dead near the Razormane camp south of the raptor grounds. Talk to her body.
+do 6002
+tip Druids: use the Cenarion Lunardust at the Moonkin Stone, on the road from Mulgore to Camp Taurajo, defeat Lunaclaw, then speak with its spirit.
+
+# Camp Taurajo ------------------------------------------------------------------------------------------
+
+fpath 10378
+accept 878 late
+tip Mangletooth is held in a cage.
+accept 893 late
+accept 97250 late
+tip Grunt Logmar stands by the flight master.
+accept 1740 late
+tip Warlocks: Doan Karhan stands on the hill east of Camp Taurajo. His orb's fragments are inside Blackfathom Deeps and Shadowfang Keep: the guide leaves the quest to the dungeons.
+turnin 1823
+tip Warriors: Ruga Ragetotem is inside the big hut of the camp.
+accept 1824 late
+tip Her trial: five Twitching Antennae from the silithid of the Field of Giants.
+
+# The Crossroads and the first trip into Stonetalon -----------------------------------------------------
+
+turnin 4921
+accept 95774
+turnin 877
+accept 880
+turnin 905
+accept 3261
+turnin 3281
+turnin 855 851
+accept 852
+accept 868 late
+tip Korran stands at the north gate of the Crossroads. Keep the Digging Claw: the eggs are in the Field of Giants, far to the south.
+do 876
+tip Serena Bloodfeather is at the top of the harpy hills in the north-west. Her harpies are many and close together: clear a path, then pull her alone.
+turnin 1061
+tip Seereth Stonebreak stands on the road where the Barrens meet Stonetalon Mountains, south of the harpy hills.
+accept 1062
+accept 6548
+tip Makaba Flathoof stands next to Seereth.
+map Stonetalon Mountains
+do 6548
+tip The Grimtotem camps are just inside Stonetalon, north-west of Makaba. The Mercenaries and Ruffians share the eastern camp.
+map The Barrens
+turnin 6548
+accept 6629
+map Stonetalon Mountains
+do 6629
+tip Grundig Darkcloud stands in the western camp with his Brutes.
+accept 6523
+tip Kaya Flathoof is held in the western camp. Follow her: Grimtotem ambush her on the way to Camp Aparaje.
+do 6523 at 77.1,90.8
+turnin 1510
+tip Warlocks: Ken'zigla is in Malaka'jin, the troll camp in the south-east of Stonetalon.
+accept 1511
+tip The game data offers it to Orc and Undead warlocks only. Keep the draught for Grunt Logmar at Camp Taurajo.
+do 1069
+tip The Deepmoss Eggs lie in the webs of Sishir Canyon, west of the Webwinder Path north of Malaka'jin. One in five hatches a spider.
+turnin 1483
+tip Ziz Fizziks is in a hut on the edge of Windshear Crag, where the Webwinder Path turns west.
+accept 1093
+do 1062
+tip The Venture Co. Loggers cut the trees all over Windshear Crag.
+do 1093
+tip Only the Venture Co. Operators, in the shredders, drop the blueprints, and rarely: keep killing them with the loggers.
+turnin 1093
+accept 1094
+tip Keep it for Sputtervalve in Ratchet.
+map The Barrens
+turnin 1062
+accept 1068
+tip The two shredders wait for the second trip.
+turnin 6629 6523
+
+# Camp Taurajo and its quilboars ------------------------------------------------------------------------
+
+turnin 3261
+accept 882
+turnin 1511
+accept 1515
+do 878.1 878.2
+tip The Bristleback quilboar camps are north and east of Camp Taurajo: the Water Seekers just north of it, the Thornweavers to the east. The Water Seekers heal: kill them first. Keep every tusk the quilboars drop.
+do 95774
+tip Olgra's Adornments drop from the Razormane Raiders camped near Mankrik's wife, a short way north-west of the Thornweavers.
+accept 883 at 47.4,51.3 icon kill "Kill Lakota'mani, loot the Hoof of Lakota'mani and use it: it starts a quest"
+tip Lakota'mani, a grey kodo, walks among the quilboar camps, west of the Raiders. Not found? Right-click the step to skip it.
+turnin 1515
+tip Warlocks: Dogran is held in one of a pair of huts in a Bristleback camp north of Camp Taurajo. Swinegart Spearhide, a level 22 rare elite, can walk there.
+accept 1512
+do 878.3
+tip The Geomancers hold the camp further north-west, the farthest from Camp Taurajo.
+do 899
+tip The quilboars drop their tusks often: kill them all as you go, until you have sixty.
+do 821.3
+tip Any thunder lizard of the plain around Camp Taurajo drops the horn Brewmaster Drohn wants.
+turnin 878
+accept 5052
+do 5052
+tip Every quilboar can drop a Blood Shard: you should already carry some. Mangletooth takes one for the quest and trades the others for buffs.
+turnin 5052
+accept 879
+turnin 883
+
+# The Lushwater Oasis and Regthar's counterattack ---------------------------------------------------------
+
+do 880
+tip The Oasis Snapjaws are turtles: they crowd the Lushwater Oasis, north of the quilboars.
+do 852
+tip Hezrul Bloodmark rides with two guards around the Lushwater Oasis.
+turnin 852
+accept 4021
+do 4021
+tip Kolkar invaders come at the bunkers from the west. Kill them until Warlord Krom'zar, an elite, leads the next wave; kill him and take a piece of his banner. Ask the Horde players around to help.
+turnin 4021
+turnin 880
+turnin 899 95774
+turnin 876
+accept 1060
+tip Keep the letter for Witch Doctor Jin'Zil at Malaka'jin, on the second trip into Stonetalon.
+
+# The north-east: Ishamuhale, Chol'aruk, the Boulder Lode Mine and Kadrak --------------------------------
+
+do 882
+tip Ishamuhale, a big raptor, prowls the hills east of the Crossroads.
+do 97003
+tip Chol'aruk, a level 20 elite, guards the Razormane camp east of the road.
+do 3924 at 60.0,4.1 mobs 9336 3283 3286 "Kill Boss Copperplug for the Samophlange Manual Cover and the Venture Co. Enforcers and Overseers for its pages, then put them together"
+tip Boss Copperplug keeps the cover in the Boulder Lode Mine in the far north-east; the Enforcers and Overseers drop the pages. Put the cover and the pages together into the manual.
+do 896
+tip The Cats Eye Emerald drops very rarely from the same Overseers and Enforcers. Not after a while? Right-click the step to skip the quest.
+turnin 6541
+tip Kadrak is in the tower of Mor'shan Rampart, at the end of the road north.
+accept 6543
+tip Keep the Bundle of Reports: its three Warsong scouts are in Ashenvale, at the end of the guide.
+turnin 97003
+
+# Camp Taurajo: Jorn's hunts ------------------------------------------------------------------------------
+
+turnin 882
+accept 907
+do 907 at 46.9,62.0
+tip The thunder lizards roam the plain around Camp Taurajo. The blood drops one time in five.
+turnin 907
+accept 913
+do 913 at 46.8,61.5
+tip Every thunderhawk (flying serpents over the plain north and south of the camp) drops its wings.
+turnin 913
+accept 874
+tip Keep it: Mahren Skyseer camps on the coast south of Ratchet.
+
+# Owatanka and the Field of Giants ------------------------------------------------------------------
+
+accept 884 at 46.5,61.3 "Kill Owatanka and open the Tailspike it drops: it starts a quest"
+tip Owatanka, a blue thunder lizard, has a few spots on the plain just south and east of the camp. Not found? Right-click this step to skip the quest.
+do 868
+tip The Silithid Mounds are spread over the Field of Giants, most of them in its west half and a cluster to the east. Each mound gives one egg.
+do 1824
+tip Warriors: every silithid of the Field of Giants (Creepers, Swarmers, Grubs, Protectors) can drop a Twitching Antenna.
+accept 897 at 45.0,71.0 "Kill the Silithid Harvester and open the head it drops: it starts a quest"
+tip The Silithid Harvester is a rare that comes back only after hours. Not up? Right-click this step to skip it.
+accept 3513 at 46.4,72.0 "Kill Aean Swiftriver and read the Runed Scroll it drops: it starts a quest"
+tip Aean Swiftriver, a rare elite night elf (level 25), sometimes stands in the south of the Field of Giants. Not there? Right-click this step to skip it.
+accept 79007
+tip Click the Burned-Out Remains on the ground at the south edge of the Field of Giants. The charred note leads to Westfall, far away in the Eastern Kingdoms.
+
+# Sulhasa, Gann Stonespire and Brine ----------------------------------------------------------------
+
+accept 98093
+tip Sulhasa waits up a tree a little east of the road: she won't come down while the beasts prowl.
+accept 843
+tip Gann Stonespire walks up and down the road to the south: look for him between Sulhasa and Bael Modan.
+do 98093 bg
+tip The Hecklefang Stalkers (hyenas) and Stormhide lizards roam on both sides of the road: kill them all along the way.
+do 97250
+tip The Alliance soldiers stand a short way east of Sulhasa's tree, at the edge of Dustwallow Marsh. The Outraged Pillager is an elite of level 23.
+accept 885 at 45.2,77.5 "Kill Washte Pawne and open the Feather it drops: it starts a quest"
+tip Washte Pawne, a red wind serpent, has several spots between Sulhasa's tree and the Razormane camps. Not found? Right-click this step to skip it.
+turnin 1530
+tip Shamans: Brine's hut is on a hilltop just west of the road.
+accept 1535
+do 1535
+tip Fill the Empty Brown Waterskin at the quilboar watering hole below Brine's hill.
+turnin 1535
+accept 1536
+tip Keep it: the red waterskin is filled at the well of Tarren Mill, in Hillsbrad Foothills.
+
+# The Razormane camps -------------------------------------------------------------------------------
+
+do 893 bg
+tip Each part drops from one kind of quilboar: the dagger from Pathfinders and Stalkers (the Stalkers are stealthed), the wand from Seers, the shield from Warfrenzies.
+do 879.1
+tip Kuz walks the eastern edge of the camps.
+do 879.2
+tip Nak keeps to the south of the camps. Pull him away from the Seers.
+do 879.3
+tip Lok Orcbane stands at the far west of the camps. Clear the quilboar around him first.
+do 893.3 893.2 893.1
+tip Missing a part? Work back east from Lok: the Warfrenzies and Seers gather in the middle of the camps, the Pathfinders and Stalkers at the south-east end, near Nak, on the way to Bael Modan.
+
+# Bael Modan ----------------------------------------------------------------------------------------
+
+do 843.1 bg
+tip The Excavators and Foremen work the dig site west of Bael'dun Keep.
+do 862
+tip Cooks: the Dig Rats scurry around the same dig site.
+do 843.3
+tip Prospector Khazgorm walks the south of the dig site.
+do 843
+tip Short of Foremen? There are only five or so, spread over the dig site.
+turnin 843
+tip Gann Stonespire walks the road north of Bael Modan.
+accept 846
+accept 857
+tip Feegly the Exiled hides south of Bael'dun Keep.
+do 846
+tip The Soldiers, Riflemen and Officers hold Bael'dun Keep, the fortress east of the pit. Fight one group at a time: the Riflemen shoot from range, so pull them around a corner.
+do 857
+tip The Tear of the Moons lies in General Twinbraid's Strongbox, inside Bael'dun Keep.
+turnin 857
+turnin 846
+accept 849
+do 849 icon use
+tip The flying machine stands at the west edge of the dig site, where Lord Cyrik Blackforge keeps watch: kill him, then click the machine with Gann's Explosive Stick in your bags.
+turnin 849
+
+# Razorfen Downs, from the outside --------------------------------------------------------------------
+
+accept 6626
+tip Myriam Moonsinger stands by the entrance of Razorfen Downs, at the south end of the Barrens.
+do 6626
+tip The Battleguards, Thornweavers and Death's Head Cultists around the entrance are elites of level 33-34: bring a group.
+do 6521
+tip Ambassador Malcin, a level 36 elite, walks among the same quilboars outside Razorfen Downs: bring a group.
+turnin 6626
+
+# Field to Clear and back to Camp Taurajo -----------------------------------------------------------
+
+do 98093
+tip Finish the hyenas and lizards around Sulhasa's tree.
+turnin 98093
+turnin 893
+accept 1153
+tip The ore sample comes from the Gravelsnout kobolds of Thousand Needles, at the end of the guide.
+turnin 884 885 897
+tip Each turn-in shows only for those who looted the item that starts it.
+turnin 879
+accept 906
+tip Keep Lok's Skull: Thork at the Crossroads wants it.
+turnin 97250
+turnin 1824
+accept 1825
+accept 6382 1130 late
+tip Jorn Skyseer has two errands for the end of the guide: to Senani Thunderheart at Splintertree Post in Ashenvale, and to Melor Stonehoof in Thunder Bluff.
+
+# The Crossroads ------------------------------------------------------------------------------------
+
+turnin 906
+turnin 868
+turnin 862
+turnin 1825
+tip Warriors: Thun'grim Firegaze, on the hill east of the Crossroads.
+accept 1838
+tip Brutal Armor wants 15 Smoky Iron Ingots (the kobolds of the Windshear Mine in Stonetalon), 10 Powdered Azurite (the miners of Hillsbrad), 10 Iron Bars and a Vial of Phlogiston that Roogug carries inside Razorfen Kraul: the guide leaves it to the dungeon.
+
+# Ratchet, Northwatch Hold and Isha Awak --------------------------------------------------------------
+
+turnin 888 1069 865
+accept 1491
+tip Mebok's Smart Drinks want Wailing Essence from the ectoplasms of the Wailing Caverns.
+turnin 866
+turnin 1094
+accept 1095
+tip Keep it for Ziz Fizziks.
+turnin 896
+turnin 821
+do 92706
+tip Bruuz, a level 20 elite shark, swims in the bay east of the docks. Pull him to the shore.
+turnin 874
+tip Mahren Skyseer camps on the coast south of Ratchet, beside Islen Waterseer.
+accept 873
+do 873
+tip Isha Awak (level 27) swims in the sea south of Mahren, off the beach. He hits hard: fight him close to the shore if you can.
+turnin 873
+do 891
+tip Northwatch Hold is the Alliance fort south of the Stagnant Oasis. The cannoneers stand by their guns on the walls, Captain Fairmount in the keep. The marines come in pairs.
+accept 898
+tip Gilthares Firebough is held in the keep. Marines attack on the way out.
+do 898 at 62.4,40.0
+turnin 92706 891 898
+
+# The Wailing Caverns ---------------------------------------------------------------------------------
+
+accept 1486 1487
+tip Nalpak and Ebru sit in the cave above the mouth of the Wailing Caverns, in the hills south-west of the Crossroads. Deviate Eradication is done inside the dungeon: the guide leaves it there.
+accept 3369 late
+tip Falla Sagewind stands on the hill above the caverns. She gives it to those who brought her the Glowing Shard of Mutanus the Devourer, the last boss of the dungeon.
+do 1486 bg
+tip Every deviate beast of the caves before the dungeon's portal can drop a hide.
+do 959
+tip Mad Magglish, a level 18 elite goblin, hides in stealth at one of three spots in the caves before the portal: he carries the port.
+do 1491
+tip The ectoplasms of the same caves drop the Wailing Essence.
+do 1486
+turnin 1486
+
+# Stonetalon Mountains: the second trip ----------------------------------------------------------------
+
+accept 6401 late
+tip Makaba Flathoof, beside Seereth Stonebreak on the road into Stonetalon, has a word for Tammra Windfield at Sun Rock Retreat.
+map Stonetalon Mountains
+turnin 1060
+tip Witch Doctor Jin'Zil lives in a small cave in Malaka'jin.
+do 1068.2
+tip XT:9, a level 23 shredder, walks back and forth across the south of the logging camp of Windshear Crag.
+do 1068.1
+tip XT:4 walks the north of the camp, near Cragpool Lake.
+turnin 1095
+tip Ziz Fizziks, in his hut on the edge of Windshear Crag.
+do 1838.1
+tip Warriors: the kobolds of the Windshear Mine, in the east of the crag, drop the Smoky Iron Ingots.
+turnin 6401
+tip Tammra Windfield is at Sun Rock Retreat.
+map The Barrens
+turnin 1068
+accept 1063 late
+tip Keep The Elder Crone for Magatha Grimtotem in Thunder Bluff.
+
+# Ratchet and the Crossroads: the last hand-ins ---------------------------------------------------------
+
+turnin 959 1491
+accept 1221 late
+tip Mebok's Blueleaf Tubers grow only inside Razorfen Kraul: the guide leaves the quest to the dungeon.
+accept 4146 4502 late
+tip Liv Rizzlefix, in Marvon's workshop. Zapper Fuel needs Atal'ai Haze from the Sunken Temple: the guide leaves it to the dungeon. The ash of Volcanic Activity comes from Fire Plume Ridge in Un'Goro Crater.
+route off
+accept 1145 late
+tip Korran, at the north gate of the Crossroads, has a report for Belgrom Rockmaul in Orgrimmar (from level 29).
+accept 1489 3301 late
+tip Tonga Runetotem sends you to Hamuul Runetotem in Thunder Bluff and to Mura Runetotem at the Sepulcher in Silverpine Forest.
+turnin 848
+accept 853
+tip Take it last: the Rendered Spores spoil after 45 minutes, so go to Thunder Bluff at once.
+route on
+
+# Thunder Bluff -----------------------------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 853
+tip Apothecary Zamah is in the Pools of Vision, the cave under the Spirit Rise.
+turnin 1489
+tip Arch Druid Hamuul Runetotem is in the Hall of Elders on the Elder Rise, Nara Wildmane nearby. Leave Leaders of the Fang, which Nara offers next: it is done inside Wailing Caverns.
+accept 1490
+turnin 1490
+turnin 3369
+turnin 6002
+turnin 1063
+tip Magatha Grimtotem is on the Elder Rise.
+accept 1064
+turnin 1064
+tip Apothecary Zamah again. Her next errand, Journey to Tarren Mill, opens a Hillsbrad chain: the guide stops here.
+turnin 1130
+tip Melor Stonehoof is on Hunter Rise.
+
+# Orgrimmar ---------------------------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 3924
+turnin 1145
+tip Belgrom Rockmaul stands outside the warriors' building in the Valley of Honor.
+accept 1146
+tip Keep it for Moktar Krin on the Shimmering Flats.
+turnin 1512
+tip Warlocks: Gan'rul Bloodeye is in the Cleft of Shadow.
+accept 1513
+do 1513 at 49.4,50.0 mobs 5677 icon kill "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"
+tip The circle is in Neeru Fireblade's tent, a few steps from Gan'rul. Heal up and have your pet out before you call her.
+turnin 1513
+
+# The Eastern Kingdoms ----------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+do 1536
+tip Shamans: use the Empty Red Waterskin at the Spring Well in the middle of Tarren Mill.
+turnin 2479
+tip Rogues: Serge Hinott is in Tarren Mill.
+accept 2480
+do 2480 at 61.6,19.2
+tip Wait beside him until the cure is done.
+turnin 2480
+
+map Alterac Mountains
+turnin 1791
+tip Warriors: Bath'rah the Windwatcher camps by the ruins on the east bank of the river, north-east of Tarren Mill. Leave Cyclonian, the long hunt he offers next.
+
+map Silverpine Forest
+turnin 3301
+tip Mura Runetotem is at the Sepulcher.
+
+map Undercity
+turnin 6521
+turnin 1801
+tip Warlocks: Jorah Annison is in the Magic Quarter. His own Tome of the Cabal sends you to Hillsbrad and Thousand Needles: the guide does not follow it.
+
+map Stranglethorn Vale
+turnin 1180
+tip Wharfmaster Lozgil stands on the docks at the north of Booty Bay.
+accept 1181
+turnin 1181
+tip Baron Revilgaz is at the top of the inn of Booty Bay. Leave the hunt he offers next.
+
+map Westfall
+turnin 79007
+tip A long walk: from Stranglethorn follow the road north past the Rebel Camp, through Duskwood, into Westfall, and find the Burned-Out Remains on the ground west of Sentinel Hill, an Alliance town. Leave the Stepping Stones note there. Too far? Right-click to skip it.
+
+# Kalimdor: Brine, Mor'shan Rampart, Ashenvale and Stonetalon Peak ------------------------------------
+
+map The Barrens
+turnin 1536
+tip Shamans: back to Brine, on his hilltop south of Camp Taurajo.
+accept 1534
+turnin 3513
+tip Only for those who found the Runed Scroll on Aean Swiftriver: Kadrak is in the tower of Mor'shan Rampart.
+accept 3514
+
+map Ashenvale
+do 6543.1 at 71.0,68.4 npc 12862 icon talk "Give the Warsong Scout his report"
+tip The Warsong Scout keeps watch south of Splintertree Post.
+turnin 6382
+tip Senani Thunderheart is at Splintertree Post.
+accept 6383
+turnin 6383
+do 6543.3 at 79.0,55.4 npc 12864 icon talk "Give the Warsong Outrider his report"
+tip The Warsong Outrider rides the road east from Splintertree toward Azshara. Follow the road east until you meet him.
+do 1534 icon use
+tip Shamans: the Ruins of Stardust lie south of Astranaar, against the mountains. Use the Empty Blue Waterskin at the small fountain in the middle of their lake, under the gazebo.
+do 6543.2 at 12.2,34.2 npc 12863 icon talk "Give the Warsong Runner his report"
+tip The Warsong Runner waits at the edge of Zoram'gar Outpost, on the west coast. Kadrak takes the three updates at the end of the guide.
+
+map Stonetalon Mountains
+do 3514
+tip Rynthariel the Keymaster is a level 29 elite in the Talon Den, west of the druids' camp on Stonetalon Peak, among some twenty elite druids and dryads: bring a group.
+
+# Kalimdor: Desolace, Thousand Needles, Un'Goro, Felwood and Moonglade --------------------------------
+
+map Desolace
+turnin 1362
+tip Felgur Twocuts is at Ghost Walker Post.
+
+map Thousand Needles
+do 1153
+tip The Gravelsnout Diggers and Surveyors dig along the cliffs of the kobold camp in the middle of Thousand Needles, east of Freewind Post. About every other one drops a sample.
+turnin 1146
+tip Moktar Krin camps on the Shimmering Flats, north of the raceway. Leave the silithid kills he asks for next.
+accept 1148 at 67.9,86.1 icon get "Kill silithid until one drops a Cracked Silithid Carapace, then open it: it starts a quest"
+tip The silithid hive is in the south-west of the Shimmering Flats. The carapace shows only to those who brought Moktar Krin The Swarm Grows.
+do 1148
+tip The parts drop from the same silithid.
+turnin 1112
+tip Kravel Koalbeard, at the Mirage Raceway.
+
+map Un'Goro Crater
+do 4502 mobs 6521 6520 at 49.1,48.1
+tip The Living Blazes and Scorching Elementals of Fire Plume Ridge drop the ash.
+
+map Felwood
+turnin 5159
+tip Greta Mosshoof, at the Emerald Sanctuary.
+
+map Moonglade
+turnin 6129
+tip Druids: Dendrite Starblaze, in Nighthaven.
+accept 6130
+
+map Thunder Bluff
+turnin 6130
+
+# Back in the Barrens -----------------------------------------------------------------------------------
+
+map The Barrens
+turnin 6543 3514
+tip Kadrak, in the tower of Mor'shan Rampart.
+turnin 1148
+tip Korran, at the north gate of the Crossroads.
+accept 1184
+turnin 1153
+tip Tatternack Steelforge, at Camp Taurajo.
+turnin 1534
+accept 220
+tip Shamans: keep the Vial of Purest Water for Islen Waterseer.
+turnin 4502
+tip Liv Rizzlefix, in Ratchet.
+turnin 220
+accept 63
+tip Shamans: Islen Waterseer sends you to the Brazier of Everfount, in the north of Silverpine Forest.
+
+map Orgrimmar
+turnin 1184
+tip Belgrom Rockmaul, in the Valley of Honor.
+
+# Shamans: the Brazier of Everfount -------------------------------------------------------------------
+
+map Silverpine Forest
+do 63
+tip Stand next to the standing stone and drink the Water Sapta: water elementals appear around the pool. Only one can be attacked, the corrupt one near the middle (level 22): kill it for the bracers.
+turnin 63
+tip Put the bracers and the Remaining Drops of Purest Water on the Brazier of Everfount.
+accept 100
+turnin 100
+tip The Minor Manifestation of Water appears on the islet in the middle of the pool a few seconds later.
+accept 96
+
+map The Barrens
+turnin 96
+tip Islen Waterseer, on the coast south of Ratchet.

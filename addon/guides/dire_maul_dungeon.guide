@@ -1,0 +1,209 @@
+# Dire Maul (dungeon guide): every quest a Horde character can do in the three wings of Dire Maul
+# (East: the Warpwood Quarter; North: the Gordok ogres; West: the Capital Gardens and the Athenaeum),
+# in one guide: taken at its giver, done inside and handed in. Not a leveling guide and not a boss
+# guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/dire_maul_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 2557, plus the quests whose givers, takers, objective targets or objective items are
+# inside the instance (areas 2557 and 10022 to 10027), and the quests whose name or text names Dire
+# Maul or one of its bosses. Givers, objectives, drops, prerequisites and places are the data's; the
+# order inside follows the places of dungeon_spawn. The givers' tips at Camp Mojache and the
+# Reliquary of Purity steps are those of the Feralas and Silithus zone guides. Not checked against a
+# quest database or in the game.
+#
+# The wings: the `dungeon` table has one entrance per area, all in Feralas. The places of the bosses
+# say which is which: areas 10026 and 10027 (Pusillin, Lethtendris, Hydrospawn, Zevrim Thornhoof,
+# Alzzin) are the east wing, entrance 64.8,30.2; area 10022 (the Gordok guards, Captain Kromcrush,
+# King Gordok) is the north wing, entrance 62.5,24.9; areas 10023 to 10025 (the Shen'dralar Ancient,
+# Tendris Warpwood, Immol'thar, Prince Tortheldrin, the Athenaeum) are the west wing, entrance
+# 60.3,30.2.
+#
+# What is in (14 quests, one of them for mages):
+# - Camp Mojache (7492, the criers of the Horde cities): the breadcrumb to Talo Thornhoof.
+# - East: Lethtendris's Web (7489, Talo Thornhoof); Pusillin and the Elder Azj'Tordin (7441,
+#   Azj'Tordin at the Lariss Pavilion); Shards of the Felvine (5526, Rabine Saturna in Moonglade),
+#   with its lead-in A Reliquary of Purity (5527), one quest done in Silithus.
+# - North: The Gordok Ogre Suit (5518) and Free Knot! (5525), given and handed in inside by Knot
+#   Thimblejack; The Gordok Taste Test (5528, Stomper Kreeg, inside); Unfinished Gordok Business
+#   (7703), given and handed in inside by Captain Kromcrush, its gauntlet in the west wing.
+# - West: The Madness Within (7461) and The Treasure of the Shen'dralar (7877), given inside by the
+#   Shen'dralar Ancient; Elven Legends (7481, Sage Korolusk at Camp Mojache).
+# - All three wings: In Demand - Ancient Elven Curiosities (96076, Pix Xizzix in Booty Bay, a custom
+#   level 60 quest): one item from the last boss of each wing.
+# - Mages: Arcane Refreshment (7463), given and handed in by Lorekeeper Lydros in the Athenaeum (west
+#   wing), Hydrospawn being in the east wing: a second visit to both wings, for mages only.
+#
+# Left out:
+# - The class books handed in to Lorekeeper Lydros (7498 to 7506, one per class) and the three
+#   volumes of Enchanted Thorium Platemail (7649 to 7651, blacksmiths): each starts from a book that
+#   is a rare drop. Foror's Compendium (7507) and The Forging of Quel'Serrar (7508, 7509), warriors
+#   and paladins: a rare book too, and it goes on to a raid.
+# - The Librams of Rapidity, Focus and Protection (7483 to 7485; 7478 to 7480 removed), A Broken
+#   Trap (1193), the second Gordok Ogre Suit (5519) and the second Free Knot! (7429): repeatable
+#   hand-ins, not in the client's data.
+# - The level 60 class mount chains: The Prison's Bindings (7581, which the Blasted Lands zone guide
+#   does) and Dreadsteed of Xoroth (7631) for warlocks; the paladin quests (7643, 7644, 7647, 97185:
+#   Alliance, or part of the same kind of chain; An Offering of Vengeance 97182 is incomplete in the
+#   data).
+# - The dungeon armor set upgrade chain: Anthion's Old Friend (8948), Falrin's Vendetta (8949), The
+#   Instigator's Enchantment (8950), The Challenge (9015) and the pieces of Lord Valthalak's Amulet
+#   (8966 to 8969, 8990).
+# - Elven Legends (7482), Lethtendris's Web (7488), Feathermoon Stronghold (7494): Alliance only.
+#   The Treasure of the Shen'dralar (7462), Unfinished Gordok Business (1318), Anthion's Parting
+#   Words (9030), Nostro's Compendium (84555), A Light in Dark Places (9319, 9386, a holiday
+#   quest), Metzen the Reindeer, Thorium Widget: removed in the data.
+# - The Broken Glaive (98830) and Brawl at the Maul (97270, 99233): incomplete in the data (no
+#   giver). The Craftsman's Writs (94340, 94344): random writs for crafted goods.
+# - Quests with an item that can also drop here but that are done elsewhere (Salve via Gathering,
+#   Enticing Negolash, Cap of the Scarlet Savant, the Naxxramas quests).
+#
+# Not in the data, so not said in the steps: what opens the doors of the north and west wings; how
+# the ogres come to treat the party as friends. The steps of Stomper Kreeg and Captain Kromcrush say
+# only what follows from the data: both are bosses of the wing and both give a quest, so they must
+# be left alive to give it. The Gordok Taste Test has no objective in the data: it is taken and
+# handed in at once.
+#
+# Route: Booty Bay (Pix Xizzix); Orgrimmar (the crier); Moonglade, Silithus and Moonglade again (the
+# reliquary); Camp Mojache and the Lariss Pavilion; the east wing (the lowest: its quests are level
+# 57 and 58); the north wing (Knot's quests, Kreeg, Kromcrush's quest, King Gordok); the west wing
+# (the Ancient's quests, the Athenaeum, the Prince's Chest); the north wing again to hand the
+# gauntlet to Captain Kromcrush; mages go back for Hydrospawn and to Lydros; then the hand-ins at
+# Camp Mojache, the Lariss Pavilion, Moonglade and Booty Bay.
+
+guide Dire Maul
+faction horde
+levels 54 60
+dungeon
+
+# ---- The quests to bring -----------------------------------------------------------------------------
+
+map Stranglethorn Vale
+accept 96076
+tip Pix Xizzix, in Booty Bay, wants one thing from the last boss of each wing of Dire Maul. A level 60 quest.
+
+map Orgrimmar
+accept 7492
+tip Warcaller Gorlach, in Orgrimmar, gives it (so do the criers of Undercity and Thunder Bluff) and sends you to Camp Mojache for a quest of Dire Maul.
+
+map Moonglade
+accept 5527
+tip Rabine Saturna, in Nighthaven, sends you to Silithus for a Reliquary of Purity. Shards of the Felvine, his quest of Dire Maul, follows it.
+
+map Silithus
+do 5527 icon use "Open the Dusty Reliquary"
+tip The Dusty Reliquary sits inside the ruined building on the east side of Southwind Village.
+
+map Moonglade
+turnin 5527
+accept 5526
+tip Rabine Saturna gives you the Reliquary of Purity to seal a Felvine Shard in.
+
+map Feralas
+turnin 7492
+tip Talo Thornhoof stands inside the big tent of Camp Mojache.
+accept 7489
+accept 7481
+tip Sage Korolusk, at Camp Mojache, wants news of Telmius Dreamseeker, lost in Dire Maul.
+accept 7441
+tip Azj'Tordin stands at the Lariss Pavilion, north of Camp Mojache. Pusillin, who has his book, is inside Dire Maul.
+
+# ---- The east wing: the Warpwood Quarter -------------------------------------------------------------
+
+enter Dire Maul East at 64.8,30.2 in Feralas
+tip The east wing of Dire Maul: a dungeon for five players, with level 54 to 58 elites. The three wings are separate runs.
+do 7441
+tip Pusillin, a level 57 elite imp, carries the Book of Incantations.
+do 7489
+tip Lethtendris, a level 57 elite, drops her web.
+do 96076.1
+tip Alzzin the Wildshaper, the last boss of this wing, drops the Felvine Seed.
+do 5526 icon use "Take a Felvine Shard and seal it in the Reliquary of Purity"
+tip The Felvine Shards lie by the place of Alzzin the Wildshaper: they can be taken once he is dead. Then use the Reliquary of Purity.
+exit
+
+# ---- The north wing: the Gordok ogres ----------------------------------------------------------------
+
+enter Dire Maul North at 62.5,24.9 in Feralas
+tip The north wing of Dire Maul, with level 56 to 62 elite ogres. Bring 4 Bolts of Runecloth, 8 Rugged Leather and 2 Rune Threads (sold by tailoring suppliers) for Knot Thimblejack's ogre suit.
+accept 5525
+tip Knot Thimblejack, a goblin, is chained in the ogres' courtyard.
+accept 5518
+do 5525
+tip Any ogre of the wing can drop the Gordok Shackle Key; the guards (Mol'dar, Fengus, Slip'kik) and Captain Kromcrush drop it more often, about one time in seven.
+accept 5528
+tip Stomper Kreeg is one of the bosses of the wing: he can only give this on a run where he is left alive. Nothing to collect: hand it in at once.
+turnin 5528
+do 5518.4 icon pickup "Take Ogre Tannin from the Ogre Tannin Basket"
+tip The basket is near Guard Slip'kik.
+do 5518.1
+tip The cloth, the leather and the thread are the ones you brought.
+do 5518.2
+do 5518.3
+turnin 5518
+turnin 5525
+accept 7703
+tip Captain Kromcrush is a boss of the wing too: he can only give this on a run where he is left alive. The gauntlet he wants is in the west wing.
+do 96076.2
+tip King Gordok, the last boss of this wing, drops the Earthstone Diamond Pinky Ring.
+exit
+
+# ---- The west wing: the Capital Gardens and the Athenaeum --------------------------------------------
+
+enter Dire Maul West at 60.3,30.2 in Feralas
+tip The west wing of Dire Maul, with level 56 to 61 elites.
+accept 7461
+tip The Shen'dralar Ancient stands in the first courtyard of the wing.
+do 7461.1
+tip Kill the guardians around the five pylons first: the force field around Immol'thar's prison then falls.
+do 7481 icon talk "Find the Skeletal Remains of Telmius Dreamseeker"
+tip The remains lie in the Athenaeum, the library, beside Lorekeeper Lydros.
+accept 7463 only mage
+tip Lorekeeper Lydros, in the Athenaeum, wants the essence of Hydrospawn, a water elemental of the east wing.
+do 7461.2
+tip Prince Tortheldrin, the last boss of this wing, is in the Athenaeum.
+do 96076.3
+tip Prince Tortheldrin drops the Ancient Memento.
+do 7703 icon pickup "Take the Gauntlet of Gordok Might from the Prince's Chest"
+tip The Prince's Chest is next to the place of Prince Tortheldrin.
+turnin 7461
+tip Back at the Shen'dralar Ancient, in the courtyard.
+accept 7877
+turnin 7877
+tip The Treasure of the Shen'dralar is a chest in the Athenaeum.
+exit
+
+# ---- The north wing again: the gauntlet --------------------------------------------------------------
+
+enter Dire Maul North at 62.5,24.9 in Feralas
+tip The north wing again, to bring the gauntlet to Captain Kromcrush: do not kill him.
+turnin 7703
+exit
+
+# ---- Mages: Hydrospawn -------------------------------------------------------------------------------
+
+enter Dire Maul East at 64.8,30.2 in Feralas
+tip Mages only: the east wing again, for Hydrospawn.
+do 7463 only mage
+tip Hydrospawn, a level 57 elite water elemental, drops the Hydrospawn Essence.
+exit
+
+enter Dire Maul West at 60.3,30.2 in Feralas
+tip Mages only: the west wing again, to Lorekeeper Lydros in the Athenaeum.
+turnin 7463 only mage
+exit
+
+# ---- Handing in --------------------------------------------------------------------------------------
+
+map Feralas
+turnin 7489
+turnin 7481
+turnin 7441
+
+map Moonglade
+turnin 5526
+
+map Stranglethorn Vale
+turnin 96076

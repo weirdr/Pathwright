@@ -2587,6 +2587,7 @@ do
         flight_master = true,
         fly = true,
         hearth = true,
+        dungeon = true,
     }
     -- Quests done inside dungeons that the guides used to offer as optional steps: Zul'Farrak,
     -- Razorfen Downs, Uldaman, Blackrock Depths, Gnomeregan, Alcaz Prison and Stratholme.
@@ -2611,7 +2612,16 @@ do
             for n, s in ipairs(r.steps) do
                 local where = def.name .. " variant " .. v .. " step " .. n
                 assert(kinds[s.k], where .. ": kind " .. tostring(s.k))
-                assert(not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
+                -- A dungeon guide is where they belong; only it goes into a dungeon.
+                assert(def.dungeon or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
+                assert(def.dungeon or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
+                if s.di then
+                    local e = n
+                    while r.steps[e].di do
+                        e = e - 1
+                    end
+                    assert(r.steps[e].k == "dungeon", where .. ": inside no dungeon")
+                end
                 assert(s.t and s.lvl, where .. ": text and level")
                 assert(s.k == "grind" or s.k == "note" or (s.m and s.x and s.y), where .. ": place")
                 assert(s.wv == nil, where .. ": wv resolved")
@@ -2627,7 +2637,8 @@ do
             end
             count = count + 1
         end
-        assert(walks > 0 or not wantWalks, def.name .. ": no walk")
+        -- A dungeon guide may go from city to city to the entrance, with nothing to walk between.
+        assert(walks > 0 or not wantWalks or def.dungeon, def.name .. ": no walk")
         if walks > 0 then walked = walked + 1 end
     end
     for _ = before + 1, #FG.Builtin.defs do
@@ -5474,6 +5485,26 @@ FG.Guide:UndoLastMark()
 assert(not char.guide.skippedQuests[8101] and not char.guide.skippedQuests[8102], "taken back")
 assert(char.guide.step == 3, "back in the dungeon, step " .. char.guide.step)
 onQuest[8101] = nil
+-- Nothing left to do inside (its quests are done): the entrance is passed without going in.
+completed[8101], completed[8102] = true, true
+useRoute("dungeon-group")
+assert(char.guide.step == 5, "a dungeon with nothing left is not entered, step " .. char.guide.step)
+completed[8101], completed[8102] = nil, nil
+-- A guide's visit whose steps inside are all another class's: passed too.
+FG.Routes["dungeon-empty"] = {
+    race = 7,
+    class = 8,
+    faction = "Alliance",
+    fromLevel = 1,
+    toLevel = 60,
+    time = 1,
+    steps = {
+        { k = "dungeon", t = "Enter The Deadmines", n = "The Deadmines", ds = true, m = 1436, x = 42, y = 72, lvl = 18 },
+        { k = "grind", t = "Grind", lvl = 60 },
+    },
+}
+useRoute("dungeon-empty")
+assert(char.guide.step == 2, "a visit with no step inside is passed, step " .. char.guide.step)
 print("dungeon group ok")
 
 -- Only the guide's quests: those it still takes, not those it abandons, marked done by hand or
@@ -5775,6 +5806,21 @@ do
     _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
     assert(total == 2, "both with the lead-in done: " .. total)
     completed[9399] = nil
+    -- A quest the character is too low for is passed, with what follows it, and comes back.
+    FG.Routes["zone-test"].steps[3].min = 50
+    playerLevel = 48
+    completed[9399] = true
+    completed[9301] = true
+    useRoute("zone-test")
+    FG.Guide:Resync()
+    assert(char.guide.step > 3, "too low for the quest: passed, step " .. char.guide.step)
+    _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
+    assert(total == 1, "and not counted for this character: " .. total)
+    playerLevel = 50
+    FG.Guide:Resync()
+    assert(char.guide.step == 3, "at its level it is taken: step " .. char.guide.step)
+    completed[9399], completed[9301] = nil, nil
+    FG.Routes["zone-test"].steps[3].min = nil
     -- A leveling guide leaves such a prerequisite alone (and, at level 60, has nothing here to pass
     -- for the lead-in: its steps are judged by their level alone).
     playerLevel = 46
@@ -9317,6 +9363,29 @@ local function GuideSelectionTest()
         switch(bar, FG.T("Default"))
         assert(#bar:Results() == leveling, "and not among the leveling guides")
         assert(FG.Options.GuideSectionName(zones[1]) == FG.T("Full Zone Guides"))
+        FG.Import.List = before
+        -- And so do the dungeon guides (zone guides too, by their rules).
+        FG.Import.List = function()
+            local all = {}
+            for i, g in ipairs(before()) do
+                all[i] = g
+            end
+            all[#all + 1] = {
+                name = "Zul'Farrak",
+                source = "builtin",
+                route = { builtin = true, zone = true, dungeon = true, levelsIgnored = true, steps = {} },
+            }
+            return all
+        end
+        switch(bar, FG.T("Dungeon Guides"))
+        typeIn(bar.level, "")
+        local dungeons = bar:Results()
+        assert(#dungeons == 1 and dungeons[1].name == "Zul'Farrak", "the dungeon guide in its own section")
+        switch(bar, FG.T("Full Zone Guides"))
+        assert(#bar:Results() == 0, "and not among the zone guides")
+        switch(bar, FG.T("Default"))
+        assert(#bar:Results() == leveling, "nor the leveling guides")
+        assert(FG.Options.GuideSectionName(dungeons[1]) == FG.T("Dungeon Guides"))
         FG.Import.List = before
         switch(bar, "RestedXP")
         UnitLevel = level

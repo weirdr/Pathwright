@@ -23,8 +23,18 @@ their end, and names the dungeon quests with a part in the zone (left to the dun
 `leave`). A quest taken outside the zone often follows one the guide does not do: the addon
 passes it, with its steps, for a character who never did that lead-in (in a zone guide a
 prerequisite no guide plans is judged, so `nopre` or `after` must correct the ones the data has
-wrong). No step is passed for the character's level. `the_hinterlands_full_zone.guide` is the
+wrong). No step is passed for a character above its level; a quest the character is still too low
+for is passed and comes back with the level, so `levels` only says the zone's own range. `the_hinterlands_full_zone.guide` is the
 first.
+
+## Dungeon guides
+
+A script with a `dungeon` line is a dungeon guide: every quest of one dungeon in one guide, listed
+in the picker under "Dungeon Guides". The rules of a zone guide apply to it. It takes the quests at
+their givers, goes in (`enter <dungeon>`: one step at the entrance, done on entering), does them
+inside (the steps up to `exit`, in the script's order, shown as one group with a "Skip the
+dungeon" button; the quests given inside are taken and handed in there), then hands in. A chain
+that goes in twice has two `enter` ... `exit` parts.
 
 ## Walks
 

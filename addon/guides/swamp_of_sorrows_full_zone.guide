@@ -1,0 +1,342 @@
+# Swamp of Sorrows (full zone guide): every quest a Horde character can do in the Swamp of Sorrows,
+# in one guide, at any level (its quests ask for 30 to 48, the warlocks' errand for 60). Not a
+# leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/swamp_of_sorrows_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 8 and 1417 (the Sunken Temple), plus the quests whose givers, takers, objects or drops
+# are in the Swamp of Sorrows. Givers, objectives, prerequisites and places are the data's. The route,
+# the places and the tips are those of our own guides: Stranglethorn Vale & Swamp of Sorrows (41-43)
+# for the Harborage, the Fallow Sanctuary, Stonard and Tok'Kar's first quests, (46-47) for the Fallen
+# Hero, Cortello's riddle and the murlocs of the coast, (50-51) for the Swamp Talker, and the Duskwood
+# guide for Nothing But The Truth. Not checked against a quest database or in the game.
+#
+# What it adds to those guides:
+# - The zone's quests in one pass, with the ones the leveling guides never took: My Little Friends
+#   (93176, Amaryllis Webb: its three insects live in Stranglethorn Vale, the Arathi Highlands and
+#   Desolace), Lost in Transit (93663, Dar), Neeka Bloodscar (1418, Helgrum's errand to the Badlands,
+#   with Report to Helgrum 1420 back), In Eranikus' Own Words (3512, Itharius) and the warlocks'
+#   Mor'zul Bloodbringer (7562, Greshka).
+# - The quests brought from outside: Dream Dust in the Swamp (1116, Booty Bay) with Rumors for Kravel
+#   and Back to Booty Bay after it (1117, 1118), Nothing But The Truth (1372, 1383, 1388, 1391,
+#   Duskwood), Ongeku (1373, Desolace), Ledger from Tanaris (4450, the Searing Gorge: its blade is
+#   Jarquia's) and Cortello's Riddle (624, 625, 626).
+# - The chains that leave the zone, to their end: Pool of Tears to the Atal'ai Exile and back (1424,
+#   1429, 1444); Draenethyst Crystals to Azore Aldamort in Desolace and back to Magtoor, then to
+#   Kum'isha (1389, 93464, 93465, 93678, 93679, 93684).
+# - A dungeon quest given in the zone: The Temple of Atal'Hakkar (1445, Fel'zerul), left to the
+#   Sunken Temple.
+#
+# The Fallen Hero of the Horde stands in the swamp, at the top of the pass to the Blasted Lands. This
+# guide takes only the first quests of his chain, the ones done in the swamp: Fall From Grace (2784),
+# The Disgraced One (2621), The Missing Orders (2622), The Swamp Talker (2623) and A Tale of Sorrow
+# (2801). The Blasted Lands full zone guide carries the chain on from The Stones That Bind Us (2681)
+# to its end.
+#
+# A quest taken outside the zone often follows another one (The Rumormonger before Dream Dust in the
+# Swamp, Stealing Supplies before Ongeku, Caught! before the Ledger): the guide does not do those.
+# The addon passes such a quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - The rest of the Fallen Hero's quests (2681 to 3628), his warrior quests (A Troubled Spirit 8417,
+#   Warrior Kinship 8423, War on the Shadowsworn 8424) and Memories of Rockard (87451, handed in to
+#   Dispatch Commander Ruag): their objectives are in the Blasted Lands, whose guide has them. To
+#   Serve Kum'isha (93685), after The Found One, is that guide's too.
+# - Quests done wholly inside the Sunken Temple: Jammal'an the Prophet (1446, the Atal'ai Exile),
+#   The Sunken Temple, Into the Depths and Secret of the Circle (3380, 3446, 3447), The God Hakkar
+#   (3528), Voodoo Feathers (8425), Eranikus, Tyrant of the Dream (8733), and The Essence of Eranikus
+#   (3373, 3374): both start inside the temple, though Itharius takes the second.
+# - The Test of Skulls, Somnus (6583): a step of the Onyxia attunement, after quests done in Upper
+#   Blackrock Spire; Somnus is a level 62 elite dragon.
+# - Rage of Blood (7563) and the rest of the warlock's Dreadsteed chain: the Burning Steppes guide.
+# - Valley of Bones (93034), after Ongeku: a Desolace chain. Zanzil's Mixture and a Fool's Stout
+#   (1119), after Back to Booty Bay: it also needs a Stranglethorn quest.
+# - Cyclonian (1712, warriors): its Liferoot is a herb that grows in many zones, not a swamp errand.
+# - The Craftsman's Writs handed in to Mukomonji and Bullets Bigblast: random writs for crafted
+#   goods. Starsong the Elder (8713): seasonal, removed. A Broken Ritual (82083) and The Shriveled
+#   Heart (2868): removed.
+# - Alliance quests: Watcher Biggs's (1396, 1421, 1398, 1425, 94929), The Lost Supplies (1423), This
+#   Light of Mine (93585), Into The Temple of Atal'Hakkar (1475), Petty Squabbles (2783).
+#
+# The route: first the quests to bring (Desolace, the Searing Gorge, Booty Bay, Duskwood); into the
+# swamp from Deadwind Pass: the Mire Lord, Itharius, the Fallen Hero, Amaryllis Webb, the Soggy
+# Scroll, the Harborage, the Fallow Sanctuary, Stonard; then east: the Pool of Tears, the dragonkin
+# and panthers, the coast, Tok'Kar's camp, the murlocs and Stagalbog Cave; Stonard, the Harborage
+# and the Fallen Hero. Then the trips outside: Stranglethorn Vale, Kalimdor (Dustwallow Marsh, the
+# Shimmering Flats, Tanaris, Desolace, Winterspring), then Booty Bay, Duskwood, the Badlands, the
+# Burning Steppes for warlocks, the Arathi Highlands and the Hinterlands; and back to Stonard, Amaryllis
+# Webb and the Harborage, with a last hand-in to Kum'isha in the Blasted Lands.
+
+guide Swamp of Sorrows
+faction horde
+levels 35 45
+zone
+leave 1445
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Desolace
+accept 1373
+tip The quests of this first part are taken outside the Swamp of Sorrows and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Uthek the Wise, in the Gelkis Village, gives it after Stealing Supplies, to friends of the Gelkis clan.
+
+map Searing Gorge
+accept 4450
+tip The Wooden Outhouse at the Grimesilt Dig Site gives it once Caught! is handed in. The ledger lists three things: 20 leg shafts from the spiders here, a blade carried by Jarquia in the Swamp of Sorrows, and a package from a crate in Dustwallow Marsh.
+do 4450.1
+tip The Goodsteel Ledger is in the outhouse.
+do 4450.2
+tip The Glassweb Spiders live around the dig site and north along the east side of the Gorge. Fewer than half drop a Solid Crystal Leg Shaft.
+
+map Stranglethorn Vale
+accept 1116
+tip Krazek, in Booty Bay, gives it after The Rumormonger, which Kravel Koalbeard sends from the Shimmering Flats.
+accept 624 at 30.6,90.2 "Find Cortello's Riddle, a rolled-up scroll below deck on one of the ships, and read it"
+tip The scroll lies below deck on one of the ships off the coast south of Booty Bay, often the lone eastern one: look on each.
+
+map Duskwood
+accept 1372
+tip Deathstalker Zraedus and Apothecary Faustin stand side by side at Beggar's Haunt, at the east edge of Duskwood, a short ride from the swamp through Deadwind Pass. The Night Watch of Darkshire attacks the Horde: stay off the road further west.
+turnin 1372
+accept 1383
+tip Two of its three ingredients come from the Swamp of Sorrows; the third, a Deepstrider Tumor, from Desolace.
+
+# The west of the swamp ---------------------------------------------------------------------------------
+
+map Swamp of Sorrows
+do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of the Swamp for the Mire Lord Fungus"
+tip Coming through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42.
+do 1116 bg at 13.4,61.0 mobs 741 740
+tip The whelps at the western entrance of the swamp drop the dust; the dragonkin of the east drop it too.
+accept 3512
+tip Itharius, in his cave in the south-west corner of the swamp, gives it after The Essence of Eranikus, which starts and is done inside the Sunken Temple.
+
+# The Fallen Hero ---------------------------------------------------------------------------------------
+
+accept 2784
+tip The Fallen Hero of the Horde stands alone by the road south-west of Stonard, at the top of the pass to the Blasted Lands.
+do 2784 icon talk "Ask the Fallen Hero of the Horde why he is here and hear his story to the end"
+tip Talk to him again and pick "Why are you here?" rather than the quest, then wait the few seconds until his story ends.
+turnin 2784
+accept 2621
+
+# Amaryllis Webb, the Soggy Scroll and the Harborage ----------------------------------------------------
+
+accept 93176
+tip Amaryllis Webb stands in the west of the swamp, south of the Harborage. None of her three insects lives here: the Arbor Tarantula is in Stranglethorn Vale, the Hay Weevil in the Arathi Highlands, the Flesh Picker in Desolace. Keep her Entomology Starter Kit.
+turnin 624
+tip The Soggy Scroll is under water, below the bridge on the road west to Deadwind Pass.
+accept 625
+tip The second riddle leads to a cave in Dustwallow Marsh.
+accept 1389
+tip Magtoor is at the Harborage, the draenei camp in the north-west of the swamp.
+accept 93430
+accept 93429
+
+# The Fallow Sanctuary ----------------------------------------------------------------------------------
+
+do 93429 bg at 56.3,28.7 mobs 755 757 759 760 icon kill "Kill 10 Lost Ones in the Fallow Sanctuary"
+accept 1392 at 41.4,38.8 "Kill Noboru the Cudgel and pick up his cudgel to start the quest"
+tip Noboru walks around the swamp north of Stonard with two guards.
+do 93430
+tip The lure drops from a Lost One Fisherman; they fish along the banks.
+do 1389
+tip The crystals glow blue on the ground in the east of the Fallow Sanctuary.
+do 1373.1 at 65.1,22.0 mobs 5622 "Kill Ongeku for the Draenethyst Shard"
+tip Ongeku, level 37, stands in the north-east of the Fallow Sanctuary.
+accept 1393
+tip Galen Goodward is in the north-east of the Fallow Sanctuary, a few steps from Ongeku.
+do 1393 at 65.5,18.2 icon text "Escort Galen Goodward out of the Fallow Sanctuary"
+do 93429 at 58.7,25.3 mobs 759 760 755 757 icon kill "Kill 10 Lost Ones in the Fallow Sanctuary"
+turnin 1393
+tip The strongbox is in Galen's camp, north of Stonard.
+
+# Stonard -----------------------------------------------------------------------------------------------
+
+fpath 6026
+bind 6930
+accept 1418
+tip Helgrum the Swift is upstairs in the great hall. Neeka Bloodscar is in Kargath, in the Badlands.
+accept 1424
+tip Fel'zerul stands upstairs too.
+turnin 2621
+tip Dispatch Commander Ruag stands next to him.
+accept 2622
+accept 7562 only warlock
+tip Greshka sends level 60 warlocks to Mor'zul Bloodbringer in the Burning Steppes, for the Dreadsteed.
+accept 698 1430
+accept 93663
+tip Dar's courier never reached the Harborage. The game data does not say where he is: look for him between Stonard and the draenei camp.
+turnin 2622
+tip Bengor stands inside a building by the south gate.
+accept 2623
+
+# The Pool of Tears and the east ------------------------------------------------------------------------
+
+do 698 bg mobs 1082 1087
+do 1424
+tip The artifacts lie on the ground around the Pool of Tears and its ruins.
+do 1116
+tip The dragonkin around the Pool of Tears all drop the dust.
+do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts"
+tip Not every panther has a heart. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
+do 1430
+tip The Monstrous Crawlers walk the whole east coast.
+do 4450.4
+tip Jarquia, a level 46 murloc, walks the coast at the east end of the swamp. He carries Goodsteel's Balanced Flameberge.
+do 698
+
+# Tok'Kar's camp on the south-east coast ----------------------------------------------------------------
+
+turnin 698
+tip Tok'Kar and Katar camp on the shore at the south-east corner of the swamp.
+accept 699
+do 699
+tip The second Lack of Surplus wants claws: the Sawtooth Snappers lie along the shore north of the camp, where the flanks came from; about one in four drops a claw. More of them swim along the south coast, around 89,95.
+turnin 699
+accept 1422
+turnin 1422
+accept 1426
+do 1426.2 bg
+do 1426.3 bg at 91.8,67.9
+do 1426.1
+tip Only about nine Marsh Murlocs live on the beach south of the camp: kill them as they come back. Sweeping the beach north from the camp and back south usually finishes all three kinds. A murloc that runs off and comes back at full health has reset: leave it.
+do 1426.2 at 83.3,90.6
+do 1426.3 at 91.8,67.9
+tip Most Marsh Flesheaters are up the east coast, north of the snappers (around 92,64 and 93,53); a tougher level 46 murloc stands by the tents up there.
+turnin 1426
+accept 1427
+turnin 1427
+accept 1428
+
+# The murloc huts and Stagalbog Cave --------------------------------------------------------------------
+
+do 1428.1 bg at 64.6,81.8
+do 1428.2 bg at 63.1,84.4
+do 1428.3
+tip The Marsh Oracles live in the murloc huts west of the camp and in Stagalbog Cave just north of them (entrance around 67,76), where all three kinds come in easier single pulls.
+do 2623
+tip The Swamp Talker, a level 50 murloc, is in Stagalbog Cave: keep right inside, to the room at the back (around 62,89), where he stands with two or three murlocs and calls more, one at a time.
+do 1428.1 at 64.6,81.8
+do 1428.2 at 63.1,84.4
+turnin 1428
+
+# Stonard, the Harborage and the Fallen Hero ------------------------------------------------------------
+
+turnin 1424
+accept 1429
+tip The bundle is for the Atal'ai Exile, in the Hinterlands.
+turnin 1430
+do 93663 at 26.0,31.4 "Find the missing courier and take the Courier's Shipment"
+tip The game data has no place for the courier: look for him on the way from Stonard to the Harborage. Not found? Right-click this step to leave the quest out.
+turnin 93663
+turnin 1389
+accept 93464
+tip Azore Aldamort is a mage in Desolace.
+turnin 1392
+turnin 93430
+turnin 93429
+turnin 2623
+accept 2801 after 2623
+do 2801 icon talk "Listen to the Fallen Hero of the Horde tell his tale"
+turnin 2801
+tip His next quest, The Stones That Bind Us, opens the Blasted Lands: the Blasted Lands guide carries the chain on.
+
+# Stranglethorn Vale ------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+do 93176.1
+tip The Arbor Tarantulas are in the north of Stranglethorn Vale. Use what is in Amaryllis Webb's Entomology Starter Kit to catch one.
+turnin 1116
+accept 1117
+
+# Kalimdor ----------------------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+do 4450.3
+tip The Overdue Package is in a Damaged Crate in the middle of the marsh.
+turnin 625
+tip The Musty Scroll lies on a rock inside a small cave in the south-west of the marsh. Mobs respawn fast there: be quick.
+accept 626
+tip The third riddle leads to a treasure in the Hinterlands.
+
+map Thousand Needles
+turnin 1117
+tip Kravel Koalbeard is at the Mirage Raceway, on the Shimmering Flats.
+accept 1118
+
+map Tanaris
+turnin 4450
+tip Krinkle Goodsteel is the smith of Gadgetzan.
+
+map Desolace
+turnin 93464
+tip Azore Aldamort is in the north of Desolace.
+accept 93465
+do 93465
+tip Gimashi is on top of her tower in the ravine south-east of the Magram Village.
+do 93176.3
+tip The Flesh Pickers are in the middle of Desolace.
+do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill a Deepstrider Giant or Searcher east of Shadowprey Village for a Deepstrider Tumor"
+tip The giants are elite (38-40) and walk in the valley east of Shadowprey Village: pull one at a time, and bring help if you are near their level.
+turnin 1373
+turnin 93465
+accept 93678
+
+map Winterspring
+turnin 3512
+tip Umbranse the Spiritspeaker is in the east of Winterspring.
+
+# The Eastern Kingdoms ----------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 1118
+tip Crank Fizzlebub is in Booty Bay.
+
+map Duskwood
+turnin 1383
+accept 1388
+turnin 1388
+accept 1391
+tip Deathstalker Zraedus stands beside Faustin.
+
+map Badlands
+turnin 1418
+accept 1420
+
+map Burning Steppes
+turnin 7562 only warlock
+tip Mor'zul Bloodbringer stands at the Altar of Storms. The Burning Steppes guide carries the Dreadsteed chain on.
+
+map Arathi Highlands
+do 93176.2
+tip The Hay Weevils are spread over the middle of the Arathi Highlands.
+
+map The Hinterlands
+turnin 1429
+tip The Atal'ai Exile stands up on a ledge at Shadra'Alor.
+accept 1444
+tip His other quest, Jammal'an the Prophet, is done inside the Sunken Temple: the Hinterlands guide names it.
+turnin 626
+tip Cortello's Treasure is a chest behind the big waterfall on the coast: swim in under the falls.
+
+# Back in the swamp -------------------------------------------------------------------------------------
+
+map Swamp of Sorrows
+turnin 1391
+tip Infiltrator Marksen is held in the north-west part of Stonard, a few steps from the flight master.
+turnin 1420
+turnin 1444
+accept 1445
+tip The Temple of Atal'Hakkar wants 20 Fetishes of Hakkar from inside the Sunken Temple: the guide leaves it to the dungeon.
+turnin 93176
+turnin 93678
+accept 93679
+turnin 93679
+accept 93684
+
+map Blasted Lands
+turnin 93684
+tip Kum'isha the Collector, a draenei, stands alone in the middle of the wastes. The Blasted Lands guide has her own quests.

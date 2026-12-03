@@ -1,0 +1,413 @@
+# Stonetalon Mountains (full zone guide): every quest a Horde character can do in Stonetalon
+# Mountains, in one guide, at any level from 26 on. Not a leveling guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/stonetalon_mountains_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 406, plus the quests whose givers, takers, objects or drops are in Stonetalon
+# Mountains. Givers, objectives, prerequisites and places are the data's. The route through the zone
+# and most tips are those of our two leveling guides that pass through it, The Barrens & Stonetalon
+# Mountain (15-21) and The Barrens, Stonetalon Mountains & Ashenvale (24-28), which this guide
+# contains for their Stonetalon parts. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - Jin'Zil's Forest Magic (1058), which both left out for its sixty-odd kills.
+# - Ordanus (1088) and The Den (1089), after Cenarius' Legacy: Keeper Ordanus is in Ashenvale, the
+#   Talon Den on Stonetalon Peak.
+# - Horde Presence (3514, Kadrak at Mor'shan Rampart): Rynthariel the Keymaster, an elite in the
+#   Talon Den. A group quest.
+# - Test of Lore (1152, 1154, 6627, 1159): Braug Dimspirit stands at the mouth of the Talondeep Path.
+# - The Elder Crone to its end: Forsaken Aid (1064), Journey to Tarren Mill (1065), Blood of
+#   Innocents (1066, Durnholde Keep), Return to Thunder Bluff (1067) and The Flying Machine Airport
+#   (1086), which comes back to Windshear Crag.
+# - Stepping Stones (79192), Scramble (79980), Wet Job (79974), Eagle's Fist (79975) and This Must
+#   Be The Place (79976): the Pocket Litter and the Mound of Dirt are near Sun Rock Retreat, the
+#   rest of the trail in Loch Modan and the Arathi Highlands.
+# - Class quests: the warlocks' succubus chain whole (1507-1513; Ken'zigla is at Malaka'jin) and,
+#   for warriors, Chimaeric Horn (1844) and Brutal Helm (1845): the Chimaera Matriarchs of the
+#   Charred Vale carry the horn.
+# - The quests the leveling guides carried in or left to other guides are taken and handed in here.
+#
+# A quest taken outside the zone often follows another one: Serena Bloodfeather (876) before Letter
+# to Jin'Zil, Test of Strength (1151) before Test of Lore, The Runed Scroll (3513, a drop of a rare
+# elite of the Barrens) before Horde Presence, ... and that note you found (79007, which ends in
+# Westfall) before Stepping Stones, Brutal Hauberk (1848) before Chimaeric Horn. The guide does not
+# do those. The addon passes such a quest, and its steps, for a character who never did its lead-in
+# (a zone guide judges the prerequisites no guide plans).
+#
+# Left out:
+# - Report to Kadrak from Thork at the Crossroads (6541): the same quest as the one Darn Talongrip
+#   gives at Malaka'jin (6542), which the guide takes; the game gives only one of them.
+# - The Warsong Reports (6543, Kadrak) and The Essence of Aku'Mai (6563, Je'neu Sancrea): the quests
+#   the two breadcrumbs of the zone lead to. The first is an Ashenvale quest, the second is done
+#   inside Blackfathom Deeps.
+# - Test of Lore (1160 and 6628) and Final Passage (1394), the end of the Test of Lore chain: the
+#   book of 1160 lies inside the Scarlet Monastery, a dungeon. The guide stops at Parqual Fintallas.
+# - Your First Riding Kodo (97446, Tylana Clawhoof at Sun Rock Retreat): the Taurens' level 40 mount
+#   quest, the same as the one given in Mulgore (96982), and exclusive with every other first mount.
+#   Not a quest of the zone, and far above its levels.
+# - Fury of the Land (78149): hidden in the data, scrolls found in the Grimtotem camp and handed in
+#   in the Undercity.
+# - Defending the Dead (96259), The Broodmother (96261) and Stronger than Steel (96260): Mulgore
+#   quests whose mobs have a few stray places on the south edge of Stonetalon.
+# - Battle of Hillsbrad (532) and Samophlange (900): tied to the zone by mistake in the data.
+# - Goblin Lockpicks (78270) and Rekindle (80001): not in the game. The Craftsman's Writs handed in
+#   to Ziz Fizziks: random writs for crafted goods. Flickering Flames in Kalimdor (9388): seasonal.
+# - The Alliance quests of Stonetalon Peak and of the gnomes of Windshear Crag.
+#
+# The route: first the quests to bring (Orgrimmar, the Barrens, Thousand Needles, Thunder Bluff).
+# Into the zone from the Barrens: Seereth Stonebreak and Makaba Flathoof, the Grimtotem camps and
+# Kaya; Malaka'jin; the spiders of Sishir Canyon; Ziz Fizziks and Windshear Crag (the loggers,
+# Piznik, Braug Dimspirit); Sun Rock Retreat, with four loops from it (Boulderslide Ravine;
+# Mirkfallon Lake and Stonetalon Peak; the Charred Vale; Bloodfury Ripper and Goggeroc); and out by
+# Malaka'jin and Seereth. Then the errands the zone sends you on: the Barrens and Orgrimmar
+# (warlocks), Ratchet, Thunder Bluff, the Great Lift, Ashenvale (Ordanus, Braug's book, Zoram'gar)
+# and Tarren Mill, and Thunder Bluff again. A second, shorter trip into Stonetalon for what these
+# open: Gerenzo Wrenchwhistle, the shredders, the copter pad, Braug's question, and the Talon Den.
+# Last the hand-ins: Seereth, Kadrak, Thunder Bluff, Undercity, and the trail of Wet Job in Loch
+# Modan and Arathi.
+
+guide Stonetalon Mountains
+faction horde
+levels 15 30
+zone
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Orgrimmar
+accept 1061
+tip The quests of this first part are taken outside Stonetalon and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself. Zor Lonetree stands in the Valley of Wisdom, in the west of the city.
+accept 1507 only warlock
+tip Warlocks only: Gan'rul Bloodeye is in the Cleft of Shadow. His chain for the succubus passes through Malaka'jin.
+turnin 1507 only warlock
+accept 1508 only warlock
+turnin 1508 only warlock
+accept 1509 only warlock
+tip Zankaja is in the Valley of Spirits.
+
+map The Barrens
+accept 3514
+tip Kadrak, at the Mor'shan Rampart on the road to Ashenvale, gives it for The Runed Scroll, a drop of Aean Swiftriver, a rare elite of the Barrens.
+accept 1483
+tip Sputtervalve, in Ratchet, sends you to Ziz Fizziks in Stonetalon.
+accept 1069
+tip Mebok Mizzyrix stands in Ratchet too.
+turnin 1509 only warlock
+accept 1510 only warlock
+tip Warlocks only: Gazrog stands in the middle of the Crossroads.
+accept 1060
+tip Darsok Swiftdagger, at the Crossroads, gives it after Serena Bloodfeather.
+accept 79192
+tip The Nailed Plank is at the Burned-Out Remains, at the south edge of the Field of Giants. It can be taken once ... and that note you found is done, which ends in Westfall.
+
+map Thousand Needles
+accept 1152
+tip Dorn Plainstalker gives it after his tests of Faith, Endurance and Strength.
+
+map Thunder Bluff
+accept 97538
+tip Tah Winterhoof stands on the central rise.
+accept 1844 only warrior
+tip Warriors only: Orm Stonehoof gives it to those who made the Brutal Hauberk for Thun'grim Firegaze.
+
+# Into Stonetalon: the Grimtotem camps ----------------------------------------------------------------
+
+map The Barrens
+turnin 1061
+tip Seereth Stonebreak stands on the road where the Barrens meet Stonetalon Mountains, south of the harpy hills.
+accept 1062
+accept 6548
+tip Makaba Flathoof stands next to Seereth.
+map Stonetalon Mountains
+do 6548
+tip The Grimtotem camps are just inside Stonetalon, north-west of Makaba. The Mercenaries and Ruffians share the eastern camp.
+map The Barrens
+turnin 6548
+accept 6629
+map Stonetalon Mountains
+do 6629
+tip Grundig Darkcloud stands in the western camp with his Brutes.
+accept 6523
+tip Kaya Flathoof is held in the western camp. Accept, then follow her: Grimtotem ambush her on the way to Camp Aparaje.
+do 6523 at 77.1,90.8
+map The Barrens
+turnin 6629 6523
+accept 6401
+
+# Malaka'jin and the spiders --------------------------------------------------------------------------
+
+map Stonetalon Mountains
+accept 6461
+tip Xen'Zilla is in a hut in Malaka'jin, the troll camp in the south-east of Stonetalon.
+accept 6542
+tip Darn Talongrip stands in Malaka'jin. Kadrak is at the Mor'shan Rampart, in the north of the Barrens: the guide goes there at the end.
+turnin 1060
+tip Witch Doctor Jin'Zil lives in a small cave in Malaka'jin.
+accept 1058
+tip All four kinds of beast he names live around Stonetalon Peak, in the far north of the zone.
+turnin 1510 only warlock
+accept 1511 only warlock
+tip Warlocks only: Ken'zigla is in Malaka'jin. The game data offers it to Orc and Undead warlocks only: if he doesn't offer it to a Troll, right-click the step to skip it.
+accept 6284
+tip The Wanted Poster: Besseleth stands by the Webwinder Path north of Malaka'jin, where Sishir Canyon, the spiders' canyon, opens to the west.
+do 6461.1
+tip The Deepmoss Creepers crawl along the path and in Sishir Canyon, just west of the poster.
+do 1069
+tip The Deepmoss Eggs lie in the webs of the canyon. One in five hatches a spider.
+do 6284
+tip Besseleth, a level 21 elite spider, sits in her web at the back of the canyon, among the eggs.
+do 6461.2
+tip A few Deepmoss Venomspitters live in the canyon; most of them are further north along the Webwinder Path, where it turns west to Sun Rock Retreat. They spit poison: pull them one at a time.
+
+# Ziz Fizziks and Windshear Crag ----------------------------------------------------------------------
+
+turnin 1483
+tip Ziz Fizziks is in a hut on the edge of Windshear Crag, where the Webwinder Path turns west toward Sun Rock Retreat.
+accept 1093
+do 1062
+tip The Venture Co. Loggers cut the trees all over Windshear Crag.
+do 1093
+tip Only the Venture Co. Operators, in the shredders, drop the blueprints, and rarely: keep killing them with the loggers.
+accept 1090
+tip Piznik is in the Windshear Mine in the east of the crag.
+do 1090
+tip Piznik mines the ore while Venture Co. patrols come at him: keep them off him until he hands it over.
+turnin 1090
+accept 1092
+turnin 1152
+tip Braug Dimspirit stands near the entrance of the Talondeep Path, in the north-east of the crag.
+accept 1154
+tip The book he wants is in Ashenvale: the guide fetches it after this first trip through Stonetalon.
+turnin 1092 1093
+accept 1094
+tip Sputtervalve is in Ratchet: the guide goes there after this first trip through Stonetalon.
+
+# Sun Rock Retreat ------------------------------------------------------------------------------------
+
+fpath 4312
+bind 7731
+turnin 6284
+turnin 6401
+accept 6421
+accept 1087
+accept 6301
+accept 6282 86576 5881
+accept 6393
+tip Tsunaman stands up the hill behind the inn, by Mor'rogal.
+accept 6562
+
+# Boulderslide Ravine ---------------------------------------------------------------------------------
+
+do 6421.1
+do 6421.2 at 57.9,89.7
+tip Boulderslide Ravine is in the south of Stonetalon, west of Malaka'jin. The kobolds' cave is at its end: the Resonite Crystals are along its walls, and the deepest point is the big cavern where Goggeroc sleeps.
+turnin 6421
+accept 6481
+tip Keep the Enchanted Resonite Crystal: you go back to the cave on the last loop.
+
+# North: Mirkfallon Lake and Stonetalon Peak ----------------------------------------------------------
+
+do 6301
+tip The Gaea Seeds are small brown pine cones on the ground around the shore of Mirkfallon Lake.
+do 97538
+tip The Mirkweed grows in the shallows and along the shore of the lake; the Dried Mirkweed Piles on the bank count too.
+do 1058.3 bg
+do 1058.1
+tip The Sap Beasts walk the woods south of Stonetalon Peak. About six in ten carry sap.
+do 1058.3
+tip Antlered Coursers graze from the road north of the lake up to the peak, Great Coursers around the peak itself. Thirty eyes is the long part of this quest: kill every courser you pass.
+do 1087
+tip The druids' camp is on Stonetalon Peak, around the big tree. Sentinel Amarassan, a level 27 elite night elf, patrols between it and the cliffs to the west: fight her at full health, or let her pass.
+do 1058.4
+tip Fey Dragons and Wily Fey Dragons fly all around the peak.
+do 1058.2
+tip The Twilight Runners prowl the north-west of the peak. About one in two has a whisker.
+
+# Sun Rock Retreat ------------------------------------------------------------------------------------
+
+turnin 6301
+accept 6381
+turnin 1087
+accept 1088
+tip Keeper Ordanus is in Ashenvale: the guide goes there after this first trip through Stonetalon.
+
+# The Pocket Litter and the Charred Vale --------------------------------------------------------------
+
+turnin 79192
+tip The Pocket Litter lies north-west of Sun Rock Retreat, toward the north end of the Charred Vale.
+accept 79980
+turnin 79980
+tip The Mound of Dirt is a short way north of the Pocket Litter.
+accept 79974
+tip The Carved Figurine it sends you to is in Loch Modan: the guide goes there at the very end.
+do 6393 bg
+tip Every fire elemental of the vale can drop Incendrites: the Rogue Flame Spirits at its north end, the Burning Ravagers and Destroyers further south.
+do 86576 bg
+tip Every kind of Bloodfury harpy can drop a Glittering Sunstone, the Windcallers and Storm Witches too.
+do 6282.1 6282.2 6282.3
+tip The harpies nest along the western hills of the vale: Harpies and Ambushers in the middle, Slayers and Roguefeathers at the south-west end and in the south-east corner, where the path from Sun Rock Retreat comes in. Go to the middle first, then south-west.
+do 6381
+tip The Gaea Dirt Mounds are small heaps of earth all over the floor of the vale, most of them in its southern half. Plant ten with the Enchanted Gaea Seeds.
+do 1844 only warrior
+tip Warriors only: the Chimaera Matriarchs (level 28) fly over the south of the vale. Most of them carry a Galvanized Horn.
+do 6393 at 32.3,72.0
+tip Short of Incendrites? The Burning Destroyers wander the south end of the vale.
+do 6282.4
+tip Finish the Roguefeathers in the south-east corner of the vale, by the path back to Sun Rock Retreat.
+do 86576 at 32.5,63.1
+tip Short of sunstones? Every harpy drops them; the Windcallers gather in the middle of the vale, north of the path out.
+
+# Sun Rock Retreat ------------------------------------------------------------------------------------
+
+turnin 6282
+accept 6283
+turnin 86576
+turnin 6393
+turnin 6381
+
+# Bloodfury Ripper and Goggeroc -----------------------------------------------------------------------
+
+do 6283
+tip Bloodfury Ripper, a level 26 elite, keeps to the harpy nests on the western hills of the Charred Vale. Clear the harpies around her first and pull her alone.
+do 6481
+tip Go back into the kobold cave of Boulderslide Ravine and use the Enchanted Resonite Crystal on the Resonite Cask in the deepest cavern: Goggeroc, a level 20 elite, breaks out.
+turnin 6283
+turnin 6481
+
+# Out by Malaka'jin -----------------------------------------------------------------------------------
+
+turnin 6461
+turnin 1058
+map The Barrens
+turnin 1062
+accept 1063
+tip Magatha Grimtotem is in Thunder Bluff. Her errand goes on to Tarren Mill and comes back to Windshear Crag.
+accept 1068
+tip Its two shredders are for the second trip into Stonetalon.
+
+# The errands: the Barrens and Orgrimmar --------------------------------------------------------------
+
+turnin 1511 only warlock
+tip Warlocks only: Grunt Logmar is at Camp Taurajo, by the flight master.
+accept 1515 only warlock
+turnin 1515 only warlock
+accept 1512 only warlock
+tip Dogran is held in one of a pair of huts in a Bristleback quilboar camp, north of Camp Taurajo. Its hunters and geomancers are level 17-20, and Swinegart Spearhide, a level 22 rare elite, can walk there: clear it one group at a time.
+turnin 1094
+tip Sputtervalve is in Ratchet.
+accept 1095
+turnin 1069
+
+map Orgrimmar
+turnin 1512 only warlock
+accept 1513 only warlock
+tip Warlocks only: Gan'rul Bloodeye is in the Cleft of Shadow.
+do 1513 at 49.4,50.0 mobs 5677 icon kill only warlock "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"
+tip The circle is in Neeru Fireblade's tent, a few steps from Gan'rul. Heal up and have your pet out before you call her.
+turnin 1513 only warlock
+
+# Thunder Bluff and the Great Lift --------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 1063
+tip Magatha Grimtotem is on the Elder Rise.
+accept 1064
+turnin 1064
+tip Apothecary Zamah is in the Pools of Vision, the cave under the Spirit Rise.
+accept 1065
+turnin 97538
+turnin 1844 only warrior
+accept 1845 only warrior
+turnin 1845 only warrior
+
+map Thousand Needles
+turnin 5881
+tip Grish Longrunner guards the top of the Great Lift, at the southern tip of the Barrens.
+
+# Ashenvale -------------------------------------------------------------------------------------------
+
+map Ashenvale
+turnin 6562
+tip Je'neu Sancrea is inside the big hut of Zoram'gar Outpost, on the west coast. Leave The Essence of Aku'Mai, which he offers next: it is done inside Blackfathom Deeps.
+do 1088
+tip Keeper Ordanus (level 29) is at Raynewood Retreat, in central Ashenvale.
+do 1154
+tip The Legacy of the Aspects is a book in the south-east of Ashenvale.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+turnin 1065
+tip Apothecary Lydon is in Tarren Mill.
+accept 1066
+do 1066
+tip Durnholde Keep is the ruined fortress across the river, south-east of Tarren Mill. The Syndicate Shadow Mages drop the vials, about one in three.
+turnin 1066
+accept 1067
+
+map Thunder Bluff
+turnin 1067
+accept 1086
+tip Its Toxic Fogger is used at Windshear Crag.
+
+# Stonetalon again: Windshear Crag --------------------------------------------------------------------
+
+map Stonetalon Mountains
+turnin 1095
+accept 1096
+do 1068.2
+tip XT:9, a level 23 shredder, walks back and forth across the south of the logging camp. Clear the loggers around it before you pull it.
+do 1068.1
+tip XT:4 walks the north of the camp, near Cragpool Lake.
+do 1086.2 at 66.5,45.5 icon use "Use the Toxic Fogger at the Venture Co. copter pad"
+tip The copter pad sits under the goblins' wooden platforms in the middle of the camp.
+do 1096
+tip Gerenzo Wrenchwhistle (level 27) stands on the high wooden platforms by the water wheel, above the north side of the lake: take the walkway up the cliff to reach him.
+turnin 1154
+accept 6627
+do 6627 icon talk npc 4489 "Answer Braug Dimspirit's question"
+turnin 6627
+accept 1159
+tip Parqual Fintallas is in the Undercity.
+turnin 1096
+
+# Sun Rock Retreat and the Talon Den ------------------------------------------------------------------
+
+turnin 1088
+accept 1089
+do 3514
+tip Rynthariel the Keymaster is a level 29 elite in the Talon Den, west of the druids' camp on Stonetalon Peak. Some twenty elite druids, caretakers and dryads (level 25-27) guard the den, with the elite Gatekeeper Kordurus, and Sentinel Amarassan patrols outside: bring a group.
+do 1089.2
+tip The Gatekeeper's Key comes from the Gatekeeper's Hold, a few steps from the Druids' Cache and from Rynthariel. It opens the three caches of the den, one key in each.
+do 1089.3
+do 1089.1
+turnin 1089
+tip The Talon Den Hoard is close to the Sleepers' Cache.
+
+# The last hand-ins -----------------------------------------------------------------------------------
+
+map The Barrens
+turnin 1068
+turnin 6542
+tip Kadrak is at the Mor'shan Rampart. Leave The Warsong Reports, which he offers next: it is an Ashenvale quest.
+turnin 3514
+
+map Thunder Bluff
+turnin 1086
+
+map Undercity
+turnin 1159
+tip Leave his own Test of Lore: its book is inside the Scarlet Monastery.
+
+map Loch Modan
+turnin 79974
+tip The Carved Figurine is in the north of Loch Modan.
+accept 79975
+
+map Arathi Highlands
+turnin 79975
+tip The Messenger Bag is in the north-west of the Arathi Highlands.
+accept 79976
+turnin 79976

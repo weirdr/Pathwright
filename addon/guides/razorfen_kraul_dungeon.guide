@@ -1,0 +1,155 @@
+# Razorfen Kraul (dungeon guide): every quest a Horde character can do in Razorfen Kraul, in one
+# guide: taken at its giver, done inside, handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/razorfen_kraul_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 491 and 1717, plus the quests whose givers, takers, objects or drops are inside, the
+# quests of their chains and the quests whose text names the dungeon or its bosses. Givers,
+# objectives, prerequisites, drops and places are the data's; the tips on the quest givers are those
+# of our zone guides (The Barrens, Thousand Needles, Hillsbrad Foothills). Not checked against a
+# quest database or in the game.
+#
+# What is in:
+# - Going, Going, Guano! (1109, Master Apothecary Faranell in Undercity): the guano of the Kraul's bats.
+# - A Vengeful Fate (1102, Auld Stonespire in Thunder Bluff): the heart of Charlga Razorflank.
+# - Blueleaf Tubers (1221, Mebok Mizzyrix in Ratchet): the crate, the manual and the command stick
+#   lie beside him; the tubers are dug up inside.
+# - Willix the Importer (1144): given and handed in inside (an escort).
+# - An Unholy Alliance (6522): starts from the Small Scroll that Charlga Razorflank drops, handed in
+#   to Varimathras in Undercity.
+# - Warriors: Brutal Armor (1838, Thun'grim Firegaze in the Barrens), whose Vial of Phlogiston is
+#   carried by Roogug inside, with its lead-in from the start (Speak with Ruga 1823, Trial at the
+#   Field of Giants 1824, Speak with Thun'grim 1825), its three other materials (Stonetalon,
+#   Hillsbrad, the auction house) and Brutal Hauberk (1848), handed in on the spot after it.
+# - Shamans: Elemental Aid (79360, Rau Cliffrunner at Freewind Post), whose Tattered Note is carried
+#   by Charlga Razorflank, with its lead-in Call of Air (1531, from Orgrimmar; the same quest from
+#   Thunder Bluff 1532 or Skyborne 96136 counts) and the talk that follows it (Eyes on the Sky
+#   79364).
+#
+# Left out:
+# - Hearts of Zeal (1113), which Faranell offers after the guano: a Scarlet Monastery quest.
+# - The second An Unholy Alliance (6521), which Varimathras offers for the scroll: Razorfen Downs.
+# - The rest of the shamans' chain from Storm, Earth, and Fire (79361) on: twenty totems from four
+#   zones; the Thousand Needles full zone guide does it.
+# - The three smiths' quests after Brutal Hauberk (1839 to 1846): three more journeys for one class,
+#   none of them in the dungeon.
+# - Alliance quests: The Crone of the Kraul (1101, after Lonebrow's Journal 1100), Mortality Wanes
+#   (1142), Fire Hardened Mail (1701, warriors), the Alliance copy of Elemental Aid (96264).
+# - Agamaggan's Blood (93604) names the Kraul only to say that its blood will not do: Razorfen Downs.
+#
+# The route: Undercity first (the only quest of the Eastern Kingdoms, and for warriors the iron
+# bars), then Orgrimmar for the two class quests, the warriors' trial in the Barrens with the ingots
+# of Stonetalon, Ratchet, Thunder Bluff, and for shamans Thousand Needles, next door to the Kraul.
+# Warriors get their Powdered Azurite in Hillsbrad only once they have Brutal Armor: that trip is
+# the last step before the dungeon, for them alone. Inside: the tubers along the way, Roogug in the
+# east, the bats in the west, Charlga Razorflank, then Willix, who stands near her and is walked
+# back out. Afterwards Thousand Needles, Thunder Bluff, Thun'grim, Ratchet and Undercity.
+
+guide Razorfen Kraul
+faction horde
+levels 22 34
+dungeon
+
+# ---- The quests to bring ----
+
+map Undercity
+accept 1109
+tip Master Apothecary Faranell is in the Apothecarium. The quests of this first part are taken outside the dungeon. Right-click a step to leave one out: its other steps are passed with it.
+ah 1838.3 npc 8672 only warrior
+tip Warriors: Brutal Armor, taken further on, wants 10 Iron Bars. Miners smelt them; otherwise buy them now.
+
+map Orgrimmar
+accept 1823 only warrior
+tip Warriors: Sorek, the warrior trainer in the Valley of Honor, sends you to Ruga Ragetotem at level 20. The warrior trainers of Thunder Bluff and Undercity give the same quest.
+accept 1531 only shaman
+tip Searn Firewarder, in the Valley of Wisdom, sends shamans of level 30 to Prate Cloudseer in Thousand Needles.
+
+map The Barrens
+turnin 1823 only warrior
+tip Warriors: Ruga Ragetotem is inside the big hut of Camp Taurajo.
+accept 1824 only warrior
+tip Her trial: five Twitching Antennae from the silithid of the Field of Giants.
+do 1824 only warrior
+tip Every silithid of the Field of Giants (Creepers, Swarmers, Grubs, Protectors) can drop a Twitching Antenna.
+turnin 1824 only warrior
+accept 1825 only warrior
+turnin 1825 only warrior
+tip Thun'grim Firegaze, on the hill east of the Crossroads.
+accept 1838 only warrior
+tip Brutal Armor wants 15 Smoky Iron Ingots, 10 Powdered Azurite, 10 Iron Bars and a Vial of Phlogiston. The vial is the part done inside Razorfen Kraul.
+map Stonetalon Mountains
+do 1838.1 only warrior
+tip The kobolds of the Windshear Mine, in the east of Windshear Crag, drop the Smoky Iron Ingots.
+
+map The Barrens
+accept 1221
+tip Mebok Mizzyrix, in Ratchet.
+do 1221.2
+tip The Crate with Holes, the Snufflenose Owner's Manual and the Snufflenose Command Sticks all lie right beside Mebok.
+do 1221.3
+do 1221.4
+
+map Thunder Bluff
+accept 1102
+tip Auld Stonespire wants the heart of Charlga Razorflank, who rules Razorfen Kraul.
+
+map Thousand Needles
+turnin 1531 only shaman
+tip Prate Cloudseer stands with Dorn Plainstalker.
+accept 79360 npc 4722 only shaman
+tip Rau Cliffrunner, in the inn of Freewind Post, has it for shamans who answered the Call of Air.
+
+map Hillsbrad Foothills
+do 1838.2 only warrior
+tip Warriors only: the Hillsbrad Miners of Azurelode Mine, just south of Hillsbrad Fields, drop the Powdered Azurite, about one in ten.
+
+# ---- Inside ----
+
+enter Razorfen Kraul
+tip A dungeon for five players. Bring the Crate with Holes and the Snufflenose Command Stick for the tubers.
+do 1221.1
+tip Use the Crate with Holes to let the Snufflenose Gopher out, then the Command Stick on the gopher: it searches for Blueleaf Tubers near it. They are buried all along the way, most of them in the middle of the Kraul.
+do 1838.4 only warrior
+tip Warriors: Roogug carries the Vial of Phlogiston, though not every time. He is in the east half of the Kraul.
+do 1109
+tip The Kraul Bats and Greater Kraul Bats fill the west side of the Kraul; the Blind Hunter, at its north end, can drop the guano too. About one bat in nine has it.
+do 1102
+tip Razorflank's Heart drops from Charlga Razorflank, in the north-west.
+accept 6522
+tip Charlga Razorflank also drops a Small Scroll: open it to take the quest.
+do 79360 only shaman
+tip Shamans: the Tattered Note is on Charlga Razorflank too.
+accept 1144
+tip Willix the Importer is held just east of Charlga Razorflank.
+do 1144
+tip Walk Willix out of the Kraul and keep him alive.
+turnin 1144
+exit
+
+# ---- Handing in ----
+
+map Thousand Needles
+turnin 79360 npc 4722 only shaman
+accept 79364 only shaman
+tip Rau Cliffrunner is in the inn of Freewind Post.
+turnin 79364 npc 5905 only shaman
+tip Prate Cloudseer's next task, Storm, Earth, and Fire, wants twisted totems from four zones: the Thousand Needles full zone guide does it.
+
+map Thunder Bluff
+turnin 1102
+
+map The Barrens
+turnin 1838 only warrior
+accept 1848 only warrior
+turnin 1848 only warrior
+tip Thun'grim Firegaze forges the hauberk at once. He then has work for three smiths, which this guide leaves out.
+turnin 1221
+tip Mebok takes the six tubers, the Command Stick and the Crate with Holes.
+
+map Undercity
+turnin 1109
+tip Faranell's next quest, Hearts of Zeal, is done in the Scarlet Monastery.
+turnin 6522
+tip Varimathras stands beside the Dark Lady in the Royal Quarter. His own An Unholy Alliance is done in Razorfen Downs.

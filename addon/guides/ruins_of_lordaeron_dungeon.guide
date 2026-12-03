@@ -1,0 +1,122 @@
+# Ruins of Lordaeron (dungeon guide): every quest a Horde character can do in the Ruins of
+# Lordaeron, a custom dungeon of this client above the Undercity, taken at its giver, done inside
+# and handed in. Not a leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/ruins_of_lordaeron_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16611, plus the quests whose objective targets or items are inside (m_spawn, area
+# 16611: the data has no dungeon_spawn rows for this dungeon), and the quests whose text names the
+# ruins or one of its bosses. Givers, objectives, prerequisites, drops and places are the data's;
+# the tips on the givers and on Rear Guard Patrol are those of our Tirisfal Glades and Silverpine
+# Forest full zone guides. Not checked against a quest database or in the game.
+#
+# What is in:
+# - A Frightened Request (92401, Tabitha Heartweaver at the Sepulcher): find what became of Edward
+#   Heartweaver inside.
+# - The Wrath of Rath'mael (92422, Deathguard Kristof at the camp south-east of Brill), with its
+#   short lead-in, Rear Guard Patrol (356, 99156, Deathguard Linnea at the same camp), done in
+#   Tirisfal Glades.
+# - Light's Justice (92421, Morbin Lightbane in Undercity): 25 Intact Limbs from the undead inside.
+# - The New Plague (95216, Theodore Griffs in Undercity): the Highly Toxic Strain of Witherfang.
+# - Crest of Lordaeron (95204): the crest is an object inside; it starts the quest, handed in to
+#   Oran Snakewrithe in Undercity.
+# - Unending Torment (97288-97292): the Abominable Head that the Baron drops starts it; the rest is
+#   talking, buying and picking in Undercity, followed to its end.
+#
+# Left out:
+# - A Recipe For Death (447, 450, 451), the lead-in of The New Plague: a chain of Silverpine Forest
+#   with three rounds of collecting, done by the Silverpine Forest full zone guide. The addon passes
+#   The New Plague for a character who has not done it.
+# - Remember That I Love You (92415, 95161), Crest of Lordaeron (95189), Bloodied Insignia (95195)
+#   and Abominable Creatures (95250): Alliance only.
+#
+# The entrance is the data's (the `dungeon` table: 72.4,11.4 on the Undercity map, in the ruins
+# above the city). The data has no places inside, so the order inside is by quest, not by the way
+# through the dungeon: the limbs first, since they fill up along the way.
+#
+# The route: the Sepulcher; Deathguard Linnea's camp and her two patrols in Tirisfal Glades;
+# Undercity; the dungeon, above Undercity; then Undercity (with all of Unending Torment), the camp
+# by Brill and the Sepulcher.
+
+guide Ruins of Lordaeron
+faction horde
+levels 15 22
+dungeon
+
+# ---- The quests to bring ----
+
+map Silverpine Forest
+accept 92401
+tip Tabitha Heartweaver is at the Sepulcher. Her husband vanished in the Ruins of Lordaeron.
+
+map Tirisfal Glades
+accept 356
+tip Deathguard Linnea stands at her camp by the road to Undercity, south-east of Brill. Her two patrols lead to Deathguard Kristof's quest for the dungeon.
+do 356
+tip The Bleeding Horrors and Wandering Spirits drift around the Balnir Farmstead.
+turnin 356
+accept 99156
+do 99156
+tip Riptear, a level 13 elite abomination, wanders the hills of Venomweb Vale, in the far east of Tirisfal.
+turnin 99156
+accept 92422
+tip Deathguard Kristof, at the same camp.
+
+map Undercity
+accept 92421
+tip Morbin Lightbane is in Undercity.
+accept 95216
+tip Theodore Griffs stands in the Apothecarium, near Master Apothecary Faranell. He gives this after A Recipe For Death, a chain of Silverpine Forest.
+
+# ---- Inside ----
+
+enter Ruins of Lordaeron
+tip A dungeon for a group, in the ruins above Undercity.
+do 92421
+tip The Intact Limbs drop from the undead all through the dungeon: Skeletons, Cadavers, Ghouls, Skeletal Mages and Soldiers.
+do 92401
+tip Look for Edward Heartweaver inside.
+do 92422
+tip Kill Rath'mael.
+do 95216
+tip The Highly Toxic Strain drops from Witherfang.
+accept 95204
+tip The Crest of Lordaeron is an object to pick up inside. Use the crest in your bags to take the quest.
+accept 97288
+tip The Baron drops the Abominable Head. Use it to take the quest.
+exit
+
+# ---- Handing in ----
+
+turnin 92421
+turnin 95204
+tip Oran Snakewrithe stands in the Magic Quarter.
+turnin 95216
+do 97288
+tip Show the head to Master Apothecary Faranell, in the Apothecarium.
+turnin 97288
+accept 97289
+turnin 97289
+tip The Unfinished Abomination, Othmar's body, is in the Apothecarium, north of Faranell.
+accept 97290
+turnin 97290
+accept 97291
+do 97291.1 at 65.2,49.8
+tip Tawny Grisette, in the Trade Quarter, sells the Toxic Skullcap.
+do 97291.2 at 54.0,49.3
+tip The Blisterweed is a plant to pick in Undercity.
+do 97291.3 at 75.2,51.2
+tip Ezekiel Graves, the poison vendor in the Rogues' Quarter, sells the Essence of Agony.
+turnin 97291
+accept 97292
+do 97292 at 45.9,61.7 useitem 281327
+tip Use the Hissing Serum above Othmar's body, the Unfinished Abomination.
+turnin 97292
+
+map Tirisfal Glades
+turnin 92422
+
+map Silverpine Forest
+turnin 92401

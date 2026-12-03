@@ -1,0 +1,361 @@
+# Ashenvale (full zone guide): every quest a Horde character can do in Ashenvale, in one guide, at
+# any level from 26 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/ashenvale_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 331, plus the quests whose givers, takers, mobs, objects or drops are in Ashenvale.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# Ashenvale (21-22) and of the Ashenvale part of The Barrens, Stonetalon Mountains & Ashenvale
+# (24-28), the leveling guides, whose places and tips it reuses. Not checked against a quest
+# database or in the game.
+#
+# What it adds to the leveling guides:
+# - The Blackfathom quests of Je'neu Sancrea that have a part outside the dungeon: The Essence of
+#   Aku'Mai (6563), whose sapphires also grow in the tunnels in front of the dungeon, and the Damp
+#   Note of the Tide Priestesses there (Allegiance to the Old Gods, 6564).
+# - Warsong Supplies (6571), with its trip to Booty Bay and its Deadly Blunderbuss for Pixel.
+# - Ordanus (1088) and its follow-up in Stonetalon, The Den (1089).
+# - Test of Lore (1154), whose book lies in Ashenvale, with its follow-ups 6627 and 1159.
+# - The Sacred Flame to its end in Thousand Needles (1196, 1197).
+# - The Ashenvale Hunt from Orgrimmar (235), The Warsong Reports (6543) and Trouble in the Deeps
+#   (6562), which the leveling guides carried in: they are taken here.
+# - Class quests with a part in the zone: Call of Water (1534, shamans, the Ruins of Stardust),
+#   Satyr Hooves and Brutal Gauntlets (1842, 1843, warriors), Waters of Xavian, Laughing Sisters and
+#   Nether-lace Garment (1944, 1945, 1946, mages), Wish You Were Here and The Binding (65610, 65604,
+#   warlocks).
+# - Dungeon quests given in the zone: Amongst the Ruins (6921) and Allegiance to the Old Gods (6565)
+#   are taken from Je'neu Sancrea and left to Blackfathom Deeps.
+#
+# A quest taken outside the zone often follows another one (Cenarius' Legacy before Ordanus, Dorn
+# Plainstalker's tests before Test of Lore, Brutal Hauberk before Satyr Hooves, Love Hurts before
+# Wish You Were Here, the first Call of Water quests): the guide does not do those. The addon passes
+# such a quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - Baron Aquanis (6922) and Blackfathom Villainy (6561): started and done wholly inside Blackfathom
+#   Deeps.
+# - Test of Lore (1160): the last of the chain, a book inside the Scarlet Monastery.
+# - The rest of the shamans' Call of Water (220 and on): it goes on to Silverpine Forest and has no
+#   other part here.
+# - Report to Kadrak (6541, 6542): breadcrumbs to Kadrak from the Crossroads and Stonetalon; the
+#   guide goes to him itself.
+# - The Ashenvale Hunt from Thunder Bluff and Camp Taurajo (742, 6382): the same quest as the one
+#   taken in Orgrimmar.
+# - The Outrider Care Packages (7866-7868) and the other Warsong Gulch quests: battleground quests.
+# - The Craftsman's Writs handed in around the zone: random writs for crafted goods.
+# - The Warsong updates and Warsong Saw Blades (6545-6547, 6581): not quests of the client, they are
+#   the talks with the three scouts and with Pixel, done here as steps of their parent quests.
+# - Alliance quests (Astranaar, Maestra's Post, Forest Song...), seasonal quests, and the removed
+#   quests (the Ashenvale Missions, the old Amongst the Ruins and Baron Aquanis, Clear the Forest!).
+#
+# The route: first the quests to bring (Orgrimmar, Sen'jin, Kadrak at Mor'shan Rampart, Brine,
+# Thunder Bluff, Sun Rock Retreat and Braug Dimspirit at the Talondeep Path); through the tunnel to
+# Va'xug Firefure's ravine; Zoram'gar Outpost, the Zoram Strand, the tunnels of Blackfathom and
+# Thistlefur Village; Splintertree Post; the south-east (the scouts, the Outrunners, Sharptalon, the
+# book, Torek's assault); the long loop (Satyrnaar, Xavian, Night Run, Raynewood Retreat, the
+# Foulweald, the moonwell, Mystral Lake, Ursangous, the Ruins of Stardust); Splintertree and
+# Zoram'gar again. Then the hand-ins: Kadrak, Stonetalon (with The Den), Thunder Bluff, Brine,
+# Thousand Needles, Orgrimmar, Sen'jin, Undercity; Booty Bay for the axes; and back to Splintertree
+# Post for Warsong Supplies (mages by Raynewood Retreat, then the Crossroads).
+
+guide Ashenvale
+faction horde
+levels 19 30
+zone
+leave 6565 6921
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Orgrimmar
+accept 235
+tip The quests of this first part are taken outside Ashenvale and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Warcaller Gorlach walks around the Valley of Strength.
+note "Buy the twelve Shredder Operating Manual pages for The Lost Pages" npc 8673
+tip Optional, for a quest of Splintertree Post. The pages (1 to 12) drop from almost every mob of Ashenvale, but each one from fewer than one kill in a hundred: the auction house saves a very long farm. Too dear? Skip it.
+note "Buy a Deadly Blunderbuss for Warsong Supplies" npc 8673 have 4369 6571
+tip Pixel, at Splintertree Post, trades her Warsong Saw Blades only for a Deadly Blunderbuss, a gun made by engineers.
+accept 1944 only mage
+tip Deino, in the Valley of Spirits, gives it to mages from level 26.
+accept 65610 only warlock
+tip Magar gives it after Love Hurts.
+
+map Durotar
+accept 1842 only warrior
+tip Ula'elek, in Sen'jin Village, gives it after Brutal Hauberk, a quest of Thun'grim Firegaze in the Barrens.
+
+map The Barrens
+accept 6543
+tip Kadrak is on the middle floor of the tower of Mor'shan Rampart, just south of the Ashenvale border. Keep the Bundle of Reports: its three Warsong scouts are in Ashenvale.
+accept 1534 only shaman
+tip Brine sits on top of the hill west of the road, south of Camp Taurajo. She gives it after the first two Call of Water quests.
+
+map Thunder Bluff
+accept 1195
+tip Zangen Stonehoof is on the central rise.
+
+map Stonetalon Mountains
+accept 6562
+tip Tsunaman stands up the hill behind the inn of Sun Rock Retreat.
+accept 1088
+tip Braelyn Firehand, at Sun Rock Retreat, gives it after Cenarius' Legacy.
+accept 1154
+tip Braug Dimspirit stands at the mouth of the Talondeep Path, the tunnel in the north-east of Stonetalon into Ashenvale. He gives it to those Dorn Plainstalker sent from Thousand Needles.
+
+# Va'xug Firefure's ravine ----------------------------------------------------------------------------
+
+map Ashenvale
+accept 98251
+tip Va'xug Firefure, a Horde warlock, is stuck in the ravine a short way north of where the Talondeep Path comes out.
+do 98251
+tip The Ashenvale Bears and Shadowhorn Stags (level 21-23) roam the woods all around the ravine and south to the mouth of the tunnel.
+turnin 98251
+accept 98252
+do 98252 at 44.4,56.5 "Lead the Eye of Kilrogg out of the ravine to the main Ashenvale road"
+tip The eye follows you and Va'xug holds it for four minutes only: walk straight out of the ravine, north, to the nearest stretch of the main road, without stopping to fight: the eye counts as soon as it reaches the road. Too late? Go back to Va'xug and take the quest again.
+turnin 98252
+tip Talk to your Eye of Kilrogg on the road to hand it in.
+
+# Zoram'gar Outpost -----------------------------------------------------------------------------------
+
+fpath 11901
+tip Astranaar, the night elf town on the lake in the middle of the zone, is guarded by level 40 Sentinels: keep well clear of it on the way to the outpost.
+do 6543.2 at 12.2,34.2 npc 12863 icon talk "Give the Warsong Runner his report"
+tip The Warsong Runner waits at the edge of the outpost. Keep his update.
+turnin 6562
+tip Je'neu Sancrea is inside the big hut of the outpost.
+accept 6563
+accept 6921
+tip Amongst the Ruins is a quest of Blackfathom Deeps: its Fathom Core is deep inside the dungeon. The guide leaves it to the dungeon.
+accept 6442
+accept 6462
+tip Marukai and Mitsuwa are inside the big hut.
+accept 216
+accept 6641
+tip Muglash waits by Karang Amakkar.
+
+# The Zoram Strand and the tunnels of Blackfathom -----------------------------------------------------
+
+do 6442 bg
+do 6641 mobs 12940 "Follow Muglash to the Naga Brazier and keep him alive until Vorsha the Lasher dies"
+tip Muglash goes north to the naga's brazier, on an island just off the coast. Once he is there, click the Naga Brazier to put out its flame (if it won't take, wait: it can relight). Naga then come at him in waves, and Vorsha the Lasher, a hydra, last: keep them off Muglash, he must live.
+do 6442 at 10.3,27.5
+tip The Wrathtail naga line the shore north of the outpost, up to the ruins of Zoram at the northern end of the strand. Every one of them drops a head. The Sea Witches and Sorceresses are casters: kill them first.
+do 6563 at 13.4,12.6
+tip The Sapphires of Aku'Mai grow on the walls of the tunnels that lead down to Blackfathom Deeps, at the northern end of the strand, before the dungeon's portal.
+accept 6564 at 13.6,12.1 icon kill "Kill Blackfathom Tide Priestesses until one drops a Damp Note, and read it: it starts a quest"
+tip The Tide Priestesses are level 20-21 elites, in the same tunnels. About one in three carries the note. Not for you alone? Right-click this step to skip the quest.
+
+# Thistlefur Village and Thistlefur Hold --------------------------------------------------------------
+
+do 216 bg
+tip The Thistlefur camps start east of the Zoram Strand, along the road. Avengers and Shamans both count; the shamans heal, kill them first.
+do 6462
+tip The Troll Chests are small wooden boxes on the ground inside the cave, most of them on its upper level.
+accept 6482
+tip Ruul Snowhoof is held at the back of the cave. Clear his room before you free him.
+do 6482 at 38.7,37.0
+tip He walks out of the cave and south through the village. Groups of three furbolgs jump him on the way, inside the cave and again outside: kill them fast, he must live.
+do 216
+tip Finish the Avengers and Shamans in the village on the way back west.
+
+# Zoram'gar Outpost -----------------------------------------------------------------------------------
+
+turnin 6641
+tip The Warsong Runner stands at the edge of the outpost.
+turnin 6442
+turnin 6462
+turnin 216
+accept 6621
+tip Karang gives you his banner for the Foulweald, in the middle of Ashenvale.
+turnin 6563
+turnin 6564
+accept 6565
+tip Lorgus Jett is inside Blackfathom Deeps: the guide leaves this one to the dungeon.
+
+# Splintertree Post -----------------------------------------------------------------------------------
+
+fpath 12616
+turnin 6482
+tip Yama Snowhoof is inside the inn, by the innkeeper.
+turnin 235
+accept 6383
+turnin 6383
+tip Senani's three beasts (Sharptalon, Ursangous and Shadumbra) drop the trophies that start their quests: the guide passes each of them.
+accept 25
+accept 6441
+bind 12196
+accept 6503
+tip Kuray'bin stands at the camp down the road south of the post.
+accept 6571
+tip Locke Okarr is at the same camp. He wants four things: Warsong Oil and a Logging Rope from Ashenvale, the Saw Blades Pixel trades for a Deadly Blunderbuss, and the Axe Shipment that waits in Booty Bay: the guide goes there at the end.
+accept 6504
+tip Gurda Ragescar stands a little further south.
+do 6504 at 70.0,71.2
+tip Bought the pages? Put each chapter together from its four pages (1 to 4, 5 to 8, 9 to 12). Without them, right-click this step to skip the quest.
+turnin 6504
+
+# The south-east: the scouts, the Outrunners, Sharptalon, the book, Torek's assault -------------------
+
+do 65610 bg mobs 3782 3784 only warlock
+tip The Withered Scarf is on one of the Shadethicket Stone Movers and Bark Rippers, the treants of the woods south and east of Splintertree Post (level 25-27).
+do 6543.3 at 79.0,55.4 npc 12864 icon talk "Give the Warsong Outrider his report"
+tip The Warsong Outrider rides the road east from Splintertree toward Azshara. Follow the road east until you meet him.
+do 6543.1 at 71.0,68.4 npc 12862 icon talk "Give the Warsong Scout his report"
+tip The Warsong Scout keeps watch south of Splintertree Post.
+do 6503
+tip The Outrunners are night elves in stealth, in the woods south and east of the camps. Walk slowly and look for the shimmer.
+accept 2 at 73.4,69.0 icon kill "Kill Sharptalon, loot his Sharptalon's Claw and use it: it starts a quest"
+tip Sharptalon, level 31, walks the woods south of Splintertree Post. He hits hard. In trouble, lead him to the guards of the post, but you must do at least half his damage for him to drop his claw.
+do 1154
+tip The Legacy of the Aspects is a book in the south-east corner of the zone (around 75.6,74.4).
+do 65610 mobs 3782 3784 only warlock
+accept 6544 late
+tip Torek stands with three Splintertree Raiders south-west of the camps. If the raiders aren't all there, wait for them: they fight with you.
+do 6544 at 64.8,75.3
+tip Torek storms Silverwing Outpost. Let him and the raiders pull the Silverwing Sentinels and Warriors first. Duriel Moonfire comes last, up on the building's balcony.
+turnin 6503
+
+# Splintertree Post -----------------------------------------------------------------------------------
+
+turnin 6544
+turnin 2
+
+# The loop: Satyrnaar, Xavian, Night Run ------------------------------------------------------------
+
+do 6441 bg
+tip Every satyr of Ashenvale drops the horns, about every other kill or less: the Bleakheart of Satyrnaar, east of Splintertree Post, the Xavian satyrs north of it (level 28-30) and the Felmusk of Night Run, the valley north-west of the post. The Shadowstalkers hide in stealth.
+do 1842 bg only warrior
+tip The same satyrs drop the hooves, most of the time.
+do 6571.3 at 79.5,50.7
+tip The Warsong Oil stands in the satyr camps: at Satyrnaar (around 80,51), at Xavian (78.3,45) and at Night Run (66.7,57). One is enough.
+do 1944 only mage
+tip The Xavian Waterfall falls at the north end of Xavian, the satyr camp north of Satyrnaar: fill Deino's Flask there.
+do 6441 at 67.2,55.0 mobs 3758 3759 3762 3763
+do 1842 at 67.2,55.0 mobs 3758 3759 3762 3763 only warrior
+
+# The loop: Raynewood Retreat, the Foulweald, the moonwell --------------------------------------------
+
+note "Kill Laughing Sisters, the dryads of Raynewood Retreat, until you have an Etched Phial" at 59.6,55.4 have 5867 1195
+tip The phial is for The Sacred Flame (no Sacred Flame, no phial: skip this step). Keep it for the moonwell.
+do 1088
+tip Keeper Ordanus (level 29) stands in the tower of Raynewood Retreat. Take his head.
+accept 24 at 60.6,51.6 icon kill "Kill Shadumbra, loot her head and use it: it starts a quest"
+tip Shadumbra, level 28, prowls the woods around Raynewood Retreat and west of it, towards the road.
+do 6571.4 bg mobs 3743 3745 3746 3748 3749 3750
+do 6621
+tip The Foulweald furbolgs live south-east of Astranaar. Use Karang's Banner on the totem mound in their village: the furbolgs rush in to tear it down, then Chief Murgut comes. Keep them off the banner, kill Murgut and loot Murgut's Totem from the basket at the mound. Clear the camp around the mound before you plant it.
+do 6571.4 mobs 3743 3745 3746 3748 3749 3750
+tip About one Foulweald furbolg in ten carries a Logging Rope.
+do 1195 icon use
+tip The moonwell is south of the road, on the western bank of the Falfarren River. Use the Etched Phial at the moonwell to fill it.
+
+# The loop: Mystral Lake, Ursangous, the Ruins of Stardust --------------------------------------------
+
+do 25.1 bg
+tip The Befouled Water Elementals float in and around Mystral Lake.
+do 25.2 at 48.9,69.6
+tip The gazebo stands on the island in the middle of the lake: walk onto it.
+accept 1918 at 49.5,70.4 icon kill "Kill Tideress, loot her Befouled Water Globe and use it: it starts a quest"
+tip Tideress, an elemental of level 27, darker than the others, drifts around the island and under the water.
+do 25.1
+accept 23 at 42.3,66.2 icon kill "Kill Ursangous, loot his paw and use it: it starts a quest"
+tip Ursangous, a bear of level 25, roams the woods west of Mystral Lake.
+do 1534 only shaman icon use
+tip The Ruins of Stardust lie against the mountains, west of Ursangous's woods. The small fountain is in the middle of their lake, under the gazebo: use the Empty Blue Waterskin there.
+
+# Splintertree Post -----------------------------------------------------------------------------------
+
+turnin 6441
+turnin 25
+turnin 1918
+accept 824
+tip Keep the globe: Je'neu Sancrea is in Zoram'gar Outpost.
+turnin 24 23
+accept 247
+turnin 247
+
+# Zoram'gar Outpost -----------------------------------------------------------------------------------
+
+turnin 824
+tip Je'neu Sancrea is inside the big hut.
+turnin 6621
+
+# The hand-ins: Kalimdor ------------------------------------------------------------------------------
+
+map The Barrens
+turnin 6543
+tip Kadrak is on the middle floor of the tower of Mor'shan Rampart.
+
+map Stonetalon Mountains
+turnin 1154
+accept 6627
+do 6627 npc 4489 icon talk "Answer Braug Dimspirit's question"
+turnin 6627
+accept 1159
+tip Keep it: Parqual Fintallas is in Undercity.
+turnin 1088
+accept 1089
+do 1089
+tip The three keys lie in caches in the Talon Den, the barrow west of the druids' camp on Stonetalon Peak. It is held by elite druids, caretakers and dryads (level 25-27) and the elite Gatekeeper Kordurus: bring a group.
+turnin 1089
+tip The Talon Den Hoard stands at the back of the den.
+
+map Thunder Bluff
+turnin 1195
+accept 1196
+
+map The Barrens
+turnin 1534 only shaman
+tip Brine sits on top of the hill south of Camp Taurajo, by the road to the Great Lift. Her next Call of Water leads to Silverpine Forest: the guide stops here.
+
+map Thousand Needles
+turnin 1196
+accept 1197
+tip Rau Cliffrunner is in the inn of Freewind Post.
+do 1197
+tip The Ancient Brazier stands at the back of Splithoof Hold, guarded by two level 30 centaurs: pull them away from it one at a time. Then use the Filled Etched Phial on the brazier to douse its flame and take the Cloven Hoof from it.
+turnin 1197
+
+map Orgrimmar
+turnin 1944 only mage
+accept 1945 only mage
+tip The hair is on the Laughing Sisters of Raynewood Retreat: the guide goes back to Ashenvale at the end.
+turnin 65610 only warlock
+tip Gan'rul Bloodeye is in the Cleft of Shadow.
+accept 65604 only warlock
+do 65604 at 49.4,50.0 only warlock
+tip The Summoned Incubus is called in the Cleft of Shadow, a few steps from Gan'rul. Heal up and have your pet out first.
+turnin 65604 only warlock
+
+map Durotar
+turnin 1842 only warrior
+accept 1843 only warrior
+turnin 1843 only warrior
+
+# The hand-ins: the Eastern Kingdoms ------------------------------------------------------------------
+
+map Undercity
+turnin 1159
+tip Parqual Fintallas is in the Apothecarium. Leave the Test of Lore he gives next: its book is inside the Scarlet Monastery.
+
+map Stranglethorn Vale
+do 6571.2
+tip The Warsong Axe Shipment waits in Booty Bay.
+
+# Back to Ashenvale: Warsong Supplies -----------------------------------------------------------------
+
+map Ashenvale
+do 1945 only mage
+tip Every Laughing Sister of Raynewood Retreat carries hair.
+do 6571.1 at 73.1,61.5 npc 12724 icon talk "Give Pixel a Deadly Blunderbuss for the Warsong Saw Blades"
+tip Pixel is at Splintertree Post. Without a Deadly Blunderbuss (engineers make it, the auction house may have one), right-click this step to skip the quest.
+turnin 6571
+tip Locke Okarr is at the camp down the road south of the post.
+
+map The Barrens
+turnin 1945 only mage
+tip Kil'hala is at the Crossroads.
+accept 1946 only mage
+turnin 1946 only mage

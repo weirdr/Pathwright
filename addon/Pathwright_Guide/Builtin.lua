@@ -73,6 +73,7 @@ function Builtin.Expand(def, index)
         format = def.format,
         origin = def.origin,
         zone = def.zone == true or nil,
+        dungeon = def.dungeon == true or nil,
         levelsIgnored = def.levelsIgnored == true or nil,
         -- A guide both factions play names one next guide per faction.
         next = type(def.next) == "table" and def.next[v.faction] or def.next,

@@ -1,0 +1,141 @@
+# Blackmaw Hold (dungeon guide): every quest a Horde character can do in Blackmaw Hold, the furbolg
+# hold in the north-west of Azshara (a custom dungeon of this client), in one guide: taken at its
+# giver, done inside, handed in. Not a leveling guide and not a boss guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/blackmaw_hold_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16554, plus the quests whose objective items drop from the dungeon's mobs, the quests
+# of their chains, and the quests whose name or text names the dungeon or one of its bosses. Givers,
+# objectives, prerequisites, drops and places are the data's; the tips on the givers are those of
+# our zone guides (Azshara, Mulgore, Tirisfal Glades). Not checked against a quest database or in
+# the game.
+#
+# The entrance is NOT in the data: the dungeon has no row in the `dungeon` table, no spawns inside
+# and no map. The place given on `enter` (34.9,23.6 in Azshara) is worked out: the area Blackmaw Hold
+# (1216) lies in the north-west of Azshara; a line of elite Blackmaw and Legashi mobs climbs through
+# it from the south-east (around 39,34) to its north-west end (35,23.5), and the only mobs outside
+# whose id is among the dungeon's own (the Blackmaw Berserkers) stand at that end. To be checked in
+# the game.
+#
+# What is in (8 dungeon quests, 7 of them for every class, and the 2 quests that lead to them):
+# - Given at Ursolan: Blackmaw Reclamation (92065, Gatekeeper Rageroar) and The Twin Bears (92066,
+#   Lorekeeper Nok).
+# - Given south of it: Blackmaw Pouches (97327, Ekkal) and Claws That Rend, Tusks that Gore (92069,
+#   Ogtinc).
+# - Get to the Roots of It (92343, Nara Wildmane in Thunder Bluff), with Beneath Nordrassil (92346,
+#   from Jediga at Valormok) before it.
+# - Blackmaw Magic (97198), from the Earthen Ring's camp in Mulgore.
+# - A Lost Memento (92070): the Feathered Charm Necklace that starts it drops inside; handed in to
+#   Unele at Ursolan.
+# - Paladins: The Reliquary of Tyr (99187), with The Knight of Mourning (93030) before it, in
+#   Tirisfal Glades.
+#
+# Left to the addon (an outside lead-in the guide does not do):
+# - Blackmaw Reclamation follows Blackmaw Counter-Offensive (86814), the end of the long Blackmaw
+#   chain of Ursolan, Felwood and the Legashi Stronghold. The Azshara zone guide does that chain. The
+#   addon passes Blackmaw Reclamation, with its steps, for a character who has not done it.
+#
+# Left out:
+# - Alliance quests: Get to the Roots of It (92344) with Beneath Nordrassil (92345), Blackmaw Magic
+#   (97173).
+# - Blackmaw Pouches (96246): a second copy of 97327 that is not in the game client.
+# - In Demand - Titan Relics (96088): its text names Ursoc, but it is a level 60 hand-in of relics
+#   and no objective of it is tied to this dungeon in the data.
+#
+# Prerequisites: none corrected. The Knight of Mourning is for every class in the data; here it is
+# taken by paladins only, as the lead-in to their quest.
+#
+# The route: paladins first to Tirisfal Glades; Jediga at Valormok, on the way in from Orgrimmar;
+# Thunder Bluff and the camp in Mulgore; back in Azshara Ogtinc, Ekkal and Ursolan, the givers
+# closest to the hold; the dungeon; then the hand-ins from Ursolan outwards, Tirisfal last.
+#
+# Inside, the data places nothing. The steps that fill up along the way come first (the pouches, the
+# root caps, the necklace), then the totems, then the bosses in the order of their ids in the data
+# (Withermaw, Bonesnout the Unbroken, Elder Shaman Bloodmane, Varrox Bleakhoof): a guess, not a known
+# order.
+
+guide Blackmaw Hold
+faction horde
+levels 47 60
+dungeon
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Tirisfal Glades
+accept 93030 only paladin
+tip Paladins only: the Knight of Mourning stands east of the Shadowvale crypt. He speaks to characters of level 50 and more.
+do 93030 only paladin icon talk npc 276110 "Listen to the Knight of Mourning's tale"
+turnin 93030 only paladin
+accept 99187 only paladin
+tip Paladins only: the Reliquary of Tyr is inside Blackmaw Hold.
+
+map Azshara
+accept 92346
+tip Jediga is at Valormok. She sends you to Nara Wildmane in Thunder Bluff, who then gives a quest of the dungeon.
+
+map Thunder Bluff
+turnin 92346
+tip Nara Wildmane is on the Elder Rise.
+accept 92343
+
+map Mulgore
+accept 97198
+tip Muln Earthfury is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff. He has this from level 52.
+
+map Azshara
+accept 92069
+tip Ogtinc sits on a narrow ledge high on the cliffs of central Azshara: mind the drop on the way up.
+accept 97327
+tip Ekkal stands in the north of the Ruins of Eldarath. He has this from level 55.
+accept 92065
+tip Gatekeeper Rageroar, at Ursolan, gives it after Blackmaw Counter-Offensive, the end of the Blackmaw quests of Azshara and Felwood. Players report that he offers his quests only at Neutral standing with Timbermaw Hold.
+accept 92066
+tip Lorekeeper Nok is at Ursolan too.
+
+# Inside ----------------------------------------------------------------------------------------------
+
+enter Blackmaw Hold at 34.9,23.6 in Azshara
+tip A dungeon for a group. The way up to it, from the south-east, is held by elite Blackmaw furbolgs and Legashi satyrs of level 55 to 57.
+do 97327
+tip Five Blackmaw Pouches, from the furbolgs, the satyrs and the bosses all through the dungeon. The elites on the way up to the entrance carry them too.
+do 92343
+tip Ten Nordrassil Root Caps, picked up inside the dungeon.
+accept 92070 icon use "Loot a Feathered Charm Necklace and use it to take the quest"
+tip The necklace drops from the Legashi satyrs and their imps, from Impaan the Imprisoner and from Varrox Bleakhoof. The satyrs on the way up to the entrance carry it too.
+do 92070
+tip Keep the necklace in your bags: the quest asks for it back.
+do 92066
+tip The Totem of Ursoc and the Totem of Ursol are two objects to find inside.
+do 92069.1
+tip Withermaw drops the Claws of the Great Bear.
+do 92069.2
+tip Bonesnout the Unbroken drops the Tusks of the Unbroken.
+do 97198
+tip Elder Shaman Bloodmane drops the Blackmaw Ritual Totem.
+do 99187 only paladin
+tip Paladins only: Elder Shaman Bloodmane drops the Reliquary of Tyr too.
+do 92065
+tip Varrox Bleakhoof drops his head.
+exit
+
+# Handing in ------------------------------------------------------------------------------------------
+
+map Azshara
+turnin 92065
+turnin 92066
+turnin 92070
+tip Unele is at Ursolan, north-east of the gatekeeper.
+turnin 97327
+turnin 92069
+
+map Thunder Bluff
+turnin 92343
+
+map Mulgore
+turnin 97198
+
+map Tirisfal Glades
+turnin 99187 only paladin

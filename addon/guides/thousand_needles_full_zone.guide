@@ -1,0 +1,564 @@
+# Thousand Needles (full zone guide): every quest a Horde character can do in Thousand Needles, in
+# one guide. Not a leveling guide: it follows no guide and leads to none. Nearly all of it can be
+# done from level 36 (Gahz'rilla is given at 40); the level 54 of the `levels` line is that of the
+# Mount Hyjal veteran's two quests, the only ones above it.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/thousand_needles_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 400, plus the quests whose givers, takers, objects or drops are in Thousand Needles.
+# Givers, objectives, prerequisites and places are the data's. The routes through the canyons and
+# over the Shimmering Flats are those of Thousand Needles (28-30) and Thousand Needles (33-34), the
+# leveling guides, which this guide contains whole. Not checked against a quest database or in the
+# game.
+#
+# What it adds to the leveling guides:
+# - The Test of Lore to its end: Braug Dimspirit in Stonetalon (1152, 1154 with its book from
+#   Ashenvale, 6627), Parqual Fintallas in Undercity (1159, 1160 with its book from inside the
+#   Scarlet Monastery, 6628) and Final Passage (1394) back to Dorn Plainstalker.
+# - The goblin and gnome chains of the Mirage Raceway to their ends: Kravel's (The Rumormonger 1115,
+#   Dream Dust in the Swamp 1116, Rumors for Kravel 1117, Back to Booty Bay 1118, Zanzil's Secret
+#   621, Zanzil's Mixture and a Fool's Stout 1119, Get the Gnomes Drunk 1120, Report Back to
+#   Fizzlebub 1122), Pozzik's (Goblin Sponsorship 1180-1183, The Eighteenth Pilot 1186, Razzeric's
+#   Tweaking 1187, Safety First 1188-1189, Keeping Pace 1190, Rizzle's Schematics 1194) and the
+#   Brassbolts' (Martek the Exiled 1106, Indurium 1108, News for Fizzle 1137).
+# - The quests the leveling guides only passed on: Frostmaw (1136), Family Tree (5361), Hemet
+#   Nesingwary (5762), and the lead-in of The Swarm Grows (1145, Korran at the Crossroads).
+# - Quests of this game: Thundering Hearts (97985, Stormheart's heart for Calder Gray in Undercity),
+#   Lost Shipping Crate (94930, from Freewind Post to the Riverglades), and the Mount Hyjal veteran's
+#   Lifted by Legacy (92101) and Praise (92102), whose carving stands at the top of the Great Lift.
+# - Class quests: for mages Hidden Secrets (1949) and Get the Scoop (1950) at the raceway; for
+#   warlocks the Tome of the Cabal (1801, 1803, 1805) and The Binding (1795), whose Tattered
+#   Manuscript lies in Splithoof Hold; for shamans Call of Air (1531) and the chain that follows it
+#   (Elemental Aid 79360, Eyes on the Sky 79364, Storm, Earth, and Fire 79361, Heed My Call 79366,
+#   The Tempest's Weapons 79442).
+# - Dungeon quests with a part in the zone, both left to the dungeon: Gahz'rilla (2770, Zul'Farrak,
+#   given by Wizzle Brassbolts) and for mages Rituals of Power (1951, given by Magus Tirth; its book
+#   is inside the Scarlet Monastery).
+#
+# A quest taken outside the zone often follows another one (The Sacred Flame 1195 before 1196,
+# Weapons of Choice before A New Ore Sample, Journey to the Marsh before Hidden Secrets, Battle
+# Recall before Lifted by Legacy): the guide does not do those. The addon passes such a quest, and
+# its steps, for a character who never did its lead-in.
+#
+# Two steps are inside a dungeon and need a group, because their chains cannot go on without them:
+# Test of Lore (1160, the Scarlet Monastery) and for shamans Elemental Aid (79360, Razorfen Kraul).
+#
+# Left out:
+# - Alliance quests (Thalanaar, the Brassbolts Brothers breadcrumbs, the orphan's hippogryph, the
+#   Alliance side of the shaman chain) and the removed or unfinished ones (Goblins Win!, Gnomes
+#   Win!, Get those Hyenas!!!, Fool's Stout 1127, Zamek's Distraction 1191 and Indurium Ore 1192,
+#   which the client does not have: Zamek's distraction is a note here).
+# - Get the Goblins Drunk (1121): the same choice as Get the Gnomes Drunk (1120), which is taken.
+# - The Lunar Festival elders (seasonal) and the Craftsman's Writs handed in at the raceway.
+# - A Host of Evil (6626): its giver and its boars are at Razorfen Downs, on the Barrens side.
+# - Melor Sends Word (1130) and Seeking Strahad (2996, 3001): breadcrumbs to quests the guide takes
+#   at their givers. Call of Air from Thunder Bluff (1532) or Skyborne (96136): the same quest as 1531.
+# - With Wind Beneath Your Wings (79365, Bath'rah to Rau Cliffrunner, shamans): the data gives it no
+#   place in the chain, so the guide cannot tell when Bath'rah offers it.
+# - Geomancy: The Stone-Cold Truth (79947): a hidden quest of a book found in the zone.
+# - What follows outside the zone and is no part of a chain of it: Catch of the Day (Desolace),
+#   Mage's Wand and Items of Power (Dustwallow Marsh), Ends Meet (Mount Hyjal).
+#
+# The route: first the quests to bring (Ratchet, the Crossroads, Orgrimmar, Undercity, Mount Hyjal,
+# Stonetalon, Dustwallow, Thunder Bluff, Camp Taurajo). The first stay: the Great Lift, Freewind
+# Post, the loop north and east (Galak centaur, Splithoof Hold, Dorn, the kobolds, Stormheart, the
+# egg), the loop west (harpies, Highperch, Steelsnap, Whitereach Post, the Boiling Pool, Darkcloud
+# Pinnacle), then the Shimmering Flats. A trip out in Kalimdor (Thunder Bluff, Camp Taurajo, the
+# Crossroads, Ratchet, Orgrimmar). The second stay: Arikara, Rok'Alim, Dorn, the raceway. The long
+# trip out: Stonetalon and Ashenvale for the Test of Lore, Desolace; then the Eastern Kingdoms
+# (Booty Bay, the Swamp of Sorrows, the Badlands, Hillsbrad, Alterac, Undercity and the Scarlet
+# Monastery, northern Stranglethorn, Booty Bay again); Ratchet and Thunder Bluff. The third stay:
+# Dorn and the raceway. Dustwallow Marsh and Booty Bay for the Fool's Stout, which has a timer. The
+# last stays: the raceway, Gadgetzan, the raceway, and for shamans the Ravaging Tempest. The last
+# hand-ins: Booty Bay, the Riverglades, Alterac, Mount Hyjal.
+
+guide Thousand Needles
+faction horde
+levels 25 44
+zone
+leave 1951 2770
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map The Barrens
+accept 1145
+tip The quests of this first part are taken outside Thousand Needles and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Korran stands at the north gate of the Crossroads.
+accept 1801 only warlock
+tip Strahad Farsan stands in Ratchet. One of the two things his Tome of the Cabal needs lies in Thousand Needles.
+
+map Orgrimmar
+turnin 1145
+accept 1146
+tip Belgrom Rockmaul stands outside the warriors' building in the Valley of Honor. His next task is for Moktar Krin on the Shimmering Flats.
+accept 1531 only shaman
+tip Searn Firewarder, in the Valley of Wisdom, sends shamans of level 30 to Prate Cloudseer in Thousand Needles.
+
+map Undercity
+accept 97985
+tip Calder Gray wants the heart of Stormheart, who roams the plain east of Freewind Post.
+turnin 1801 only warlock
+accept 1803 only warlock
+
+map Mount Hyjal
+accept 92101
+tip The Veteran of the Third War gives it to Orcs, Tauren and Trolls once Battle Recall is done: his carving is at the top of the Great Lift.
+
+map Stonetalon Mountains
+accept 5881
+tip Maggran Earthbinder is at Sun Rock Retreat.
+
+map Dustwallow Marsh
+accept 1949 only mage
+tip Tabetha gives it after Journey to the Marsh, which the mage trainers of the cities give at level 30.
+
+map Thunder Bluff
+accept 1196
+tip Zangen Stonehoof stands on the central rise. He has this for those who brought him the moonwell water (The Sacred Flame) from Ashenvale.
+accept 1131
+tip Melor Stonehoof is on Hunter Rise.
+
+map The Barrens
+accept 1153
+tip Tatternack Steelforge, at Camp Taurajo, has this for those who did his Weapons of Choice.
+
+# The Great Lift --------------------------------------------------------------------------------------
+
+map Thousand Needles
+turnin 5881
+tip Grish Longrunner guards the top of the Great Lift, at the southern tip of the Barrens.
+accept 4542
+tip Brave Moonhorn stands beside him.
+do 92101 at 31.9,24.0
+tip The veteran's carving is at the top of the Great Lift.
+turnin 92101
+accept 92102 only orc tauren troll
+tip Keep it: the veteran waits for you in Mount Hyjal, where the guide ends. Take the lift down; don't step off before it reaches the bottom.
+
+# Freewind Post ---------------------------------------------------------------------------------------
+
+fpath 4317
+bind 11116
+tip Set your hearthstone here: the guide comes back to Thousand Needles four more times.
+turnin 4542
+accept 4841
+accept 5147
+tip The wanted poster hangs on the post beside Cliffwatcher Longhorn.
+accept 5361
+tip Cliffwatcher Longhorn has this from level 32. It is for Nataka Longhorn in Desolace: keep it for the trip out.
+accept 4767
+accept 4821
+turnin 1196
+accept 1197
+tip Rau Cliffrunner is in the inn.
+accept 98069 98070
+tip Jandia stands next to Rau Cliffrunner.
+accept 94930
+tip The Lost Shipping Crate stands in Freewind Post; it can be taken from level 36. It is for Friz Frazzlespark in the Riverglades: keep it for the end of the guide.
+
+# North and east: the Galak centaur, Splithoof Hold, Dorn Plainstalker, the kobolds, the egg ---------
+
+do 4841 bg
+tip The Galak camps spread over the plain north of Freewind Post and around Splithoof Crag. Scouts are the fewest: kill every one you see.
+do 1197
+tip The Ancient Brazier stands at the back of Splithoof Hold, guarded by two level 30 centaurs: pull them away from it one at a time. Then use the Filled Etched Phial on the brazier to douse its flame and take the Cloven Hoof from it.
+do 1803.2 only warlock
+tip The Tattered Manuscript is in a Damaged Chest in Splithoof Hold, close to the brazier (43.4,32.7).
+do 4841
+tip Finish the centaur around the cave mouth and the camps east of it, on your way to Dorn.
+accept 1149
+tip Dorn Plainstalker waits in a small cave in the cliffs north-east of Freewind Post.
+do 1149 at 53.9,41.5 icon talk "Talk to Dorn again to be taken to the planks above the canyon, then walk off their end"
+tip Up there, wait until the speech is over, then step off the end of the planks. You never hit the ground: you are brought back to Dorn.
+turnin 1149
+accept 1150
+turnin 1531 only shaman
+tip Prate Cloudseer stands with Dorn Plainstalker.
+do 1153
+tip The Gravelsnout Diggers and Surveyors dig just south of Dorn's cave and on along the cliffs to the east. About every other one drops a sample.
+do 97985
+tip Stormheart, an elite of level 30, roams the plain east of Freewind Post.
+do 4821 at 56.4,50.4
+tip The egg lies in one of three serpent dens at the foot of the cliffs: east of the kobolds (56.4,50.4), south-east of Freewind Post (52.3,55.3) or south-west of it (37.6,56.1). Look in the two east ones first. Serpents guard it.
+
+# Freewind Post ---------------------------------------------------------------------------------------
+
+turnin 4841
+accept 5064
+turnin 1197
+turnin 4821
+accept 4865
+accept 79360 only shaman
+tip Rau Cliffrunner has it for shamans who answered the Call of Air. The Tattered Note is carried by Charlga Razorflank inside Razorfen Kraul, a dungeon: the guide goes there on the first trip out.
+
+# West: the Roguefeather Den, Highperch, Steelsnap, Whitereach Post, the Boiling Pool ---------------
+
+do 98069 bg
+do 98070 bg
+tip The Screeching Canyon is west of Freewind Post: the harpies live at the foot of its cliffs and in a cave at the top (the Roguefeather Den). Windcallers knock everyone near them back and stun: fight them away from the others. The sacks lie on the ground all over the den.
+do 1150
+tip Climb to the cave at the top and go to its deepest room. Click the Harpy Foodstuffs there to spoil them: the harpies rush you, then Grenka Bloodscreech comes. Clear the room first.
+do 98070
+do 98069
+do 4767 bg
+tip The Highperch wyverns guard their eggs: pick them up wherever you see them, on the lower ledges and up on the plateau.
+accept 4770
+tip Highperch is the plateau in the far west: follow the canyon wall north-west from the harpies to the ramp that climbs into it. Pao'ka Swiftmountain hides halfway up. Watch for Heartrazor, a rare elite wyvern of level 32 that flies about.
+do 4770 at 15.2,32.7
+tip Wyverns swoop on her along the way, and three more come at the end: let her tank, kill them before they turn on you.
+do 4767
+tip The rest of the eggs lie on the top of Highperch, at its western edge.
+do 1131
+tip Steelsnap is a big hyena that roams the north-west of the canyon, between Highperch and the northern cliffs, with two hyenas at his side. Kill the guards first. He comes back within five minutes.
+accept 4881 at 19.0,26.4 icon kill mobs 10617 "Kill the Galak Messenger, loot his Assassination Note and open it: it starts a quest"
+tip He walks the road between the Galak camps and the north-west corner of the canyon, past Whitereach Post. Not in sight? Wait by the road: he comes back within five minutes.
+route off
+turnin 4865
+tip Motega Firemane stands in Whitereach Post, the small camp by the road.
+accept 5062
+turnin 4770
+accept 5151
+tip Wizlo Bearingshiner stands in the post too.
+turnin 4881
+tip Kanati Greycloud is next to Motega Firemane.
+accept 4966
+do 4966 mobs 10720
+tip Three Galak Assassins rush in as soon as Kanati hears the warning: keep them off him and kill them.
+turnin 4966
+route on
+do 5151
+tip The wrecked caravan is just north of Whitereach Post. Open the cage with Wizlo's key: the Enraged Panther inside is an elite of level 30. Rest before you open it.
+turnin 5151
+do 5062
+tip The Incendia Agave grows around the Boiling Pool, north-east of Whitereach Post, some of it under the water. The Boiling and Scalding Elementals there burn hard: pull them out of the plants. Level 38 elites may roam between the pool and Freewind Post (Ailgrha Splittusk, the Ravaging Tempest and its elementals): keep well away from them.
+
+# Darkcloud Pinnacle ----------------------------------------------------------------------------------
+
+do 5064.1
+tip The Grimtotem on the pinnacle are tauren of level 28-30, often two or three together, with casters among them.
+tip Secret Note #1: the chest out in the open on top of the pinnacle.
+do 5064.2
+tip Secret Note #2: the chest inside the big tent.
+do 5064.3
+tip Secret Note #3: the chest inside the tent on the eastern plateau.
+do 5147
+tip Arnak Grimtotem stands at the northern end of the pinnacle, near his captive Lakota.
+accept 4904
+do 4904 at 30.9,37.1
+tip She walks down off the pinnacle to the south-west. A pair of Grimtotem jumps out at every turn of the path: stay close and kill them fast.
+
+# Freewind Post and Dorn ------------------------------------------------------------------------------
+
+turnin 4767
+turnin 98069 98070
+turnin 5064 5147
+turnin 4904
+tip Thalia Amberhide is in the inn.
+turnin 1150
+accept 1151
+tip Rok'Alim the Pounder walks the far west of the canyon: he is for the second stay, with Arikara.
+
+# The Shimmering Flats: the Mirage Raceway ------------------------------------------------------------
+
+turnin 1146
+accept 1147
+tip Moktar Krin camps on the western edge of the Shimmering Flats, on the way from Freewind Post to the raceway.
+accept 1110 1111 5762
+tip Kravel Koalbeard stands in the camp of the Mirage Raceway, in the south of the flats. His errand to Ratchet is for level 30. Hemet Nesingwary is in Stranglethorn Vale: keep that one for the trip out.
+accept 1104
+accept 1105
+accept 2770
+tip Gahz'rilla is a quest of Zul'Farrak, a dungeon in Tanaris, and its mallet comes from the Hinterlands: Wizzle Brassbolts has it from level 40, and the guide leaves it to the dungeon.
+accept 1176
+accept 1175
+tip Trackmaster Zherin waits at the east end of the raceway's track.
+turnin 1949 only mage
+tip Magus Tirth stands at the raceway.
+accept 1950 only mage
+do 1950 only mage
+tip "Plucky" Johnson is at the raceway too.
+turnin 1950 only mage
+accept 1951 only mage
+tip The book Rituals of Power is inside the Scarlet Monastery, a dungeon: the guide leaves this quest to the dungeon. Tabetha takes it.
+
+# One loop around the flats ---------------------------------------------------------------------------
+
+do 1110 bg
+tip The Rocket Car Rubble lies all over the flats: pick it up whenever you pass some.
+do 1176 bg
+tip Any vulture of the flats can carry the bones; most circle over the south.
+do 1175.2 bg
+do 1175.1 bg
+do 1104 bg
+do 1105
+tip The Sparkleshell tortoises crowd the north-east of the flats, north of the raceway, and more live on the west side.
+do 1175.1
+tip The Saltstone Basilisks bask across the north and west of the flats; Crystalhides are among them.
+do 1104
+tip Any scorpid of the west side drops the venom.
+do 1147 bg
+accept 1148 at 67.9,86.1 icon get "Kill silithid until one drops a Cracked Silithid Carapace, then open it: it starts a quest"
+do 1148 bg
+do 1147
+tip The silithid hive is in the south-west of the flats: the Searchers outside, the Drones around the mouth, the Invaders deep inside. They call each other for help: pull them one at a time.
+do 1148
+do 1175.2
+do 1175.3
+tip The Saltstone Gazers and more Crystalhides are at the southern end of the flats, east of the hive.
+do 1176
+do 1110
+
+# Back at the raceway ---------------------------------------------------------------------------------
+
+turnin 1110
+turnin 1104
+turnin 1105
+accept 1107
+tip Wizzle wants the fins of the Saltscale murlocs of the Vile Reef, in Stranglethorn Vale: the long trip out goes there.
+accept 1106
+tip Martek is in the Badlands: the long trip out goes there too.
+turnin 1176
+accept 1178
+turnin 1175
+turnin 1147
+tip Moktar Krin is on your way back west.
+
+# The first trip out: Thunder Bluff, the Barrens, Orgrimmar -------------------------------------------
+
+map Thunder Bluff
+turnin 1131
+accept 1136
+tip Frostmaw lives in the Alterac Mountains: the long trip out goes there.
+turnin 5062
+accept 5088
+tip Magatha Grimtotem stands on Elder Rise. Keep the Incendia Powder she gives you.
+
+map The Barrens
+turnin 1153
+do 79360 at 42.9,90.2 only shaman "Loot the Tattered Note from Charlga Razorflank inside Razorfen Kraul"
+tip Razorfen Kraul is a dungeon in the far south of the Barrens: this step needs a group.
+turnin 1148
+accept 1184
+turnin 1111
+accept 1112
+tip Wharfmaster Dizzywig is on the docks of Ratchet.
+turnin 1178
+accept 1180
+tip Gazlowe is upstairs in the big house in the middle of Ratchet. He sends you on to Wharfmaster Lozgil in Booty Bay.
+
+map Orgrimmar
+turnin 1184
+tip Belgrom Rockmaul is in the Valley of Honor.
+
+# The second stay: Arikara, Rok'Alim, Dorn, the raceway ----------------------------------------------
+
+map Thousand Needles
+do 5088.1
+tip The sacred fire of life burns on the needle where the Grimtotem bury their dead, north of the eastern plateau of Darkcloud Pinnacle. Clear the guards around it, then throw the Incendia Powder on it. Arikara, an elite serpent of level 28, comes out of it.
+do 5088.2
+do 1151
+tip Rok'Alim the Pounder is a rock elemental, an elite of level 30, who walks a long loop through the west of the canyon below Highperch. He hits hard but slowly.
+turnin 5088
+tip Motega Firemane, at Whitereach Post.
+turnin 79360 npc 4722 only shaman
+accept 79364 only shaman
+tip Rau Cliffrunner is in the inn of Freewind Post.
+turnin 1151
+accept 1152
+tip Dorn sends you to Braug Dimspirit in the Stonetalon Mountains.
+turnin 79364 npc 5905 only shaman
+accept 79361 only shaman
+tip Prate Cloudseer wants five twisted totems of each element: air from the Maraudine centaurs of Desolace, earth from the Lost Ones of the Swamp of Sorrows, fire from the Dustbelcher ogres and Stonevault troggs of the Badlands, water from the Mirefin murlocs of Dustwallow Marsh. The trips out pass all four.
+turnin 1112
+accept 1114
+turnin 1114
+accept 1115
+tip The Rumormonger is for Krazek in Booty Bay.
+
+# The long trip out: Stonetalon, Ashenvale, Desolace --------------------------------------------------
+
+map Stonetalon Mountains
+turnin 1152
+accept 1154
+
+map Ashenvale
+do 1154
+tip The Legacy of the Aspects is a book in the Dor'danil Barrow Den, in southern Ashenvale.
+
+map Stonetalon Mountains
+turnin 1154
+accept 6627
+do 6627 icon talk npc 4489 "Answer Braug Dimspirit's question"
+turnin 6627
+accept 1159
+tip Parqual Fintallas is in Undercity.
+
+map Desolace
+turnin 5361
+do 79361.4 only shaman
+
+# The long trip out: the Eastern Kingdoms -------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 1115
+accept 1116
+tip Krazek is in Booty Bay.
+accept 621
+tip Crank Fizzlebub, in the same inn, has this from level 35. Kravel's chain needs it done later on.
+turnin 1180
+tip Wharfmaster Lozgil stands on the docks at the north of the bay.
+accept 1181
+turnin 1181
+accept 1182
+tip Baron Revilgaz is on the top floor of the inn, on the balcony.
+
+map Swamp of Sorrows
+do 1116
+tip The whelps at the western entrance of the swamp drop the dust; the dragonkin of the east drop it too.
+do 79361.2 only shaman
+
+map Badlands
+turnin 1106
+accept 1108
+do 1108
+tip The Stonevault Bonesnappers and Shamans both drop the flakes.
+do 79361.3 only shaman
+turnin 1108
+accept 1137
+
+map Hillsbrad Foothills
+do 1803.1 only warlock
+
+map Alterac Mountains
+do 1136 at 37.5,66.2 "Kill a Mountain Lion for a Fresh Carcass, put it on the Flame of Uzel and kill Frostmaw for his mane"
+tip Mountain lions roam the slopes south and east of the cave. Frostmaw, a level 37 yeti, comes out of the small cave to the carcass.
+
+map Undercity
+turnin 97985
+turnin 1803 only warlock
+accept 1805 only warlock
+tip Jorah Annison wants three Rods of Channeling from the Dragonmaw Shadowwarders and Bonewarders of the Wetlands.
+turnin 1159
+accept 1160
+
+map Tirisfal Glades
+do 1160 at 82.6,33.8 "Take the book Beginnings of the Undead Threat inside the Scarlet Monastery"
+tip The Scarlet Monastery is a dungeon: this step needs a group. Without it the Test of Lore ends here.
+
+map Undercity
+turnin 1160
+accept 6628
+do 6628 icon talk npc 4488 "Answer Parqual Fintallas' question"
+turnin 6628
+accept 1394
+tip Final Passage goes back to Dorn Plainstalker.
+
+map Wetlands
+do 1805 only warlock
+
+map Stranglethorn Vale
+turnin 5762
+do 1182
+tip Kill Foreman Cozzle in his house in the Venture Co. camp, on the shore of Lake Nazferiti, for his key, then open the footlocker beside him.
+do 1107
+tip The Vile Reef lies under the sea just west of Grom'gol. The Saltscale murlocs are elite, and you fight them under water: watch your breath.
+do 621
+tip Farm the mixture at the Ruins of Aboraz by the sea (around 40,59): the mobs there stand apart and pull one at a time, while Jubuwal's are packed together. Leave Zanzil the Outcast himself alone; the witch doctors flee when they are hurt.
+turnin 621
+turnin 1182
+accept 1183
+tip Baron Revilgaz, on the balcony at the top of the inn of Booty Bay. This last Goblin Sponsorship goes back to Pozzik.
+turnin 1116
+accept 1117
+
+# Ratchet and Thunder Bluff ---------------------------------------------------------------------------
+
+map The Barrens
+turnin 1805 only warlock
+accept 1795 only warlock
+do 1795 only warlock
+turnin 1795 only warlock
+
+map Thunder Bluff
+turnin 1136
+
+# The third stay: Dorn and the raceway ---------------------------------------------------------------
+
+map Thousand Needles
+turnin 1394
+turnin 1117
+accept 1118
+tip Back to Booty Bay is for level 35.
+turnin 1137
+turnin 1107
+turnin 1183
+accept 1186 1190
+tip Pozzik offers Keeping Pace once News for Fizzle is handed in to Fizzle Brassbolts.
+turnin 1186
+accept 1187
+tip Razzeric's Seaforium Booster is in Dustwallow Marsh: you go there next.
+note "Talk to Zamek and let him set off his distraction: Rizzle Brassbolts runs out to look" npc 4709 at 79.8,76.9 after 1190
+tip Zamek offers the distraction as a short quest of its own; take it and he does the rest.
+turnin 1190
+tip While Rizzle is away, his plans lie unguarded in the Brassbolts' workshop. If he is back, ask Zamek again.
+accept 1194
+turnin 1194
+
+# Dustwallow Marsh and Booty Bay ----------------------------------------------------------------------
+
+map Dustwallow Marsh
+do 1187
+tip The Gizmorium Shipping Crate lies in the middle of the marsh.
+do 79361.1 only shaman
+tip The Mirefin murlocs crowd the shore north and northeast of Swamplight Manor.
+
+map Stranglethorn Vale
+turnin 1118
+tip Crank Fizzlebub is in Booty Bay. Bring Kravel's Scheme with you.
+accept 1119
+tip The Fool's Stout spoils two hours after you take it, and the quest's timer keeps running while you are logged out: go straight to Kravel at the Shimmering Flats.
+
+# The last stays: the raceway, Gadgetzan, the Ravaging Tempest ---------------------------------------
+
+map Thousand Needles
+turnin 1119
+tip Kravel first: the Fool's Stout has a two-hour timer.
+accept 1120
+turnin 1120
+tip Give the stout to the Gnome Pit Boss next to Kravel.
+accept 1122
+tip Kravel offers it once the gnomes have their stout. It is for Crank Fizzlebub in Booty Bay.
+turnin 1187
+accept 1188
+
+map Tanaris
+fpath 7824
+turnin 1188
+accept 1189
+tip Shreev is in Gadgetzan.
+
+map Thousand Needles
+turnin 1189
+turnin 79361 npc 5905 only shaman
+accept 79366 only shaman
+do 79366 only shaman
+tip The Ravaging Tempest is an elite of level 38-40 that roams the canyon floor between the Boiling Pool and Freewind Post, with elementals at its side: bring help.
+turnin 79366 only shaman
+accept 79442 only shaman
+tip Rau Cliffrunner, in the inn of Freewind Post. The Tempest's Weapons is for Bath'rah the Windwatcher in the Alterac Mountains.
+
+# The last hand-ins -----------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 1122
+
+map Riverglades
+turnin 94930
+
+map Alterac Mountains
+turnin 79442 only shaman
+
+map Mount Hyjal
+turnin 92102 only orc tauren troll

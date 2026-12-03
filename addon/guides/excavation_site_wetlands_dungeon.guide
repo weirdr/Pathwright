@@ -1,0 +1,88 @@
+# Excavation Site: Wetlands (dungeon guide): every quest a Horde character can do in the Excavation
+# Site of the Wetlands, a custom dungeon of this client under the Dragonmaw camp in the middle of
+# the marsh, in one guide: taken at their givers, done inside and handed in. Not a leveling guide
+# and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/excavation_site_wetlands_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16732, plus the quests whose givers, takers, objective targets or drops are inside
+# (area 16732), their chains (m_quest_link, next_in_chain) and the quests whose name or text names
+# the dungeon or one of its creatures. Givers, objectives, prerequisites, drop sources and places
+# are the data's. The entrance is the data's (the `dungeon` table: Wetlands 47.8,56.2). The data
+# has no places inside the dungeon (no dungeon_spawn rows), so the order inside is by quest, not by
+# the way through. Not checked against a quest database or in the game.
+#
+# What is in (all Horde only, level 31, minimum level 24):
+# - Changing Tastes (95697): Borstan, the butcher in Orgrimmar; four Thicket Raptor Meat.
+# - Dragonmaw Rumors (95663): Zaruk in Hammerfall sends you to the Deathstalker Agent who waits
+#   outside the dungeon. The Arathi Highlands full zone guide and the Hillsbrad and Arathi leveling
+#   guide do this errand too; a character who has done it goes straight to the next quest.
+# - Open the Maw (95682), the agent's task after it: Dragonmaw Saboteurs and Warders and a
+#   Dragonmaw Dispatch, handed in to the agent outside.
+# - Elder Knowledge (95664): starts from the Titan Relic that drops inside; to Bashana Runetotem in
+#   Thunder Bluff. Then Earthen Echo (98823), which carries the relic on to Muln Earthfury at
+#   Skywatcher Plateau in Mulgore and ends the chain (the Mulgore full zone guide hands it in too).
+#
+# Left out:
+# - Alliance only: Horrors in the Highland (95646), Seeking Caitlin (95737), Lost in the Thicket
+#   Things (95647) and Heartwoven (95809), Songblade Search (95772) and Fallen in the Fen (95795),
+#   Lost Relic Carry (95810) and Prehistoric Prism (98824), Highland Hides (98815).
+# - The dungeon has no class, profession, seasonal or repeatable quest in the data, and none that
+#   is removed or missing from the client.
+#
+# The route: Orgrimmar (Borstan), Hammerfall (Zaruk), then the Deathstalker Agent in the Wetlands,
+# next to the entrance. Inside: the raptor meat along the way, the relic, the Dragonmaw. Handing
+# in: the agent outside, then Orgrimmar, Thunder Bluff and Mulgore.
+
+guide Excavation Site: Wetlands
+faction horde
+levels 24 31
+dungeon
+
+# ---- The quests to bring ----
+
+map Orgrimmar
+accept 95697
+tip Borstan is the butcher in the Drag.
+
+map Arathi Highlands
+accept 95663
+tip Zaruk is in Hammerfall.
+
+map Wetlands
+turnin 95663
+tip The Deathstalker Agent waits in the hills above the Dragonmaw camp in the middle of the marsh, near the entrance of the Excavation Site.
+accept 95682
+
+# ---- Inside ----
+
+enter Excavation Site: Wetlands
+tip A dungeon for a group.
+do 95697
+tip The meat drops from the raptors inside: Thicket Lurkers, Thicket Hunters, Thicket Stalkers and Shadetooth.
+accept 95664 icon kill "Kill the Relic Guardian, loot the Titan Relic and use it: it starts a quest"
+do 95664
+tip Keep the relic: the quest asks for it at the hand-in.
+do 95682
+tip Kill 2 Dragonmaw Saboteurs and 4 Dragonmaw Warders. The Dragonmaw Dispatch drops from the Dragonmaw Thaumaturgist.
+exit
+
+# ---- Handing in ----
+
+map Wetlands
+turnin 95682
+tip The Deathstalker Agent is outside, where you left it.
+
+map Orgrimmar
+turnin 95697
+
+map Thunder Bluff
+turnin 95664
+tip Bashana Runetotem is on Elder Rise.
+accept 98823
+
+map Mulgore
+turnin 98823
+tip Muln Earthfury is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore.

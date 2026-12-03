@@ -1,0 +1,179 @@
+# Scarlet Monastery (dungeon guide): every quest a Horde character can do inside the Scarlet
+# Monastery, in one guide: taken at its giver, done inside, handed in. Not a leveling guide and not
+# a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/scarlet_monastery_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 796, plus the quests whose givers, takers, objective targets or objective items are
+# inside the instance (dungeon_spawn, area 796), the quests of their chains, and the quests whose
+# name or text names the monastery or one of its bosses. Givers, objectives, prerequisites and
+# places are the data's; the tips on the quest givers are those of our zone guides. Not checked
+# against a quest database or in the game.
+#
+# The four wings are four floors of one instance in the data (dungeon_floor 302 to 305): the
+# Graveyard (Interrogator Vishas, Bloodmage Thalnos), the Library (Houndmaster Loksey, Arcanist
+# Doan), the Armory (Herod) and the Cathedral (Mograine, Whitemane). The data has one entrance for
+# all of them (Tirisfal Glades 82.6,33.8) and no place for each wing's own door, so each wing is one
+# `enter` at that common entrance with a tip that names the wing.
+#
+# What is in:
+# - Into The Scarlet Monastery (1048, Varimathras): Loksey in the Library, Herod in the Armory,
+#   Mograine and Whitemane in the Cathedral.
+# - Hearts of Zeal (1113, Master Apothecary Faranell): 20 hearts from the Scarlets of all four
+#   wings. It follows Going, Going, Guano! (1109), which is done inside Razorfen Kraul, another
+#   dungeon: the lead-in is not written here, and the addon passes Hearts of Zeal for a character
+#   who never did it.
+# - Compendium of the Fallen (1049, Sage Truthseeker in Thunder Bluff): a book in the Library. The
+#   data gives it to orcs, tauren and trolls only (not to the Undead).
+# - Test of Lore (1160, Parqual Fintallas): a book in the Library. It is the eighth quest of the
+#   Test chain of Dorn Plainstalker (Test of Faith 1149, Endurance 1150, Strength 1151, Lore 1152,
+#   1154, 6627, 1159), a story of Thousand Needles that the Thousand Needles full zone guide does:
+#   only the accept is written here, and the addon passes it for a character who has not come that
+#   far. Its end is in: Parqual's question (6628) and Final Passage (1394) back to Dorn.
+# - Vorrel's Revenge (1051): given inside the Graveyard by Vorrel Sengutz; the ring is carried by
+#   Nancy Vishas in the Alterac Mountains, outside; handed in at Tarren Mill.
+# - Mages: Rituals of Power (1951), a book in the Library, with its lead-in from the start: Journey
+#   to the Marsh (1947), Hidden Secrets (1949), Get the Scoop (1950).
+# - Rogues: The Eye of Bhossca (78676), taken alone from inside the monastery. It follows The Horn
+#   of Xelthos (78261, done alone inside Shadowfang Keep, another dungeon, and 78307, which comes
+#   by mail): the lead-in is not written, the addon passes the quest without it.
+#
+# Left out:
+# - Mage's Wand (1952), which follows Rituals of Power: it also asks for Items of Power (1948), a
+#   quest of gathering done in other zones. The Dustwallow Marsh full zone guide does both.
+# - The second The Eye of Bhossca (78699): it comes by mail some time after the first and is
+#   only carried back to the Dead Drop.
+# - Alliance quests: Mythology of the Titans (1050), In the Name of the Light (1053) with Down the
+#   Scarlet Path (261, 1052), Past Due (96800), A Brother In Need (79946).
+# - Quests that only use common goods the Scarlets also drop (cloth, leather, herbs, potions):
+#   they are not monastery quests.
+#
+# The route: the quests to bring, Kalimdor first (Thunder Bluff; for mages Orgrimmar, the marsh and
+# the raceway), then Silverpine for rogues and Undercity, the givers closest to the monastery last. The
+# four wings in the order of their levels: Graveyard, Library, Armory, Cathedral. Then the
+# hand-ins: Undercity, Silverpine for rogues, the ring in the Alterac Mountains and Tarren Mill,
+# and Kalimdor (Thunder Bluff, Thousand Needles, the marsh for mages).
+
+guide Scarlet Monastery
+faction horde
+levels 26 42
+dungeon
+
+# ---- The quests to bring: Kalimdor ----
+
+map Orgrimmar
+accept 1947 only mage
+tip Mages: Deino, the mage trainer in the Valley of Spirits, sends you to Tabetha, whose errand ends with a book inside the Scarlet Monastery.
+
+map Thunder Bluff
+accept 1049
+tip Sage Truthseeker wants a book from the monastery's Library.
+
+map Dustwallow Marsh
+turnin 1947 only mage
+tip Tabetha lives in a hut in the middle of the marsh.
+accept 1949 only mage
+
+map Thousand Needles
+turnin 1949 only mage
+tip Magus Tirth stands at the Mirage Raceway.
+accept 1950 only mage
+do 1950 only mage
+tip The quest sends you to "Plucky" Johnson, a few steps from Tirth.
+turnin 1950 only mage
+accept 1951 only mage
+
+# ---- The quests to bring: Silverpine Forest and Undercity ----
+
+map Silverpine Forest
+accept 78676 only rogue
+tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. It gives this job after The Horn of Xelthos, the one inside Shadowfang Keep.
+
+map Undercity
+accept 1048
+tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+accept 1113
+tip Master Apothecary Faranell is in the Apothecarium. He gives Hearts of Zeal after Going, Going, Guano!, his quest inside Razorfen Kraul.
+accept 1160
+tip Parqual Fintallas is in the Apothecarium. This Test of Lore follows the Test quests of Dorn Plainstalker in Thousand Needles.
+
+# ---- The Graveyard ----
+
+map Tirisfal Glades
+enter Scarlet Monastery: Graveyard at 82.6,33.8 in Tirisfal_Glades
+tip The Graveyard wing. The Scarlet Monastery is a dungeon for five players, with four wings: each wing is a run of its own.
+do 1113 bg
+tip The Scarlets of all four wings and their bosses can drop a Heart of Zeal: the 20 fill up over the runs.
+do 78676 only rogue
+tip Rogues: this job must be done alone, on a run of your own. The quest names a uniform from the stables and the Scryer's Key in the Graveyard.
+accept 1051
+tip Vorrel Sengutz is held beside Interrogator Vishas.
+exit
+
+# ---- The Library ----
+
+enter Scarlet Monastery: Library at 82.6,33.8 in Tirisfal_Glades
+tip The Library wing.
+do 1048.4
+tip Houndmaster Loksey is in the Library wing.
+do 1160
+tip The book Beginnings of the Undead Threat lies in the Library.
+do 1049
+tip The book Compendium of the Fallen lies in the Library.
+do 1951 only mage
+tip The book Rituals of Power lies beside the Compendium of the Fallen.
+exit
+
+# ---- The Armory ----
+
+enter Scarlet Monastery: Armory at 82.6,33.8 in Tirisfal_Glades
+tip The Armory wing.
+do 1048.3
+tip Herod is the boss of the Armory wing.
+exit
+
+# ---- The Cathedral ----
+
+enter Scarlet Monastery: Cathedral at 82.6,33.8 in Tirisfal_Glades
+tip The Cathedral wing.
+do 1048.2
+do 1048.1
+tip Scarlet Commander Mograine and High Inquisitor Whitemane are both in the Cathedral.
+exit
+
+# ---- Handing in: Undercity, Silverpine Forest, Alterac and Tarren Mill ----
+
+map Undercity
+turnin 1048
+turnin 1113
+turnin 1160
+accept 6628
+do 6628 icon talk npc 4488 "Answer Parqual Fintallas' question"
+turnin 6628
+accept 1394
+tip Final Passage goes back to Dorn Plainstalker in Thousand Needles.
+
+map Silverpine Forest
+turnin 78676 only rogue
+
+map Alterac Mountains
+do 1051
+tip Nancy Vishas carries Vorrel's Wedding Ring: she lives in the Uplands.
+
+map Hillsbrad Foothills
+turnin 1051
+tip Monika Sengutz is in Tarren Mill.
+
+# ---- Handing in: Kalimdor ----
+
+map Thunder Bluff
+turnin 1049
+
+map Thousand Needles
+turnin 1394
+
+map Dustwallow Marsh
+turnin 1951 only mage
+tip Tabetha's next quest, Mage's Wand, also asks for her Items of Power: the guide leaves it out.

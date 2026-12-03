@@ -1,0 +1,401 @@
+# Zephras Isle (full zone guide): every quest a Horde character can do on Zephras Isle, the starting
+# zone of the Skyborne, in one guide, at any level. Not a leveling guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/zephras_isle_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16593, plus the quests whose givers, takers, objects or drops are on the isle.
+# Givers, objectives, prerequisites and places are the data's. The route, the places given by hand
+# and the tips are those of Skyborne Starter (1-13), the leveling guide, which plays the isle for
+# both Skyborne races; this guide keeps its Horde side. Not checked in the game.
+#
+# Who it is for: the Windshapers, the Horde's Skyborne race, who start here. The quests the data
+# gives every race are kept for every Horde race; the class quests of the isle's trainers are
+# limited to Windshapers (`only windshaper <class>`: the builder would otherwise give a Skyborne
+# class quest to that class of every race).
+#
+# What it changes from the leveling guide:
+# - No Alliance (High Order) quests: Reading the Leylines, The High Order, A Magical Affront, Stolen
+#   Supplies, The Supreme Magister, The Missing Scholar, Fillion's Mission, Catching Wind, Avenged
+#   Tenfold, Unwelcome Visitors, the mages' quests, and the Alliance twins of the Horde's story
+#   quests.
+# - The Camping 101 quests are asked of the characters with their profession only (`skill`).
+# - No trainers, vendors or inns: a zone guide is not a leveling guide.
+# - The way out is followed to its end: The Earthen Ring (95349) to Mulgore and Welcome to Azeroth
+#   (95350) to Thrall in Orgrimmar.
+#
+# Data fixed here: the hunters' first Taming the Beast (94978) is taken without the other Taming
+#   the Beast (94007), the breadcrumb below: `nopre`. The data's link comes from a quest series that
+#   ties every slot to the one before. The data also gives the four hunter quests of Quel'ana
+#   Quickgale to the Alliance's Skyborne alone; the builder gives a Skyborne class quest to the
+#   class, so Windshaper hunters get them here as in the leveling guide.
+#
+# Left out:
+# - Taming the Beast (94007, "Report to Quel'ana Quickgale"): a breadcrumb that Elayaa Easewind of
+#   Shen'dar offers at level 10, when the route has long left her; the taming quests start without
+#   it.
+# - Call of Fire (98517): the breadcrumb from Thunder Bluff to Sessaria Skystride, for a shaman who
+#   has left the isle; the guide takes Call of Fire (97243) from Sessaria herself.
+# - A Sacrifice in Vain (94493): the other start of Unnerving Silence (94484), which the guide takes;
+#   only one of the two can be done.
+# - The Ancient Hilt (93161), Eluvi'ana (97029) and More Al'Aketh Ears (93459): not in the game
+#   client.
+# - Welcome! (92454), The Malfunctioning Construct (93174), Hopping Helpers (94901), Valanaar
+#   Vintages (94902), Violent Winds (94898), An Epic Ride (99216) and the quests named UNUSED: no
+#   quest giver, or removed.
+# - The Great Outdoors of the other starting zones (96604, 96605, 96607): the same quest as Raan
+#   Wildwind's (96101), given in Durotar, Mulgore and Tirisfal Glades.
+# - Exploring the Horde (93739) and Journey to the Crossroads (98024): Thrall's quests, which begin
+#   in Orgrimmar when the isle's story is over.
+# - Your First Riding Galestrider (96996, level 40) and Swift as the Wind (99203, level 60), the
+#   riding quests of Genn Fairweather south of Valanaar: they ask for a level far above the rest of
+#   the isle (the builder warns of both under any level range that fits the zone) and for the price
+#   of the riding skill.
+# - Alliance quests (see above; Learning to Ride 97205 is the High Order's).
+#
+# The route: Thendal Grove; Shen'dar Village and the highlands; Valanaar and the Gustberry
+# Lowlands; the class quests of Valanaar; Shadowgale Forest; the eastern watchtower and the Shrine
+# of Akir; then the skycutter to Mulgore and on to Thrall.
+
+guide Zephras Isle
+faction horde
+levels 1 13
+zone
+map Zephras Isle
+
+# Thendal Grove ------------------------------------------------------------------------------------
+
+accept 92460
+turnin 92460
+accept 92461
+accept 92462
+do 92461
+do 92462
+tip The Pesky Cirrusflies fly over the meadow east of the vuldren.
+turnin 92462
+accept 92463
+turnin 92461
+accept 92464
+accept 92482 only windshaper hunter
+accept 92483 only windshaper rogue
+accept 92484 only windshaper shaman
+accept 92485 only windshaper druid
+accept 92532 only windshaper warrior
+turnin 92482 only windshaper hunter
+turnin 92485 only windshaper druid
+turnin 92484 only windshaper shaman
+turnin 92532 only windshaper warrior
+turnin 92483 only windshaper rogue
+accept 92598
+accept 93552
+accept 92474
+accept 94414
+do 94414
+turnin 94414
+do 92474 at 43.7,24.1
+tip Climb to the top of the watchtower, jump off and use Walk on Air before you land.
+do 93552 bg
+tip Raw Windstones sit on the ground around the grove; the most are south of the watchtower.
+do 92463
+turnin 92464
+accept 92465
+do 92598 at 48.3,20.6 icon use "Use Skysight at the Elemental Convergence"
+do 92465
+turnin 92465
+accept 92469
+turnin 92598
+turnin 93552
+turnin 92463
+turnin 92469 92474
+accept 92471
+turnin 92471
+accept 92470
+accept 92473
+accept 92466 only windshaper shaman
+do 92473
+do 92470
+accept 92544
+do 92544
+do 92466 bg mobs 251145 251448 only windshaper shaman
+tip The Signet of Akir drops from the Al'Aketh here.
+turnin 92544
+turnin 92473
+turnin 92470
+accept 92472
+accept 96638
+turnin 92466 only windshaper shaman
+accept 92467 after 92466 only windshaper shaman
+do 92467 at 49.7,23.8 icon use "Drink the Earth Sapta at the Rise of Spirits" only windshaper shaman
+turnin 92467 only windshaper shaman
+accept 92468 only windshaper shaman
+turnin 92468 only windshaper shaman
+
+# Shen'dar Village and the highlands ---------------------------------------------------------------
+
+turnin 96638
+accept 96101
+do 96101 icon use "Sit by Raan's Basic Campfire until you have Boosted Rest"
+turnin 96101
+accept 96646
+tip Raan offers a Camping 101 quest for each profession you know; the guide skips the others. Cooking can be learned here.
+accept 97963 skill Alchemy
+accept 97964 skill Blacksmithing
+accept 97965 skill First_Aid
+accept 97967 skill Fishing
+accept 97968 skill Herbalism
+accept 97969 skill Leatherworking
+accept 97970 skill Mining
+accept 97971 skill Skinning
+accept 97972 skill Tailoring
+accept 98284 skill Enchanting
+turnin 92472
+accept 92514
+do 92514
+turnin 92514
+turnin 96646 97963 97964 97965 97967 97969 97970 97971 97972 98284
+turnin 97968 npc 257021
+accept 92595 late
+do 92595 icon talk
+turnin 92595
+accept 94411
+accept 92517
+accept 92515
+accept 92553
+accept 92516 93319
+accept 93951
+accept 93318
+do 92553.2 bg
+tip Galestriders roam the grass north and west of the village.
+do 92553.1 bg mobs 251661 250928 251291
+tip The Small Eggs drop from the Galestriders, the highlands ursera and the hippogryphs.
+do 94411
+do 92517
+do 93319 bg mobs 251918 255534
+turnin 92517
+accept 93036
+turnin 93036
+accept 92529
+tip Sania gives you the Mark of Akir: keep it on to walk among the cultists.
+turnin 93319
+turnin 94411
+do 92515 at 38.9,47.6
+do 93318
+tip Vulgara is an elite and may need a group. If it is too hard, right-click the step to leave the quest out.
+do 92516
+do 93951
+turnin 92529
+accept 92528
+do 92528 icon use "Search the Wardrobe in Falaath Village"
+turnin 92515
+turnin 92553
+turnin 92516
+turnin 93951
+turnin 93318
+turnin 92528
+accept 92550
+accept 93926
+do 92550
+turnin 93926
+accept 93927
+do 93927
+turnin 92550
+turnin 93927
+accept 92579
+accept 93948
+
+# Valanaar --------------------------------------------------------------------------------------------
+
+turnin 92579
+turnin 93948
+accept 93949
+accept 94896 94897
+accept 94484
+accept 92679
+accept 93317
+accept 92700
+turnin 92700
+accept 92708
+do 92708
+turnin 92708
+accept 93735
+turnin 93735
+accept 93737
+do 93737.1 icon talk
+accept 93736
+do 92679.2
+do 93949 mobs 251727 "Kill Skyhoppers until you have the enchanted ones"
+
+# The Gustberry Lowlands, south-west of Valanaar
+
+do 93317 at 53.7,73.2
+tip The Windsong Crawlers live along the water west of Valanaar.
+do 93737.2
+do 92679.1
+turnin 92679
+accept 92682 92683 92684
+accept 92698
+turnin 92698
+do 92682 92683
+tip Use the Flutterfly Swatter on the Flutterflies.
+do 92684 at 50.3,81.3
+do 93737.4
+turnin 92682 92683 92684
+accept 92685
+do 92685
+turnin 92685
+accept 92693
+do 92693.1 icon talk
+do 92693.2
+turnin 92693 at 47.5,78.5
+tip Aamelia stays where you fought Ferauu.
+accept 92703 at 47.5,78.5
+turnin 92703
+turnin 93317
+
+# The class quests of Valanaar (level 10)
+
+accept 94978 nopre only windshaper hunter
+tip The class quests of Valanaar ask for level 10.
+do 94978 mobs 254588 at 53.7,73.2 "Tame a Windsong Crawler with the Taming Rod" only windshaper hunter
+turnin 94978 only windshaper hunter
+accept 94979 only windshaper hunter
+do 94979 mobs 251707 at 56.0,71.2 "Tame an Ornery Galestrider with the Taming Rod" only windshaper hunter
+turnin 94979 only windshaper hunter
+accept 94013 only windshaper hunter
+do 94013 mobs 250874 at 56.0,70.7 "Tame a Vuldren Alpha with the Taming Rod" only windshaper hunter
+turnin 94013 only windshaper hunter
+accept 94050 only windshaper hunter
+turnin 94050 only windshaper hunter
+accept 94003 only windshaper warrior
+tip The class quests of Valanaar ask for level 10. Zaal Stormshield is at the Shrine of Akir, where the guide ends its fighting.
+accept 94006 only windshaper druid
+tip The class quests of Valanaar ask for level 10.
+accept 97243 npc 252382 only windshaper shaman
+tip The class quests of Valanaar ask for level 10.
+turnin 97243 only windshaper shaman
+accept 97244 only windshaper shaman
+do 97244 only windshaper shaman
+turnin 97244 only windshaper shaman
+accept 97245 only windshaper shaman
+do 97245 only windshaper shaman
+turnin 97245 only windshaper shaman
+accept 97257 only windshaper shaman
+do 97257.1 icon use "Wait for Olariaan's ritual at the Brazier of Offering" only windshaper shaman
+do 97257.2 icon use "Carry the Eternal Flame to the brazier in Valanaar before the timer ends" only windshaper shaman
+turnin 97257 only windshaper shaman
+
+# Shadowgale Forest ---------------------------------------------------------------------------------
+
+do 93737.3
+tip A single Construct Parts also lies at 55.2,69.7, by Valanaar.
+accept 93159
+do 93159 icon talk
+turnin 93159
+accept 93160 93172
+accept 98285 skill Engineering
+turnin 98285
+do 93172
+do 93736
+do 94896
+do 94897
+do 93160
+turnin 93160 93172
+turnin 94484
+accept 94486 94487 94485
+accept 93165
+do 94486
+do 94485
+do 94487
+do 93165 mobs 252664 252665
+turnin 93165
+turnin 94486 94487 94485
+accept 94488 94489
+do 94488
+accept 94490 at 65.5,36.3
+tip The Ripped Missive is on Commander Haalien: loot it.
+do 94489.1 icon talk
+do 94489.2 icon use "Heal the wounded druids in the Nightfang Den"
+turnin 94488 94489
+turnin 94490
+accept 94491
+
+# Back to Valanaar, the story goes on -----------------------------------------------------------------
+
+turnin 94491
+turnin 94896 94897
+turnin 93949
+turnin 93736
+turnin 93737
+accept 93738
+turnin 93738
+accept 93746
+do 93746
+turnin 93746
+accept 93740 92871
+turnin 92871
+accept 93320
+
+# The eastern watchtower
+
+turnin 93320
+accept 92642 92645
+turnin 94006 only windshaper druid
+accept 94638 only windshaper druid
+do 92642
+do 92645
+turnin 92642 92645
+accept 92880
+turnin 92880
+accept 92881
+turnin 92881
+accept 92643
+accept 98512
+do 92643.2
+turnin 92643
+do 98512
+turnin 98512
+accept 92644
+do 94638 only windshaper druid
+turnin 92644
+accept 94568
+do 94568 icon talk "Speak with Talaanis Shadowsong and watch the conversation"
+turnin 94568
+accept 92640
+do 92640
+turnin 92640
+accept 93065
+turnin 93065
+accept 92947
+
+# The Shrine of Akir
+
+do 92947.1 92947.2 92947.3
+do 93740 bg mobs 252762 252763 252765 252764
+do 94003 only windshaper warrior
+turnin 92947
+accept 93958
+turnin 93958
+accept 92646
+do 92646 at 65.2,50.4 icon use "Take the portal to the Rohashi Spires and confront Lorthuna"
+turnin 92646
+accept 93836
+turnin 93836
+turnin 93740
+turnin 94003 only windshaper warrior
+turnin 94638 only windshaper druid
+accept 93090
+turnin 93090
+accept 95349
+tip Take the skycutter to Mulgore.
+
+# The way out: Mulgore and Orgrimmar ----------------------------------------------------------------
+
+map Mulgore
+turnin 95349
+accept 95350
+tip Alaana Stormwalker, where the skycutter lands, sends Windshapers on to Thrall in Orgrimmar.
+map Orgrimmar
+turnin 95350
+tip Thrall is in Grommash Hold.

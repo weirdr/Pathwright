@@ -1,0 +1,544 @@
+# Mulgore (full zone guide): every quest a Horde character can do in Mulgore, Red Cloud Mesa and
+# Camp Narache included, in one guide, at any level. Not a leveling guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/mulgore_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 215 and 220, plus the quests whose givers, takers, objects or drops are in Mulgore,
+# and the quests of Thunder Bluff (1638) whose objectives are in Mulgore. Givers, objectives,
+# prerequisites and places are the data's. The route through the zone is that of the Tauren Starter
+# (1-13), the leveling guide, whose Mulgore part this guide contains whole. Not checked against a
+# quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - Skywatcher Plateau, the Earthen Ring's camp in the north-west: the Gloomrise quests (Defending
+#   the Dead 96259, The Broodmother 96261, A Darker Truth 96294, Stronger than Steel 96260, Talkin'
+#   bout Toxins, Mon 96241), level 28 to 30 spiders with an elite broodmother.
+# - The dungeon quests given at Skywatcher Plateau, taken and left to the dungeon: Ancient Gurubashi
+#   Idol (96774, the Drowned City), The Coldbringer's Eye (97196, Razorfen Downs), Zum'rah's Head
+#   (96775, Zul'Farrak), An'she's Radiance (96776, Maraudon), Fragment of the Firelands (97197,
+#   Blackrock Depths), Blackmaw Magic (97198, Blackmaw Hold), and Crystalline Elements (95928, the
+#   Shaper's Terrace in Un'Goro Crater). Unstable Magic (98477) is left with them: its motes drop
+#   from the casters and bosses of the high dungeons and from a few mobs of the Plaguelands and
+#   Silithus, none in Mulgore.
+# - The rest of Stalk With The Earthmother (76160 the Windfury Cones, 76240 the fish), for Tauren
+#   warriors, shamans and druids.
+# - Every Camping 101 quest of Kaga Wildhoof (one for each profession), not only Cooking and
+#   Skinning.
+# - The riding quests of Bloodhoof Village, for Tauren: Learning to Ride (97204) and Your First
+#   Riding Kodo (96982) at 40, Swift as the Wind (99202) and An Epic Ride (99217) at 60.
+# - Earthen Echo (98823), brought from Thunder Bluff by who did the Wetlands excavation; The
+#   Earthen Ring (95349) and Welcome to Azeroth (95350), for Windshapers coming from Zephras Isle.
+# - Class quests given in the zone and handed in outside it: Veteran Uzzek (1505, warriors), Call
+#   of Water (2986, shamans), Call of Air (96136, Windshaper shamans), Lessons Anew (6126, druids),
+#   Child of Nature (94911, Windshaper druids), Hex of Weakness (5655, Troll priests), Touch of
+#   Weakness (5661, Undead priests). The guide delivers them; the chains they open have no part in
+#   Mulgore and are not followed. The two chains the leveling guide follows are kept whole: Call of
+#   Fire (2984, 1524 to 1527) and the druid's bear form (5928, 5922, 5930, 5932, 6002).
+# - Journey to the Crossroads (854) and Sergra Darkthorn (860), in the Barrens.
+#
+# A quest taken outside the zone follows another one (Elder Knowledge before Earthen Echo, the
+# Skyborne starter before The Earthen Ring): the guide does not do those. The addon passes such a
+# quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - The Hunter's Path (6065, 6066, 6067): messengers from the hunter trainers of Thunder Bluff,
+#   Orgrimmar and Durotar to Yaw Sharpmane. The guide reaches Yaw first and takes Taming the Beast
+#   from him, which closes them.
+# - The cloth donations of Oura Stormspinner (99196 to 99199): reputation hand-ins of 60 cloth each,
+#   nothing of them in the zone; Additional Runecloth (99200, 99195) is repeatable.
+# - City errands of Thunder Bluff: Traditions of the Bluff (97485), Kodo Hide Bag (769), The
+#   Barrens Oases (886), the wind rider errand (6362 to 6364), and the quests Thunder Bluff sends to
+#   other zones.
+# - What follows the delivered class quests (Path of Defense, the Call of Water and Call of Air
+#   chains, the druid's cure poison chain, the Windshaper druid's Moonglade) and Exploring the Horde
+#   (93739) after Welcome to Azeroth: other zones.
+# - Call of Earth of Orcs and Trolls (1517, 1518) and of the Alliance (94374, 94375): their
+#   manifestation also stands in Durotar and Dun Morogh, where they are done.
+# - The Darkmoon Faire's quests (seasonal, and not in the client), the Lunar Festival's Bloodhoof
+#   the Elder (8673), the removed Welcome! (5844) and New Kodo quests (7662, 7663), Earth Sapta
+#   (1462) and More Unstable Magic (98476): not in the client. Bristleback Retreat (93066): a quest
+#   of Shen'dralas, two of its mobs have a stray spawn in the data.
+#
+# Race and class quests: the wells chain (748 to 760) is for Tauren; the class notes of Camp
+# Narache, the taming chain, the bear form chain, Journey to the Crossroads and the riding quests
+# too. The builder keeps each for its race and class.
+# Gathering Leather (768) is for Skinners only (the builder reads the skill from the data). The
+# auction house sells the Light Leather for it; skinners can skin it instead.
+# Data notes: the three well-cleansing objectives and Perith's escort have no place in the builder's
+#   data, so their steps give it (Winterhoof 51.8,68.4; Thunderhorn 44.2,51.1; Wildmane 42.7,25.0;
+#   the escort ends at 37.2,64.6).
+#
+# The levels line says 60 because the epic riding quests ask for it; the quests of the plains open
+# at 1 to 10, Gloomrise at 23, the first riding quests at 40, the dungeon quests at 30 to 55, and a
+# zone guide passes no step for the level.
+#
+# The route: Camp Narache; the road north and Kaga's campfire; Bloodhoof Village, with its class and
+# riding quests and the hunter's three beasts, and five loops around it (the west plains and
+# Palemane Rock; the Winterhoof well, the southern gnolls and harpies and Malah Longwind; the
+# northern plains and the Ravaged Caravan; the Thunderhorn well, Seer Wiserunner and the Bael'dun
+# digsite; the Galak centaurs and the Venture Co. mine); Red Rocks, the northern plains and the
+# Wildmane well to Thunder Bluff; Skywatcher Plateau and Gloomrise; the Windfury harpies, Ghost
+# Howl, Arra'chea and the mine again back to Bloodhoof; Thunder Bluff, with the Windfury Cones just
+# outside it. Then the hand-ins outside: Moonglade and Thunder Bluff for druids, the Barrens and
+# Durotar, Orgrimmar, Thousand Needles, Undercity.
+
+guide Mulgore
+faction horde
+levels 1 13
+zone
+leave 96774 97196 96775 96776 97197 97198 95928 98477
+
+# The quest to bring ----------------------------------------------------------------------------------
+
+map Zephras Isle
+accept 95349
+tip Only for a Windshaper who finishes the Skyborne starter: Ayessa Dawnsinger sends you to Mulgore. For anyone else this step is passed.
+
+# Camp Narache ----------------------------------------------------------------------------------------
+
+map Mulgore
+accept 747
+tip Grull Hawkwind stands at the edge of the camp.
+accept 752
+accept 3376
+tip Brave Windfeather walks around the middle of the camp.
+accept 1519
+turnin 752
+tip Greatmother Hawkwind sits by the water well south-east of the camp. Plainstriders roam all around it: kill them on the way for The Hunt Begins.
+accept 753
+do 753
+tip The Water Pitcher stands right beside the well.
+do 747
+tip Feathers and meat don't drop from every plainstrider: kill a few more.
+turnin 747
+accept 750
+accept 3091 3092 3093 3094
+turnin 3091 3092 3093 3094
+turnin 753
+accept 755
+
+# South to Seer Graytongue and the shrine
+
+turnin 755
+tip Seer Graytongue stands in the hills straight south of the camp.
+accept 757 95805
+turnin 95805
+tip The incense burns out after ten minutes: go straight east to the Ritual Fire of the shrine.
+do 750
+tip Mountain Cougars prowl the hills between the shrine and the camp.
+turnin 750
+accept 780
+
+# Brambleblade Ravine, east of the camp
+
+do 780
+tip Battleboars roam the grass east of the camp; the Bristleback Battleboars in the ravine count too.
+do 757
+do 1519
+tip The Ritual Salve drops from the Bristleback Shamans only.
+do 3376
+tip Chief Sharptusk Thornmantle waits in the hut at the far end of the ravine. Pull his guards one by one.
+accept 781 at 59.8,82.2 "Loot the Dirt-stained Map in the small cave at the south end of the ravine"
+tip The map lies inside the small cave: click it.
+turnin 780
+turnin 3376
+turnin 781 757
+accept 763
+accept 96659
+turnin 1519
+accept 1520
+turnin 1520
+tip Go to Kodo Rock, east of the camp, and drink the Earth Sapta there: the Minor Manifestation of Earth appears.
+accept 1521
+turnin 1521
+
+# The road north
+
+accept 1656
+tip Antur Fallow camps by the road west of Camp Narache.
+turnin 96659
+tip Kaga Wildhoof has a campfire by the road just south of Bloodhoof Village.
+accept 96605
+do 96605 icon use "Sit by Kaga's campfire until you have Boosted Rest"
+tip It takes about a minute.
+turnin 96605
+accept 96661 97927 97928 97929 97930 97931 97932 97933 97934 97935 97936 97937
+tip Kaga offers one Camping 101 quest for each profession you have, and Cooking's to everyone: each sends you to its trainer, in the village, in Thunder Bluff or, for engineers, at the Venture Co. mine.
+
+# Bloodhoof Village ------------------------------------------------------------------------------------
+
+turnin 1656
+turnin 763
+accept 745 767
+accept 746
+turnin 767
+accept 771
+accept 743
+accept 766
+accept 96130
+accept 761
+accept 748
+accept 99411
+tip Ahab Wheathoof stands at the north end of the village.
+accept 99079
+tip Brave Wildrunner walks a long path through the village.
+# Tang and Krang Stonehoof stand east of the village; the builder counts them into the hub of Kaga's
+# campfire, south of it, hence `late`.
+accept 99108 late
+do 99108 mobs 10721 "Beat 3 Novice Warriors in duels"
+tip Talk to a Novice Warrior on the training ground to start a duel. You need three wins.
+turnin 99108
+do 96661 icon talk
+turnin 96661
+turnin 97931 97932 97934 97936
+tip The First Aid, Fishing, Leatherworking and Skinning trainers of the village take their Camping 101 quest.
+
+# The class quests and the riding quests of the village
+
+accept 861
+accept 2984 2986
+tip Narm Skychaser, the shaman trainer, sends shamans to the Barrens: Call of Fire at level 10, Call of Water at 20.
+accept 5928
+accept 1505 late
+tip Krang Stonehoof sends warriors of level 10 to Uzzek, at Far Watch Post in the Barrens.
+accept 5655 5661
+tip Var'jun gives Troll and Undead priests of level 10 a quest for their own capital.
+accept 97204
+tip Kar Stormsinger teaches Tauren to ride at level 40: learn Apprentice Riding from him, then see Harb Clawhoof.
+turnin 97204
+accept 96982
+do 96982 icon talk "Inspect the riding kodos and choose your first mount"
+tip The Grey, Brown and White Riding Kodos stand beside Kar Stormsinger.
+turnin 96982
+accept 99202
+tip At level 60 Kar Stormsinger teaches Journeyman Riding.
+turnin 99202
+accept 99217
+do 99217 icon talk "Inspect the armored riding kodos and choose your epic mount"
+tip The Great Gray, Brown and White Kodos stand beside Kar Stormsinger.
+turnin 99217
+# Morin walks the road east of the village, out of the run of visits above: `late` for the builder.
+accept 749 late
+tip Morin Cloudstalker walks the road east of the village.
+path
+
+# Hunters: the three beasts to tame, around the village
+
+accept 6061
+do 6061 mobs 2956 at 53.5,64.0 icon use "Use the Taming Rod on an Adult Plainstrider"
+turnin 6061
+accept 6087
+do 6087 mobs 2959 at 54.5,52.7 icon use "Use the Taming Rod on a Prairie Stalker"
+turnin 6087
+accept 6088
+do 6088 mobs 2970 at 50.6,46.2 icon use "Use the Taming Rod on a Swoop"
+turnin 6088
+accept 6089
+
+# The plains west of the village and Palemane Rock
+
+do 766.1 bg at 39.6,67.5
+do 766.3 bg at 39.4,71.1
+do 766.4 bg at 39.2,65.0
+tip The heart, scale and gizzard drop rarely: keep killing wolves, plainstriders and swoops all over Mulgore.
+do 761 bg at 39.2,65.0
+tip Every swoop drops a quill; there are few here, more on the northern plains.
+do 771.2 bg at 37.3,70.8
+tip Ambercorn are small brown pinecones under the trees.
+do 748.1 at 39.6,67.5
+do 748.2 at 39.4,71.1
+tip Loot one Tender Strider Meat from an Adult Plainstrider for Kyle, too.
+do 96130
+tip Chakuyak is a black wolf in the hills west of the village.
+accept 98430
+tip Perith Stormhoof is a prisoner at Palemane Rock.
+do 745.2 745.3
+tip The Palemane Skinners and Poachers hold Palemane Rock; the Tanners are fewer here, so leave them for the camp south of the village.
+do 98430 at 37.2,64.6 "Escort Perith Stormhoof out of Palemane Rock"
+tip Gnolls jump you on the way out: keep them off Perith.
+
+# Back to the village
+
+do 99411 icon use "Put the Tender Strider Meat down near Kyle the Frenzied"
+tip Kyle runs around the village; drop the meat next to him and he eats it.
+turnin 748
+accept 754
+
+# South-east: the Winterhoof well, the gnolls and harpies, Malah Longwind
+
+do 754 at 51.8,68.4 icon use "Use the Winterhoof Cleansing Totem at the Winterhoof Water Well"
+do 771.1 at 51.8,68.6
+tip The Well Stones are the flat grey rocks around the well.
+do 745.1 at 51.5,73.5
+tip The Palemane camp is just south of the well.
+do 743
+tip The Windfury harpies nest on the hills to the east. Interrupt the Wind Witches' heals.
+turnin 99079
+tip Malah Longwind waits at the eastern edge of Mulgore.
+accept 99081
+
+# Back to the village
+
+turnin 754
+accept 756
+turnin 771
+accept 772
+turnin 745
+turnin 743
+turnin 99081
+accept 99101
+turnin 99101
+accept 99080
+turnin 96130
+turnin 99411
+tip Ahab Wheathoof stands at the north end of the village, on your way out to the northern plains.
+
+# The northern plains and the Ravaged Caravan
+
+do 756
+tip Prairie Stalkers and Flatland Cougars roam the plains north of the village.
+do 761
+do 766.2
+tip Flatland Cougars drop the femur.
+turnin 749
+tip The Sealed Supply Crate lies at the Ravaged Caravan north-east of the village.
+accept 751
+turnin 751
+accept 764 765
+
+# Back to the village
+
+turnin 756
+accept 758
+turnin 761
+turnin 766
+
+# The Thunderhorn well, Seer Wiserunner and the Bael'dun digsite
+
+do 758 at 44.2,51.1 icon use "Use the Thunderhorn Cleansing Totem at the Thunderhorn Water Well"
+turnin 772
+tip You can drink the Water of the Seers by the village fire for the vision, but there's no need to follow it: Seer Wiserunner waits in a small cave south of Thunder Bluff.
+accept 773
+do 746 at 33.1,54.8 mobs 2989 2990 useitem 4702
+tip The Bael'dun dwarves drop the Prospector's Picks. Use them by the forge in the digsite to break them into Broken Tools.
+
+# Back to the village
+
+turnin 758
+accept 759
+turnin 746
+
+# East: the Galak centaurs and the Venture Co. mine
+
+do 99080
+tip Herak the Pillager walks with his centaurs east of the village.
+do 759
+tip The Prairie Wolf Alphas run with the centaurs' camp.
+do 764
+tip Workers and Supervisors fill the camp outside the mine and its tunnels.
+turnin 97930
+tip Engineers: Twizwick Sprocketgrind stands at the Venture Co. mine.
+do 765
+tip Supervisor Fizsprocket is at the back of the mine. He drops Mulgore Expansion Plans: read them.
+accept 98424
+do 98424
+tip The three papers lie in the mine's tunnels.
+turnin 764 765 98424
+accept 98427
+
+# Back to the village
+
+turnin 759
+accept 760
+turnin 99080
+accept 99082
+
+# North: Red Rocks, the plains and the Wildmane well, to Thunder Bluff -------------------------------
+
+accept 833
+do 833
+turnin 833
+turnin 773
+tip The Ancestral Spirit stands among the stones of Red Rocks.
+accept 775
+do 861
+tip Flatland Prowlers are the cougars of the northern plains.
+do 760 at 42.7,25.0 icon use "Use the Wildmane Cleansing Totem at the Wildmane Water Well"
+tip The well is north-east of Thunder Bluff.
+
+map Thunder Bluff
+accept 76156
+tip Take a lift up the bluff. Boarton Shadetotem stands at the south-west edge of the central mesa.
+accept 744
+ah 768.1 npc 8674
+tip Twelve Light Leather cost little here, for Gathering Leather, a quest for Skinners. You can skin it from the beasts of Mulgore instead.
+accept 768
+fpath 2995
+tip Tal stands on the tower in the middle of the city.
+turnin 97927 97928 97929 97933 97935 97937
+tip The Alchemy, Blacksmithing, Enchanting, Herbalism, Mining and Tailoring trainers of the city take their Camping 101 quest.
+turnin 98430 99082 775
+accept 776
+turnin 6089
+tip Holt Thunderhorn is on Hunter Rise.
+turnin 5928
+accept 5922
+tip Turak Runetotem is on Elder Rise, over the bridges east of the central mesa. The Moonglade part comes at the end of the guide.
+accept 98823
+tip Bashana Runetotem, on Elder Rise, gives it after Elder Knowledge, a quest of the Wetlands excavation site.
+
+# Skywatcher Plateau and Gloomrise --------------------------------------------------------------------
+
+map Mulgore
+turnin 95349
+tip Skywatcher Plateau is the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff.
+accept 95350
+turnin 98823
+accept 96259 97198
+accept 94911
+accept 96136 97197
+accept 6126
+accept 98477
+accept 96241 96774 96775
+accept 96260
+accept 97196
+accept 96776
+accept 95928
+tip The camp also gives dungeon quests, which the guide leaves to their dungeons: the Drowned City, Razorfen Downs, Zul'Farrak, Maraudon, Blackrock Depths, Blackmaw Hold, and the Shaper's Terrace in Un'Goro Crater. Unstable Magic asks for motes that drop in the high dungeons, not in Mulgore.
+do 96259
+tip Gloomrise is the spider ground north of the camp. Its spiders are level 27 to 29.
+do 96260
+tip Only the Gloomrise Spinners carry Crystalline Silk, and about one in five has it.
+do 96241 icon use "Use the Toxin Extractor on the Gnawed Corpses of Gloomrise"
+turnin 96259
+accept 96261
+turnin 96260
+turnin 96241
+do 96261
+tip Broodmother Valraxx is a level 30 elite at the far north end of Gloomrise: bring help.
+accept 96294 at 33.7,6.8 "Loot the Bloody Parchment from Broodmother Valraxx and read it"
+turnin 96261 96294
+
+# The Windfury harpies, Ghost Howl, Arra'chea and the mine
+
+do 744
+tip The Windfury Sorceresses and Matriarchs nest on Windfury Ridge, around Thunder Bluff. Interrupt their spells.
+accept 770 at 32.3,25.6 "If you meet Ghost Howl, kill him and loot the Demon Scarred Cloak"
+tip Ghost Howl is a white wolf who roams the north of Mulgore. If you don't see him, right-click the step to skip the quest.
+do 768 bg
+do 776
+tip Arra'chea is a lone giant kodo of the northern plains.
+do 76156 icon use "Wear the Venture Co Disguise and take 5 Seaforium Mining Charges from the Blasting Supplies"
+tip The carts of blasting supplies stand in the camp outside the mine.
+do 98427
+tip The Venture Co. Clearclutter works the hill north-west of the mine.
+
+# Back to the village
+
+turnin 98427
+turnin 760
+accept 98435
+turnin 770
+
+# Thunder Bluff and the Windfury Cones -----------------------------------------------------------------
+
+map Thunder Bluff
+turnin 76156
+accept 76160
+turnin 744
+turnin 768
+turnin 776
+turnin 98435
+tip Hamuul Runetotem is on Elder Rise, over the bridges east of the central mesa.
+turnin 94911
+turnin 861
+accept 860
+tip Melor Stonehoof is on Hunter Rise, over the bridge south of the central mesa.
+
+map Mulgore
+do 76160 spots 38.1,22.5 31.5,32.6 51.5,21.1 icon use "Gather 8 Windfury Cones and grind them into Pine Salve with the Mortar and Pestle"
+tip The cones lie on the ground around the bluff: most to the north-west of the city, some to the west and to the north-east.
+
+map Thunder Bluff
+turnin 76160
+accept 76240
+do 76240 at 39.4,65.8 icon use "Fillet a Raw Brilliant Smallfish with the Knife Set in front of Boarton Shadetotem"
+tip Buy the fish or catch it, then use the knives while standing by Boarton.
+turnin 76240
+
+# Druids: Moonglade and the bear form -----------------------------------------------------------------
+
+map Moonglade
+turnin 5922
+accept 5930
+do 5930
+tip The Great Bear Spirit is in the woods north-west of Nighthaven.
+turnin 5930
+accept 5932
+turnin 6126
+tip Dendrite Starblaze is in Nighthaven. His own tasks are not part of this guide.
+
+map Thunder Bluff
+turnin 5932
+accept 6002
+
+# The Barrens and Durotar -----------------------------------------------------------------------------
+
+map The Barrens
+do 6002
+tip Use the Cenarion Lunardust at the Moonkin Stone, on the road from Mulgore to Camp Taurajo, defeat Lunaclaw, then speak with its spirit.
+accept 854
+tip Kirge Sternhorn, at Camp Taurajo, sends Tauren on to the Crossroads.
+turnin 854
+turnin 860
+turnin 2984
+tip Kranal Fiss walks around north-east of the Crossroads.
+accept 1524
+turnin 1505
+tip Uzzek stands at Far Watch Post, by the bridge to Durotar. His own tasks are not part of this guide.
+turnin 2986
+tip Islen Waterseer stands on the coast south of Ratchet. Her own tasks are not part of this guide.
+
+map Durotar
+turnin 1524
+tip Telf Joolam is on top of the hill south of the road, just over the bridge into Durotar.
+accept 1525
+do 1525.2
+tip The Burning Blade Cultists hide in Dustwind Cave, beside Drygulch Ravine.
+
+map The Barrens
+do 1525.1 at 54.8,26.2 mobs 3267 3268
+tip The Razormane Water Seekers and Thornweavers in the quilboar camp north-east of the Crossroads drop the Fire Tar.
+
+map Durotar
+turnin 1525
+accept 1526
+do 1526
+tip The Minor Manifestation of Fire is at the top of Telf's hill.
+turnin 1526
+accept 1527
+
+map The Barrens
+turnin 1527
+
+# The last hand-ins -----------------------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 6002
+
+map Orgrimmar
+turnin 95350
+tip Thrall is in Grommash Hold, in the Valley of Wisdom.
+turnin 5655
+tip Ur'kyo is in the Valley of Spirits.
+
+map Thousand Needles
+turnin 96136
+tip Prate Cloudseer stands near Freewind Post. His own tasks are not part of this guide.
+
+map Undercity
+turnin 5661
+tip Aelthalyste is in the War Quarter.

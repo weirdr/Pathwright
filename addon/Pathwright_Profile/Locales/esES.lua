@@ -227,6 +227,7 @@ FG.Locales.esES = {
     ["Built into the addon"] = "Incluidas en el addon",
     ["Imported"] = "Importadas",
     ["Full Zone Guides"] = "Guías de zona completas",
+    ["Dungeon Guides"] = "Guías de mazmorra",
     ["From the app"] = "De la aplicación",
     ["made for another race or class"] = "hecha para otra raza o clase",
     ["No guide yet: import one in /pw"] = "Aún no hay guía: importa una en /pw",
