@@ -1477,13 +1477,16 @@ end
 
 --- The quest item's cooldown on its button.
 function Toolstrip:Cooldowns()
-    if not GetItemCooldown then return end
+    -- The newer clients keep the call in C_Container only.
+    local read = C_Container and C_Container.GetItemCooldown or GetItemCooldown
+    if not read then return end
     Each(function(b)
         local a = ActionOf(b)
         if a and a.kind == "item" and b:IsShown() then
             local id = tonumber(a.link:match("item:(%d+)"))
-            local start, duration = GetItemCooldown(id)
-            if start then b.cooldown:SetCooldown(start, duration) end
+            local start, duration = read(id)
+            -- A start of 0 clears the spinner once the item is ready.
+            if start then b.cooldown:SetCooldown(start, duration or 0) end
         end
     end)
 end
