@@ -2311,6 +2311,9 @@ do
         { "TheBarrensStonetalonMountainsAshenvale2428", "Etched Phial", 5867, 1195 },
         { "DesolaceShendralas4343", "Tattered Journal", 260347, 93644 },
         { "WesternEasternPlaguelands5658", "Dalson Cabinet Key", 12739, 5060 },
+        -- The Flame in a Bottle (12814), not the Scourge Banner (12807) the accept itself hands out.
+        { "WesternEasternPlaguelands5658", "Flame in a Bottle", 12814, 5096 },
+        { "WesternPlaguelands", "Flame in a Bottle", 12814, 5096 },
     }
     local register = FG.Builtin.Register
     for _, n in ipairs(notes) do
