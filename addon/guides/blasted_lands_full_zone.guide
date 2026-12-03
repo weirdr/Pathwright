@@ -1,0 +1,322 @@
+# Blasted Lands (full zone guide): every quest a Horde character can do in the Blasted Lands, in one
+# guide, at any level (its quests ask for 45, the warriors' for 50, the warlocks' for 60). Not a
+# leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/blasted_lands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 4, plus the quests whose givers, takers, objects or drops are in the Blasted Lands.
+# Givers, objectives, prerequisites and places are the data's. The route, the places and the tips are
+# those of our own guides: Stranglethorn Vale, Swamp of Sorrows & Blasted Lands (50-51) for the
+# Bloodmages, Kum'isha and the warrior quests, The Fallen Hero (55-60) for the Stones of Binding, Kirith,
+# Loramus, Galvan and the triad, and Stranglethorn Vale & Swamp of Sorrows (46-47) for the start of the
+# Fallen Hero's chain. Not checked against a quest database or in the game.
+#
+# The zone has no Horde town: most of its quests are the Fallen Hero of the Horde's (the game files
+# them under the Blasted Lands, though he stands at the Swamp of Sorrows end of the pass), and the
+# guide starts and ends with him.
+#
+# What it adds to those guides:
+# - The whole Fallen Hero chain in one guide, from Fall From Grace (2784) to its last quest, You Are
+#   Rakh'likh, Demon (3628), which The Fallen Hero (55-60) left out as a full group's fight.
+# - The Burning Beast (81900), read in the Searing Gorge and handed in to Bloodmage Lynnore, with
+#   Chains That Bind (81917) after it, and Brought to Heel (81919, hunters and druids).
+# - Vek'zol (91548), taken from Zevrost in Orgrimmar after the Sin'dorei Tome of Azshara.
+# - The Found One (93684) from Magtoor in the Swamp of Sorrows, with Visions of Another (93679) before
+#   it at the same draenei, and the two To Serve Kum'isha (2521, 93685).
+# - The warlocks' Doomguard quests of Daio the Decrepit (7581, 7582, 7583).
+#
+# A quest taken outside the zone often follows another one (the Sin'dorei Tome before Vek'zol, the
+# Notes on Draenethyst of Desolace before Magtoor's quests): the guide does not do those. The addon
+# passes such a quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - The Bloodmages' and Kum'isha's repeat quests (Rage of Ages 2582, Spirit of the Boar 2584, Salt of
+#   the Scorpok 2586, Infallible Mind 2602, Spiritual Domination 2604, Kum'isha's Endeavors 2522, One
+#   Draenei's Junk... 3502): repeatable item turn-ins, and not in the game client.
+# - Voodoo Feathers (8425, warriors, the Fallen Hero): done wholly inside the Temple of Atal'Hakkar.
+# - The Grand Alliance (91882, Ambassador Ardalan): given in Nethergarde Keep, an Alliance keep, and
+#   handed in to an Alliance NPC in Mount Hyjal.
+# - Demon Hunter's Hunter (91877, Loramus Thalipedes): a Mount Hyjal quest, not one of this chain.
+# - Shadows of Doom (9085): the Scourge invasion event. Bellowrage the Elder (8647) and the Fire
+#   Festival (9323): seasonal, removed. The Craftsman's Writs handed in to Kum'isha: random writs.
+# - To Serve The Draenei (93572): no giver in the game data.
+# - Deflective Surface (87295) and the other quests of Nethergarde Keep: Alliance only.
+#
+# The route: first the quests to bring (Orgrimmar, the Searing Gorge, Magtoor); the Fallen Hero, Stonard
+# and the Swamp Talker; then one loop of the Blasted Lands, anticlockwise from the Bloodmages: Dreadmaul
+# Hold, the scorpid valley, the Altar of Storms, Daio, Kum'isha's plateau, the stones of the south and
+# the east, the Shadowsworn of Serpent's Coil, and back to the Bloodmages. The Fallen Hero, then
+# Serpent's Coil again for Kirith (and the warriors' Shadowsworn), the Fallen Hero and Stonard. Then the
+# trips outside: Orgrimmar, Azshara (Loramus), Winterspring and Dire Maul for warlocks, Galvan in
+# Stranglethorn Vale. Last, the group fights of the zone: the triad, the Doomguard, Razelikh the Defiler
+# and Teremus the Devourer's sphere.
+
+guide Blasted Lands
+faction horde
+levels 60 60
+zone
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Orgrimmar
+accept 91548
+tip The quests of this first part are taken outside the Blasted Lands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Zevrost, in the Cleft of Shadow, gives it after the Sin'dorei Tome of Summoning quests of Azshara.
+accept 8417 only warrior
+tip Sorek, the warrior trainer in the Valley of Honor, sends you to the Fallen Hero of the Horde.
+ah 2603.1 npc 8673 "Buy 14 Vulture Gizzards at the auction house, for the Bloodmages (optional)"
+tip The vultures of the Blasted Lands are few and spread over the whole zone, and the three quests that want gizzards need 14.
+ah 2601.1 npc 8673 "Buy 11 Basilisk Brains at the auction house, for the Bloodmages (optional)"
+
+map Searing Gorge
+accept 81900
+tip The Weathered Etching stands in the Twilight camp in the west of the Searing Gorge.
+
+map Swamp of Sorrows
+fpath 6026
+accept 93679
+tip Magtoor is at the Harborage, the draenei camp in the north-west of the swamp. He gives it after Abridged Notes on Draenethyst, which comes from Azore Aldamort in Desolace.
+turnin 93679
+accept 93684
+
+# The Fallen Hero, Stonard and the Swamp Talker -------------------------------------------------------
+
+accept 2784
+tip The Fallen Hero of the Horde stands alone by the road south-west of Stonard, at the top of the pass to the Blasted Lands. Nearly every quest of the zone is his.
+do 2784 icon talk "Ask the Fallen Hero of the Horde why he is here and hear his story to the end"
+tip Talk to him again and pick "Why are you here?" rather than the quest, then wait the few seconds until his story ends.
+turnin 2784
+accept 2621
+turnin 8417 only warrior
+accept 8423 only warrior
+tip Seven Helboars, in the Blasted Lands: they are killed among the boars of the Bloodmages.
+turnin 2621
+tip Dispatch Commander Ruag is upstairs in the big building of Stonard.
+accept 2622
+turnin 2622
+tip Bengor stands inside a building by the south gate.
+accept 2623
+do 2623
+tip The Swamp Talker is in Stagalbog Cave (its mouth is near 66,76): keep right inside, to the room at the back (around 62,89), where he stands with two or three murlocs and calls more, one at a time.
+turnin 2623
+accept 2801 after 2623
+do 2801 icon talk "Listen to the Fallen Hero of the Horde tell his tale"
+turnin 2801
+accept 2681
+tip Each Stone of Binding you click calls up one of the Fallen Hero's tormented men as a hostile servant: kill it next to the stone, or the binding fails.
+
+# The Bloodmages --------------------------------------------------------------------------------------
+
+map Blasted Lands
+accept 2581 2583 2585
+tip Bloodmage Drazial and Bloodmage Lynnore stand side by side, south of the pass from the Swamp of Sorrows.
+accept 2601 2603
+tip Their five quests all want the same five things: 14 Vulture Gizzards, 11 Basilisk Brains, 6 Blasted Boar Lungs, 6 Scorpok Pincers and 5 Snickerfang Jowls. Each quest's counter stops at its own share, so keep looting until you hold all of them.
+turnin 81900
+accept 81917
+accept 81919 only hunter druid
+tip Hunters and druids only. Lynnore gives you an Infernal Lasso: keep it.
+
+# Dreadmaul Hold --------------------------------------------------------------------------------------
+
+do 2603.1 bg mobs 5982 5983 8299 "Kill vultures for 14 Vulture Gizzards in all"
+do 2581.1 bg mobs 5984 5985 8300 "Kill snickerfangs for 5 Snickerfang Jowls in all"
+do 2681.2 at 42.5,12.5 "Free 2 Servants of Grol at the two Stones of Binding of Dreadmaul Hold"
+tip Dreadmaul Hold is the ogre camp just west of the Bloodmages; its ogres are level 45 to 47. The stones stand at 41.5,13.1 and 43.6,11.9, and the Servants of Grol are level 53-54. Grol's third stone is far south, at 49.9,43.9: the guide passes it later.
+tip Teremus the Devourer, a level 60 elite dragon, flies over the whole zone: watch the sky and keep out of his way.
+accept 87451 at 42.6,13.2 icon kill "Kill Dreadmaul ogres at Dreadmaul Hold until one drops a Carved Stone Trinket, then use it to start Memories of Rockard"
+tip The Dreadmaul Maulers and Warlocks of the south (around 48,43, level 53 to 55) drop it too.
+
+# The scorpid valley and the Altar of Storms ----------------------------------------------------------
+
+do 2585.1 at 47.3,20.4 mobs 5988 8301 "Kill Scorpok Stingers for 6 Scorpok Pincers in all"
+tip The valley just south-west of the Bloodmages crawls with scorpoks; Black Slayers and Starving Snickerfangs share it.
+do 81917 bg
+tip Every kind of Shadowsworn drops the Infernal Chain Links: those of the Altar of Storms, in the west (level 53 to 55), and those of Serpent's Coil, in the east (51 to 53).
+do 2681.4 at 41.0,38.0 "Free 3 Servants of Sevine at the stones around the Altar of Storms, on the west side"
+tip The stones stand at 38.1,33.5, 41.3,39.7 and 42.8,41.4, below the Shadowsworn camp of the Altar of Storms. The servants are level 55-56: pull the cultists near a stone first.
+do 91548 at 39.2,33.1 mobs 247015 useitem 246778 "Use the Sin'dorei Tome of Summoning at the Altar of Storms and kill Vek'zol for his heart"
+tip Vek'zol is a level 55 elite, among the Shadowsworn of the altar: clear around the place first, and bring help.
+accept 7581 7582 only warlock
+tip Warlocks only, at level 60: Daio the Decrepit stands at the mouth of the Tainted Scar, in the south-west. Both of his tasks are far away, in Dire Maul and in Winterspring: the guide does them on its trip to Kalimdor.
+
+# Kum'isha and the plateau around her -----------------------------------------------------------------
+
+turnin 93684
+tip Kum'isha the Collector, a draenei, stands alone in the middle of the wastes.
+accept 93685
+accept 3501 2521
+do 2521 bg mobs 7846
+do 93685 bg mobs 7846
+tip Both To Serve Kum'isha want a Flawless Draenethyst Sphere, one each. Any creature here can drop one, but hardly ever does; Teremus the Devourer always carries one. The guide comes back for him at the end, with a group.
+do 3501 bg mobs 5993 5991 5985 5982
+tip Any creature in the Blasted Lands can drop an Imperfect Draenethyst Fragment, about one in a hundred. One is enough.
+do 2583.1 bg mobs 5993 5992 8303 "Kill boars for 6 Blasted Boar Lungs in all"
+do 2601.1 at 52.9,38.3 mobs 5991 5990 8302 "Kill Redstone Crystalhides for 11 Basilisk Brains in all"
+tip Crystalhides and Helboars graze together around Kum'isha and west of her, around 47,36. They share spawn points: killing one kind brings the other back, so kill both.
+do 2583.1 at 46.4,36.0 mobs 5993 5992 8303 "Kill Helboars for 6 Blasted Boar Lungs in all"
+do 8423 at 46.4,36.0 only warrior
+tip Seven Helboars for the Fallen Hero, from the same herd.
+do 81919 at 48.5,40.9 mobs 221740 useitem 220216 only hunter druid
+tip Calefactus the Unleashed is a level 50 elite who roams the middle of the zone, between the Rise of the Defiler and the south. He carries the Fel Lifeblood.
+
+# The stones of the south and the east ----------------------------------------------------------------
+
+do 2681.2 at 49.9,43.9 "Free the third Servant of Grol at the stone south of Kum'isha"
+tip The stone stands among the Dreadmaul Maulers and Warlocks (level 53 to 55).
+do 2681.1 at 57.0,55.0 "Free 9 Servants of Razelikh at the stones of the south"
+tip The stones are spread over the south-centre of the zone: 51.3,57.7, 53.3,59.7, 54.0,53.6, 55.6,48.2, 62.2,51.6, 63.2,57.2 and 63.8,55.9. The servants are level 57. Only seven stones are known; if you run short, wait by a used stone for it to come back.
+do 2581.1 at 59.1,43.1 mobs 5985 8300 "Kill Snickerfang Hyenas for 5 Snickerfang Jowls in all"
+tip The hyena packs roam east and south-east of Kum'isha. Hyenas share spawn points with the scorpoks, so the scorpid valley in the north has some too.
+do 2681.3 at 64.5,40.5 "Free 3 Servants of Allistarj at the stones along the east side"
+tip The stones run north along the east side: 64.5,46.8, 63.9,40.5 and 65.0,34.5. The servants are level 54-55.
+do 81917 at 65.0,36.0
+tip The Shadowsworn camp of Serpent's Coil is crowded: pull a few at a time.
+do 2603.1 at 61.0,27.2 mobs 5982 5983 8299 "Kill Black Slayers for 14 Vulture Gizzards in all"
+tip Black Slayers circle in small groups at a handful of spots: here in the north-east (62,26), east of Kum'isha (56,36), south-east of her (55-60,41-45) and in the scorpid valley (46-50,17-19).
+
+# Back to Kum'isha, then north to the Bloodmages ------------------------------------------------------
+
+do 3501 at 53.0,38.5 mobs 5993 5991 5985 5982 "Kill anything around Kum'isha until an Imperfect Draenethyst Fragment drops"
+tip No fragment yet? It's about one kill in a hundred: unless you're close, skip Everything Counts (right-click it) rather than grind for it.
+turnin 3501
+note "Count your bags: 14 Vulture Gizzards, 11 Basilisk Brains, 6 Blasted Boar Lungs, 6 Scorpok Pincers and 5 Snickerfang Jowls" npc 7363
+tip Get what is missing on the way north: the scorpoks and the vultures of the valley are on the road back.
+turnin 2601 2603
+turnin 2581 2583 2585
+turnin 81917
+turnin 81919 only hunter druid
+
+# The Fallen Hero and the Spectral Lockbox ------------------------------------------------------------
+
+map Swamp of Sorrows
+turnin 2681
+accept 2702
+turnin 2702
+tip Corporal Thund Splithoof, a ghost, stands a few steps west of the Fallen Hero.
+accept 2701
+turnin 2701
+tip The Spectral Lockbox is on the ground beside Thund: open it for your reward.
+accept 2721
+turnin 8423 only warrior
+accept 8424 only warrior
+tip Twenty Adepts, ten Cultists and twenty Thugs of the Shadowsworn, back in the Blasted Lands.
+
+# Kirith, at Serpent's Coil ---------------------------------------------------------------------------
+
+map Blasted Lands
+do 8424 at 63.6,39.2 only warrior
+tip The Shadowsworn of Serpent's Coil, on the way to Kirith. Pull a few at a time.
+note "Kill Kirith the Damned at the back of Serpent's Coil, in the north-east of the Blasted Lands: the Spirit of Kirith rises beside him" npc 7728 after 2721
+tip Kirith the Damned is a level 55 elite demon: clear the Shadowsworn (51-53) on the way in, and bring help. If the Spirit of Kirith already stands there, just talk to it.
+turnin 2721
+accept 2743
+
+# The Fallen Hero and Stonard -------------------------------------------------------------------------
+
+map Swamp of Sorrows
+turnin 2743
+accept 2744
+turnin 8424 only warrior
+tip The Fallen Hero's next task for warriors, Voodoo Feathers, is not in this guide: its trolls are inside the Temple of Atal'Hakkar.
+turnin 87451
+tip Dispatch Commander Ruag, in Stonard.
+
+# Kalimdor: Orgrimmar and Loramus Thalipedes ----------------------------------------------------------
+
+map Orgrimmar
+turnin 91548
+
+map Azshara
+turnin 2744
+tip Loramus Thalipedes stands alone on an island in the bay south-east of the zone's middle: ride east from Valormok to the shore and swim out. Sons and Servants of Arkkoroc, elite water elementals (53-55), drift in the water around it: go around them.
+accept 3141
+do 3141 icon talk "Ask Loramus Thalipedes to tell his story, and listen to the end"
+turnin 3141
+accept 3508
+do 3508 at 60.8,66.3 icon text "Wait beside Loramus while he performs the enlightenment ritual"
+turnin 3508
+accept 3509
+turnin 3509
+tip Lord Arkkoroc, a huge friendly sea giant, stands in the Temple of Arkkoran on the east coast. The makrura around the temple (53-55) are hostile.
+accept 3510
+do 3510.1 at 58.5,41.5 mobs 6140 "Kill Hetaera south-west of the temple and loot Hetaera's Beaten Head"
+do 3510.2 at 58.5,41.5 mobs 6140 "Loot Hetaera's Bloodied Head from her"
+do 3510.3 at 58.5,41.5 mobs 6140 "Loot Hetaera's Bruised Head from her"
+tip Hetaera is a level 55 elite hydra who roams between 56.7,44.8 and 60.0,40.2, among elite Sons and Servants of Arkkoroc: pull her alone, and bring help. All three heads come from one kill.
+turnin 3510
+accept 3511
+turnin 3511
+accept 3602
+do 3602 at 52.5,82.0 "Pick up 20 Crystallized Azsharite from the Azsharite Formations of southern Azshara"
+tip Use the Felhound Tracker Kit as soon as you reach the formations: the felhound sniffs out hidden deposits, and the kit vanishes after ten minutes. Formations lie from 45,70 to 63,90.
+tip The cliff giants here are elites (Cliff Breakers, Thunderers and Walkers): give them room. Azuregos, a level 63 world dragon, walks the same valley: keep away from him.
+turnin 3602
+accept 3621
+
+# Warlocks: Winterspring and Dire Maul ----------------------------------------------------------------
+
+map Winterspring
+do 7582 only warlock
+tip The Hederine demons of Darkwhisper Gorge, at the south end of Winterspring, drop the Tears of the Hederine, about one in three. They are level 59-60 elites: bring a group.
+
+map Feralas
+do 7581 at 64.8,30.2 only warlock "Loot 15 Satyr Blood from the Wildspawn satyrs of the Warpwood Quarter, inside Dire Maul"
+tip This part is inside the Dire Maul dungeon and needs a group. The Wildspawn satyrs drop the blood about one time in three.
+
+# Galvan the Ancient ----------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 3621
+tip Galvan the Ancient, of the Mithril Order, camps east of Grom'gol between Zul'Gurub and the Mosh'Ogg mound: ride east along the northern road.
+accept 3625
+do 3625 icon text "Wait for Galvan to forge your weapon"
+turnin 3625
+tip Choose the sword, the dagger or the staff: each carries the Felcurse that the triad needs.
+accept 3626
+
+# The triad -------------------------------------------------------------------------------------------
+
+map Swamp of Sorrows
+turnin 3626
+accept 3627
+tip The triad cannot die while their amulets protect them: use your Enchanted Azsharite Felbane weapon on each of them (the Felcurse) to weaken them, then kill them. It works once every three minutes and wears off after a varying time. All three are elites of level 58 and 59: this needs a group.
+
+map Blasted Lands
+do 3627.2 at 42.6,13.0 mobs 7665 "Kill Grol the Destroyer at Dreadmaul Hold for the Amulet of Grol"
+tip Grol is a level 58 elite ogre in the middle of the hold: clear the ogres around him first.
+do 3627.3 at 40.8,30.0 mobs 7667 "Kill Lady Sevine at the Altar of Storms for the Amulet of Sevine"
+tip Lady Sevine is a level 59 elite caster among the Shadowsworn (53-55): clear the camp before you pull her, and interrupt her spells.
+
+# Warlocks: the Doomguard -----------------------------------------------------------------------------
+
+turnin 7581 7582 only warlock
+accept 7583 only warlock
+do 7583 at 41.2,70.2 mobs 12396 useitem 18601 only warlock "Use the Glowing Crystal Prison on a Doomguard Commander in the Tainted Scar, then bring back the Imprisoned Doomguard"
+tip The Doomguard Commanders are level 61 elites, deep in the Tainted Scar among other elite demons, and the one you imprison fights to break free: bring a group.
+turnin 7583 only warlock
+
+# The triad, and Razelikh the Defiler -----------------------------------------------------------------
+
+do 3627.1 at 66.7,29.2 mobs 7666 "Kill Archmage Allistarj at Serpent's Coil for the Amulet of Allistarj"
+tip Archmage Allistarj is a level 58 elite mage in Serpent's Coil, near where Kirith fell: interrupt his casts and keep the Felcurse up.
+
+map Swamp of Sorrows
+turnin 3627
+accept 3628
+
+map Blasted Lands
+do 3628 at 47.4,30.5 mobs 7664 useitem 10757 "Summon Razelikh the Defiler on top of the Rise of the Defiler with the Ward of the Defiler, and take his horn"
+tip Razelikh is a level 60 elite demon lord, summoned at the Altar of the Defiler on top of the Rise of the Defiler, in the middle of the zone: this needs a full group. The Deathly Usher, at the north foot of the Rise (48.2,23.1), and the Runes of the Defiler around it are the way to the top.
+do 2521 mobs 7846 "Kill Teremus the Devourer for a Flawless Draenethyst Sphere"
+tip Teremus the Devourer, the level 60 elite dragon who flies over the whole zone, always drops one sphere: he needs a group. No group? Skip it (right-click).
+turnin 2521
+do 93685 mobs 7846 "Kill Teremus the Devourer again for a second Flawless Draenethyst Sphere"
+tip The second To Serve Kum'isha wants a sphere of its own.
+turnin 93685
+
+map Swamp of Sorrows
+turnin 3628
+tip Hand the Fallen Hero the horn and the Ward of the Defiler: the chain ends here.

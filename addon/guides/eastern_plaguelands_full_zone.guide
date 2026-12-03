@@ -1,0 +1,446 @@
+# Eastern Plaguelands (full zone guide): every quest a Horde character can do in the Eastern
+# Plaguelands, in one guide, at any level from 60 on (its class quests ask for 60, most of the
+# others for 50 to 58). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/eastern_plaguelands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 139, plus the quests whose givers, takers, objects or drops are in the Eastern
+# Plaguelands. Givers, objectives and prerequisites are the data's. The route through the zone, its
+# places and its tips are those of Western & Eastern Plaguelands (56-58), the leveling guide, whose
+# Eastern Plaguelands part this guide contains whole. Not checked against a quest database or in the
+# game.
+# Places: many NPCs and mobs of the zone have spawns on an older map of it beside today's (Tirion
+# Fordring, Nathanos Blightcaller, Caretaker Alen, Egan, Augustus, Crusader Lord Valdelmar, the
+# named mobs), so their places are given by hand with "at", from the spawn of today's map.
+# River Ends (7790) and Rapid Escape (8152), the start of the Argent Arbiter chain, are marked
+# removed in the data but are in the game (the leveling guide's finding): they are kept, since
+# Argent Arbiter (97986) follows Rapid Escape.
+#
+# What it adds to the leveling guide:
+# - Tirion Fordring's chain to its end: Of Love and Family (5848, the painting inside Stratholme),
+#   Find Myranda (5861), Scarlet Subterfuge (5862) and In Dreams (5944), in the Western Plaguelands.
+# - The Lost Tablets of Mosh'aru (5065), from Tanaris: the tablets stand in Zul'Mashar.
+# - Poisoned Water (6804), from Duke Hydraxis in Azshara: its elementals are in the Infectis Scar.
+# - A Plague Upon Thee (5901, 5902, 6390), from the Bulwark: the termites are in Plaguewood.
+# - The Argent Dawn Commission of Light's Hope (5503), Leonid Barthalomew (5522, from the Burning
+#   Steppes) and Betina Bigglezink (5531).
+# - The Ras Frostwhisper chain where it passes through the zone: The Dying, Ras Frostwhisper (5462),
+#   Menethil's Gift (5463-5464, inside Stratholme) and Soulbound Keepsake (5465).
+# - The dungeon set chain where it passes through the zone: In Search of Anthion (8930), Dead Man's
+#   Plea (8945, inside Stratholme), Proof of Life (8946), Anthion's Strange Request (8947) and
+#   Anthion's Old Friend (8948), which is left to Dire Maul.
+# - Class quests: A Warning and The Balance of Light and Shadow (7621-7622, priests), Exorcising
+#   Terrordale (97176, paladins) and Oh No Ye Don't! (84319, a paladin quest of Corin's Crossing).
+# - Sister Pamela (5601) and Duke Nicholas Zverenhoff (6030), which the leveling guide only carried,
+#   are taken here, in Everlook.
+#
+# A quest taken outside the zone often follows another one (The God Hakkar before the Lost Tablets,
+# Egg Collection before Leonid Barthalomew, The Human, Ras Frostwhisper before The Dying, the first
+# part of the dungeon set chain before In Search of Anthion, Acts of Mercy before Exorcising
+# Terrordale): the guide does not do those. The addon passes such a quest, and its steps, for a
+# character who never did its lead-in.
+#
+# Left out:
+# - Quests done wholly inside Stratholme or Scholomance: The Flesh Does Not Lie (5212), The Active
+#   Agent (5213), The Great Fras Siabi (5214), Houses of the Holy (5243), The Archivist (5251) and
+#   what follows it (5262-5265), The Restless Souls of Egan (5282), Ramstein (6163), Dawn's Gambit
+#   (4771), Plagued Hatchlings (5529), The Lich, Ras Frostwhisper (5466). The Final Tablets (4788) is
+#   inside Blackrock Spire.
+# - The rest of the dungeon set chain after Anthion's Old Friend (8949, 8950, The Challenge 9015,
+#   Anthion's Parting Words and Bodley's quests): inside Dire Maul and the Blackrock dungeons.
+#   Hunting for Ectoplasm (8924), a link of the same chain from Tanaris: one of its three ectoplasms
+#   is here, the others in Silithus and Winterspring.
+# - Naxxramas: The Dread Citadel (9121-9123, the attunement, bought with reputation), Echoes of
+#   War, The Fall of Kel'Thuzad, the frost resistance armor of Craftsman Wilhelm and the armor set
+#   hand-ins: raid quests.
+# - Argent Dawn turn-ins: the Scourgestones, the Valor Token quests (Cryptstalker Armor Doesn't Make
+#   Itself... 9124, Bonescythe Digs 9126, The Elemental Equation 9128, Binding the Dreadnaught 9131,
+#   Savage Flora 9136 and They Call Me "The Rooster" 9141, which need reputation and open the
+#   repeatable hand-ins), the Mantles of the Dawn (5513, 5517) and the Craftsman's Writs.
+# - The Scourge Invasion quests (Shadows of Doom, Under the Shadow, Light's Hope Chapel, the letters
+#   from the front): a world event.
+# - Little Pamela (5142), from Marlene Redpath: the same errand as Sister Pamela, which is taken.
+# - Send Me On Me Way (84414) and A Thane's Gratitude (84332), paladin quests at the Undercroft: the
+#   data has no link for them, one objective without data, and the quest between them is the
+#   Alliance's.
+# - Alliance quests (Fragments of the Past, The Eastern Plagues, Stormwind's High Order...), the
+#   Lunar Festival elders and the removed quests.
+#
+# The route: first the quests to bring, Kalimdor then the Eastern Kingdoms, in by the Thondroril
+# River; the leveling guide's loop (Tirion, Nathanos, Darrowshire, the southern fields, Corin's
+# Crossing, Light's Hope, the north, Plaguewood and Terrordale, back to the south-west); Light's Hope
+# and the north-east; a trip to Undercity, the Bulwark and the Western Plaguelands (Renfray, Marlene,
+# Chromie); Carlin's villains, Nathanos' Scarlet missions and the Stratholme quests; the Western
+# Plaguelands again (Caer Darrow, Myranda, Hearthglen); the marauders, Chromie and the Battle of
+# Darrowshire; then the hand-ins: the Bulwark, Orgrimmar, Azshara and Tanaris.
+
+guide Eastern Plaguelands
+faction horde
+levels 60 60
+zone
+leave 8948
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 8930
+tip The quests of this first part are taken outside the Eastern Plaguelands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Mokvar gives it once the first part of his dungeon set chain is done. Keep the Extra-Dimensional Ghost Revealer he gives you.
+
+map Azshara
+accept 6804
+tip Duke Hydraxis stands on an island off the far south-east coast. Keep the Aspect of Neptulon he gives you.
+
+map Winterspring
+accept 6030
+accept 5601
+tip Gregor Greystone and Jessica Redpath stand side by side in Everlook.
+
+map Tanaris
+accept 5065
+tip Prospector Ironboot, at Steamwheedle Port, gives it after The God Hakkar, a Sunken Temple quest.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Burning Steppes
+accept 5522
+tip Tinkee Steamboil, at Flame Crest, gives it after Egg Collection, a Blackrock Spire quest.
+
+map Undercity
+accept 5961
+tip Lady Sylvanas Windrunner, in the Royal Quarter, sends you to Nathanos Blightcaller.
+ah 6026.1 npc 8672
+ah 6026.2 npc 8672
+ah 6026.3 npc 8672
+ah 6026.4 npc 8672
+tip Smokey LaRue at Light's Hope wants 2 Thorium Bars, a Golden Rod, 8 Hi-Explosive Bombs and 8 Unstable Triggers. They come from blacksmiths and engineers: buy them here, or bring a crafter.
+
+map Tirisfal Glades
+accept 97176 only paladin
+tip Danitha Morr, at Bandarion Keep, gives it after Acts of Mercy. Keep the Exorcism Censer.
+accept 5901
+tip Mickey Levine is at the Bulwark. Keep the Empty Termite Jar.
+
+map Western Plaguelands
+accept 5462
+tip Magistrate Marduke, at Caer Darrow, gives it after The Human, Ras Frostwhisper, a Scholomance quest.
+accept 7790 at 70.1,44.1 "Accept River Ends from the Fallen Skyborne"
+tip The two dead elves lie on the riverbank, where the Thondroril River crosses into the Eastern Plaguelands.
+
+# Up the Thondroril River -----------------------------------------------------------------------------
+
+map Eastern Plaguelands
+do 7790 at 4.0,33.0 icon text "Follow the Thondroril River north to the waterfall"
+turnin 7790 "Turn in River Ends at the Argent Wayfinder"
+accept 8152
+
+# Tirion Fordring and the south-west ------------------------------------------------------------------
+
+accept 5542 5543 5544 at 5.2,35.6
+tip Tirion lives in the little house by the river.
+turnin 5961 at 22.4,63.8
+tip Nathanos Blightcaller keeps to the yard of Marris Stead.
+accept 6022 6042 6133 at 22.4,63.8
+accept 6024
+tip The Torn Scroll lies at the mouth of the Undercroft, the crypt south of Marris Stead. Its writer, Infiltrator Hameya, walks far to the north-east.
+turnin 5601
+tip Pamela Redpath's ghost stands by a house in the ruins of Darrowshire.
+accept 5149
+do 5149 at 33.0,78.8 icon pickup "Find the doll's head, left side and right side in the ruins of Darrowshire"
+tip Each piece lies in one of the ruined houses; picking them up can call Ghosts of the Past (ice armor, Frost Shock). Combine the three in your bags.
+turnin 5149
+accept 5152 5241
+
+# The southern fields, Corin's Crossing and the Infectis Scar ----------------------------------------
+
+do 5544 bg at 36.6,70.1
+do 5543 bg at 29.6,71.7
+do 5542.1 at 28.6,71.0
+do 5543 at 37.8,71.1
+do 5544 at 42.8,52.3
+tip Carrion Grubs crawl all over the south, Carrion Devourers in the north; both drop the meat.
+do 6042.1 bg at 42.1,53.6
+do 5542.2 bg at 46.5,47.8
+accept 84319 only paladin
+tip Orthas stands in Corin's Crossing. His armor is in Plaguewood.
+do 6022 mobs 8531 8525 8526 8543 at 52.5,59.0
+tip Corin's Crossing is full of Scourge: once you loot the first Living Rot you have 10 minutes for the other six. Then use the Mortar and Pestle.
+do 6804 mobs 8519 8520 at 54.2,68.5 icon use "Use the Aspect of Neptulon on the poisoned elementals for 12 Discordant Bracers"
+tip The Plague Ravagers and Blighted Surges are the water elementals of the Infectis Scar, south of Corin's Crossing. The Discordant Surge carries the bracers.
+do 5542.2 at 59.3,58.3
+do 6042.1 at 58.8,54.2
+
+# Light's Hope Chapel ---------------------------------------------------------------------------------
+
+fpath 12636
+accept 9665
+tip Emissary Gormok stands by the flight master. Capturing a tower flags you for PvP.
+turnin 8152 npc 16284 at 70.9,48.2
+accept 97986 at 70.9,48.2
+accept 6026
+do 6026 at 70.9,48.4 icon get
+tip If you bought Smokey's parts in Undercity, give them now; otherwise bring them on your next visit.
+turnin 6026
+accept 6041
+accept 84398 at 71.9,48.3
+do 84398
+tip The book lies inside the chapel. Oran Snakewrithe in Undercity collects it, with two more of the zone's books.
+turnin 6030
+accept 5503
+turnin 5503
+tip Put the Argent Dawn Commission on as a trinket while you quest here: the Scourge then drop Scourgestones for the Argent Dawn.
+turnin 5241
+accept 5211
+turnin 5522
+accept 5531
+turnin 5531
+turnin 5462
+accept 5463
+tip Menethil's Gift is inside Stratholme: the guide goes there later, with the other Stratholme quests.
+accept 6021 5281 at 69.9,53.7
+tip Caretaker Alen tends the graves south of the chapel.
+
+# The north: Eastwall, Blackwood Lake, Northpass and Quel'Lithien ------------------------------------
+
+do 5211 bg at 57.3,31.1 icon talk "Free 15 Darrowshire Spirits: talk to the spirits that rise from slain ghouls and flayers"
+tip Kill the ghouls and flayers of the Plaguelands: a Darrowshire Spirit rises from some of them. Talk to it to free it.
+do 9665.2 at 59.0,39.4 icon use "Capture Eastwall Tower: stand by its banner until it turns to the Horde"
+accept 84400 at 47.3,42.2
+do 84400
+turnin 97986
+tip The other Argent Dawn field camp stands north-west of Blackwood Lake.
+accept 98109
+do 5542.3 bg at 42.8,31.1
+do 6042.2 bg at 42.3,31.5
+do 9665.3 at 49.2,18.2 icon use "Capture Northpass Tower: stand by its banner until it turns to the Horde"
+do 6133.1 at 45.4,13.0
+do 6133.2 at 45.4,13.0
+do 6133.3 at 45.4,13.0
+do 6133.4 at 45.3,12.7
+tip The Quel'Thalas Registry lies upstairs in the Quel'Lithien Lodge.
+turnin 98109
+tip Adon lives in the hut north-west of Northdale, by the road to Quel'Thalas.
+accept 97988
+tip Corswyn Aseril waits in Orgrimmar: keep this for the end of the guide.
+
+# Plaguewood, the gate of Stratholme and Terrordale ---------------------------------------------------
+
+do 5901 bg at 37.0,19.9 icon use "Gather 100 Plagueland Termites with the Empty Termite Jar"
+tip Use the Empty Termite Jar on the Large Termite Mounds.
+do 84319 bg mobs 8543 at 30.3,25.2 only paladin
+tip The Stitched Horrors of Plaguewood carry Orthas' armor.
+do 6041 at 27.4,23.9 icon use "Use Smokey's Special Compound at the Mark of Detonation inside 8 ziggurats and slaughterhouses"
+tip Plant the bomb and run out of the building before it blows.
+accept 84401 at 26.4,15.1
+do 84401
+turnin 8930 at 26.1,11.3
+tip Use the Extra-Dimensional Ghost Revealer at the gate of Stratholme: the ghost of Anthion Harmon shows himself.
+accept 8945 at 26.1,11.3
+tip Dead Man's Plea is done inside Stratholme: the guide goes there later, with the other Stratholme quests.
+accept 7621 only priest
+tip Eris Havenfire stands north of Terrordale, west of Stratholme.
+turnin 7621 only priest
+accept 7622 only priest
+do 7622 at 17.4,12.2 only priest "Save 50 Peasants before 15 are slain"
+tip The Death Post shows how many peasants have been slain.
+turnin 7622 only priest
+do 5542.3 at 28.3,32.8
+do 6042.2 at 27.0,33.0
+do 84319 mobs 8543 at 30.3,25.2 only paladin
+do 5901 at 23.0,28.4 icon use "Gather 100 Plagueland Termites with the Empty Termite Jar"
+do 9665.4 at 18.2,25.1 icon use "Capture Plaguewood Tower: stand by its banner until it turns to the Horde"
+do 97176 at 11.6,21.1 only paladin
+tip Use the Exorcism Censer in Terrordale to drive out the Terrordale Spirits, and destroy 25 of them.
+accept 6164 at 11.4,26.4
+tip Augustus the Touched hides in a hut in Terrordale. He sells to you once he has his book back.
+do 6164
+turnin 6164 at 11.4,26.4
+turnin 5281 at 11.4,26.6
+tip Egan shares the hut. His own Restless Souls is done inside Stratholme: the guide leaves it out.
+
+# Back to the south-west ------------------------------------------------------------------------------
+
+turnin 5542 5543 5544 at 5.2,35.6
+accept 5742 at 5.2,35.6
+do 5742 at 5.2,35.6
+turnin 5742 at 5.2,35.6
+accept 5781 at 5.2,35.6
+turnin 6022 6042 6133 at 22.4,63.8
+accept 6135 6136 at 22.4,63.8
+tip Nathanos offers Ramstein too: it is done inside Stratholme, and the guide leaves it out.
+do 6021 at 23.1,72.6
+tip Zaeldarr the Outcast walks inside the Undercroft.
+do 5781 at 23.9,74.2
+tip Mercutio Filthgorger isn't in the crypt: stand right on the Loose Dirt Mound by the Undercroft and click it, and he (level 57) rises with three Crypt Robbers. Stay on the mound until you loot his hammer, or the quest fails. Kill Mercutio first and loot him; the robbers are slow to reset and come back if you try to split them.
+do 9665.1 at 34.1,64.1 icon use "Capture Crown Guard Tower: stand by its banner until it turns to the Horde"
+do 6135 at 25.8,58.7
+tip Duskwing, a level 60 elite bat, flies a wide circle north and east of Marris Stead.
+turnin 6135 at 22.4,63.8
+turnin 5781 at 5.2,35.6
+accept 5845 at 5.2,35.6
+
+# Light's Hope and the north-east ---------------------------------------------------------------------
+
+turnin 84319 only paladin
+turnin 5211
+turnin 6021 at 69.9,53.7
+turnin 6041
+turnin 9665
+do 5845
+tip The Symbol of Lost Honor lies in the ruined church of Northdale.
+do 5065.1
+tip The Mosh'aru tablets stand in Zul'Mashar, the troll ruins in the far north-east.
+do 5065.2
+do 6024 at 61.9,11.3
+tip Infiltrator Hameya walks the road north-east of Northdale, towards Zul'Mashar.
+do 6136 at 48.7,25.3
+tip Borelgore, a level 61 elite, roams the wastes between Northdale and Plaguewood: bring help.
+turnin 6136 at 22.4,63.8
+accept 6144 at 22.4,63.8
+turnin 6024
+tip Dig up Hameya's chest at the Mound of Dirt behind the Undercroft.
+turnin 5845 at 5.2,35.6
+accept 5846 at 5.2,35.6
+
+# Undercity, the Bulwark and the Western Plaguelands --------------------------------------------------
+
+map Undercity
+turnin 6144
+accept 6145
+turnin 84398 84400 84401
+tip Oran Snakewrithe stands in the Apothecarium.
+
+map Tirisfal Glades
+turnin 5901
+accept 5902
+
+map Western Plaguelands
+turnin 5902
+tip The barrel goes in the middle of Northridge Lumber Camp.
+accept 6390
+tip Take the empty barrel back to Mickey Levine at the Bulwark: the guide passes there at its end.
+turnin 5152
+tip Marlene Redpath haunts the farm south of Andorhal.
+accept 5153
+do 5153
+tip Joseph's Wedding Ring is at his monument, just east of Marlene.
+turnin 5153
+tip Chromie waits in the ruined inn at the west end of Andorhal.
+accept 5154
+do 5154
+tip The Musty Tomes lie in the town hall of Andorhal; only one of them is the Annals. The real one has clean white pages; the grey, dark ones are fakes that call up mobs, and opening fakes can make the real one appear.
+turnin 5154
+accept 5210
+turnin 5846
+tip Artist Renfray's ghost stands on the beach of Caer Darrow, the island of Scholomance.
+accept 5848
+tip The painting is inside Stratholme: the guide goes there next, with the other Stratholme quests.
+
+# Carlin's villains and Nathanos' Scarlet missions ---------------------------------------------------
+
+map Eastern Plaguelands
+turnin 5210
+accept 5181 5168
+do 5181.1
+tip Horgus' skull sits on a pike by the shore west of Blackwood Lake.
+do 5181.2
+tip The Shattered Sword of Marduk lies by a wrecked wagon on the road north of Corin's Crossing.
+do 6145 mobs 12337 at 54.8,46.8
+tip The Crimson Courier, a level 60 elite, rides the roads between Tyr's Hand and Stratholme.
+turnin 6145 at 22.4,63.8
+accept 6146 at 22.4,63.8
+do 6146 at 22.4,63.8 icon use "Open Nathanos' Chest: the Grand Crusader's Command and the Rotten Apple"
+turnin 6146 at 75.2,71.2
+tip Eat the Rotten Apple at the gate of Tyr's Hand: the guise lets you walk to Crusader Lord Valdelmar.
+accept 6147 at 75.2,71.2
+turnin 6147 at 22.4,63.8
+accept 6148 at 22.4,63.8
+do 6148 at 57.2,64.9
+tip Demetria, a level 61 elite, rides from Tyr's Hand towards Stratholme with her guards: bring help. Wait for her on the road.
+turnin 6148 at 22.4,63.8
+
+# Stratholme ------------------------------------------------------------------------------------------
+
+do 5848 at 26.5,10.4 "Find the painting 'Of Love and Family' inside Stratholme"
+tip Inside the Stratholme dungeon: this step needs a group. The painting is in the Scarlet Bastion, hidden behind another painting that shows the twin moons.
+turnin 5463 at 26.5,10.4 "Place the Keepsake of Remembrance at Menethil's Gift, inside Stratholme"
+tip Inside the Stratholme dungeon: this step needs a group.
+accept 5464 at 26.5,10.4
+do 8945 at 26.5,10.4 "Rescue Ysida Harmon from Baron Rivendare, inside Stratholme"
+tip Inside the Stratholme dungeon: this step needs a group.
+turnin 8945 at 26.5,10.4
+accept 8946 at 26.5,10.4
+turnin 8946 at 26.1,11.3
+accept 8947 at 26.1,11.3
+do 8947 at 26.1,11.3 icon get
+tip Anthion wants 3 Dark Iron Bars, 20 Enchanted Leather, 3 Mooncloth and 4 Cured Rugged Hides: crafted goods, to buy or have made.
+turnin 8947 at 26.1,11.3
+accept 8948 at 26.1,11.3
+tip Anthion's Old Friend goes to Falrin Treeshaper, in the library of Dire Maul: the guide leaves it to the dungeon.
+turnin 5464
+accept 5465
+turnin 5848 at 5.2,35.6
+accept 5861 at 5.2,35.6
+
+# The Western Plaguelands: Caer Darrow, Myranda and Hearthglen ----------------------------------------
+
+map Western Plaguelands
+turnin 5465
+tip Magistrate Marduke, at Caer Darrow. His next quest is inside Scholomance: the guide leaves it out.
+turnin 5861
+tip Myranda the Hag sits by Uther's Tomb.
+accept 5862
+tip Speak to Myranda for the Scarlet Illusion before you ride to Hearthglen.
+do 5168.2
+tip Redpath's Shield lies by the barn of Gahrron's Withering.
+do 5168.1
+tip Davil's Libram is upstairs in the town hall of Hearthglen, among many Scarlets.
+turnin 5862
+tip Highlord Taelan Fordring is inside Mardenholde Keep, in Hearthglen. Under the Scarlet Illusion the Scarlets let you pass.
+accept 5944
+do 5944 at 42.0,14.8 "Escort Taelan Fordring out of Hearthglen"
+tip An escort through all of Hearthglen: bring a group.
+
+# The marauders of Darrowshire ------------------------------------------------------------------------
+
+map Eastern Plaguelands
+turnin 5944 at 5.2,35.6
+turnin 5168 5181
+accept 5206
+do 5206 mobs 8529 at 73.0,34.5
+tip Scourge Champions drop Fetid Skulls: wave the Mystic Crystal over each one, and only some turn into Resonating Skulls. More champions walk the Fungal Vale in the west.
+turnin 5206
+accept 5941
+
+# Chromie and the Battle of Darrowshire ---------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5941
+accept 5721
+
+map Eastern Plaguelands
+do 5721 at 33.6,78.5 icon talk "Place the Relic Bundle in the Darrowshire square, win the battle and speak with Joseph Redpath"
+tip Keep Davil Lightfire alive until Horgus the Ravager dies, and Captain Redpath until he turns into Redpath the Corrupted, a level 60 elite. Bring a group.
+turnin 5721
+accept 5942
+turnin 5942
+tip Joseph's Chest stands behind Pamela's house.
+
+# The hand-ins ----------------------------------------------------------------------------------------
+
+map Tirisfal Glades
+turnin 6390
+turnin 97176 only paladin
+
+map Orgrimmar
+turnin 97988
+tip Corswyn Aseril stands in the Valley of Wisdom.
+
+map Azshara
+turnin 6804
+
+map Tanaris
+turnin 5065
+tip The Final Tablets, which follows, is inside Blackrock Spire: the guide leaves it out.

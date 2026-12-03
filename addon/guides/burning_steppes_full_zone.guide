@@ -1,0 +1,263 @@
+# Burning Steppes (full zone guide): every quest a Horde character can do in the Burning Steppes and
+# on the floor of Blackrock Mountain, in one guide, at any level from 52 on. Not a leveling guide: it
+# follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/burning_steppes_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 46, plus the quests whose givers, takers, objects or drops are in the Burning Steppes
+# (Blackrock Mountain's floor is mapped onto the zone). Givers, objectives, prerequisites and places
+# are the data's. The route through the zone is that of Searing Gorge & Burning Steppes (51-52), the
+# leveling guide, whose Burning Steppes half this guide contains whole. Not checked against a quest
+# database or in the game.
+#
+# What it adds to the leveling guide:
+# - Grark Lorkrub (4122) and his escort, Precarious Predicament (4121), for who did the two KILL ON
+#   SIGHT quests of Kargath inside Blackrock Depths.
+# - The Rise of the Machines to Lotwil Veriatus (4062), and Tinkee's chain through Everlook: Felnok
+#   Steelspring (4808), Chillwind Horns (4809), Return to Tinkee (4810).
+# - Yuka Screwspigot (4324), the lead-in from Steamwheedle Port.
+# - Red Bag Blues (84146), whose bag lies in the zone, Poacher's Den (84211) around it, and the two
+#   quests after it, Bookin' it Back (84212) and Rift Away (84213). The data gives Poacher's Den and
+#   Rift Away to warriors only.
+# - The dungeon quests given in the zone, taken and left to the dungeon: Dark Iron Legacy (3802),
+#   A Taste of Flame (4024), The Heart of the Mountain (4123) and Ribbly Screwspigot (4136) for
+#   Blackrock Depths; Kibler's Exotic Pets (4729), En-Ay-Es-Tee-Why (4862), Mother's Milk (4866) and
+#   Egg Freezing (4734) for Blackrock Spire.
+# - A class quest: the warlock's Dreadsteed chain at the Altar of Storms (7562 to 7631). Imp
+#   Delivery (7629) is done inside Scholomance and the chain cannot go on without it; Dreadsteed of
+#   Xoroth (7631) is taken and left to Dire Maul.
+#
+# A quest taken outside the zone often follows another one (the KILL ON SIGHT quests before Grark
+# Lorkrub, Frosty Favors before Red Bag Blues, Trinkets... before the first A Taste of Flame): the
+# guide does not do those. The addon passes such a quest, and its steps, for a character who never
+# did its lead-in.
+#
+# Left out:
+# - Alliance quests (Morgan's Vigil, the Marshal Windsor chain, the Ruins of Thaurissan survey).
+# - Attunement to the Core (7848): a raid attunement, done inside Blackrock Depths.
+# - Done wholly inside a dungeon and given outside the zone: Disharmony of Fire (3907), The Rise of
+#   the Machines (4063), Operation: Death to Angerforge (4132), Commander Gor'shak (3981) for
+#   Blackrock Depths; Blackhand's Command (7761), Egg Collection (4735) and Leonid Barthalomew
+#   (5522) after it, for Blackrock Spire. Tinkee Steamboil (4907), Felnok's messenger quest to Egg
+#   Freezing: it would be a second trip to Everlook for a quest Tinkee gives herself.
+# - Bodley's quests in Blackrock Mountain (9032 and what follows): the dungeon armor set chain,
+#   begun far away and done inside dungeons.
+# - The Librams of Mathredis Firestar (4463, 4481 to 4484): not in the client. Legacy of Valor
+#   (84124), the Elders' Lunar Festival quests (8636, 8683) and the old Attunement (7487): removed.
+# - Ever After (82062): no known giver. Magma or Lava? (84396): hidden in the data, a book handed in
+#   in Undercity. Shadows of Doom (9085): the Scourge Invasion event.
+# - The Craftsman's Writ handed in to Gorzeeki Wildeyes: a random writ, not a zone quest.
+#
+# The Rise of the Machines (4061) is given in Kargath only once Krom'Grul (3822) is handed in there
+# (the data does not say so: `after`), and its reavers walk the Burning Steppes: hence two rides
+# from Kargath.
+#
+# The levels line says 60 because the dungeon quests, the Red Bag chain and the warlock chain ask
+# for 55 to 60; the main quests of the zone open at 48 to 52, and a zone guide passes no step for
+# the level.
+#
+# The route: first the quests to bring (Steamwheedle Port, Everlook, Stonard for warlocks, Kargath);
+# through the Searing Gorge into Blackrock Mountain (Franclorn, Overmaster Pyron); the Altar of
+# Storms; Flame Crest; the east (Dreadmaul Rock, the broodlings, Cyrus Therepentous); Flame Crest;
+# the Tablet of the Seven and the Red Bag; Grark Lorkrub at the Blackrock Stronghold and his escort
+# to Blackrock Mountain; Kargath; back for the reavers; Kargath and Lotwil Veriatus. Then Everlook
+# (Felnok, Nami, the owlbeasts), Tanaris and Tirisfal; and back to Flame Crest for Tinkee, with the
+# rest of the warlock's chain (the Altar of Storms, Jaedenar in Felwood, the Altar again).
+
+guide Burning Steppes
+faction horde
+levels 60 60
+zone
+leave 3802 4024 4123 4136 4729 4862 4866 4734 7631
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Tanaris
+accept 4324
+tip The quests of this first part are taken outside the Burning Steppes and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself. Yorba Screwspigot is at Steamwheedle Port.
+
+map Winterspring
+accept 84146
+tip Nami, in Everlook, gives it after Frosty Favors, which comes from the D.E.L.T.A lab in southern Tanaris.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Swamp of Sorrows
+accept 7562 only warlock
+tip Greshka, in Stonard, sends level 60 warlocks to Mor'zul Bloodbringer; Kurgul in Orgrimmar gives the same quest.
+
+map Badlands
+accept 3821
+tip Thal'trak Proudtusk paces the road at the west end of Kargath and only offers the quest when he stops.
+accept 3906
+tip Thunderheart patrols around Kargath: find him or wait for him to come back.
+accept 4122
+tip Lexlort, in Kargath, gives it after the two KILL ON SIGHT quests of the Wanted posters, both done inside Blackrock Depths.
+
+# Blackrock Mountain ----------------------------------------------------------------------------------
+
+map Burning Steppes
+accept 3801
+tip Franclorn's spirit stands on his monument in the middle of Blackrock Mountain and only the dead see him: fall into the lava, release, and walk back as a ghost.
+turnin 3801
+accept 3802
+tip Dark Iron Legacy is done inside Blackrock Depths: the guide leaves it to the dungeon. Resurrect at your body and step out of the lava quickly.
+do 3906 at 34.8,85.3 in Searing_Gorge
+tip Overmaster Pyron, a level 52 elite fire elemental, stands outside the Blackrock Depths portal, down on the lowest level of the mountain: bring help.
+
+# The Altar of Storms ---------------------------------------------------------------------------------
+
+turnin 7562 only warlock
+tip Mor'zul Bloodbringer and Gorzeeki Wildeyes stand at the Altar of Storms, in the hills west of Blackrock Mountain.
+accept 7563 only warlock
+tip The Raging Beast's Blood comes from the owlbeasts of Winterspring: the guide goes there after the zone.
+
+# Flame Crest -----------------------------------------------------------------------------------------
+
+fpath 13177
+tip Flame Crest is the orc camp on the northern ridge, east of the Blackrock Stronghold.
+turnin 4324
+accept 4136
+accept 4123
+accept 4296
+accept 4726
+accept 4729 4862
+accept 4866
+tip Ribbly Screwspigot and The Heart of the Mountain are Blackrock Depths quests; Kibler's two and Ragged John's Mother's Milk are Blackrock Spire quests. The guide leaves them to the dungeons.
+
+# The east: Dreadmaul Rock, the broodlings and Cyrus ----------------------------------------------------
+
+do 4726 bg
+tip Use the Draco-Incarcinatrix 900 on a Black Broodling, kill it, then pick up the essence it leaves on the ground. Taking damage interrupts the device, so use it before the broodling reaches you.
+turnin 3821
+tip Sha'ni's remains lie on the altar at the top of Dreadmaul Rock: click them and her spirit appears.
+accept 3822
+do 3822
+tip Krom'Grul walks the caves of Dreadmaul Rock, just north of the altar.
+accept 4022
+tip Cyrus waits in the small cave at the eastern edge. This one is for whoever did Trinkets... in the Searing Gorge and has its Hoard of the Black Dragonflight.
+do 4022.1 at 95.1,31.6 icon use "Open the Hoard of the Black Dragonflight for its Black Dragonflight Molt"
+do 4022.2 icon talk "Show the Black Dragonflight Molt to Cyrus Therepentous"
+turnin 4022
+accept 4023
+tip Without the molt, Cyrus asks for proof instead.
+do 4023
+tip The Frenzied Black Drake is a level 54 elite next to Cyrus' cave: bring help.
+turnin 4023
+accept 4024
+tip The last A Taste of Flame is done inside Blackrock Depths: the guide leaves it to the dungeon.
+do 4726
+tip The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock.
+
+# Flame Crest, the tablet and the Red Bag -------------------------------------------------------------
+
+turnin 4726
+accept 4808
+tip Felnok is in Everlook: the guide goes there after the zone.
+do 4296 icon use "Transcribe the Tablet of the Seven"
+tip The tablet stands in the Ruins of Thaurissan, south-west of Flame Crest.
+turnin 84146
+tip The Red Bag lies north of the Ruins of Thaurissan, below the ridge.
+accept 84211
+do 84211
+tip The hampers and flanges lie on the ground around the Red Bag; the smugglers and bootleggers south of it carry them too.
+
+# Grark Lorkrub ---------------------------------------------------------------------------------------
+
+turnin 4122
+tip Grark Lorkrub is in the Blackrock Stronghold, the orc fortress west of the Ruins of Thaurissan.
+accept 4121
+do 4121.2 at 25.7,27.1 "Escort Grark Lorkrub to Blackrock Mountain"
+tip A level 58 escort through the Burning Steppes to the foot of Blackrock Mountain: bring a group.
+
+# Kargath ---------------------------------------------------------------------------------------------
+
+map Badlands
+turnin 3822
+accept 4061 after 3822
+turnin 3906
+tip Thunderheart patrols around Kargath. His next task, Disharmony of Fire, is done inside Blackrock Depths.
+turnin 4121
+
+# The reavers -----------------------------------------------------------------------------------------
+
+map Burning Steppes
+do 4061 mobs 7039 7032 228725
+tip War Reavers walk the slopes just south of Flame Crest; the Greater Obsidian Elementals of the Ruins of Thaurissan and the Firesworn drop shards too.
+turnin 4296
+
+# Kargath and Lotwil Veriatus -------------------------------------------------------------------------
+
+map Badlands
+turnin 4061
+accept 4062
+turnin 4062
+tip Lotwil Veriatus camps in the middle of the Badlands, east of Kargath. His own task is done inside Blackrock Depths.
+
+# Winterspring, Tanaris and Tirisfal ------------------------------------------------------------------
+
+map Winterspring
+turnin 4808
+tip Felnok Steelspring is upstairs in the inn of Everlook.
+accept 4809
+turnin 84211
+accept 84212
+do 4809
+tip Every chimaera of Winterspring can drop an Uncracked Chillwind Horn.
+do 7563 only warlock
+tip Every owlbeast of Winterspring can drop the blood, about one in three.
+turnin 4809
+accept 4810
+
+map Tanaris
+turnin 84212
+tip Sebastian Jurgens is at the D.E.L.T.A lab, on the southern edge of Tanaris.
+accept 84213
+
+map Tirisfal Glades
+do 84213
+tip Use the Distant Communication Device in Tirisfal Glades to call Jurgens, then help him against the Harvest Golem.
+turnin 84213
+
+# Flame Crest and the Altar of Storms -----------------------------------------------------------------
+
+map Burning Steppes
+turnin 4810
+accept 4734
+tip Egg Freezing is done in the Rookery of Blackrock Spire: the guide leaves it to the dungeon.
+turnin 7563 only warlock
+accept 7564 only warlock
+turnin 7564 only warlock
+accept 7623 only warlock after 7564
+tip Buy Shadowy Potions from Gorzeeki for the walk through Jaedenar.
+accept 7626 7627 7628 only warlock
+do 7626 only warlock at 12.4,31.6
+tip Elixirs of Shadow Power are made by alchemists.
+do 7627.1 only warlock at 12.4,31.6
+do 7627.2 only warlock
+tip Large Brilliant Shards come from disenchanting; Dark Iron Ore is mined from the Dark Iron Deposits of the Burning Steppes and the Searing Gorge.
+do 7628 only warlock
+tip The dragonkin of the Burning Steppes give Black Dragonscales.
+turnin 7626 7627 7628 only warlock
+
+map Felwood
+turnin 7623 only warlock
+tip Lord Banehollow is in Jaedenar.
+accept 7624 only warlock
+do 7624 only warlock
+turnin 7624 only warlock
+accept 7625 only warlock
+do 7625 only warlock at 40.8,48.4
+tip Ur'dan, in Jaedenar, sells the Xorothian Stardust.
+
+map Burning Steppes
+turnin 7625 only warlock
+accept 7629 7630 only warlock
+do 7630 only warlock at 12.4,31.6
+do 7629 only warlock at 69.0,73.0 in Western_Plaguelands "Use the Imp in a Jar at the alchemy lab inside Scholomance"
+tip The alchemy lab is inside Scholomance: this step needs a group.
+turnin 7629 7630 only warlock
+accept 7631 only warlock
+tip Dreadsteed of Xoroth is done inside Dire Maul: the guide leaves it to the dungeon.
