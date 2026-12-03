@@ -42,6 +42,11 @@ local TEXT_LEFT = 37
 -- The toolstrip's buttons beside a task: their size, and from one to the next. In the row under
 -- the header: the gap between two, the smallest they get, and the room left under them.
 local ROW_TOOL, ROW_TOOL_STEP = 20, 22
+-- How many times larger the "Accept quests automatically" check box and its label are drawn than
+-- their base size (16 pixel box, 9 point text). Change this one number to resize them. The card is
+-- only WIDTH wide, so the row is scaled down just as far as it takes to fit between the card's
+-- margins; it is never clipped.
+local AUTO_ACCEPT_SCALE, AUTO_ACCEPT_BOX = 10, 16
 local TOP_TOOL_GAP, TOP_TOOL_MIN, TOP_TOOL_UNDER = 4, 12, 6
 
 local Skin = FG.Skin
@@ -496,7 +501,7 @@ local function Sections()
     frame.nowLabel:SetText(L.now)
     local option = FG.settingOptions.autoAccept
     local auto = FG:DragHandle(CreateFrame("CheckButton", nil, frame, "UICheckButtonTemplate"))
-    auto:SetSize(16, 16)
+    auto:SetSize(AUTO_ACCEPT_BOX, AUTO_ACCEPT_BOX)
     auto.label = Skin:Text(auto, 9, "text2")
     auto.label:SetPoint("LEFT", auto, "RIGHT", 2, 0)
     auto.label:SetText(T(option.label))
@@ -766,10 +771,14 @@ function Card:Render(view)
     frame.nowLabel:ClearAllPoints()
     frame.nowLabel:SetPoint("TOPLEFT", PAD, y)
     local labelWidth = math.ceil(frame.autoAccept.label:GetStringWidth()) + 2
+    local autoScale = math.min(AUTO_ACCEPT_SCALE, (WIDTH - 2 * PAD) / (AUTO_ACCEPT_BOX + labelWidth))
+    frame.autoAcceptScale = autoScale
+    frame.autoAccept:SetScale(autoScale)
     frame.autoAccept:ClearAllPoints()
-    frame.autoAccept:SetPoint("TOPRIGHT", -PAD - labelWidth, y + 3)
+    -- Offsets of a scaled frame are in its own units.
+    frame.autoAccept:SetPoint("TOPRIGHT", -PAD / autoScale - labelWidth, (y + 3) / autoScale)
     frame.autoAccept:SetHitRectInsets(0, -labelWidth, 0, 0)
-    y = y - 14
+    y = y - 14 - math.max(0, math.ceil(AUTO_ACCEPT_BOX * autoScale) - 16)
     local hearthCount = 0
     for i, v in ipairs(view.tasks) do
         local row = TaskRow(i)

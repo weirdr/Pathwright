@@ -8750,6 +8750,7 @@ local function SettingsTest()
     local cardCheck = FG.Card:Frame().autoAccept
     assert(autoAccept:GetValue() == true, "read")
     assert(cardCheck:GetChecked(), "guide checkbox reflects auto-accept")
+    assert(FG.Card:Frame().autoAcceptScale > 1, "the guide checkbox is drawn larger")
     cardCheck:SetChecked(false)
     cardCheck:OnClick()
     assert(

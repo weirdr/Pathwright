@@ -8,6 +8,9 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ## Unreleased
 
+### Addon
+- **Accept quests automatically:** the check box on the guide card and its label are drawn up to 10 times larger, as large as fit the card's width.
+
 ### Guides
 - Felwood & Winterspring (54-56): Unfrozen Deliveries is handed in as soon as the Missing Mail is collected, before the Raging Owlbeasts, so its slowing effect ends sooner.
 - Felwood & Winterspring (54-56): the Enchanted Seeds and Sacred Stag Bundle steps are now the quests' own objectives, so they complete by themselves and show a toolstrip button for the Bag of Enchanted Seeds and the Sacred Stag Bundle; the seeds step points to the spot the Mount Hyjal guide uses (taken from that guide and the route data, not yet checked in the game), and the Sacred Stag Bundle step points between the two standing stones south-west of the cave, at 66.6, 84.2.
