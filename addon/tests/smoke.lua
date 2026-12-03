@@ -790,6 +790,108 @@ do
 end
 print("recommended level ok")
 
+-- A step to use an item says so with a gold "!" chip naming it, and a "!" in the Next list; the
+-- item is the one the step names (`ui`) or its quest's own (QuestItems.lua), whatever the step's
+-- icon. Other objectives have none.
+do
+    local function objective(q, ic, n, extra)
+        local step = { k = "objective", t = n, q = q, o = 1, ic = ic, n = n, e = "item", id = 1, c = 1, m = 1, x = 50, y = 50, lvl = 21 }
+        for k, v in pairs(extra or {}) do step[k] = v end
+        return step
+    end
+    FG.Routes["use-test"] = {
+        race = 7,
+        class = 8,
+        faction = "Alliance",
+        fromLevel = 21,
+        toLevel = 22,
+        steps = {
+            objective(3123, "get", "Wildkin Muisek"),
+            objective(1197, "get", "Dropped Pick", { ui = 5000 }),
+            objective(1198, "use", "Etched Stone", { e = "object" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            { k = "turnin", t = "Turn in", q = 1196, n = "Giver", e = "npc", id = 2, m = 1, x = 5, y = 5, lvl = 21 },
+            objective(3123, "get", "Wildkin Muisek", { x = 5, y = 5 }),
+        },
+    }
+    local names = { [9618] = "Wildkin Muisek Vessel", [5000] = "Prospector's Pick" }
+    local realItems, realGet, realInfo = FG.QuestItems, C_Item.GetItemInfo, GetItemInfo
+    FG.QuestItems = { [3123] = 9618, [1198] = nil }
+    C_Item.GetItemInfo = function(id) return names[id] end
+    local shown
+    local card, mini = FG.Card.Render, FG.Mini.Render
+    FG.Card.Render = function(_, view) shown = view end
+    FG.Mini.Render = FG.Card.Render
+    local function chips(index)
+        shown = nil
+        FG.Guide:Refresh()
+        for _, task in ipairs(shown and shown.tasks or {}) do
+            if task.step == FG.Routes["use-test"].steps[index] then
+                local list = {}
+                for _, c in ipairs(task.chips or {}) do list[#list + 1] = c.text end
+                return list
+            end
+        end
+        error("no task shown for step " .. index)
+    end
+    local function has(list, text)
+        for _, c in ipairs(list) do if c == text then return true end end
+        return false
+    end
+    local function bang(list)
+        for _, c in ipairs(list) do if c:sub(1, 1) == "!" then return true end end
+        return false
+    end
+    useRoute("use-test")
+    char.guide.step = 1
+    assert(has(chips(1), "! Use Wildkin Muisek Vessel"), "the quest item's name on an ic = get step")
+    -- The next steps, as the Next list shows them (the vessel step is away from the wolves).
+    char.guide.step = 4
+    chips(4)
+    local nextMarked = 0
+    for _, v in ipairs(shown.next or {}) do
+        if v.step and v.text and v.text:find("|cffffd100!|r", 1, true) then
+            nextMarked = nextMarked + 1
+            assert(v.step.q == 3123, "the Next list marks only item-use steps")
+        end
+    end
+    assert(nextMarked >= 1, "the Next list carries the ! on an item-use step")
+    -- An item not cached yet: a generic text, never "Use nil".
+    names[9618] = nil
+    assert(has(chips(1), "! " .. FG.T("Use the quest item")), "an uncached item reads as the quest item")
+    names[9618] = "Wildkin Muisek Vessel"
+    char.guide.step = 2
+    assert(has(chips(2), "! Use Prospector's Pick"), "a ui item is named")
+    char.guide.step = 4
+    assert(not bang(chips(4)), "no ! chip on a kill step")
+    char.guide.step = 3
+    assert(not bang(chips(3)), "no ! chip on an object click whose quest has no item")
+    C_Item.GetItemInfo, GetItemInfo, FG.QuestItems = realGet, realInfo, realItems
+    FG.Card.Render, FG.Mini.Render = card, mini
+    useRoute("skip-test")
+end
+-- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel.
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TheHinterlands.lua"))()
+    FG.Builtin.Register = register
+    local realGet = C_Item.GetItemInfo
+    C_Item.GetItemInfo = function(id) return id == 9618 and "Wildkin Muisek Vessel" or nil end
+    local found
+    for _, st in ipairs(def.steps) do
+        if st.k == "objective" and st.q == 3123 and not st.bg then
+            found = true
+            assert(FG.Toolstrip.UseItemId(st) == 9618, "the vessel is the item of Testing the Vessel")
+        end
+    end
+    C_Item.GetItemInfo = realGet
+    assert(found, "the Hinterlands guide has the Testing the Vessel objective")
+end
+print("use step ok")
+
 -- An accept step whose quest asks a level the character lacks says so while it is the current step.
 do
     FG.Routes["minlevel-test"] = {

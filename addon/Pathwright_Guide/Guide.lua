@@ -14,6 +14,8 @@ FG.Guide = Guide
 
 local L = {
     recommended = T("Level %d recommended, you are %d"),
+    useIt = T("Use %s"),
+    useQuestItem = T("Use the quest item"),
     needsLevel = T("Level %d needed to take this quest, you are %d: do the next steps and come back"),
     todo = T("To do"),
     next = T("Next"),
@@ -1183,6 +1185,19 @@ end
 -- name, sub, chips = { { text, color } }, have, need, done, target }; a "farm" task is the mobs to
 -- kill on the way to the step after it.
 
+--- "Use <item>" for a step that has you use an item (its `ui` item or its quest's own item, as
+--- the toolstrip finds them), nil for any other step. The name may not be cached yet: then a
+--- generic text, never "Use nil".
+local function UseItemText(step)
+    local find = FG.Toolstrip and FG.Toolstrip.UseItemId
+    local id = find and find(step)
+    if not id then return nil end
+    local info = (C_Item and C_Item.GetItemInfo) or GetItemInfo
+    local ok, name = pcall(info or function() end, id)
+    if ok and type(name) == "string" and name ~= "" then return string.format(L.useIt, name) end
+    return L.useQuestItem
+end
+
 local function Chip(v, text, color) table.insert(v.chips, { text = text, color = color }) end
 
 --- A number with its thousands apart, as the game writes them in the client's language.
@@ -1381,6 +1396,9 @@ local function TaskView(step, index, withProgress)
             end
         end
         v.sub = title
+        -- A step to use an item or an object: a "!" and what to use, so it stands out.
+        local use = UseItemText(step)
+        if use then Chip(v, "! " .. use, "gold") end
         if step.bg then Chip(v, L.alongTheWay, "lightBlue") end
         -- Danger: elite mobs, or mobs well above the character.
         if step.el then Chip(v, L.elite, "red") end
@@ -1444,6 +1462,7 @@ local function NextView(step, index)
     else
         v.text = step.t
     end
+    if step.k == "objective" and UseItemText(step) then v.text = "|cffffd100!|r " .. (v.text or "") end
     v.text = (v.text or "") .. NoteMark(step, 12)
     return v
 end

@@ -8,6 +8,9 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ## Unreleased
 
+### Addon
+- Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
+
 ### Guides
 - Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.
 - Felwood & Winterspring (54-56) and Mount Hyjal 1 (58-59): Stolen Power now has its own step to speak with Orokai and wait until he has finished, before the hand-in.
