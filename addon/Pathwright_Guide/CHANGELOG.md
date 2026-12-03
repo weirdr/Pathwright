@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Mourning's Rest is now one stay, with Elderwild's quests and the Wild Gods' quests done together; Moonglade comes before Everlook, so Nami's timed crate is taken last and flown straight to Kaylaena; and a tip from the first Deadwood camp says to keep the Deadwood Tribal Beads for Brerufa.
 - Guides window: a Full Zone Guide's quest count no longer drops for quests your character is still too low for. Every quest of the zone is counted at any level.
 - The Hinterlands steps that finish Wildkin Muisek and Skylord Plume now show their tips.
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.

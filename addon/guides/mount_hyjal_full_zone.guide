@@ -45,11 +45,10 @@
 # - Dungeon and raid quests: none has a part in the zone.
 #
 # The route: first the quests to bring (Undercity, the Bulwark, Orgrimmar's auction house, Azshara,
-# Un'Goro Crater, Felwood); Elderwild; the Barkskin Burrow and the Deadwood camps; Mourning's Rest;
-# Elderwild and the veteran's scabbard; Velician and the Felblood Scar; the Tainted Foothills;
-# Kaylaena's workshop and the summit's inn; Everlook and Moonglade; back to the foothills for
-# Sunderbark and The Pact; the Cradle of Tranquility and Mourning's Rest with the Wild Gods;
-# Elderwild and Head Scratcher; the Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of
+# Un'Goro Crater, Felwood); Elderwild; the Barkskin Burrow and the Deadwood camps; Velician and the Felblood Scar; the Tainted Foothills;
+# Kaylaena's workshop and the summit's inn; Moonglade and Everlook; back to the foothills for
+# Sunderbark and The Pact; the Cradle of Tranquility and Mourning's Rest, one stay for the Wild Gods
+# and Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and Head Scratcher; the Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of
 # Eternity; Ketharas, Jereman, the Barkskin Burrow and Deadwood Den; Elderwild. Then the trip out:
 # Sen'jin Village, Thousand Needles (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains
 # (Undead); and back to Mourning's Rest for the veteran's last wishes.
@@ -107,7 +106,7 @@ turnin 97119
 bind 244512
 tip Ortak Lomgok keeps the camp's inn. Set your hearthstone here.
 accept 90865
-tip Eluneth stands south-east of the camp, on the way to the Barkskin.
+tip Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: the guide does them in one stay, later, with the Wild Gods' quests there.
 
 # The Barkskin Burrow and the Deadwood camps --------------------------------------------------------
 
@@ -116,6 +115,7 @@ tip Brerufa waits outside the Barkskin Burrow.
 do 92609 bg at 36.0,68.7
 tip Hyjal Owls drop the feathers, and owl nests in the trees hold a few too. Kill the owls you meet all through the zone.
 do 93952 at 34.9,73.6
+tip Keep the Deadwood Tribal Beads the furbolgs drop: Brerufa takes eight at a time, as often as you like, for reputation with the burrow and some experience. The burrow's second round of quests opens at Neutral.
 tip The Deadwood Den Guardians stand in the furbolg camps east of the burrow.
 turnin 93952
 accept 92111
@@ -140,40 +140,6 @@ tip Totemics and Fel-Tenders live in all three Deadwood camps: the two east of t
 do 93825
 turnin 93825
 turnin 93826
-
-# Mourning's Rest --------------------------------------------------------------------------------------
-
-do 90865 bg
-do 95026 bg
-tip Mourning's Rest is the ruined Alliance camp east of Elderwild. Forgotten Soldiers and Fleshflay Raveners fill it; the Raveners' disease slows you for half an hour, so a cure helps.
-do 92592 at 27.4,57.7 "Use the Survivor's Torch on the Bone Pile, then kill the Scourge Reanimator and loot his amulet"
-tip The torch calls up a Scourge Reanimator, a level 59-60 caster: kill it and loot the amulet.
-accept 92100 late
-tip The Veteran of the Third War, a ghostly soldier, shows himself near the ruins once you have killed some of the Scourge.
-do 90865
-tip The Eternal Sentries are stone gargoyles that pose still among the ruins: they wake when you come close.
-do 95026
-do 96616
-tip The Hyjal Silphium grows at the foot of the trees just north-east of Mourning's Rest, on the edge of the Cradle of Tranquility.
-
-# Elderwild ------------------------------------------------------------------------------------------
-
-turnin 90865
-turnin 95026 92592
-accept 90854
-do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
-do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"
-turnin 90854
-tip Nothing to bring? Right-click the step to skip the quest.
-turnin 96616
-accept 96622
-do 96622 at 12.9,53.7 "Give the Hyjal Silphium Poultice to Enho Runehoof in the infirmary and to Maruke by the mounts, north of the camp"
-turnin 96622
-turnin 92100
-tip The Embroidered Scabbard leans on the overlook north-west of the camp.
-accept 96550
-do 96550 icon use "Use the Embroidered Scabbard to call the veteran back and hear his story"
-turnin 96550
 
 # Velician and the Felblood Scar --------------------------------------------------------------------
 
@@ -276,6 +242,18 @@ tip The Summit of Eternity is north-east of the workshop.
 accept 93197
 tip Sebelia keeps the summit's inn. The summit's other quests come later, once Ketharas has sent you up.
 
+# Moonglade ------------------------------------------------------------------------------------------
+
+map Moonglade
+turnin 92612
+accept 96209
+tip Dendrite Starblaze stands in Nighthaven.
+turnin 96209
+accept 95006
+tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
+turnin 95006
+accept 93773
+
 # Everlook -------------------------------------------------------------------------------------------
 
 map Winterspring
@@ -292,19 +270,7 @@ accept 93269
 tip Sebelia takes it at the summit, later in the guide.
 turnin 92008
 accept 92009
-tip Take Nami's crate last: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
-
-# Moonglade ------------------------------------------------------------------------------------------
-
-map Moonglade
-turnin 92612
-accept 96209
-tip Dendrite Starblaze stands in Nighthaven.
-turnin 96209
-accept 95006
-tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
-turnin 95006
-accept 93773
+tip Nami's crate comes last, after Moonglade, and goes straight to Kaylaena by air: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
 
 # The outpost, Kaylaena, Ketharas and the Curious Crow ------------------------------------------------
 
@@ -348,13 +314,27 @@ tip The Old Wardrobe stands in the burned buildings of the Cradle. Keep the Sawy
 turnin 96939
 accept 92317 96957
 tip Marrosis, a Wild God, stands among the ruins of Mourning's Rest.
-do 96957
+do 90865 bg
+do 95026 bg
+tip Mourning's Rest is the ruined Alliance camp east of Elderwild. Forgotten Soldiers and Fleshflay Raveners fill it; the Raveners' disease slows you for half an hour, so a cure helps.
+do 92317 bg
+tip The same Scourge drop the Drops of Stolen Life for Marrosis: one round of the ruins fills all three quests.
+do 96957 bg
 tip The Sun-Bleached Bones lie on the ground among the ruins.
-do 92317
-tip The Scourge of the ruins drop the Drop of Stolen Life.
+do 92592 at 27.4,57.7 "Use the Survivor's Torch on the Bone Pile, then kill the Scourge Reanimator and loot his amulet"
+tip The torch calls up a Scourge Reanimator, a level 59-60 caster: kill it and loot the amulet.
+accept 92100 late
+tip The Veteran of the Third War, a ghostly soldier, shows himself near the ruins once you have killed some of the Scourge.
 do 93615.2 at 27.1,62.2 "Find Whisperfur, south of the ruins"
 tip The kittens show themselves only when you come close.
+do 96957
+do 90865
+tip The Eternal Sentries are stone gargoyles that pose still among the ruins: they wake when you come close.
+do 95026
+do 92317
 turnin 96957
+do 96616
+tip The Hyjal Silphium grows at the foot of the trees just north-east of Mourning's Rest, on the edge of the Cradle of Tranquility.
 do 93617
 tip The Predatory Hyjal Stags roam the meadows of the Cradle.
 do 93615.1 at 38.6,47.4 "Find Solstice in the Cradle"
@@ -369,6 +349,22 @@ tip Marn Euhorn takes Galvinquam's belongings at the summit, later in the guide.
 
 # Elderwild and Head Scratcher -----------------------------------------------------------------------
 
+turnin 90865
+turnin 95026 92592
+accept 90854
+do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
+do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"
+turnin 90854
+tip Nothing to bring? Right-click the step to skip the quest.
+turnin 96616
+accept 96622
+do 96622 at 12.9,53.7 "Give the Hyjal Silphium Poultice to Enho Runehoof in the infirmary and to Maruke by the mounts, north of the camp"
+turnin 96622
+turnin 92100
+tip The Embroidered Scabbard leans on the overlook north-west of the camp.
+accept 96550
+do 96550 icon use "Use the Embroidered Scabbard to call the veteran back and hear his story"
+turnin 96550
 turnin 92609
 accept 92446
 turnin 94782
