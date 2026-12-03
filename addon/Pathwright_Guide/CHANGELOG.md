@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- The quest item button in the quest panel now shows the item's cooldown, and the toolstrip's item button does too on clients where it did not.
 - **Accept quests automatically:** when a party member starts an escort or event quest, the game's prompt to join it is now accepted for you, so a member whose quest giver window was closed is not left behind. With "Only the guide's quests" on, only for a quest your guide still takes. Not in a raid, and not with "Escorts: wait for the party" off.
 - **Accept quests automatically:** in a party, an escort or event quest no longer depends on the leader. Each member using Pathwright waits until every such member nearby has been offered the quest, so one still handing in the quest it needs is not left behind, then all accept it together. A chat line names who is waited for; accepting the quest by hand starts it at once. The setting is now named "Escorts: wait for the party".
 - Felwood & Winterspring (54-56): Unfrozen Deliveries is handed in as soon as the Missing Mail is collected, before the Raging Owlbeasts, so its slowing effect ends sooner.

@@ -6416,6 +6416,31 @@ C_QuestLog.GetInfo = function(i) return { questID = 8100 + i, title = "Quest " .
 FG:Set("trackerAll", true)
 FG.Tracker:Refresh()
 assert(#FG.Tracker.shown == 6 and FG.Tracker.lines == 6, "a line a quest, got " .. FG.Tracker.lines)
+-- A quest item button shows the item's cooldown, and clears it once the item is ready.
+do
+    local realInfo, realLogIndex, realCooldown = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
+    local realContainer = C_Container
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
+    GetQuestLogSpecialItemInfo = function(i) return i == 1 and "item:123" or nil, 134 end
+    local cd = { 100, 30 }
+    GetQuestLogSpecialItemCooldown = function() return cd[1], cd[2], 1 end
+    FG.Tracker:Refresh()
+    local button
+    for _, f in ipairs(frames) do
+        if f:GetName() == "PathwrightItemButton1" then button = f end
+    end
+    assert(button and button.link == "item:123", "the quest item button is made")
+    local applied
+    button.cooldown.SetCooldown = function(_, start, duration) applied = { start, duration } end
+    FG.Tracker:Cooldowns()
+    assert(applied and applied[1] == 100 and applied[2] == 30, "the cooldown shows on the quest item button")
+    cd = { 0, 0 }
+    FG.Tracker:Cooldowns()
+    assert(applied[1] == 0 and applied[2] == 0, "no spinner once the item is ready")
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown = realInfo, realLogIndex, realCooldown
+    C_Container = realContainer
+    FG.Tracker:Refresh()
+end
 -- A click on a quest makes the game track it, as from the game's own tracker.
 for _, f in ipairs(frames) do
     if rawget(f, "questID") == 8102 and f._shown then
