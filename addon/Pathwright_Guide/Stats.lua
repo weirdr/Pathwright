@@ -90,8 +90,9 @@ local MAX_SENT, PAGE = 150, 24
 local QUEUE_MAX = 240
 --- Seconds between two hellos to the same player, and between two rounds of hellos.
 local HELLO_AGAIN, HELLO_EVERY = 60, 900
---- Seconds between two messages sent: the first ones of a burst, then the others.
-local SEND_GAP, SEND_SLOW, BURST = 0.25, 1, 8
+--- Seconds between two messages sent: the first ones of a burst, then the others. Slow on purpose:
+--- nothing here is urgent, and a server that finds whispers too quick drops them with a warning.
+local SEND_GAP, SEND_SLOW, BURST = 1, 2, 8
 --- Yards from the quest's places within which its time counts; places closer than MERGE_YARDS to
 --- one kept already are not kept again, at most MAX_PLACES of them.
 local AREA_YARDS, MERGE_YARDS, MAX_PLACES = 300, 60, 16
@@ -1271,6 +1272,11 @@ local function Flush()
     end
 end
 
+--- Whether a player has answered as a Pathwright user, now or in an earlier session: only those
+--- are whispered to, after a first hello.
+local function Known(name) return name ~= nil and DB().peers[name] ~= nil end
+Stats.Known = Known
+
 local function Queue(m)
     if not FG:Get("statsShare") then return end
     queue[#queue + 1] = m
@@ -1288,7 +1294,7 @@ function Stats:Send(text, only)
         return
     end
     for _, name in ipairs(friends.whispers) do
-        Queue({ channel = "WHISPER", target = name, text = text })
+        if Known(name) then Queue({ channel = "WHISPER", target = name, text = text }) end
     end
     for id in pairs(friends.bnet) do
         Queue({ bnet = id, text = text })
@@ -1510,8 +1516,14 @@ function Stats:HelloAll()
     for _, name in pairs(friends.bnet) do
         direct[#direct + 1] = name
     end
+    -- A friend who never answered gets one hello a session: without the addon they would only
+    -- be whispered at for nothing, and with it their own hello makes them known.
+    local quiet = {}
+    for _, name in ipairs(friends.whispers) do
+        quiet[name] = not Known(name)
+    end
     for _, name in ipairs(direct) do
-        if (helloAt[name] or 0) + HELLO_AGAIN < now then
+        if (helloAt[name] or 0) + HELLO_AGAIN < now and not (quiet[name] and helloAt[name]) then
             helloAt[name] = now
             self:Hello(name)
         end
@@ -1526,7 +1538,9 @@ function Stats:HelloAll()
         if peer and not guild[about] then
             local have, mark = Held(peer)
             for _, name in ipairs(direct) do
-                if name ~= about then self:Send(string.format("P|%s|%d|%.0f", about, have, mark), name) end
+                if name ~= about and not quiet[name] then
+                    self:Send(string.format("P|%s|%d|%.0f", about, have, mark), name)
+                end
             end
         end
         gossip[about] = nil

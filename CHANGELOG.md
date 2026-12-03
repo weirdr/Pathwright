@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Score sharing is much quieter: at most one message a second, and only friends who have answered as Pathwright users are whispered to (a friend who never answered gets one hello per session). This should end the server's "doing that too fast" warnings. No scores are lost: what was not sent yet is asked for again later.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Mourning's Rest is now one stay, with Elderwild's quests and the Wild Gods' quests done together; Moonglade comes before Everlook, so Nami's timed crate is taken last and flown straight to Kaylaena; and a tip from the first Deadwood camp says to keep the Deadwood Tribal Beads for Brerufa.
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 
