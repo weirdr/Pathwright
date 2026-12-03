@@ -346,6 +346,7 @@ FG.Locales.frFR = {
     ["Open in a tab"] = "Ouvert dans un onglet",
     ["Made for another race or class"] = "Fait pour une autre race ou classe",
     ["%d steps, %d quests"] = "%d étapes, %d quêtes",
+    ["(%d for this character)"] = "(%d pour ce personnage)",
     ["Levels %d-%d"] = "Niveaux %d-%d",
     ["Then: %s"] = "Ensuite : %s",
     ["You are at step %d of %d"] = "Vous êtes à l'étape %d sur %d",
