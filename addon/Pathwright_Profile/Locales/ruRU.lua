@@ -253,6 +253,7 @@ FG.Locales.ruRU = {
     ["Open in a tab"] = "Открыто во вкладке",
     ["Made for another race or class"] = "Для другой расы или класса",
     ["%d steps, %d quests"] = "%d шагов, %d заданий",
+    ["(%d for this character)"] = "(для этого персонажа: %d)",
     ["Levels %d-%d"] = "Уровни %d-%d",
     ["Then: %s"] = "Затем: %s",
     ["You are at step %d of %d"] = "Вы на шаге %d из %d",
