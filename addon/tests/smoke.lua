@@ -10475,7 +10475,13 @@ FG.testBlock = (function()
     }
     useRoute("current-flight-test")
     local now = FG.Routes["current-flight-test"].steps
+    local readableGUID = UnitGUID
+    UnitGUID = function(unit)
+        if unit == "npc" then return nil end
+        return readableGUID(unit)
+    end
     fire("TAXIMAP_OPENED")
+    UnitGUID = readableGUID
     assert(FG.Guide:IsDone(now[1], 1), "current step with no data is marked")
     assert(not FG.Guide:IsDone(now[2], 2), "later npc step is not marked when the npc is unread")
     print("early flight path ok")
