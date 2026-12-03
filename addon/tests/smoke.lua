@@ -10383,6 +10383,8 @@ FG.testBlock = (function()
         steps = {
             { k = "accept", t = "Before", q = 991101, m = 1426, x = 60, y = 60 },
             { k = "flight_master", t = "Get the flight path", e = "npc", id = 995, m = 1426, x = 50, y = 50 },
+            { k = "flight_master", t = "Another master's path", e = "npc", id = 996, m = 1426, x = 50, y = 50 },
+            { k = "flight_master", t = "A path with no place" },
         },
     }
     useRoute("early-flight-test")
@@ -10396,6 +10398,22 @@ FG.testBlock = (function()
     fire("TAXIMAP_OPENED")
     UnitGUID = realGUID
     assert(FG.Guide:IsDone(steps[2], 2), "flight master talked to before its step: step done")
+    assert(not FG.Guide:IsDone(steps[3], 3), "another flight master's step is not done")
+    assert(not FG.Guide:IsDone(steps[4], 4), "a later step with no data is not done")
+
+    -- The current step with no data is still taken to be this flight master; an unreadable
+    -- NPC does not mark a later step that names one.
+    FG.Routes["current-flight-test"] = {
+        steps = {
+            { k = "flight_master", t = "Get the flight path" },
+            { k = "flight_master", t = "Later path", e = "npc", id = 997 },
+        },
+    }
+    useRoute("current-flight-test")
+    local now = FG.Routes["current-flight-test"].steps
+    fire("TAXIMAP_OPENED")
+    assert(FG.Guide:IsDone(now[1], 1), "current step with no data is marked")
+    assert(not FG.Guide:IsDone(now[2], 2), "later npc step is not marked when the npc is unread")
     print("early flight path ok")
 end)()
 

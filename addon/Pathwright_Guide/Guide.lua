@@ -2520,6 +2520,12 @@ FG:On("TAXIMAP_OPENED", function()
     local _, npc = FG.ParseGUID(UnitGUID("npc"))
     -- Every flight master step of the guide, not only the current ones: a flight path learned
     -- before its step comes up is learned all the same, and the step must not ask for it again.
+    -- Only a step on screen takes the blind guess that this is its flight master; any other
+    -- step needs a positive match, or it would be passed for a flight master of another zone.
+    local current = {}
+    for _, index in ipairs(CurrentGroup()) do
+        current[index] = true
+    end
     for index, step in ipairs(route.steps) do
         if step.k == "flight_master" then
             local learned
@@ -2530,7 +2536,7 @@ FG:On("TAXIMAP_OPENED", function()
             elseif step.m and step.x then
                 learned = (Distance(step) or math.huge) < 60
             else
-                learned = true
+                learned = current[index] == true
             end
             if learned then state.marks[index] = true end
         end
