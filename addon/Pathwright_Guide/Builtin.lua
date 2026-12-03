@@ -3,6 +3,7 @@
 --
 --   def = { name, origin, fromLevel, toLevel, locale, version, format, created, next (the guide
 --           that follows: opened when this one ends; or { Horde = name, Alliance = name }),
+--           zone, levelsIgnored (a full zone guide: every quest of a zone, at any level),
 --           variants = { { race, class, faction }, ... },
 --           steps = { step, ... } }   -- a step with `only = { variant index, ... }` is for those only
 --
@@ -71,6 +72,8 @@ function Builtin.Expand(def, index)
         version = def.version,
         format = def.format,
         origin = def.origin,
+        zone = def.zone == true or nil,
+        levelsIgnored = def.levelsIgnored == true or nil,
         -- A guide both factions play names one next guide per faction.
         next = type(def.next) == "table" and def.next[v.faction] or def.next,
         builtin = true,

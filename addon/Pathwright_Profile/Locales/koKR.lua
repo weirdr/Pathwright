@@ -226,6 +226,7 @@ FG.Locales.koKR = {
     ["Click: follow this guide"] = "클릭: 이 가이드 따라가기",
     ["Built into the addon"] = "애드온 내장",
     ["Imported"] = "가져온 가이드",
+    ["Full Zone Guides"] = "전체 지역 가이드",
     ["From the app"] = "앱에서",
     ["made for another race or class"] = "다른 종족 또는 직업용",
     ["No guide yet: import one in /pw"] = "가이드 없음: /pw에서 가져오세요",

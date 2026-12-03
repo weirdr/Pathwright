@@ -5694,6 +5694,61 @@ end
 GetQuestID = questID
 print("guide quests only ok")
 
+-- A full zone guide takes quests whose lead-in is taken in another zone, by no guide: such a
+-- quest is passed, with its steps, for a character who never did the lead-in, and taken by one
+-- who did. (A leveling guide does not judge a prerequisite no guide plans.) No step is passed for
+-- the character's level.
+do
+    local function zoneRoute(zone)
+        return {
+            race = 7,
+            class = 8,
+            faction = "Alliance",
+            fromLevel = 46,
+            toLevel = 55,
+            time = 1,
+            builtin = true,
+            zone = zone,
+            levelsIgnored = zone,
+            steps = {
+                { k = "accept", t = "Accept Brought In", q = 9301, pa = { 9399 }, lvl = 46 },
+                { k = "turnin", t = "Turn in Brought In", q = 9301, lvl = 46 },
+                { k = "accept", t = "Accept Of The Zone", q = 9302, lvl = 46 },
+                { k = "turnin", t = "Turn in Of The Zone", q = 9302, lvl = 46 },
+            },
+        }
+    end
+    local was = playerLevel
+    playerLevel = 60
+    FG.Routes["zone-test"] = zoneRoute(true)
+    FG.Routes["leveling-test"] = zoneRoute(nil)
+    useRoute("zone-test")
+    assert(char.guide.step == 3, "the quest whose lead-in was never done is passed: step " .. char.guide.step)
+    assert(FG.XpPlan:Delta() == nil, "a zone guide plans no level")
+    completed[9399] = true
+    FG.Guide:Resync()
+    assert(char.guide.step == 1, "with the lead-in done it is taken: step " .. char.guide.step)
+    completed[9399] = nil
+    -- The Guides window counts alike.
+    local _, _, total, inGuide = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
+    assert(total == 1 and inGuide == 2, "one of its two quests is for this character: " .. total .. "/" .. inGuide)
+    completed[9399] = true
+    _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
+    assert(total == 2, "both with the lead-in done: " .. total)
+    completed[9399] = nil
+    -- A leveling guide leaves such a prerequisite alone (and, at level 60, has nothing here to pass
+    -- for the lead-in: its steps are judged by their level alone).
+    playerLevel = 46
+    useRoute("leveling-test")
+    assert(char.guide.step == 1, "a leveling guide does not judge it: step " .. char.guide.step)
+    playerLevel = was
+    FG.Guide:CloseTab("zone-test")
+    FG.Guide:CloseTab("leveling-test")
+    FG.Routes["zone-test"], FG.Routes["leveling-test"] = nil, nil
+    useRoute("accept-test")
+end
+print("zone guide prerequisites ok")
+
 -- Mobs on the way: the XP of the kills of the character (or its pet) counted for the current
 -- step. The XP is read on the XP bar, a gain counts when a kill is seen within a second of it.
 do
@@ -9174,6 +9229,32 @@ local function GuideSelectionTest()
         assert(#bar:Results() == 0)
         switch(bar, "RestedXP")
         assert(bar.level:GetText() == "37-39" and #bar:Results() == 1, "section filters restored")
+        -- The full zone guides have their own section, apart from the leveling guides.
+        local before = FG.Import.List
+        FG.Import.List = function()
+            local all = {}
+            for i, g in ipairs(before()) do
+                all[i] = g
+            end
+            all[#all + 1] = {
+                name = "The Hinterlands",
+                source = "builtin",
+                route = { builtin = true, zone = true, levelsIgnored = true, fromLevel = 46, toLevel = 55, steps = {} },
+            }
+            return all
+        end
+        typeIn(bar.level, "")
+        switch(bar, FG.T("Default"))
+        local leveling = #bar:Results()
+        switch(bar, FG.T("Full Zone Guides"))
+        typeIn(bar.level, "")
+        local zones = bar:Results()
+        assert(#zones == 1 and zones[1].name == "The Hinterlands", "the zone guide in its own section: " .. #zones)
+        switch(bar, FG.T("Default"))
+        assert(#bar:Results() == leveling, "and not among the leveling guides")
+        assert(FG.Options.GuideSectionName(zones[1]) == FG.T("Full Zone Guides"))
+        FG.Import.List = before
+        switch(bar, "RestedXP")
         UnitLevel = level
     end
     FG.GuideBrowser:Toggle()
