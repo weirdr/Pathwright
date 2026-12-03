@@ -13,6 +13,19 @@ writes `addon/Pathwright_Guide/Builtin/SkyborneStarter.lua`; `scripts/install-ad
 the folder with an index the addon loads. The addon offers each guide to the characters it has a
 variant for (`Builtin.lua`).
 
+## Full zone guides
+
+A script with a `zone` line is a full zone guide: every quest of one zone in one guide, whatever
+the character's level, listed in the picker under "Full Zone Guides" and not among the leveling
+guides. It follows no guide and leads to none (no `next`, no `carry`). It takes the quests given
+outside the zone whose objectives or hand-in are in it, follows the chains that leave the zone to
+their end, and names the dungeon quests with a part in the zone (left to the dungeon with
+`leave`). A quest taken outside the zone often follows one the guide does not do: the addon
+passes it, with its steps, for a character who never did that lead-in (in a zone guide a
+prerequisite no guide plans is judged, so `nopre` or `after` must correct the ones the data has
+wrong). No step is passed for the character's level. `the_hinterlands_full_zone.guide` is the
+first.
+
 ## Walks
 
 Each step also gets the walk to it from the step before (`wp`, world coordinates, as in an app

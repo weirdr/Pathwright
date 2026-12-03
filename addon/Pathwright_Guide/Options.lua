@@ -66,11 +66,20 @@ end
 Options.GuideDetails = GuideDetails
 Options.RaceClass = RaceClass
 
-local sections = { "imported", "default", "restedxp" }
-local sectionNames = { imported = T("Imported"), default = T("Default"), restedxp = "RestedXP" }
+-- "default": the leveling guides. "zones": the full zone guides, every quest of one zone each.
+local sections = { "imported", "default", "zones", "restedxp" }
+local sectionNames = {
+    imported = T("Imported"),
+    default = T("Default"),
+    zones = T("Full Zone Guides"),
+    restedxp = "RestedXP",
+}
+-- The tabs' widths: the zone guides' name is the long one.
+local sectionWidths = { imported = 100, default = 100, zones = 150, restedxp = 100 }
 
 local function Section(g)
     if g.source ~= "builtin" then return "imported" end
+    if g.route.zone == true then return "zones" end
     return (g.route.origin or ""):match("^RXPGuides%s*/") and "restedxp" or "default"
 end
 
@@ -187,8 +196,8 @@ function Options.GuideFilters(parent, name, changed, themed)
             selectSection(key)
             changed()
         end
-        local b = themed and Skin:Button(bar, sectionNames[key], 115, pick)
-            or Options.Button(bar, sectionNames[key], 115, pick)
+        local b = themed and Skin:Button(bar, sectionNames[key], sectionWidths[key], pick)
+            or Options.Button(bar, sectionNames[key], sectionWidths[key], pick)
         if i == 1 then
             b:SetPoint("TOPLEFT")
         else
@@ -198,7 +207,7 @@ function Options.GuideFilters(parent, name, changed, themed)
     end
     function bar:Results()
         local list = FG.Import:List()
-        local counts = { imported = 0, default = 0, restedxp = 0 }
+        local counts = { imported = 0, default = 0, zones = 0, restedxp = 0 }
         local initial, current = nil, FG.Guide:RouteName()
         for _, g in ipairs(list) do
             local key = Section(g)
@@ -208,7 +217,13 @@ function Options.GuideFilters(parent, name, changed, themed)
         if not selected and #list > 0 then
             selected = true
             selectSection(
-                initial or (counts.imported > 0 and "imported" or counts.default > 0 and "default" or "restedxp")
+                initial
+                    or (
+                        counts.imported > 0 and "imported"
+                        or counts.default > 0 and "default"
+                        or counts.zones > 0 and "zones"
+                        or "restedxp"
+                    )
             )
         end
         for key, b in pairs(tabs) do

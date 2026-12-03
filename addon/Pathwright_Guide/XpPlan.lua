@@ -100,6 +100,8 @@ function XpPlan:Delta()
     local state = FG.Guide and FG.Guide:State()
     local level, xp = self:Planned()
     if not route or not state or not level then return nil end
+    -- A full zone guide plans no level: its quests are done at whatever level the character is.
+    if route.levelsIgnored == true then return nil end
     local mine, max, own = UnitLevel("player"), UnitXPMax("player"), UnitXP("player")
     if type(max) ~= "number" or type(own) ~= "number" or max <= 0 then return nil end
     if issecretvalue and (issecretvalue(max) or issecretvalue(own)) then return nil end
@@ -123,7 +125,7 @@ function XpPlan:Text() return self:Words(self:Delta()) end
 --- its plan, in levels, and the level it plans, at the step the character is at in it (its first
 --- step for a guide never opened). Nil when its steps do not say their XP.
 function XpPlan:DeltaFor(name, route)
-    if not (FG.Guide and route and route.steps) then return nil end
+    if not (FG.Guide and route and route.steps) or route.levelsIgnored == true then return nil end
     if name == FG.Guide:RouteName() then
         local delta = self:Delta()
         local level = self:Planned()
