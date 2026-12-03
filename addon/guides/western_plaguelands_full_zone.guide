@@ -1,0 +1,421 @@
+# Western Plaguelands (full zone guide): every quest a Horde character can do in the Western
+# Plaguelands, in one guide, at any level from 57 on. Not a leveling guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/western_plaguelands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 28, plus the quests whose givers, takers, objects or drops are in the Western
+# Plaguelands or at the Bulwark, the Horde's camp for the zone (in Tirisfal Glades, at the border).
+# Givers, objectives, prerequisites and places are the data's. The route through the zone, the
+# places given by hand and most tips are those of Western & Eastern Plaguelands (56-58), the
+# leveling guide, whose Western Plaguelands quests this guide contains whole. Not checked against a
+# quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - The key to Scholomance: Mold Rhymes With... (5514, Gadgetzan), Fire Plume Forged (5802, forged
+#   in Un'Goro Crater), Araj's Scarab (5804) and The Key to Scholomance (5511). Alas, Andorhal (105)
+#   is kept for the same kill of Araj the Summoner.
+# - The Barovs: Barov Family Fortune (5341, inside Scholomance) and The Last Barov (5342, Weldon
+#   Barov at Chillwind Camp). 5341 is done wholly inside the dungeon, but 5342, a quest of the zone,
+#   cannot be taken without it: it is kept, with a tip.
+# - Tirion Fordring's chain from where it enters the zone: Of Love and Family (5846, to Caer Darrow;
+#   5848, the painting inside Stratholme, kept because the rest needs it), Find Myranda (5861),
+#   Scarlet Subterfuge (5862) and In Dreams (5944, the escort of Taelan out of Hearthglen).
+# - The Darrowshire chain to its end, with its Eastern Plaguelands steps (the leveling guide has
+#   them too): Little Pamela (5142) to Hidden Treasures (5942).
+# - Wrath of the Blue Flight (5162, from Haleh in Winterspring) and Catalogue of the Wayward (5164).
+# - The Testament of Rexxar (6568, from Rexxar in Desolace), handed in to Myranda the Hag.
+# - The quests the leveling guide only carried, taken here: The Everlook Report (6029).
+# - A Cousin Abroad (97319), from the Bulwark to Mount Hyjal.
+# - Dungeon quests with a part in the zone, taken and left to the dungeon: Doctor Theolen
+#   Krastinov, the Butcher (5382, Scholomance), Breastplate of the Chromatic Flight (5166) and
+#   Legplates of the Chromatic Defier (5167; a Chromatic Carapace from Blackrock Spire), Oculus
+#   Illusions (6569, Blackrock Spire).
+#
+# Data kept from the leveling guide: Locked Away, the outhouse (5059; the data says it is not in the
+# client) comes before the cabinet (5060): opening the outhouse with the Dalson Outhouse Key hands
+# it in and calls Farmer Dalson, who drops the Dalson Cabinet Key. Tirion Fordring's house is at
+# 5.2,35.6 of the Eastern Plaguelands.
+#
+# A quest taken outside the zone often follows another one (The Matron Protectorate and Haleh's
+# first Wrath of the Blue Flight before 5162, The Champion of the Horde before Rexxar's testament,
+# Of Lost Honor before Of Love and Family): the guide does not do those. The addon passes such a
+# quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - The Eastern Plaguelands' own quests (another zone guide): Tirion's Demon Dogs, Blood Tinged
+#   Skies and Carrion Grubbage and the rest of his chain up to Of Lost Honor, Nathanos, Light's
+#   Hope. River Ends (7790) and Rapid Escape (8152), whose giver lies at the river border: the
+#   data marks them removed and counts them with the Eastern Plaguelands.
+# - Sister Pamela (5601, Everlook): the same errand as Little Pamela (5142), taken here.
+# - The rest of the Scholomance chains, done inside the dungeon: Krastinov's Bag of Horrors (5515),
+#   Kirtonos the Herald (5384), the Ras Frostwhisper quests (5461, 5462, 5466), Menethil's Gift
+#   (5463, 5464, Stratholme) and Soulbound Keepsake (5465).
+# - Emberstrife (6570) and what follows: it comes after Oculus Illusions, a Blackrock Spire quest.
+# - Reputation and repeatable turn-ins: the Scourgestones (5406-5408 and Chillwind's), the cauldron
+#   refills (5218, 5221, 5224, 5227), Mantles of the Dawn (5504), Chromatic Mantle of the Dawn (5524).
+# - Counting Out Time (4973), the repeatable one, not in the client.
+# - The Craftsman's Writs handed in in the zone; the Lunar Festival elders (8714, 8722).
+# - Alliance quests (Chillwind Camp, the paladins' Mightstone chain) and the Alliance's Argent Dawn
+#   Commission (5401) and A Cousin Abroad (92842), the same quests as 5405 and 97319.
+#
+# The route: first the quests to bring (Everlook and Mazthoril, Desolace, Undercity); the Bulwark;
+# the Scarlet tent; Felstone Field, Dalson's Tears and Andorhal; Dalson's cauldron; the Writhing
+# Haunt, Northridge and Hearthglen; over the Thondroril River to Tirion and Darrowshire; Caer
+# Darrow, Sorrow Hill and Andorhal; the Bulwark and Undercity; Felstone and Gahrron's Withering;
+# Light's Hope, the Darrowshire relics, the termites and Stratholme; Gahrron's Withering, Myranda,
+# the Bulwark, Northridge and the escort out of Hearthglen; Light's Hope again, Chromie and the
+# Battle of Darrowshire. Then Kalimdor (Thunder Bluff, Gadgetzan, Fire Plume Ridge, Mount Hyjal),
+# and back to the Bulwark for Araj the Summoner, the key, Scholomance and the last Barov.
+
+guide Western Plaguelands
+faction horde
+levels 57 60
+zone
+leave 5382 5166 5167 6569
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Winterspring
+accept 6029
+tip The quests of this first part are taken outside the Western Plaguelands and handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+accept 5162
+tip Haleh stands at the top of Mazthoril. She gives it after The Matron Protectorate, taken from Awbee inside Blackrock Spire, and her first Wrath of the Blue Flight.
+
+map Desolace
+accept 6568
+tip Rexxar walks the length of Desolace, from the Stonetalon border in the north to the Feralas border in the south. He gives it after The Champion of the Horde, from Thrall.
+
+# The quests to bring: Undercity ----------------------------------------------------------------------
+
+map Undercity
+accept 5094
+tip Harbinger Balthazad walks a slow circle around the Trade Quarter. The same quest is given in Orgrimmar and Thunder Bluff.
+tip The key to Scholomance, late in this guide, costs 15 gold and 2 Thorium Bars: bring them.
+
+# The Bulwark -----------------------------------------------------------------------------------------
+
+map Tirisfal Glades
+turnin 5094
+accept 5096
+tip Pick up a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington before you go: it burns the Scarlet tent.
+turnin 6029
+accept 5405
+turnin 5405
+tip Put the Argent Dawn Commission on as a trinket while you quest here: the Scourge then drop Scourgestones for the Argent Dawn.
+accept 97319
+tip Thark Gorax is on Mount Hyjal: the guide hands it in on its trip to Kalimdor.
+accept 5901
+tip The termites are in the Eastern Plaguelands: the guide gathers them on its trip to Light's Hope.
+accept 5341
+tip Alexi Barov's four deeds lie inside Scholomance, a dungeon: this quest needs a group. The guide does it last, once you hold the key.
+
+# The Scarlet tent ------------------------------------------------------------------------------------
+
+map Western Plaguelands
+do 5096 at 40.7,52.0 icon use "Burn the Scarlet command tent with the Flame in a Bottle and plant the Scourge Banner"
+tip The Scarlets around the tent come in linked groups: pull carefully and clear them before you burn the tent.
+map Tirisfal Glades
+turnin 5096
+accept 5098 5228
+turnin 5228
+accept 5229
+
+# Felstone Field, Dalson's Tears and Andorhal ---------------------------------------------------------
+
+map Western Plaguelands
+accept 5021
+tip Janice is a ghost by the farmhouse; her parcel waits in the barn with her horse.
+turnin 5021
+accept 5023
+accept 84395 at 38.2,54.6
+do 84395
+tip The book lies in the Felstone farmhouse. Oran Snakewrithe in Undercity collects it.
+do 5229
+tip Cauldron Lord Bilemaw guards the cauldron at the center of the field. Keep the Empty Felstone Field Bottle Vandis gave you.
+turnin 5229
+accept 5230
+accept 5058
+turnin 5058
+accept 5059
+tip The outhouse stands behind the Dalson barn and house: its door offers the quest. Won't open for you yet? Get the key first.
+do 5059
+tip The Wandering Skeleton walks the yard in front of the barn.
+turnin 5059
+tip Opening the outhouse with the key calls Farmer Dalson out of it.
+note "Kill Farmer Dalson for the Dalson Cabinet Key" at 48.1,49.7 have 12739 5060
+tip Kill him at once: anyone nearby can take him.
+accept 5060
+tip The locked cabinet is upstairs in the Dalson house. Clear the mobs inside first: the fearing Dark Casters send you into more of them.
+do 5060
+tip The key you carry opens the cabinet.
+turnin 5060
+accept 4971
+tip Chromie waits in the ruined inn at the west end of Andorhal.
+turnin 5162
+tip Jeziba stands beside Chromie.
+accept 5164
+turnin 5164
+tip The Catalogue of the Wayward lies next to Jeziba.
+accept 5166 5167
+tip Both pieces of armor want a Chromatic Carapace, from Gyth inside Blackrock Spire: the guide leaves them to the dungeon.
+do 5098.2 at 42.3,66.2 icon use "Stand in the doorway of Tower Two and use the Beacon Torch"
+do 5098.3 at 44.3,63.2 icon use "Stand in the doorway of Tower Three and use the Beacon Torch"
+do 4971 at 47.8,64.6
+tip Use the Temporal Displacer beside the silos: the Temporal Parasites come out of hiding. They slow you and split into more when killed; if they swarm you, run into water: they can't swim.
+do 5098.4 at 46.6,71.0 icon use "Stand in the doorway of Tower Four and use the Beacon Torch"
+do 5098.1 at 40.0,71.6 icon use "Stand in the doorway of Tower One and use the Beacon Torch"
+turnin 4971
+accept 4972
+do 4972
+tip The Small Lockboxes sit in the rubble all over Andorhal.
+turnin 4972
+
+# The Bulwark -----------------------------------------------------------------------------------------
+
+map Tirisfal Glades
+turnin 5230
+turnin 5098
+accept 838 105
+tip Alas, Andorhal waits for the end of the guide: Araj the Summoner then falls once, for it and for Araj's Scarab.
+turnin 838
+accept 964
+accept 5231
+
+# Dalson's Tears and the skeletons --------------------------------------------------------------------
+
+map Western Plaguelands
+do 964 bg
+tip Every skeleton of the Plaguelands farms and of Andorhal can drop Skeletal Fragments. The Skeletal Executioners have Execute: keep your health above 20%.
+do 5231
+tip Cauldron Lord Malvinious stands by the cauldron of Dalson's Tears; kill him for its key, then use the cauldron.
+turnin 5231
+accept 5232
+do 964 at 37.5,56.3
+map Tirisfal Glades
+turnin 5232
+turnin 964
+accept 5514
+tip Krinkle Goodsteel, in Gadgetzan, wants the Imbued Skeletal Fragments and 15 gold: the guide goes there on its trip to Kalimdor.
+accept 5233
+
+# The Writhing Haunt, Northridge and Hearthglen -------------------------------------------------------
+
+map Western Plaguelands
+accept 4984
+tip Mulgris Deepriver hides in the hut behind the Writhing Haunt.
+do 5233
+tip The Freezing Ghouls around the Writhing Haunt's cauldron have an instant five-second area stun: pull them away from Cauldron Lord Razarch.
+turnin 5233
+accept 5234
+do 4984 bg
+accept 6004
+tip Kirsta Deepshadow stands on the hill above Northridge Lumber Camp.
+do 6004.1 at 51.9,44.7
+do 6004.2 at 51.8,44.3
+do 6004.4 at 50.8,40.6
+do 6004.3 at 52.3,38.5
+tip Medics and hunters guard the lumber camp; the knights and magi stand further north and east.
+turnin 6004
+accept 6023
+do 6023.1
+do 6023.2
+turnin 6023
+accept 6025
+do 6025 at 45.8,18.3
+tip Climb the tower at the edge of Hearthglen and look down over the town.
+turnin 6025
+do 4984 at 45.3,46.4
+turnin 4984
+accept 4985
+do 4985 at 56.3,60.9
+tip The grizzlies roam between the Writhing Haunt and Gahrron's Withering.
+turnin 4985
+accept 4987
+tip Glyphed Oaken Branch goes to Nara Wildmane in Thunder Bluff, on the guide's trip to Kalimdor.
+accept 5142
+tip Marlene Redpath haunts the farm south of Andorhal, at Sorrow Hill. Sister Pamela, from Everlook, is the same errand: with it in your log you can't take this one.
+
+# Over the Thondroril River: Tirion and Darrowshire ---------------------------------------------------
+
+map Eastern Plaguelands
+accept 5846 at 5.2,35.6
+tip Tirion Fordring lives in the little house by the river, just over the border. He gives it after Of Lost Honor, the end of his Eastern Plaguelands quests.
+turnin 5142
+tip Pamela Redpath stands in the ruins of Darrowshire, in the south-west.
+accept 5149
+do 5149 at 33.0,78.8 icon pickup "Find the doll's head, left side and right side in the ruins of Darrowshire"
+tip Each piece lies in one of the ruined houses; picking them up can call Ghosts of the Past (ice armor, Frost Shock). Combine the three in your bags.
+turnin 5149
+accept 5152
+
+# Caer Darrow, Sorrow Hill and Andorhal ---------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5846
+tip Artist Renfray's ghost stands on the beach of Caer Darrow, the island of Scholomance.
+accept 5848
+accept 5382
+tip Eva Sarkhoff stands at the gate of Scholomance. Her quest is done inside the dungeon: the guide leaves it there.
+accept 84402 at 69.4,72.8
+do 84402
+turnin 6568
+tip Myranda the Hag sits by Sorrow Hill, east of Marlene Redpath.
+accept 6569
+tip The 20 Black Dragonspawn Eyes come from Blackrock Spire: the guide leaves this one to the dungeon.
+turnin 5152
+accept 5153
+do 5153
+tip Joseph's Wedding Ring is at his monument, just east of Marlene.
+turnin 5153
+accept 5154
+do 5154
+tip The Musty Tomes lie in the town hall of Andorhal; only one of them is the Annals. The real one has clean white pages; the grey, dark ones are fakes that call up mobs, and opening fakes can make the real one appear.
+turnin 5154
+accept 5210
+
+# The Bulwark and Undercity ---------------------------------------------------------------------------
+
+map Tirisfal Glades
+turnin 5234
+accept 5235
+map Undercity
+turnin 5023
+accept 5049
+turnin 5049
+accept 5050
+turnin 84395 84402
+tip Oran Snakewrithe stands in the Apothecarium.
+
+# Felstone Field and Gahrron's Withering --------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5050
+accept 5051
+do 5051 mobs 10801 at 37.6,56.3
+tip The Jabbering Ghouls in Felstone Field carry the other half. Combine the halves in your bags.
+turnin 5051
+do 5235
+tip Cauldron Lord Soulwrath guards Gahrron's Withering's cauldron: his disease silences for ten seconds, so cure it or stay out of his reach while it lasts.
+turnin 5235
+accept 5236
+
+# The Eastern Plaguelands: Light's Hope, the relics, the termites and Stratholme ----------------------
+
+map Eastern Plaguelands
+fpath 12636
+turnin 5210
+accept 5181 5168
+do 5181.2
+tip The Shattered Sword of Marduk lies by a wrecked wagon on the road north of Corin's Crossing.
+do 5181.1
+tip Horgus' skull sits on a pike by the shore west of Blackwood Lake.
+do 5901 at 28.9,23.2 icon use "Gather 100 Plagueland Termites with the Empty Termite Jar"
+tip Use the Empty Termite Jar on the Large Termite Mounds of Plaguewood.
+do 5848 at 26.5,10.4 icon pickup "Take the painting Of Love and Family, inside Stratholme"
+tip Stratholme is a dungeon: this step needs a group. The painting hangs in the Scarlet Bastion, hidden behind another one that shows the twin moons.
+turnin 5848 at 5.2,35.6
+accept 5861 at 5.2,35.6
+
+# Gahrron's Withering, Sorrow Hill and the Bulwark ----------------------------------------------------
+
+map Western Plaguelands
+do 5168.2
+tip Redpath's Shield lies by the barn of Gahrron's Withering.
+turnin 5861
+accept 5862
+tip Ask Myranda for the Scarlet Illusion when you are ready to walk into Hearthglen: you deliver Tirion's Gift under it.
+map Tirisfal Glades
+turnin 5236
+accept 5238
+turnin 5238
+turnin 5901
+accept 5902
+
+# Northridge and Hearthglen ---------------------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5902
+tip The barrel goes in the middle of Northridge Lumber Camp. Take the empty barrel back to Mickey Levine.
+accept 6390
+do 5168.1
+tip Davil's Libram is upstairs in the town hall of Hearthglen, among many elite Scarlets.
+turnin 5862
+tip Highlord Taelan Fordring is inside Mardenholde Keep, at the back of Hearthglen.
+accept 5944
+do 5944 at 53.9,24.3 "Escort Taelan Fordring out of Hearthglen"
+tip Taelan fights his way out through the elite Scarlets of Hearthglen: bring a group. It ends on the road south-east of the town.
+
+# The Eastern Plaguelands again -----------------------------------------------------------------------
+
+map Eastern Plaguelands
+turnin 5944 at 5.2,35.6
+turnin 5168 5181
+accept 5206
+do 5206 mobs 8529 at 73.0,34.5
+tip Scourge Champions drop Fetid Skulls: wave the Mystic Crystal over each one, and only some turn into Resonating Skulls. More champions walk the Fungal Vale in the west.
+turnin 5206
+accept 5941
+
+# Chromie and the Battle of Darrowshire ---------------------------------------------------------------
+
+map Western Plaguelands
+turnin 5941
+accept 5721
+map Eastern Plaguelands
+do 5721 at 33.6,78.5 icon talk "Place the Relic Bundle in the Darrowshire square, win the battle and speak with Joseph Redpath"
+tip Keep Davil Lightfire alive until Horgus the Ravager dies, and Captain Redpath until he turns into Redpath the Corrupted, a level 60 elite: bring a group.
+turnin 5721
+accept 5942
+turnin 5942
+tip Joseph's Chest stands behind Pamela's house.
+
+# Kalimdor --------------------------------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 4987
+
+map Tanaris
+turnin 5514
+tip Krinkle Goodsteel is the smith of Gadgetzan. He takes 15 gold.
+accept 5802
+
+map Un'Goro Crater
+do 5802
+tip Use the Skeleton Key Mold by the lava lake at the top of Fire Plume Ridge, with 2 Thorium Bars in your bags.
+
+map Mount Hyjal
+turnin 97319
+
+# The Bulwark, Araj the Summoner and the key ----------------------------------------------------------
+
+map Tirisfal Glades
+turnin 6390
+turnin 5802
+accept 5804
+map Western Plaguelands
+do 5804 at 45.3,69.2
+tip Araj the Summoner is a level 61 elite with guards, in the middle of Andorhal: bring a group. Clear the guards first; when he falls, his phylactery opens.
+do 105 at 45.3,69.2
+tip Araj's Phylactery holds both the scarab and the shard.
+map Tirisfal Glades
+turnin 5804
+accept 5511
+turnin 5511
+turnin 105
+
+# Scholomance and the last Barov ----------------------------------------------------------------------
+
+map Western Plaguelands
+do 5341 at 69.7,73.2 icon pickup "Find the four Barov deeds inside Scholomance"
+tip Scholomance is a dungeon: this step needs a group. The Skeleton Key from the Bulwark opens its door. Eva Sarkhoff's quest is done on the same run.
+map Tirisfal Glades
+turnin 5341
+accept 5342
+map Western Plaguelands
+do 5342
+tip Weldon Barov is a level 60 elite in Chillwind Camp, the Alliance's camp south of Andorhal, among its guards: bring a group.
+map Tirisfal Glades
+turnin 5342

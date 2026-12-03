@@ -1,0 +1,457 @@
+# Winterspring (full zone guide): every quest a Horde character can do in Winterspring, in one
+# guide, at any level from 58 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/winterspring_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 618, plus the quests whose givers, takers, objects or drops are in Winterspring.
+# Givers, objectives, prerequisites and places are the data's. The routes, places and tips are
+# those of our three leveling guides that pass through the zone (Azshara, Felwood & Winterspring
+# 52-53, Felwood & Winterspring 54-56, Winterspring 58-59), which this guide contains for
+# Winterspring. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The quests they only carried in are taken here: It's a Secret to Everybody (3908) and The New
+#   Springs (980) in Un'Goro Crater, Felnok Steelspring (4808) in the Burning Steppes, Premiere
+#   Parts (92008) and Mending Communications (93197) on Mount Hyjal, Speak to Salfa (8465) and the
+#   first Wild Guardians (4521) in Felwood.
+# - The quests they left to other guides are handed in here: The Everlook Report (6029), Duke
+#   Nicholas Zverenhoff (6030), Sister Pamela (5601), Ka-Boom! (84399), Top of the Post (93269),
+#   Crate Expectations (92009), and the whole of Are We There, Yeti? (5163).
+# - Linken's chain from Donova Snowden to its end in one guide: The Videre Elixir (3909) to It's
+#   Dangerous to Go Alone (3962).
+# - Felnok's chain to its end: Return to Tinkee (4810) and Tinkee Steamboil (4907).
+# - Nami's goblin chain: Frosty Favors (84138), Red Bag Blues (84146) and, for warriors (the data
+#   gives Poacher's Den to warriors only), Poacher's Den (84211) and Bookin' it Back (84212).
+# - In Eranikus' Own Words (3512), for who did The Essence of Eranikus in the Sunken Temple.
+# - Wrath of the Blue Flight (5161, 5162) and Catalogue of the Wayward (5164), for who brought The
+#   Matron Protectorate out of Blackrock Spire.
+# - Profession quests: A Yeti of Your Own (8798, Engineering 250); Lorax's Tale (5126) and The
+#   Demon Forge (5127), for blacksmiths (270) of the classes the data names; Fiery Plate Gauntlets
+#   (5124, Blacksmithing 275), for who did Hot Fiery Death in Blackrock Spire.
+# - Dungeon quest with a part in the zone: The Demon Forge (5127) is taken from Lorax in
+#   Darkwhisper Gorge and left to Blackrock Spire.
+#
+# A quest taken outside the zone often follows another one (Finding the Source before The New
+# Springs, Broodling Essence before Felnok Steelspring, Woods Workshop before Premiere Parts,
+# Deadwood of the North before Speak to Salfa): the guide does not do those. The addon passes such
+# a quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - Given inside Blackrock Spire: The Matron Protectorate (5160), Finkle Einhorn, At Your Service!
+#   (5047) and Hot Fiery Death (5103). Whoever has one hands it in at Haleh or Malyfous Darkhammer.
+# - Sweet Serenity (5305), Snakestone of the Shadow Huntress (5306) and Corruption (5307): the three
+#   weaponsmith choices of blacksmiths, only one of which can be done, each for an item that drops
+#   inside Stratholme or Blackrock Spire.
+# - Egg Freezing (4734), which Tinkee Steamboil (4907) leads to: done inside Blackrock Spire.
+# - Rubble Rummage (92011), after Crate Expectations, and Pamela's Doll (5149), after Sister Pamela:
+#   quests of Mount Hyjal and the Eastern Plaguelands.
+# - Not in the game: the E'ko quests of Witch Doctor Mau'ari (4801-4807), Malyfous's Catalogue
+#   (5063, 5067, 5068), Beads for Salfa (8469), Making Amends (9266), the second Shroud of the
+#   Winter Wilds (98462), A Little Luck (6606), the old Winterfall Activity (6241); Secret of the
+#   Barrow Deeps (96265) has no known giver.
+# - Decoy! (8606): a step of the Scepter of the Shifting Sands, a raid chain. Shadows of Doom
+#   (9085): the Scourge Invasion event. The Lunar Festival elders and the Midsummer fires: seasonal.
+# - The Craftsman's Writs handed in at Everlook: random writs for crafted goods.
+# - Alliance quests (Enraged Wildkin, the Ruins of Kel'Theril, Ranshalla, the Wintersaber
+#   Trainers, The Dragon's Eye).
+#
+# The route: first the quests to bring, the Eastern Kingdoms then Kalimdor, ending at Bloodvenom
+# Post and Timbermaw Hold in Felwood; through the tunnel to Salfa and Donova Snowden; Everlook;
+# three loops from Everlook (north and east, south, the far north); west to the hot springs and
+# Donova's Winterfall chain, with three trips into Felwood shared with Trull Failbane's owlbeast
+# hunts. Then the errands of the chains: Thunder Bluff, Gregan Brewspewer in Feralas, Gadgetzan,
+# Marshal's Refuge and Flame Crest; back to Donova and Everlook, and the crate to Mount Hyjal. Last
+# the ends of the chains: Linken's (Tanaris, Un'Goro Crater, Felwood, Tanaris, Un'Goro Crater), then
+# Flame Crest, the Plaguelands and Undercity.
+
+guide Winterspring
+faction horde
+levels 58 60
+zone
+leave 5127
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Swamp of Sorrows
+accept 3512
+tip The quests of this first part are taken outside Winterspring and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Itharius gives it after The Essence of Eranikus, a quest of the Sunken Temple.
+
+map Burning Steppes
+accept 4808
+tip Tinkee Steamboil, at Flame Crest, gives it after Broodling Essence.
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Tanaris
+accept 84138
+tip Sebastian Jurgens, in the far south of Tanaris, gives it after Mechanical Romance.
+
+map Un'Goro Crater
+accept 980
+tip Krakle, at the hot springs of the crater, gives it after Finding the Source.
+accept 3908
+tip Linken, at Marshal's Refuge, gives the third It's a Secret to Everybody once you brought him his pack from the wrecked raft. Keep his sword.
+
+map Mount Hyjal
+accept 92008
+tip Kaylaena Springwhisper gives it after Woods Workshop.
+accept 93197
+tip Sebelia keeps the inn of the summit camp.
+
+map Felwood
+accept 4521
+tip Trull Failbane stands at the north end of Bloodvenom Post. His owlbeasts live in Winterspring.
+accept 8465
+tip Nafien, at the mouth of Timbermaw Hold, gives it after Deadwood of the North. The Timbermaw in the tunnel attack anyone still Hostile with them: killing Deadwood furbolgs in Felwood raises your standing.
+
+# Winterspring: Salfa and Donova Snowden --------------------------------------------------------------
+
+map Winterspring
+turnin 8465
+tip Salfa stands guard just outside the Winterspring end of the Timbermaw tunnel.
+accept 8464
+turnin 3908
+tip Donova Snowden camps by the hot springs south-east of the tunnel.
+accept 3909
+tip The elixir comes from Gregan Brewspewer in Feralas: the guide goes there once Winterspring is done.
+turnin 980
+accept 4842
+tip Leave Threat of the Winterfall for now: a goblin in Everlook sends you to Donova for it.
+
+# Everlook --------------------------------------------------------------------------------------------
+
+fpath 11139
+bind 11118
+turnin 4808
+tip Felnok Steelspring is upstairs in the inn.
+accept 4809
+accept 3783
+accept 5054 969
+accept 97490
+tip Storm Shadowhoof, Witch Doctor Mau'ari and Umaron Stragarelm stand together on the east side of town.
+accept 92859
+accept 6603 alt 5082
+accept 6605 alt 4505
+tip Both are passed if you already did the quest they lead to (Threat of the Winterfall, Well of Corruption).
+accept 6029 6030
+accept 5601 alt 5142 5149
+tip These three go to the Plaguelands, at the end of the guide.
+accept 84399
+tip The Book lies in the tavern. Looting it gives you Ka-Boom!, for the librarian in Undercity.
+do 84399 icon pickup "Loot Ka-Boom! from the Book"
+turnin 92008
+tip Leave Nami's next task, the crate, for the end of the guide: it is on a two-hour timer.
+turnin 84138
+accept 84146
+tip The Red Bag is in the Burning Steppes: the guide goes there once Winterspring is done.
+turnin 93197
+accept 93406
+accept 5124 skill Blacksmithing 275
+tip Malyfous Darkhammer gives it to blacksmiths who brought him Hot Fiery Death from Blackrock Spire.
+do 5124 at 61.0,38.8 icon get "Bring the Unfired Plate Gauntlets, 6 Enchanted Thorium Bars, 2 Essence of Fire and 4 Star Rubies"
+turnin 5124
+
+# North and east of Everlook: the yetis, Ursius, the owlbeasts, Umbranse, the Winterfall village -------
+
+do 4809 bg
+do 92859 bg
+tip Every chimaera can drop an Uncracked Chillwind Horn and Chillwind Chimaera Fur; every owl and screecher drops feathers. Kill them whenever they are in your way, all over the zone.
+do 3783 bg
+do 93406 bg
+do 5054
+tip Ursius, a level 56 elite bear, prowls the hills north of Everlook. Too much? Pull him to the Everlook guards, as long as you do most of the damage.
+do 4521.1
+tip The Raging Owlbeasts roam the hills north of Everlook.
+turnin 3512
+tip Umbranse the Spiritspeaker is north-east of Everlook.
+do 8464
+tip The Winterfall village lies just east of Everlook.
+accept 8471
+tip One Winterfall furbolg in about thirty drops a Winterfall Ritual Totem: right-click it. No totem yet? The western camps later have more of them.
+do 3783 at 67.0,42.3
+tip The Ice Thistle yetis crowd the hills east of Everlook; every kind drops the fur.
+do 93406 at 67.0,42.3
+tip Only the plain Ice Thistle Yetis carry the Missing Mail, not the Matriarchs or Patriarchs: on the hills north and east of Everlook, in the vale behind, and in and around the cave to the south-east.
+
+# Everlook --------------------------------------------------------------------------------------------
+
+turnin 3783
+accept 977
+turnin 5054
+accept 5055
+turnin 93406
+accept 93269
+tip Sebelia, on Mount Hyjal, takes the post at the end of the guide.
+
+# South of Everlook: the yeti horns, Hailspite, Brumeran, Haleh, the Frostmaul giants, Darkwhisper Gorge
+
+do 977
+tip Only the Ice Thistle Matriarchs and Patriarchs, on the hill just south of the Winterfall village, drop Pristine Yeti Horns.
+do 97490
+tip Hailspite, a level 60 elite giant, walks the hills of southern Winterspring.
+do 5055
+tip Brumeran is a level 58 elite chimaera who glides among the chimaeras south of Everlook.
+accept 5161
+tip Haleh is at Mazthoril, south-west of Everlook. She gives it once you handed her The Matron Protectorate, a quest that starts inside Blackrock Spire.
+turnin 5161
+accept 5162
+do 969
+tip The Frostmaul Shards glitter on the ground around the outer edge of Frostwhisper Gorge, among the level 59-60 elite Frostmaul giants. Lure a giant away from a shard (a pet helps), grab it and run. The giants drop shards too, but they need a group.
+do 4842 at 59.8,74.2 "Discover Darkwhisper Gorge"
+tip Follow the road south to the mouth of Darkwhisper Gorge; the demons inside are stronger.
+accept 5126 skill Blacksmithing 270
+tip Lorax stands in Darkwhisper Gorge, among the demons. He speaks to blacksmiths only.
+do 5126 icon talk "Listen to Lorax's Tale"
+turnin 5126
+accept 5127 skill Blacksmithing 270 only warrior paladin shaman
+tip The Demon Forge is in Blackrock Spire: the guide leaves it to the dungeon.
+
+# Everlook --------------------------------------------------------------------------------------------
+
+turnin 977
+accept 5163
+tip Umi's Mechanical Yeti: scare three goblins with it. Legacki is here in Everlook; Sprinkle in Gadgetzan and Quixxil at Marshal's Refuge come later in the guide.
+do 5163.1 icon use "Use the Mechanical Yeti on Legacki"
+turnin 5055
+accept 5056
+turnin 97490
+turnin 969
+accept 975
+turnin 975
+tip Mau'ari takes a moment to make the charm: wait by her and talk to her again.
+
+# The far north: the Shardtooth camp and Shy-Rotam -----------------------------------------------------
+
+accept 97264
+accept 97403
+tip Sarna Brownhorn and Rilan Howard camp in the north, past Owl Wing Thicket.
+do 97403 bg
+do 97264
+tip Elder Shardtooth bears roam the slopes around the camp; the Chillwind Ravagers fly over the same ground.
+do 97403
+turnin 97264
+accept 97404
+do 97404
+tip Kuroma and Kamuro, the old shardtooth matriarchs, stand together just north-east of the camp.
+turnin 97403 97404
+do 5056
+tip Kill Frostsaber Huntresses and Pride Watchers around Frostsaber Rock, west of the camp, for Sacred Frostsaber Meat. Place it on the Stone of Shy-Rotam, at the top, to call Shy-Rotam, a level 60 elite. Her Terrifying Roar fears everyone around for five seconds, and at half health she calls Sian-Rotam, another level 60 elite: bring a group.
+do 4809
+do 92859
+
+# Everlook --------------------------------------------------------------------------------------------
+
+turnin 5056
+accept 5057
+turnin 5057
+turnin 4809
+accept 4810
+tip Tinkee Steamboil is at Flame Crest, in the Burning Steppes.
+turnin 92859
+
+# West: the owlbeasts, Donova Snowden and the Winterfall camps ------------------------------------------
+
+do 4521.2
+tip The Ragged Owlbeasts roam the slopes between Lake Kel'Theril and the hot springs.
+turnin 6603
+turnin 4842
+accept 5082 late
+do 5082.1 bg at 32.3,36.3
+do 5082.2 bg at 31.6,36.4
+do 5082.3 bg at 31.8,36.7
+accept 5083 at 32.0,36.5
+tip The Empty Firewater Flask drops from the Winterfall furbolgs, about one in ten: right-click it to start the quest.
+do 5082.1 at 32.3,36.3
+do 5082.3 at 31.8,36.7
+tip The Winterfall camp is just north of Donova; a second camp of Pathfinders and Totemics sits on the hills to the east, around 40,43.
+do 5082.2 at 31.6,36.4
+tip Only a handful of Den Watchers live in this camp: kill the others while they come back.
+turnin 5082 5083
+accept 5084
+turnin 8464
+
+# Felwood: the Deadwood cauldron, Timbermaw Hold, Bloodvenom Post ---------------------------------------
+
+map Felwood
+turnin 5084
+tip The Deadwood Cauldron bubbles at the north end of Felpaw Village, just outside the Felwood end of the tunnel.
+accept 5085
+do 8471 at 65.5,3.5 icon text "Be at least Neutral with the Timbermaw Hold"
+turnin 8471
+tip Kernda paces the tunnel inside Timbermaw Hold. She only speaks to those Neutral with the Timbermaw: kill more Deadwood or Winterfall furbolgs if you are not.
+fpath 11900
+turnin 4521
+accept 4741
+turnin 6605
+tip Winna Hazzard stands by Trull at Bloodvenom Post.
+
+# Winterspring: Donova and the Moontouched Owlbeasts ----------------------------------------------------
+
+map Winterspring
+turnin 5085
+accept 5086
+tip The Toxic Horrors are in Felwood: they come on the next trip to Trull.
+do 4741
+tip The Moontouched Owlbeasts live in Owl Wing Thicket, north-east of Everlook. Their Moonfire hits hard and they heal themselves with Rejuvenation: interrupt or burst them.
+
+# Felwood: Trull and the Toxic Horrors ------------------------------------------------------------------
+
+map Felwood
+turnin 4741
+accept 4721
+do 5086 at 49.7,25.0
+tip The Toxic Horrors pool in the dead Irontree Woods of northern Felwood, and drop their droplets rarely.
+
+# Winterspring: the runners, High Chief Winterfall, the Berserk Owlbeasts -------------------------------
+
+map Winterspring
+turnin 5086
+accept 5087
+do 5087
+tip Three Winterfall Runners walk the road between the hot springs and the Timbermaw tunnel; kill all three. Another stands at the cauldron in the north-west of Felpaw Village, back through the tunnel.
+turnin 5087
+accept 5121
+do 5121
+tip High Chief Winterfall is a level 59 elite at the back of the cave above the Winterfall village, east of Everlook, with guards: clear your way in. Kill his shamans first; his Frost Shock hits hard. Bring help.
+accept 5123
+tip Loot his Crudely-written Log and open it.
+do 4721
+tip The Berserk Owlbeasts share Owl Wing Thicket with the Moontouched ones.
+accept 4882
+tip Owlbeasts drop a Blue-feathered Necklace: right-click it.
+turnin 5121 5123
+accept 5128
+tip Kelek Skykeeper is in the Emerald Sanctuary, at the south end of Felwood.
+
+# Felwood: Trull and the Emerald Sanctuary --------------------------------------------------------------
+
+map Felwood
+turnin 4721 4882
+accept 4883
+turnin 5128
+
+# The errands: Thunder Bluff, Feralas, Gadgetzan, Marshal's Refuge ------------------------------------
+
+map Thunder Bluff
+turnin 4883
+tip Nara Wildmane is in the Hall of Elders on Elder Rise.
+
+map Feralas
+do 3909 at 45.1,25.6 "Get the Videre Elixir from Gregan Brewspewer in northern Feralas"
+tip Gregan camps in the hills of northern Feralas, a ride north from Camp Mojache, and makes the elixir from an Evoroot. Do not drink it.
+
+map Tanaris
+do 5163.2 icon use "Use the Mechanical Yeti on Sprinkle"
+tip Sprinkle is in Gadgetzan.
+
+map Un'Goro Crater
+do 5163.3 icon use "Use the Mechanical Yeti on Quixxil"
+tip Quixxil is at Marshal's Refuge.
+
+# The errands: Flame Crest ----------------------------------------------------------------------------
+
+map Burning Steppes
+turnin 4810
+turnin 84146
+tip The Red Bag lies west of Flame Crest.
+accept 84211
+do 84211
+tip Warriors only. The Sulfuron Smugglers and Blackrock Bootleggers around the Red Bag carry the parts, and some lie on the ground among them.
+
+# Back to Winterspring: Donova, Everlook, and the crate to Mount Hyjal ----------------------------------
+
+map Winterspring
+turnin 3909
+accept 3912
+tip Do not drink the Videre Elixir yet: it kills you (or leaves you near death), and only in the Gadgetzan graveyard is that useful.
+turnin 5163
+accept 8798 skill Engineering 250
+turnin 8798
+accept 4907 alt 4734
+tip Felnok gives it once Tinkee has his horns. It leads to Egg Freezing, a Blackrock Spire quest.
+turnin 84211
+accept 84212 only warrior
+accept 92009 late
+tip The crate must reach Kaylaena on Mount Hyjal within two hours: take it last and go straight there. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
+
+map Mount Hyjal
+do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
+turnin 92009
+turnin 93269
+tip Sebelia keeps the inn of the summit camp, up the slope from Kaylaena's workshop.
+
+# Linken's chain: Gadgetzan, Marshal's Refuge, Felwood, Lost Rigger Cove ----------------------------------
+
+map Tanaris
+turnin 84212 only warrior
+note "Drink the Videre Elixir in the Gadgetzan graveyard. It kills you: release your spirit and stay a ghost" at 54.0,28.8 after 3909
+turnin 3912
+tip As a ghost, ride north to the mountains: Gaeriyan waits in a crevice, visible only to the dead.
+accept 3913
+note "Go back to your body and resurrect" at 54.0,28.8 after 3912
+turnin 3913
+tip The conspicuous gravestone stands in the graveyard itself.
+accept 3914
+
+map Un'Goro Crater
+turnin 3914
+accept 3941
+turnin 3941
+accept 3942
+tip J.D. Collie is inside the cave at the back of Marshal's Refuge.
+
+map Felwood
+turnin 3942
+tip Eridan Bluewind is in the Emerald Sanctuary.
+accept 4084
+do 4084.2
+tip Irontree Stompers walk the dead woods of northern Felwood.
+do 4084.1 mobs 8957 8961 8960 at 54.0,24.0
+tip The Angerclaw bears and Felpaw wolves drop the Silvery Claws: the Grizzlies and Ravagers east of the Irontree Woods, and more around the Emerald Sanctuary.
+turnin 4084
+accept 4005
+tip Open Eridan's Supplies: the Book of Aquor is inside.
+
+map Tanaris
+do 4005
+tip At Lost Rigger Cove, stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
+
+map Un'Goro Crater
+turnin 4005
+accept 3961
+turnin 3961
+accept 3962
+tip Linken's last task: kill Blazerunner and bring back the Golden Flame. Carry the Silver Totem of Aquementas he gives you.
+do 3962.1 at 49.4,49.3
+tip Blazerunner, a level 56 elite, roams the top of Fire Plume Ridge in the middle of the crater, wrapped in a fire aura. Use the Silver Totem of Aquementas near him to put out the aura, then fight him.
+do 3962.2 at 50.3,50.0 icon pickup "Take the Golden Flame from the Ornate Chest by Blazerunner's lair"
+turnin 3962
+
+# The Eastern Kingdoms: Flame Crest, the Plaguelands, Undercity -------------------------------------------
+
+map Burning Steppes
+turnin 4907
+
+map Western Plaguelands
+turnin 5162
+tip Jeziba works in the ruins of Andorhal.
+accept 5164
+turnin 5164
+tip The Catalogue of the Wayward lies beside her.
+
+map Tirisfal Glades
+turnin 6029
+tip Argent Officer Garush stands at the Bulwark.
+
+map Eastern Plaguelands
+turnin 5601
+tip Pamela Redpath waits in the ruins of Darrowshire.
+turnin 6030
+tip Duke Nicholas Zverenhoff is at Light's Hope Chapel.
+
+map Undercity
+turnin 84399
+tip Oran Snakewrithe stands in the Magic Quarter.

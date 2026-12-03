@@ -1,0 +1,306 @@
+# Silithus (full zone guide): every quest a Horde character can do in Silithus, in one guide, at
+# level 60. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/silithus_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 1377, plus the quests whose givers, takers, mobs, objects or drops are in Silithus.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# Silithus (59-60), the leveling guide, which this guide contains whole (but for Are We There,
+# Yeti?, a Winterspring quest it only carried). Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - The quests it only carried: they are taken here. The New Frontier (1018) and Rabine Saturna
+#   (1123) lead to Wasteland (1124); A Reliquary of Purity (5527); Taking Back Silithus (8276).
+# - Stormers and Rumblers (6805), from Duke Hydraxis in Azshara: its elementals are in the
+#   north-west of Silithus.
+# - The cooking quests of Calandrath, for cooks at 285: Desert Recipe (8307), Sharing the Knowledge
+#   (8313) and Kitchen Assistance (8317).
+# - The end of Layo Starstrike's chain in Moonglade: Uncovering Past Secrets (6845) and Under the
+#   Chitin Was... (1185).
+# - The quests the leveling guide took late for their level (Twilight Geolords, Abyssal Contacts,
+#   What Tomorrow Brings, Cenarion Battlegear) are taken at the first visit to Cenarion Hold.
+#
+# A quest taken outside the zone may follow another one (one of the three The New Frontier before
+# Rabine Saturna): the addon passes such a quest, and its steps, for a character who never did its
+# lead-in.
+#
+# Left out:
+# - Raid quests: The Calling (8315, a level 63 boss) and the Armaments of War it opens (8316,
+#   8377-8382); the Scepter of the Shifting Sands chain (Only One May Rise 8288, The Path of the
+#   Righteous 8301, The Hand of the Righteous 8302, Anachronos 8303, Long Forgotten Memories 8305, A
+#   Pawn on the Eternal Board 8519) and the opening of the gates (Bang a Gong! 8743, Treasure of the
+#   Timeless One 8745); the Thunderfury quests of Highlord Demitrian (7785-7787); the Ahn'Qiraj
+#   quests handed in or taken in Silithus (The Fall of Ossirian 8791, C'Thun's Legacy 8801, The
+#   Savior of Kalimdor 8802, the class cloaks, rings and weapons 8556-8558 and 8689-8712); The
+#   Perfect Poison (9023: its venom sacs drop in Zul'Gurub and the Ruins of Ahn'Qiraj); Scepter of
+#   the Council (8352) and A Humble Offering (9248), whose Abyssal Scepter drops from the Abyssal
+#   Lords, level 63 bosses; Stave of the Ancients (7636), The Only Song I Know... (9232) and the
+#   frost resistance armor after it.
+# - Repeatable quests: the Cenarion Circle field duty and its combat, tactical and logistics
+#   assignments (Field Duty 8731-8732, the Target: quests, the scout reports, the Templar and Duke
+#   assignments, Twilight Marauders, the supply quests such as Bandages for the Field, The Orgrimmar
+#   Legion Needs Mojo!), the battlegear and Allegiance to Cenarion Circle hand-ins (8548, 8572-8574,
+#   9338), Twilight Battle Orders (8498), The Ultimate Deception (8829), Encrypted Twilight Texts
+#   (8319), Still Believing (8324), Medallion of Station (8333), Twilight Ring of Lordship (8342),
+#   Abyssal Crests, Signets and Scepters (8362-8364).
+# - Goldleaf's Discovery (8343), Lords of the Council (8341) and Bor Wishes to Speak (8351): they
+#   need Revered with the Cenarion Circle, which only the repeatable quests reach.
+# - Shards of the Felvine (5526), after A Reliquary of Purity: done wholly inside Dire Maul. Eye of
+#   the Emberseer (6821), after Stormers and Rumblers: it also needs Poisoned Water (Eastern
+#   Plaguelands) and is done inside Blackrock Spire.
+# - The dungeon set quests with a part here (Hunting for Ectoplasm 8924, Three Kings of Flame 8961)
+#   and the Zul'Gurub enchant quests (8410, 8411): long dungeon chains, not zone quests.
+# - Alliance quests (Taking Back Silithus 8275, Report to Marshal Bluewall 9415, Scouring the Desert
+#   9419, the Alliance field duty), the Craftsman's Writs and the removed quests.
+#
+# The route: first the quests to bring, all in Kalimdor (Orgrimmar, Azshara, Thunder Bluff,
+# Moonglade); Valor's Rest and Southwind Village on the way in; Cenarion Hold; the north (Dredge
+# Strikers, scorpids, Layo), the Twilight tablets and the elementals in the north-west and the
+# cultists' base camp; the south (the Southwind tower, Hermit Ortell, General Kirika, Bronzebeard's
+# Encampment, the south-western and central Twilight camps); the hives (Hive'Regal, Hive'Zora,
+# Hive'Ashi) with the dwarves' glyphs and brains; Vyral the Vile and Layo; the dwarves and Ortell;
+# the Abyssal Council. Then the hand-ins: the Caverns of Time and back to Cenarion Hold, Azshara,
+# Moonglade.
+# The one Large Brilliant Shard Aurel Goldleaf wants comes from an enchanter or an auction house.
+
+guide Silithus
+faction horde
+levels 60 60
+zone
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 1018
+tip The quests of this first part are taken outside Silithus and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+accept 8276
+tip Cenarion Emissary Blackhoof stands in the Valley of Wisdom.
+
+map Azshara
+accept 6805
+tip Duke Hydraxis stands on an island off the south-east coast of Azshara. His Dust Stormers and Desert Rumblers are in the north-west of Silithus.
+
+map Thunder Bluff
+turnin 1018
+accept 1123
+tip Arch Druid Hamuul Runetotem, on the Elder Rise, gives it after The New Frontier.
+
+map Moonglade
+turnin 1123
+accept 1124
+accept 5527
+
+# Valor's Rest and Southwind Village ---------------------------------------------------------------
+
+map Silithus
+turnin 1124
+tip Layo Starstrike stands among the graves of Valor's Rest.
+accept 1125
+do 1125 bg
+do 5527 icon use "Open the Dusty Reliquary"
+tip The Dusty Reliquary sits inside the ruined building on the east side of Southwind Village.
+do 1125
+tip Silithid roam the village too: pull carefully.
+
+# Cenarion Hold -------------------------------------------------------------------------------------
+
+fpath 15178
+accept 9416
+tip Scout Bloodfist stands next to the flight master.
+bind 15174
+accept 8307 skill Cooking 285
+turnin 8276
+accept 8280
+accept 8277
+accept 8283
+tip The Wanted poster for Deathclasp hangs by the inn.
+accept 8284
+accept 8318
+accept 8304
+accept 8320
+accept 8361
+accept 8286
+accept 8800
+turnin 8800
+
+# The north: Dredge Strikers, scorpids, Valor's Rest ------------------------------------------------
+
+do 8280 bg at 53.1,18.8
+do 8277.1 bg at 61.4,26.4
+tip Keep any Twilight Cultist Cowl, Mantle or Robe that drops from the cultists of Silithus: wearing all three lets you summon the Abyssal Templars and Dukes.
+turnin 1125
+accept 1126
+do 8277.1 at 61.4,26.4
+do 8280 at 54.2,31.4
+
+# The north-west: the Twilight tablets, the elementals and the cultists' base camp ------------------
+
+do 8277.2 at 35.7,20.3
+do 6805.1 bg at 22.0,24.0
+do 6805.2 bg at 23.0,13.0
+do 8284 at 22.0,10.0
+tip The fragments glow blue on the ground around the Twilight camp in the north-west; the Dust Stormers and Desert Rumblers there carry them too.
+do 6805.2 at 23.0,13.0
+do 6805.1 at 22.0,24.0
+do 8318 at 25.4,38.8
+tip Twilight Prophets are level 60 elites and always drop a text; the other cultists drop them now and then.
+
+# Cenarion Hold -------------------------------------------------------------------------------------
+
+turnin 8277
+accept 8278
+turnin 8280
+accept 8281
+turnin 8284
+accept 8285
+turnin 8318
+
+# The south: Southwind tower, Hermit Ortell, General Kirika -----------------------------------------
+
+do 8281 bg at 49.4,56.7
+do 1126 at 60.2,52.5
+tip Climb to the top of the Southwind tower and disturb the Gooey Nest there: two Hive'Ashi Ambushers burst out on the top floor, and one carries the object. Three Hive'Ashi Drones also appear as you enter the tower's bottom floor: be ready.
+turnin 8285
+tip Hermit Ortell hides in a small cave in the eastern hills.
+accept 8279
+turnin 9416
+accept 9422
+do 9422 at 60.6,63.0 icon use "Pick up Silithyst at a geyser and bring it to the Horde extractor by General Kirika"
+tip Silithyst Geysers erupt at different places in the desert and leave a glowing mound: walk over it to carry the Silithyst, then walk into the extractor. The Alliance can take it from you.
+turnin 9422
+
+# Bronzebeard's Encampment and the south-west -------------------------------------------------------
+
+do 8278.3 bg at 43.9,86.1
+do 8304.1 icon talk
+do 8304.2 icon talk
+tip Rutgar and Frankal stand in the dwarves' tents. Listen to their whole stories.
+do 8278.3 at 43.9,86.1
+do 8278.1 at 34.7,70.5
+do 8279.2 at 16.1,86.4
+tip Twilight Keeper Exeter walks around the Twilight camp in the south-west. He stuns and uses Mortal Strike.
+do 8278.2 at 32.5,36.7
+do 8281 at 29.4,42.2
+do 8279.1 at 26.4,36.6
+tip Twilight Keeper Mayna walks the cultists' base camp in the north-west. Her Psychic Scream is an instant fear: clear the cultists around first so it doesn't send you into them.
+
+# The Twilight camp west of Cenarion Hold -----------------------------------------------------------
+
+do 8279.3 at 40.9,42.2
+tip Twilight Keeper Havunth walks the east side of the Twilight camp west of Cenarion Hold. He hits very hard in bursts: open with your cooldowns.
+do 8320 at 39.3,43.9
+turnin 8307
+tip The Sandy Cookbook lies in the Twilight camp.
+accept 8313
+do 8361 at 39.0,42.4 icon kill "Wear the Twilight Trappings and summon an Abyssal Templar at the Lesser Wind Stone"
+tip Put on the Twilight Cultist Cowl, Mantle and Robe and use the Lesser Wind Stone: an Abyssal Templar (a level 60 elite) answers and drops a crest. Bring a group if you cannot take an elite alone. If the pieces have not dropped, the auction house sells them.
+note "Summon three more Templars and keep their crests for Aurel Goldleaf" at 38.3,46.5
+tip The crests are not quest items: they stay in your bags until Aurel Goldleaf asks for them.
+
+# Cenarion Hold -------------------------------------------------------------------------------------
+
+turnin 8281
+turnin 8278
+accept 8282
+tip Noggle stands next to Beetix.
+turnin 8304
+accept 8306
+turnin 8313
+accept 8317
+turnin 8320
+accept 8321
+turnin 8361
+
+# Back south: Hermit Ortell, the dwarves, Deathclasp, Hive'Regal ------------------------------------
+
+turnin 8279
+accept 8287 8323
+accept 8309 8310
+do 8282 at 44.6,91.4 icon pickup "Pick up Noggle's Satchel"
+do 8283
+tip Deathclasp is a level 59 elite scorpion in the mountains south of the dwarves' camp: bring a group if you cannot take an elite alone. Noggle's Satchel lies near her, so loot it without waking her. She patrols with adds, hits hard and poisons.
+do 8310.3 bg
+do 8306
+tip Mistress Natalia Mar'alith is a level 62 elite deep in Hive'Regal: it needs a group. Clear the way to her first.
+do 8309.3 at 52.0,99.0 icon use "Use the Geologist's Transcription Kit at the Hive'Regal Glyphed Crystal"
+tip The crystal is at the bottom of Hive'Regal.
+do 8310.3
+
+# The south-western Twilight camp and Hive'Zora -----------------------------------------------------
+
+do 8323 at 21.6,80.9
+tip The Twilight Prophets here always drop a text.
+do 8310.2 bg at 23.6,64.1
+do 8310.2 at 23.6,64.1
+do 8309.2 at 37.3,62.5 icon use "Use the Geologist's Transcription Kit at the Hive'Zora Glyphed Crystal"
+
+# Hive'Ashi, the Dredge Strikers, Vyral the Vile, Valor's Rest --------------------------------------
+
+do 8309.1 at 50.9,26.8 icon use "Use the Geologist's Transcription Kit at the Hive'Ashi Glyphed Crystal"
+do 8310.1 at 47.7,28.5
+accept 8308 at 47.7,28.5
+tip Brann Bronzebeard's Lost Letter is a rare drop from the silithid of all three hives. If it never dropped, right-click this step to leave the quest out.
+do 8317 at 53.1,18.8 icon get "Cook 10 Smoked Desert Dumplings"
+tip They are cooked from Sandworm Meat, which the Dredge Strikers here and the Dredge Crushers of the south drop.
+do 8321
+tip Vyral the Vile waits at the back of Twilight's Run, the cultists' cave in the north-east.
+turnin 1126
+accept 6844
+
+# Cenarion Hold -------------------------------------------------------------------------------------
+
+turnin 8306 8287
+turnin 8282
+turnin 8283
+turnin 8317
+turnin 8321
+
+# The dwarves and Hermit Ortell ---------------------------------------------------------------------
+
+turnin 8309 8310
+accept 8314
+turnin 8308
+turnin 8323
+
+# Cenarion Hold and the Abyssal Council -------------------------------------------------------------
+
+turnin 8314
+accept 8331 late
+tip Huum offers it from Friendly with the Cenarion Circle, which the quests of Silithus bring you close to. If you are short, kill Twilight Prophets or summon more Templars.
+turnin 8331
+accept 8332 late
+do 8332.1 at 52.0,38.2 icon get "Get a Large Brilliant Shard"
+tip From an enchanter or the auction house.
+do 8332.2 at 39.0,42.4
+turnin 8332
+accept 8349
+turnin 8349
+accept 8348
+do 8348 at 37.6,44.8 icon kill "Wear the Twilight Trappings and the Medallion of Station and summon an Abyssal Duke at the Wind Stone"
+tip The Dukes are level 62 elites, as tough as Natalia: it needs a group.
+turnin 8348
+
+# The Caverns of Time -------------------------------------------------------------------------------
+
+map Tanaris
+do 8286.1
+tip Anachronos waits on the ridge outside the Caverns of Time, east of Gadgetzan.
+do 8286.2 at 64.6,50.4 icon text "Find the Brood of Nozdormu by Anachronos"
+map Silithus
+turnin 8286
+
+# The hand-ins: Azshara and Moonglade ---------------------------------------------------------------
+
+map Azshara
+turnin 6805
+
+map Moonglade
+turnin 5527
+turnin 6844
+tip Umber, the Cenarion Circle's archivist, is in Nighthaven.
+accept 6845
+turnin 6845
+accept 1185
+turnin 1185

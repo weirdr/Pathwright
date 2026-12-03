@@ -1,0 +1,238 @@
+# Searing Gorge (full zone guide): every quest a Horde character can do in the Searing Gorge, in one
+# guide, at any level from 48 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/searing_gorge_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 51, plus the quests whose givers, takers, objects or drops are in the Searing Gorge.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# Searing Gorge & Burning Steppes (51-52), the leveling guide, whose Searing Gorge half this guide
+# contains whole. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - Ledger from Tanaris (4450), taken at the outhouse after Caught!: the ledger and the Glassweb
+#   Spiders' leg shafts are in the Gorge, Jarquia is in the Swamp of Sorrows, the Damaged Crate in
+#   Dustwallow Marsh, and Krinkle Goodsteel in Gadgetzan.
+# - The Burning Beast (81900), from the Weathered Etching in the Twilight camp, and Chains That Bind
+#   (81917) after it, both handed in to Bloodmage Lynnore in the Blasted Lands.
+# - The tailors' quests of Nilith Lokrav: Shadoweaver (3379) and The Undermarket (3385, and 3402 to
+#   Gadgetzan), for Tailoring 230.
+# - A Taste of Flame (4022): the Black Dragonflight Molt of Trinkets... shown to Cyrus Therepentous
+#   in the Burning Steppes, the end of Velarok's chain outside a dungeon.
+# - A dungeon quest with a part in the zone: KILL ON SIGHT: Dark Iron Dwarves (4081, Kargath). Its
+#   Anvilrage Wardens also stand in the quarry of Blackrock Mountain, outside the Blackrock Depths
+#   portal; the Guardsmen and Footmen are inside. It is left to the dungeon.
+#
+# Disharmony of Flame (3906) is taken in Kargath: Overmaster Pyron stands outside the Blackrock
+# Depths portal, in the part of Blackrock Mountain the data counts as the Searing Gorge.
+#
+# Left out:
+# - Inside Blackrock Depths, with no part in the zone: Disharmony of Fire (3907, after Disharmony of
+#   Flame), Commander Gor'shak (3981), KILL ON SIGHT: High Ranking Dark Iron Officials (4082), and
+#   the last A Taste of Flame (4024, after 4022).
+# - Attunement to the Core (7848, Lothos Riftwaker): a raid attunement, its shard is at the end of
+#   Blackrock Depths.
+# - Burninate's Restoring Fiery Flux Supplies (7736, 8241, 8242) and Gaining Acceptance (7737):
+#   repeatable reputation turn-ins, and not in the client.
+# - The Craftsman's Writs handed in at Thorium Point and to Durganon: random writs for crafted goods.
+# - Look at the Size of It! (7704), Secrets of the Colossus (8858) and the seasonal quests (Elder
+#   Ironband, Metzen the Reindeer, the Midsummer fires): removed from the game.
+# - Heart of the Obliterator (93163): no quest giver in the data.
+# - Alliance quests: the Suntara Stones chain (3367, 3368, 3371, 3372, 3566), Prayer to Elune (3377,
+#   3378), The Horn of the Beast (3181), Overmaster Pyron (4262), Elemental Leatherworking (5144).
+# - Dark Iron Legacy (3801, Franclorn Forgewright) and the other A Taste of Flame (4023, the Frenzied
+#   Black Drake): the data places them in the Burning Steppes, whose zone guide has them.
+#
+# The route: Kargath first (Disharmony of Flame, the Dark Iron bounty); the gate into the Gorge and
+# Thorium Point (flight path, the board, Hansel and Burninate); Velarok Windblade and his Flawless
+# Flame; the Cauldron and the Slag Pit; the Twilight camp on Firewatch Ridge (the Symbol of Ragnaros,
+# the Weathered Etching); the Torch of Retribution and the four sentry towers, with Nilith Lokrav
+# south of them for tailors; the Grimesilt Dig Site (the outhouse, the Glassweb Spiders); Thorium
+# Point and Velarok again; the tailors' Trade Master Kovic; Blackrock Mountain (Overmaster Pyron,
+# the Wardens). Then the hand-ins: Kargath, Cyrus in the Burning Steppes, Jarquia in the Swamp of
+# Sorrows and the Blasted Lands; and Kalimdor: the crate in Dustwallow Marsh, then Gadgetzan.
+
+guide Searing Gorge
+faction horde
+levels 52 54
+zone
+leave 4081
+
+# The quests to bring: Kargath -------------------------------------------------------------------------
+
+map Badlands
+accept 3906
+tip The quests of this first part are taken outside the Searing Gorge and done there. Right-click a step to leave one out: its other steps are passed with it. Thunderheart patrols around Kargath: find him or wait for him to come back.
+accept 4081
+tip The WANTED poster hangs in Kargath. It is a Blackrock Depths quest: only its Anvilrage Wardens can be found outside the dungeon, in Blackrock Mountain. The guide leaves the rest to the dungeon.
+
+# Into the Gorge and Thorium Point -----------------------------------------------------------------
+
+map Searing Gorge
+fpath 3305
+tip Grisha keeps the wind riders on the ledge at the south-west end of Thorium Point.
+accept 7728 7729 7701
+tip The bounties hang on the Wanted board by the camp. Overseer Maltorius is an elite deep in the Slag Pit.
+accept 7723 7724 7727
+accept 7722
+
+# Velarok Windblade and the Flawless Flame ---------------------------------------------------------
+
+accept 3441
+tip Velarok stands on the north-west edge of the Cauldron, south of Thorium Point.
+do 3441
+tip Ask what drives his vengeance and keep listening to the end.
+turnin 3441
+accept 3442
+do 7723 bg
+do 3442.1 at 39.5,40.5
+tip Inferno, Blazing and Magma Elementals all drop the hearts; a few Inferno Elementals roam right below Velarok.
+do 3442.2 mobs 5854 5855 5853 at 44.8,40.0
+tip Golem Oil drops from the war golems and the Magma Elementals; the Magma Elementals drop both the oil and the hearts, so kill every one you see.
+turnin 3442
+accept 3443
+
+# The Cauldron and the Slag Pit ----------------------------------------------------------------------
+
+do 3443 bg
+do 7729.1 bg
+do 7729.2 bg
+do 7728.2 bg
+tip Every Dark Iron dwarf and Slave Worker can drop the daggers; the Lookouts with the spyglass stand by the sentry towers on the Cauldron's rim.
+do 7728.1
+tip The Steamsmiths work by the steamery at about 39,50, up on the rim south of Velarok, before the lift down into the Cauldron; only five or six of them. One in four drops the Tuyere. The Lookouts by the towers drop the spyglass about one time in seven.
+do 7727
+tip Drop down from the bridge inside to the cave's lower level, where the Incendosaurs live by the lava pools.
+do 7701
+tip Overseer Maltorius is a level 50 elite who crits hard: bring help. The quick way: leave and take the far-right entrance of the Slag Pit (around 49,46, beside the Incendosaur cave), cross the bridge into a big room, clear it and turn left. He stands on a ledge with two level 48 elite guards: kill the guards first. Clear the whole room before you loot the plans, so you have a way out.
+do 7722
+tip The plans lie on the ground beside Maltorius.
+do 7729.1
+do 7729.2
+do 3443 at 43.4,33.8
+accept 4451 at 43.4,33.8
+tip The Grimesilt Outhouse Key drops rarely from the Dark Iron dwarves here, Slave Workers excepted. Keep killing until you have one.
+
+# Firewatch Ridge: the Symbol of Ragnaros and the Weathered Etching -------------------------------------
+
+turnin 3443
+accept 3452
+do 7724 bg at 29.5,45.0
+do 3452 at 23.0,37.0
+tip Every Twilight cultist can drop the symbol, about one in seven. They are elites in groups: pull them one at a time, or bring a group. The Geomancers up the hill to the right of the cave entrance (around 22-24,24-27) are the easier kills; the Dark Shamans heal themselves for 2000 and shock for 500.
+accept 81900
+tip The Weathered Etching stands at the west end of the Twilight camp. It sends you to Bloodmage Lynnore in the Blasted Lands: the guide goes there at the end.
+turnin 3452
+accept 3453
+do 3453 "Wait while Velarok forges the Torch of Retribution"
+turnin 3453
+accept 3454
+turnin 3454
+tip Take the torch from where Velarok laid it, right beside him.
+accept 3462
+turnin 3462
+accept 3463
+
+# The sentry towers, and Nilith Lokrav ---------------------------------------------------------------------
+
+do 7728.2 bg
+do 7723 bg
+do 7723
+tip The Heavy War Golems walk all around the Cauldron: finish them on the west side, between Velarok and the first tower, before you go on south.
+do 3463.4
+tip Equip the Torch of Retribution and use the brazier at the top of the tower, then put your weapon back on. An elite Dark Iron Sentry guards each one. At the northern tower you can fall through the bridge: jump onto it as you leave.
+do 7724 at 29.5,58.0
+tip The lava spiders roam the plateaus and lava pools along the west rim of the Cauldron, just west of the first tower.
+do 3463.1
+do 3463.2
+accept 3379 skill Tailoring 230
+tip Nilith Lokrav camps in the south of the Gorge, south of the southern tower. She speaks only to tailors of skill 230 and more.
+do 3379 bg
+do 3463.3
+do 7728.2
+
+# The Shadowsilk Poachers and the Grimesilt Dig Site -------------------------------------------------------
+
+do 3379
+tip The five Shadowsilk Poachers wander together across the north-east half of the Gorge, between the Cauldron and the dig sites: look for them on the way to the Grimesilt Dig Site. All five come at once.
+accept 4449
+tip Someone is locked inside the Wooden Outhouse at the Grimesilt Dig Site. Hand in Caught! before you free him with the key: once he is out, Caught! can't be handed in.
+do 4449.1
+do 4449.2 mobs 5839 8637 5843 at 63.3,60.6
+tip Silk drops slowly from the Geologists and Watchmen here. Only about five Geologists stand at the dig: a second camp lies north along the road, so alternate between them. Short of silk? The Shadowforge dwarves at the Hammertoe Dig in the Badlands (53,34), over the pass at 69,53, drop it far more often.
+turnin 4449
+accept 4450
+tip Take this before you use the key. The ledger lists three things: 20 leg shafts from the spiders here, a blade carried by Jarquia in the Swamp of Sorrows, and a package from a crate in Dustwallow Marsh. The guide goes to both at the end.
+do 4450.1
+tip The Goodsteel Ledger is in the outhouse.
+turnin 4451
+do 4450.2
+tip The Glassweb Spiders live around the dig site and north along the east side of the Gorge. Fewer than half drop a Solid Crystal Leg Shaft.
+
+# Thorium Point and Velarok ---------------------------------------------------------------------------------
+
+turnin 7723 7724 7727
+turnin 7728 7729
+turnin 7701
+turnin 7722
+turnin 3463
+accept 3481
+turnin 3481
+tip Keep the Black Dragonflight Molt from the hoard: Cyrus Therepentous in the Burning Steppes wants it for A Taste of Flame.
+
+# The tailors: Trade Master Kovic --------------------------------------------------------------------------
+
+turnin 3379
+accept 3385 skill Tailoring 230
+do 3385
+tip Trade Master Kovic stands with Clunk, an elite golem, west of the Cauldron near the northern sentry tower. Kovic carries the satchel.
+turnin 3385
+accept 3402 skill Tailoring 230
+tip Vizzklick is in Gadgetzan: the guide hands it in at the end.
+
+# Blackrock Mountain ---------------------------------------------------------------------------------
+
+do 3906 at 34.8,85.3
+tip Overmaster Pyron, a level 52 elite fire elemental, stands outside the Blackrock Depths portal, down on the lowest level of Blackrock Mountain: bring help.
+do 4081.2 at 34.8,85.3
+tip A few Anvilrage Wardens, level 49-50 elites, stand with the Overseers in the quarry around Pyron. Many more are inside Blackrock Depths, with the Guardsmen and Footmen: the rest of this quest is the dungeon's.
+
+# Kargath and the Burning Steppes ------------------------------------------------------------------------
+
+map Badlands
+turnin 3906
+tip Thunderheart patrols around Kargath. His next task, Disharmony of Fire, is done inside Blackrock Depths.
+
+map Burning Steppes
+accept 4022
+tip Cyrus Therepentous waits in a small cave at the eastern edge of the Burning Steppes. He asks for level 52 and for the Black Dragonflight Molt of Trinkets...
+do 4022.1 at 95.1,31.6 icon use "Open the Hoard of the Black Dragonflight for its Black Dragonflight Molt"
+do 4022.2 icon talk "Show the Black Dragonflight Molt to Cyrus Therepentous"
+turnin 4022
+tip His next task is done inside Blackrock Depths.
+
+# The Swamp of Sorrows and the Blasted Lands ---------------------------------------------------------------
+
+map Swamp of Sorrows
+do 4450.4
+tip Jarquia, a level 46 murloc, walks the coast at the east end of the Swamp of Sorrows. He carries Goodsteel's Balanced Flameberge.
+
+map Blasted Lands
+turnin 81900
+tip Bloodmage Lynnore stands in the north of the Blasted Lands.
+accept 81917
+do 81917
+tip The Shadowsworn cultists carry the chain links: two camps, one in the east of the Blasted Lands and one in the west.
+turnin 81917
+
+# Kalimdor -------------------------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+do 4450.3
+tip The Overdue Package is in a Damaged Crate in the middle of Dustwallow Marsh.
+
+map Tanaris
+turnin 4450
+tip Krinkle Goodsteel is the smith of Gadgetzan.
+turnin 3402
