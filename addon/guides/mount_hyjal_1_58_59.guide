@@ -1,5 +1,5 @@
-# Mount Hyjal 1 (58-59): the first half of Mount Hyjal for a Horde duo: Elderwild, Mourning's Rest,
-# the Barkskin furbolgs and Deadwood Den, the Felblood Scar and the Tainted Foothills. Not part of the
+# Mount Hyjal 1 (58-59): the first half of Mount Hyjal for a Horde duo: Elderwild, the Barkskin
+# furbolgs and the Deadwood camps, the Felblood Scar and the Tainted Foothills. Not part of the
 # leveling chain: a zone guide for players who want to finish Hyjal. Mount Hyjal 2 (59-60) follows.
 #
 # Built into the addon with:
@@ -21,8 +21,16 @@
 # Argent Officer Garush in Tirisfal Glades).
 # Left to Mount Hyjal 2, whose objectives or hand-ins are on its route: Heading Up the Mountain
 # (96931), Taking to New Heights (92171), Rubble Rummage (92011), Top of the Post (93269), Feathers
-# in Flight (92609), The Western Post (94782), Farsight Guided (96830), Windswept Wards (93827) and
-# Barkskin Beginnings (94504).
+# in Flight (92609), The Western Post (94782), Farsight Guided (96830), Windswept Wards (93827),
+# Barkskin Beginnings (94504), and Elderwild's quests for Mourning's Rest, taken on the first visit
+# and done with the Wild Gods' quests there in one stay: Eyes of the Watchers (90865), Blight No More
+# (95026), Final Death (92592) and Herbs for the Bruised and Weary (96616).
+#
+# December 2026: the route was checked again against RestedXP's Hyjal guide (order and tactics only;
+# no quest of its Horde route is missing here) and Wowhead's Forever pages for the Barkskin Burrow
+# (Beads for Brerufa: 150 reputation and 600 experience for eight beads). From it: one stay in
+# Mourning's Rest in place of two, once Jereman's quests are open (Mount Hyjal 2); Moonglade before
+# Everlook, so Nami's timed crate is taken last; and the bead tip from the first Deadwood camp.
 #
 # The whole zone, both guides: every Horde open-world quest of Mount Hyjal, elites and the WANTED
 # ones too. Left out:
@@ -41,17 +49,17 @@
 # pass falls short.
 #
 # The route: Orgrimmar's auction house; Bloodvenom Post and the ride into Elderwild; the Barkskin
-# Burrow and the Deadwood camps; Mourning's Rest; Elderwild's hand-ins and the veteran's scabbard;
+# Burrow and the Deadwood camps;
 # Velician and the Felblood Scar (the Curious Crow and Felflick); the Tainted Foothills outpost,
 # Ketharas' cave and Thark Gorax; Kaylaena's workshop and the summit for the flight path and
-# Sebelia's mail; Everlook (Vizzie, Nami) and Moonglade (Orokai); back to the outpost, Kaylaena,
+# Sebelia's mail; Moonglade (Orokai) and Everlook (Vizzie, Nami); back to the outpost, Kaylaena,
 # Sunderbark, Ketharas and the Curious Crow.
 
 guide Mount Hyjal 1 (58-59)
 faction horde
 levels 58 59
 carry 91952 97319
-leave 92011 92171 92609 93269 93827 94504 94782 96830 96931
+leave 90865 92011 92171 92592 92609 93269 93827 94504 94782 95026 96616 96830 96931
 next Mount Hyjal 2 (59-60)
 
 # Orgrimmar ------------------------------------------------------------------------------------------
@@ -59,7 +67,7 @@ next Mount Hyjal 2 (59-60)
 map Orgrimmar
 ah 90854.1 npc 8673
 ah 90854.2 npc 8673
-tip Zet'gan in Elderwild wants 2 Rugged Armor Kits and a Cured Rugged Hide, Leatherworking goods nothing drops in Hyjal: buy them here or bring your own.
+tip Zet'gan in Elderwild wants 2 Rugged Armor Kits and a Cured Rugged Hide, Leatherworking goods nothing drops in Hyjal: buy them here or bring your own. He asks for them in Mount Hyjal 2: keep them in the bank or your bags.
 ah 95769.1 npc 8673
 tip Kal'tinzan wants 6 Bolts of Runecloth.
 ah 97119.1 npc 8673
@@ -80,7 +88,7 @@ turnin 97119
 bind 244512
 tip Ortak Lomgok keeps the camp's inn. Set your hearthstone here.
 accept 90865
-tip Eluneth stands south-east of the camp, on the way to the Barkskin.
+tip Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: Mount Hyjal 2 does them in one stay, with the Wild Gods' quests there.
 
 # The Barkskin Burrow and the Deadwood camps --------------------------------------------------------
 
@@ -89,6 +97,7 @@ tip Brerufa waits outside the Barkskin Burrow.
 do 92609 bg at 36.0,68.7
 tip Hyjal Owls drop the feathers, and owl nests in the trees hold a few too. Kill the owls you meet all through this guide.
 do 93952 at 34.9,73.6
+tip Keep the Deadwood Tribal Beads the furbolgs drop: Brerufa takes eight at a time, as often as you like, for reputation with the burrow and some experience. The burrow's second round of quests opens at Neutral.
 tip The Deadwood Den Guardians stand in the furbolg camps east of the burrow.
 turnin 93952
 accept 92111
@@ -112,40 +121,6 @@ tip Totemics and Fel-Tenders live in all three Deadwood camps: the two east of t
 do 93825
 turnin 93825
 turnin 93826
-
-# Mourning's Rest --------------------------------------------------------------------------------------
-
-do 90865 bg
-do 95026 bg
-tip Mourning's Rest is the ruined Alliance camp east of Elderwild. Forgotten Soldiers and Fleshflay Raveners fill it; the Raveners' disease slows you for half an hour, so a cure helps.
-do 92592 at 27.4,57.7 "Use the Survivor's Torch on the Bone Pile, then kill the Scourge Reanimator and loot his amulet"
-tip The torch calls up a Scourge Reanimator, a level 59-60 caster: kill it together and loot the amulet.
-accept 92100 late
-tip The Veteran of the Third War, a ghostly soldier, shows himself near the ruins once you have killed some of the Scourge.
-do 90865
-tip The Eternal Sentries are stone gargoyles that pose still among the ruins: they wake when you come close.
-do 95026
-do 96616
-tip The Hyjal Silphium grows at the foot of the trees just north-east of Mourning's Rest, on the edge of the Cradle of Tranquility.
-
-# Elderwild ------------------------------------------------------------------------------------------
-
-turnin 90865
-turnin 95026 92592
-accept 90854
-do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
-do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"
-turnin 90854
-tip Nothing to bring? Right-click the step to skip the quest.
-turnin 96616
-accept 96622
-do 96622 at 12.9,53.7 "Give the Hyjal Silphium Poultice to Enho Runehoof in the infirmary and to Maruke by the mounts, north of the camp"
-turnin 96622
-turnin 92100
-tip The Embroidered Scabbard leans on the overlook north-west of the camp.
-accept 96550
-do 96550 icon use "Use the Embroidered Scabbard to call the veteran back and hear his story"
-turnin 96550
 
 # Velician and the Felblood Scar --------------------------------------------------------------------
 
@@ -203,7 +178,7 @@ tip The Loose Cog lies in the scrap just north-east of Ketharas' cave.
 turnin 91952
 turnin 96131
 accept 92612
-tip Aid from Moonglade is for Mount Hyjal 2: keep it.
+tip Aid from Moonglade goes to Nighthaven, later in this guide.
 turnin 94479
 accept 96796
 accept 95568 95569
@@ -237,7 +212,7 @@ accept 90487
 
 turnin 96796
 accept 92008 92594
-tip Kaylaena Springwhisper's workshop stands north of the foothills. Premiere Parts sends you to Nami in Everlook: Mount Hyjal 2 goes there.
+tip Kaylaena Springwhisper's workshop stands north of the foothills. Premiere Parts sends you to Nami in Everlook, later in this guide.
 do 92594
 do 91755
 tip Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth.
@@ -247,6 +222,19 @@ fpath 41861
 tip The Summit of Eternity is north-east of the workshop.
 accept 93197
 tip Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2.
+
+# Moonglade ------------------------------------------------------------------------------------------
+
+map Moonglade
+turnin 92612
+accept 96209
+tip Dendrite Starblaze stands in Nighthaven.
+turnin 96209
+accept 95006
+tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
+do 95006 at 40.7,43.6 "Speak with Orokai and wait until he has finished speaking"
+turnin 95006
+accept 93773
 
 # Everlook -------------------------------------------------------------------------------------------
 
@@ -264,20 +252,7 @@ accept 93269
 tip Sebelia takes it at the summit in Mount Hyjal 2.
 turnin 92008
 accept 92009
-tip Take Nami's crate last: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
-
-# Moonglade ------------------------------------------------------------------------------------------
-
-map Moonglade
-turnin 92612
-accept 96209
-tip Dendrite Starblaze stands in Nighthaven.
-turnin 96209
-accept 95006
-tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
-do 95006 at 40.7,43.6 "Speak with Orokai and wait until he has finished speaking"
-turnin 95006
-accept 93773
+tip Nami's crate comes last, after Moonglade, and goes straight to Kaylaena by air: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
 
 # The outpost, Kaylaena, Ketharas and the Curious Crow ------------------------------------------------
 
