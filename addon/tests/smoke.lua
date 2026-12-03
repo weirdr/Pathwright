@@ -790,6 +790,115 @@ do
 end
 print("recommended level ok")
 
+-- A step to use an item says so with a gold "!" chip naming it, and a "!" in the Next list; the
+-- item is the one the step names (`ui`) or its quest's own (QuestItems.lua), whatever the step's
+-- icon. Other objectives have none.
+do
+    local function objective(q, ic, n, extra)
+        local step = { k = "objective", t = n, q = q, o = 1, ic = ic, n = n, e = "item", id = 1, c = 1, m = 1, x = 50, y = 50, lvl = 21 }
+        for k, v in pairs(extra or {}) do step[k] = v end
+        return step
+    end
+    FG.Routes["use-test"] = {
+        race = 7,
+        class = 8,
+        faction = "Alliance",
+        fromLevel = 21,
+        toLevel = 22,
+        steps = {
+            objective(3123, "get", "Wildkin Muisek"),
+            objective(1197, "get", "Dropped Pick", { ui = 5000 }),
+            objective(1198, "use", "Etched Stone", { e = "object" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            { k = "turnin", t = "Turn in", q = 1196, n = "Giver", e = "npc", id = 2, m = 1, x = 5, y = 5, lvl = 21 },
+            objective(3123, "get", "Wildkin Muisek", { x = 5, y = 5 }),
+        },
+    }
+    local names = { [9618] = "Wildkin Muisek Vessel", [5000] = "Prospector's Pick" }
+    local realItems, realGet, realInfo = FG.QuestItems, C_Item.GetItemInfo, GetItemInfo
+    FG.QuestItems = { [3123] = 9618, [1198] = nil }
+    C_Item.GetItemInfo = function(id) return names[id] end
+    local shown
+    local card, mini = FG.Card.Render, FG.Mini.Render
+    FG.Card.Render = function(_, view) shown = view end
+    FG.Mini.Render = FG.Card.Render
+    local function chips(index)
+        shown = nil
+        FG.Guide:Refresh()
+        for _, task in ipairs(shown and shown.tasks or {}) do
+            if task.step == FG.Routes["use-test"].steps[index] then
+                local list = {}
+                for _, c in ipairs(task.chips or {}) do list[#list + 1] = c.text end
+                return list
+            end
+        end
+        error("no task shown for step " .. index)
+    end
+    local function has(list, text)
+        for _, c in ipairs(list) do if c == text then return true end end
+        return false
+    end
+    local function bang(list)
+        for _, c in ipairs(list) do if c:sub(1, 1) == "!" then return true end end
+        return false
+    end
+    useRoute("use-test")
+    char.guide.step = 1
+    assert(has(chips(1), "! Use Wildkin Muisek Vessel"), "the quest item's name on an ic = get step")
+    -- The next steps, as the Next list shows them (the vessel step is away from the wolves).
+    char.guide.step = 4
+    chips(4)
+    local nextMarked = 0
+    for _, v in ipairs(shown.next or {}) do
+        if v.step and v.text and v.text:find("|cffffd100!|r", 1, true) then
+            nextMarked = nextMarked + 1
+            assert(v.step.q == 3123, "the Next list marks only item-use steps")
+        end
+    end
+    assert(nextMarked >= 1, "the Next list carries the ! on an item-use step")
+    -- An item not cached yet: a generic text, never "Use nil".
+    names[9618] = nil
+    assert(has(chips(1), "! " .. FG.T("Use the quest item")), "an uncached item reads as the quest item")
+    names[9618] = "Wildkin Muisek Vessel"
+    char.guide.step = 2
+    assert(has(chips(2), "! Use Prospector's Pick"), "a ui item is named")
+    char.guide.step = 4
+    assert(not bang(chips(4)), "no ! chip on a kill step")
+    char.guide.step = 3
+    assert(not bang(chips(3)), "no ! chip on an object click whose quest has no item")
+    -- The shipped QuestItems.lua mapping, not the stub above: only the item's name stays stubbed.
+    FG.QuestItems = realItems
+    assert(realItems and realItems[3123] == 9618, "QuestItems.lua links Testing the Vessel to the vessel")
+    -- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel
+    -- and carries the tip on how to use it.
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TheHinterlands.lua"))()
+    FG.Builtin.Register = register
+    local real
+    for _, st in ipairs(def.steps) do
+        if st.k == "objective" and st.q == 3123 and not st.bg then real = st end
+    end
+    assert(real, "the Hinterlands guide has the Testing the Vessel objective")
+    assert(FG.Toolstrip.UseItemId(real) == 9618, "the vessel is the item of Testing the Vessel")
+    local noted = false
+    for _, n in ipairs(real.nt or {}) do
+        if n.t:find("Wildkin Muisek Vessel", 1, true) then noted = true end
+    end
+    assert(noted, "the finishing step carries the tip about the vessel")
+    local steps = FG.Routes["use-test"].steps
+    steps[#steps + 1] = real
+    char.guide.step = #steps
+    assert(has(chips(#steps), "! Use Wildkin Muisek Vessel"), "the real Hinterlands step shows the item chip")
+    table.remove(steps)
+    C_Item.GetItemInfo, GetItemInfo, FG.QuestItems = realGet, realInfo, realItems
+    FG.Card.Render, FG.Mini.Render = card, mini
+    useRoute("skip-test")
+end
+print("use step ok")
+
 -- An accept step whose quest asks a level the character lacks says so while it is the current step.
 do
     FG.Routes["minlevel-test"] = {
@@ -972,7 +1081,7 @@ do
     end
     assert(turnin and owl and mail, "the steps are in the guide")
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
-    assert(#def.steps == 182, "the guide keeps its steps")
+    assert(#def.steps == 179, "the guide keeps its steps")
 end
 -- Stolen Power (95006) has its own objective step to speak with Orokai, between its accept and its
 -- turn-in, in both guides that run it (#212).
@@ -996,22 +1105,28 @@ for _, file in ipairs({ "FelwoodWinterspring5456", "MountHyjal15859" }) do
     assert(accept and obj and turnin, file .. " has the Stolen Power steps")
     assert(accept < obj and obj < turnin, file .. ": the Orokai step sits between accept and turn-in")
 end
--- The crate step on Mount Hyjal tells the player to take Highfeather Maverick's slow fall buff (#205).
+-- Crate Expectations (92009) is not in the Felwood & Winterspring guide any more: its timer and
+-- debuff upset the steps in between (#218).
 do
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
     assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
     FG.Builtin.Register = register
-    local found
     for _, st in ipairs(def.steps) do
-        if st.k == "objective" and st.q == 92009 and st.x == 60.4 and st.y == 62.1 then
+        assert(st.q ~= 92009, "the guide has no Crate Expectations step")
+    end
+    local slow
+    for _, st in ipairs(def.steps) do
+        if st.k == "turnin" and st.q == 93269 then
             for _, n in ipairs(st.nt or {}) do
-                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then found = true end
+                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then
+                    slow = true
+                end
             end
         end
     end
-    assert(found, "the crate step names Highfeather Maverick's slow fall")
+    assert(slow, "the Sebelia turn-in names Highfeather Maverick's slow fall (#205)")
 end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.

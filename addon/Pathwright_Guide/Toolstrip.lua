@@ -178,9 +178,7 @@ end
 --- What the checker does with the target taken: { name, kind, skipTapped } the press asked for.
 function Toolstrip.CheckMacro(want)
     if not want then return "" end
-    local wrong = not Fact(UnitExists, "target")
-        or Fact(UnitName, "target") ~= want.name
-        or Fact(UnitIsDead, "target")
+    local wrong = not Fact(UnitExists, "target") or Fact(UnitName, "target") ~= want.name or Fact(UnitIsDead, "target")
     if want.kind == "kill" then
         wrong = wrong
             or (UnitCanAttack and not Fact(UnitCanAttack, "player", "target"))
@@ -266,7 +264,13 @@ function Toolstrip.Pick(name, skipTapped, notTarget)
         local unit = plate.namePlateUnitToken or (plate.UnitFrame and plate.UnitFrame.unit)
         local hostile = not UnitCanAttack or Fact(UnitCanAttack, "player", unit)
         local isTarget = unit and Fact(UnitIsUnit, unit, "target")
-        if unit and hostile and Fact(UnitName, unit) == name and not Fact(UnitIsDead, unit) and not (notTarget and isTarget) then
+        if
+            unit
+            and hostile
+            and Fact(UnitName, unit) == name
+            and not Fact(UnitIsDead, unit)
+            and not (notTarget and isTarget)
+        then
             if skipTapped and Fact(UnitIsTapDenied, unit) then
                 tapped = true
             else
@@ -442,6 +446,14 @@ local function LogIndex(questID)
     return index and index > 0 and index or nil
 end
 
+--- The item a step has you use: the one it names (`ui`), else the one its quest hands out
+--- (QuestItems.lua), when it can be used (a letter to hand over has no spell). nil for the
+--- steps with none. The guide window's "!" marker and the strip's button both go by this.
+function Toolstrip.UseItemId(step)
+    local id = tonumber(step.ui) or (step.q and FG.QuestItems and FG.QuestItems[step.q])
+    if id and Usable(id) then return id end
+end
+
 --- The quest item to use for these steps: its link (or "item:<id>"), texture and name.
 ---   The item the game itself names for the quest (the one its own tracker shows), when it does.
 ---   Else the item the quest hands out when taken (QuestItems.lua, from the game data), when
@@ -484,10 +496,19 @@ function Toolstrip.Actions(steps)
     -- dwarves: no quest hands it out), when it is carried and can be used.
     for _, step in ipairs(steps) do
         local id = tonumber(step.ui)
-        if id and FG:Get("questItemButton") and #list < MAX and not seen["item\0" .. id] and (tonumber(FG.ItemCount(id)) or 0) > 0 and Usable(id) then
+        if
+            id
+            and FG:Get("questItemButton")
+            and #list < MAX
+            and not seen["item\0" .. id]
+            and (tonumber(FG.ItemCount(id)) or 0) > 0
+            and Usable(id)
+        then
             seen["item\0" .. id] = true
             local ok, name, ilink, _, _, _, _, _, _, _, tex = pcall(FG.ItemInfo, id)
-            if not ok then name, ilink, tex = nil, nil, nil end
+            if not ok then
+                name, ilink, tex = nil, nil, nil
+            end
             tex = tex or (GetItemIcon and GetItemIcon(id)) or nil
             table.insert(list, {
                 kind = "item",
@@ -936,8 +957,7 @@ local function RestedAvailable()
     -- Anything but a finite, non-negative pool and a finite, positive maximum is unknown.
     if type(xp) ~= "number" or type(levelXP) ~= "number" then return false end
     if not (xp >= 0 and xp < math.huge and levelXP > 0 and levelXP < math.huge) then return false end
-    return xp < levelXP * 0.005
-        and FG.HasPlayerAura(BOOSTED_RESTED) == false
+    return xp < levelXP * 0.005 and FG.HasPlayerAura(BOOSTED_RESTED) == false
 end
 
 local function RefreshRested()
