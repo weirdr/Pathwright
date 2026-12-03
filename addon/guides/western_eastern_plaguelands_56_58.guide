@@ -79,7 +79,7 @@ turnin 6029
 accept 5405
 turnin 5405
 tip Put the Argent Dawn Commission on as a trinket while you quest here: the Scourge then drop Minion's Scourgestones for the Argent Dawn.
-note "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent" npc 10837 have 12807 5096
+note "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent" npc 10837 have 12814 5096
 accept 5901
 
 # The Scarlet tent ----------------------------------------------------------------------------------

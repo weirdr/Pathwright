@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796310535,
+    created = 1796310771,
     zone = true,
     levelsIgnored = true,
     variants = {
@@ -48,7 +48,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept A Call to Arms: The Plaguelands! from Harbinger Balthazad", q = 5094, n = "Harbinger Balthazad", e = "npc", id = 10879, m = 1458, x = 63.9, y = 44.08, min = 50, alt = { 5093, 5095, 5096 }, nt = { { l = 2, t = "Harbinger Balthazad walks a slow circle around the Trade Quarter. The same quest is given in Orgrimmar and Thunder Bluff." }, { l = 2, t = "The key to Scholomance, late in this guide, costs 15 gold and 2 Thorium Bars: bring them." } }, lvl = 51, px = 0 },
         { k = "turnin", t = "Turn in A Call to Arms: The Plaguelands! to High Executor Derrington", q = 5094, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, lvl = 51, px = 470, wp = { 1596, 260, 1596, 246, 1621, 254, 1638, 238, 1704, 238, 1729, 254, 1738, 246, 1846, 238, 1854, 229, 1863, 238, 1879, 221, 1871, 213, 1871, 154, 1863, 146, 1863, -538, 1771, -629 } },
         { k = "accept", t = "Accept Scarlet Diversions from High Executor Derrington", q = 5096, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, min = 50, lvl = 51, px = 470 },
-        { k = "note", t = "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent", n = "High Executor Derrington", e = "npc", id = 10837, hv = 12807, hq = 5096, m = 1420, x = 83.13, y = 68.94, lvl = 51, px = 470 },
+        { k = "note", t = "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent", n = "High Executor Derrington", e = "npc", id = 10837, hv = 12814, hq = 5096, m = 1420, x = 83.13, y = 68.94, lvl = 51, px = 470 },
         { k = "turnin", t = "Turn in The Everlook Report to Argent Officer Garush", q = 6029, n = "Argent Officer Garush", e = "npc", id = 10839, m = 1420, x = 83.19, y = 68.45, lvl = 51, px = 3020 },
         { k = "accept", t = "Accept Argent Dawn Commission from Argent Officer Garush", q = 5405, n = "Argent Officer Garush", e = "npc", id = 10839, m = 1420, x = 83.19, y = 68.45, min = 50, alt = { 5401, 5503 }, lvl = 51, px = 3020 },
         { k = "turnin", t = "Turn in Argent Dawn Commission to Argent Officer Garush", q = 5405, n = "Argent Officer Garush", e = "npc", id = 10839, m = 1420, x = 83.19, y = 68.45, nt = { { l = 2, t = "Put the Argent Dawn Commission on as a trinket while you quest here: the Scourge then drop Scourgestones for the Argent Dawn." } }, lvl = 51, px = 3570 },
