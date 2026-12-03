@@ -253,6 +253,7 @@ FG.Locales.zhCN = {
     ["Open in a tab"] = "已在标签页中打开",
     ["Made for another race or class"] = "为其他种族或职业制作",
     ["%d steps, %d quests"] = "%d 步，%d 个任务",
+    ["(%d for this character)"] = "（此角色 %d 个）",
     ["Levels %d-%d"] = "等级 %d-%d",
     ["Then: %s"] = "之后：%s",
     ["You are at step %d of %d"] = "你在第 %d 步，共 %d 步",

@@ -9219,6 +9219,9 @@ local function GuideSelectionTest()
         },
     })
     assert(percent == 33 and done == 1 and total == 3, "one of the three quests handed in: " .. percent)
+    assert(select(4, FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {
+        { k = "turnin", q = 9101 }, { k = "turnin", q = 9102 }, { k = "turnin", q = 9103, lvl = 1 },
+    } } })) == 3, "the guide's own count, whoever plays it")
     percent, done, total = FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {} } })
     assert(percent == 0 and total == 0, "a guide without quests, not started")
     -- Quests the guide passes for the character are not counted: planned well below its level,
