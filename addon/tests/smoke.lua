@@ -867,6 +867,9 @@ do
     assert(not bang(chips(4)), "no ! chip on a kill step")
     char.guide.step = 3
     assert(not bang(chips(3)), "no ! chip on an object click whose quest has no item")
+    -- The shipped QuestItems.lua mapping, not the stub above: only the item's name stays stubbed.
+    FG.QuestItems = realItems
+    assert(realItems and realItems[3123] == 9618, "QuestItems.lua links Testing the Vessel to the vessel")
     -- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel
     -- and carries the tip on how to use it.
     local def
