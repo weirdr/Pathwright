@@ -1,0 +1,483 @@
+# Azshara (full zone guide): every quest a Horde character can do in Azshara, in one guide, at any
+# level (its quests ask for 44 to 50, Duke Hydraxis for 55, the mages' last tasks for 60: hence the
+# levels line). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/azshara_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16, plus the quests whose givers, takers, objects or drops are in Azshara. Givers,
+# objectives, prerequisites and places are the data's. The route through the zone, the place fixes
+# and most tips are those of the two leveling guides that pass through it, Azshara, Felwood &
+# Winterspring (52-53) and Azshara (54-54), which this guide contains whole for their Azshara part.
+# Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - Jediga's deliveries to their end: Delivery to Andron Gant (3542), and the payments of Andron
+#   (3564), Magatha (3562) and Jes'rimon (3563) brought back to her; Beneath Nordrassil (92346)
+#   handed in to Nara Wildmane.
+# - Zevrost's Vek'zol (91548), the end of the Sin'dorei Tome of Summoning.
+# - The Blackmaw of Ursolan to their end: Chieftain Bloodmaw (87346, Felwood) and Blackmaw
+#   Counter-Offensive (86814, Prince Halanox in the Legashi Stronghold).
+# - Loramus Thalipedes: The Demon Hunter (2744, from the Blasted Lands), Loramus (3141), Breaking the
+#   Ward (3508), The Name of the Beast (3509-3511, Lord Arkkoroc and Hetaera), Azsharite (3602), The
+#   Formation of Felbane (3621) and, outside the zone, Galvan's weaponry (3625-3626) and the end of
+#   the chain in the Blasted Lands (3627-3628). Demon Hunter's Hunter (91877), to Mount Hyjal.
+# - A Crew Under Fire (3382), on the southern shore.
+# - Duke Hydraxis: Poisoned Water (6804) and Stormers and Rumblers (6805), done in the Eastern
+#   Plaguelands and Silithus.
+# - Class quests: the rest of Ogtinc's tasks for hunters (Courser Antlers 8153, Wavethrashing 8231),
+#   Xylem's for mages (The Siren's Coral 8252; at 60, Scalebeard 90789 and Fragmented Magic 9364),
+#   the rogues' Sealed Azure Bag (8233-8235), and the Hippogryph Avatar of Wisdom of the Guardians
+#   (81924, Tauren druids).
+# - Dungeon quests given in the zone, taken and left to the dungeon: Blackmaw Hold (Blackmaw
+#   Reclamation 92065, The Twin Bears 92066, Claws That Rend, Tusks that Gore 92069, Blackmaw Pouches
+#   97327) and the Sunken Temple tasks that end the class chains (The Green Drake 8232, Destroy
+#   Morphaz 8253, Blood of Morphaz 8257, The Azure Key 8236).
+#
+# A quest taken outside the zone often follows another one (A Grim Discovery before Betrayed, The
+# Cover of Darkness before The Demon Hunter): the guide does not do those. The addon passes such a
+# quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - Betrayed (3506, 3507): on WoW Forever, Betrayed (3505) leads to Seals of the Sin'dorei, An
+#   Explosive Gambit and Revenge Exacted instead.
+# - Warlord Krellian (9362): the same task as Scalebeard (90789, the one seen in the game), for the
+#   same Prismatic Shell.
+# - Remote Contact 91734 (Undercity) and 91737 (Thunder Bluff): the same quest as 91735 from
+#   Orgrimmar, only one of the three can be done.
+# - Get to the Roots of It (92343), given in Thunder Bluff, and A Lost Memento (92070), from a drop
+#   inside the dungeon: done wholly inside Blackmaw Hold.
+# - Duke Hydraxis's later tasks (Eye of the Emberseer 6821, The Molten Core 6822, Agent of Hydraxis
+#   6823, Hands of the Enemy 6824, A Hero's Reward 7486): the Molten Core raid chain.
+# - Azuregos's Magical Ledger (8575) and The Wrath of Neptulon (8729): the raid chain of the Scepter
+#   of the Shifting Sands.
+# - Shadows of Doom (9085), a Scourge Invasion event quest; Skygleam the Elder and Wild Fires in
+#   Kalimdor, seasonal; the Craftsman's Writ handed in to Xylem.
+# - Meeting with the Master (3503), Return Trip (3421), Blackmaw Pouches (96246), Legashi Horns
+#   (86747) and Pay Dirt! (91607): not in the game client or without a giver; the removed quests.
+# - Alliance quests (Talrendis Point, Saria Fairmoon, Pilot Xiggs, Peter Galen).
+#
+# The route: first the quests to bring (Undercity and Ravenholdt for rogues, the Fallen Hero of the
+# Horde, Orgrimmar, Feralas for druids); into the zone at Loh'atu; Valormok and its fields; Ekkal and
+# Ogtinc; Ursolan, Kim'jael, the Legashi camps, the Thalassian Base Camp, the stronghold and the
+# north coast; Ursolan again; the Ruins of Eldarath and the shore; Valormok and Archmage Xylem; the
+# south and east (Lake Mennar, the wrecked ship, Loramus, Duke Hydraxis, Lord Arkkoroc and Hetaera,
+# the Azsharite); the ruins once more, Valormok and Loh'atu. Then the hand-ins: Orgrimmar, Thunder
+# Bluff, Timbermaw Hold, Mount Hyjal, Silithus; Undercity, the Eastern Plaguelands, Stranglethorn
+# and the Blasted Lands; Orgrimmar, and back to Azshara for Jediga's payments, Prince Halanox,
+# Kim'jael and Duke Hydraxis.
+
+guide Azshara
+faction horde
+levels 60 60
+zone
+leave 8232 8236 8253 8257 81924 92065 92066 92069 97327
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 8233 only rogue
+tip The quests of this first part are taken outside Azshara and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Rogues only: Miles Dexter, in the Rogues' Quarter, sends you to Lord Jorach Ravenholdt.
+
+map Alterac Mountains
+turnin 8233 only rogue
+tip Ravenholdt Manor is in the hills between Hillsbrad and the Alterac Mountains.
+accept 8234 only rogue
+tip The Sealed Azure Bag is picked from the pockets of the furbolg shamans around Ursolan, in Azshara.
+
+map Swamp of Sorrows
+accept 2744
+tip The Fallen Hero of the Horde, at the border of the Blasted Lands, gives it after The Cover of Darkness, the end of his long chain there. It leads to Loramus Thalipedes in Azshara.
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+ah 91610.1 npc 8673
+tip Kurll in Azshara wants 10 Winter Squid for his fishing quest, which he offers only to those who know Fishing (Apprentice is enough). Buying the squid here saves the fishing; without Fishing, skip this.
+accept 91735
+tip Jes'rimon hides upstairs in one of the tall buildings of the Drag.
+accept 3504 after 2976
+tip Belgrom Rockmaul, in the Valley of Honor, may offer Betrayed only to those who handed in A Grim Discovery to him, a quest from Camp Mojache in Feralas. Without it, Betrayed is left out, and so are the quests that follow it in Azshara.
+accept 8151
+tip Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara. One hunter reported he didn't offer it; if he doesn't, right-click to skip it.
+accept 8250
+tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara. If he doesn't offer it, right-click to skip it.
+accept 8254
+tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara. If she doesn't offer it, right-click to skip it, and skip the Ichor of Undeath purchase on the next step: you won't need it.
+ah 8256.1 npc 8673
+tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if it's cheap; without it, skip The Ichor of Undeath when Ogtinc offers it.
+
+map Feralas
+accept 81924 only druid
+tip Tyrisius gives it to Tauren druids: one of its three avatars is in Azshara.
+
+# Into Azshara: Loh'atu, Shadowsong Shrine and the Haldarr ---------------------------------------------
+
+map Azshara
+accept 5535 5536
+tip Loh'atu camps by the road at Talrendis Point, just inside Azshara.
+do 5535
+tip The Highborne spirits haunt Shadowsong Shrine, north of Loh'atu.
+do 5536
+tip The Haldarr satyrs camp on the hill south of Valormok. Both are handed in on the way out of Azshara.
+
+# Valormok ---------------------------------------------------------------------------------------------
+
+fpath 8610
+turnin 3504
+accept 3505
+turnin 91735
+accept 3517
+accept 92346
+tip Beneath Nordrassil goes to Nara Wildmane in Thunder Bluff, with the hand-ins at the end.
+accept 91488
+accept 91611 skill Fishing
+tip Kurll offers it only to those who know Fishing; the guide skips it otherwise. The Mammoth Sharks are level 56-57 elites: bring help.
+accept 91568 91569
+do 91488 mobs 8759 8760 8761 at 19.7,53.3
+tip Mosshoof Runners graze around Valormok; any kind of mosshoof drops the hides.
+turnin 91488
+accept 91608
+accept 91610 skill Fishing
+do 91608
+tip Shoot the wasp nests out of the trees west of Valormok with the Pellet Gun and pick up the honey. Kill the wasps that come out.
+turnin 91608
+
+# Sanath Lim-yo and Archmage Xylem (mages) -----------------------------------------------------------------
+
+route off
+turnin 8250
+tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain, north-east of Valormok. Talk to him again and he teleports you up.
+accept 8251 at 28,50
+tip Mages only: Xylem walks the floors of his tower, up above. He wants ten Glittering Dust from the Blood Elf Surveyors and Reclaimers of the Thalassian Base Camp. Nyrill, at the top, sends you back down.
+accept 90789 at 28,50
+tip Mages only, at level 60: Scalebeard carries the Prismatic Shell.
+route on
+do 81924.3 only druid
+tip The Hippogryph Avatar stands east of Xylem's mountain (around 35,49).
+
+# Ekkal and Ogtinc -------------------------------------------------------------------------------------
+
+accept 86746 86752
+tip Ekkal stands in the north of the Ruins of Eldarath. Players report that Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. If Ekkal doesn't offer Report to Rageroar, right-click to skip it and see the note at Ursolan.
+accept 97327
+tip Blackmaw Pouches is a quest of the Blackmaw Hold dungeon: the guide leaves it to the dungeon.
+turnin 8151
+tip Hunters only: Ogtinc sits on a narrow ledge high on the cliffs: mind the drop on the way up.
+accept 8153
+tip Hunters only: two Perfect Courser Antlers from the Mosshoof Coursers. They drop rarely.
+turnin 8254
+tip Priests only.
+accept 8255
+tip Priests only: four Healthy Courser Glands from the Mosshoof Coursers that roam east of Ursolan.
+accept 92069
+tip Claws That Rend, Tusks that Gore is done inside Blackmaw Hold: the guide leaves it to the dungeon.
+
+# Ursolan and Kim'jael ---------------------------------------------------------------------------------
+
+note "Ursolan: if Gatekeeper Rageroar, Furze and Elder Bramblesnap offer you nothing, your Timbermaw standing is too low for them. Skip their quests: right-click the first step of each (Encroaching Corruption, An Unlikely Source and so on), and that quest's other steps go with it. The Legashi Threat and Blue Gold don't need them" npc 236573
+turnin 86752
+accept 86791
+accept 92066
+tip Lorekeeper Nok's The Twin Bears is done inside Blackmaw Hold: the guide leaves it to the dungeon.
+accept 86799
+tip Furze lies sick at the east end of Ursolan.
+turnin 86799
+accept 86804
+do 8234 only rogue mobs 6188 237736 at 44.1,24.2 icon use "Pick the pockets of the furbolg shamans for a Sealed Azure Bag"
+tip Rogues only: the Timbermaw Shamans and Blackmaw Shamans around Ursolan carry it; few do.
+accept 3601
+tip Kim'jael camps on top of the hill north of the blood elf camp.
+
+# The Legashi camps ------------------------------------------------------------------------------------
+
+do 86746 bg
+turnin 86804
+tip The cauldron stands in the middle of the Legashi Encampment.
+accept 86925
+turnin 86791
+tip Korsa and the surviving scouts hide on the hill east of the encampment, south-west of the stronghold. A player found Korsa hostile and offering no quest: he may be so for who could not take the Ursolan quests. If you cannot talk to him, right-click his quests.
+accept 86777 86792
+do 86925 at 61.5,25.0
+tip Any Legashi satyr can carry the recipe.
+turnin 86925
+accept 86926
+do 86926.1
+tip Satyrweed grows around the cauldron.
+do 86777
+tip Master Feardred holds the camp south of Korsa.
+do 86926.2
+tip The Fel Mote floats in Feardred's camp.
+turnin 86926
+accept 86927
+turnin 86777
+accept 86797
+do 86746
+tip The last satyrs are in the camp north-east of Korsa.
+
+# The Thalassian Base Camp and Magus Rimtori -----------------------------------------------------------
+
+do 3601 bg
+tip Kim'jael's things are in the wooden boxes all over the camp. Many are empty, and they come back quickly.
+do 8251 bg at 56.5,28.0
+do 3505.1
+do 3505.2
+do 3505.3 at 59.5,31.5 "Find Magus Rimtori's camp"
+turnin 3505
+accept 91497
+tip The Sin'dorei Tome of Summoning lies by the tome you just read.
+do 91497.2
+tip Magister Hawkhelm stands in the middle of the base camp.
+do 3601
+do 8251 at 56.5,28.0
+tip Mages only: the Surveyors and Reclaimers work the Thalassian Base Camp. Nearly every one drops Glittering Dust.
+do 91497.1
+tip Lieutenant Suncrest holds the camp to the east.
+do 91569
+tip The Blood Elf Arcanists camp along the cliffs east of Korsa. They hit like elites with Arcane Bolt and a near-instant Arcane Explosion: interrupt them. The wand is rare (players report anything from a dozen kills to over a hundred): give it a few kills, then skip Blue Gold if it won't come. Ley of the Land follows it.
+do 91497.3
+tip Ranger Lydrea is further east, on the bluff by the sea.
+turnin 91497
+accept 91500 91538
+do 91500 at 59.5,31.4 "Use the Seals of the Sin'dorei by the arcane crystals, then kill Magus Rimtori"
+tip Breaking the seals makes Rimtori appear. She is level 55 and comes with her guards.
+turnin 3601
+accept 5534
+tip The rune drops from the naga of the Ruins of Eldarath, later on the route.
+
+# The Legashi Stronghold and the north coast -----------------------------------------------------------
+
+do 86792 bg
+accept 86796
+tip Graal is locked in a cage at the north end of the stronghold. Two ambushes of about two satyrs come on the way out: one by the two red tents, one after the big wooden gate.
+do 86796 at 66.6,14.6 "Free Graal and escort him out of the stronghold"
+do 86792
+do 91611 at 65.9,6.1
+tip The sharks swim far out off the north coast, where the sea floor drops away; a few more swim off the south-east coast (around 86,76). A Draught of Water Walking, a new Alchemy potion, makes them much easier to reach.
+turnin 86792 86796
+
+# Ursolan ----------------------------------------------------------------------------------------------
+
+turnin 86797
+accept 86798
+tip Timbermaw Reinforcements goes to Gorn One Eye in Timbermaw Hold, with the hand-ins at the end.
+turnin 86927
+accept 86812
+do 86812 at 48.4,22.6 icon use "Weaken 3 Mosshoof Coursers or Thunderhead Skystormers, then use the Satyrweed Tincture on them"
+tip Coursers and Skystormers roam just east of Ursolan. Only the ones wrapped in a green, poisoned glow can be cured: bring one to 30% health and it weakens, then use the tincture on it.
+turnin 86812
+accept 86813
+do 86813 at 45.3,22.4 icon use "Give Bramblesnap's Panacea to Furze"
+turnin 86813
+do 8255 at 50.0,27.0
+tip Priests only: the Mosshoof Coursers graze south-east of Ursolan; not every one has a healthy gland.
+do 8153 mobs 8761 at 50.0,27.0
+tip Hunters only: the same coursers; about one in twenty-five has a perfect antler.
+
+# Ogtinc, the Ruins of Eldarath and the shore ----------------------------------------------------------
+
+turnin 8153
+tip Hunters only: back to Ogtinc on his ledge, on the way south.
+accept 8231
+tip Hunters only: six Wavethrasher Scales, from the wavethrashers in the sea off the north, east and south coasts.
+turnin 8255
+tip Priests only.
+accept 8256
+turnin 8256
+tip Only with an Ichor of Undeath in your bags; otherwise right-click this step.
+accept 8257
+tip Priests only: Blood of Morphaz is done inside the Temple of Atal'Hakkar and handed in to Greta Mosshoof in Felwood: the guide leaves it to the dungeon.
+turnin 86746
+do 3517
+tip The four tablets lie in the ruins; each kind has several spots, so click the first of each you see.
+do 5534 mobs 6195 6196 at 45.5,57.0
+tip Every Spitelash naga of the Ruins of Eldarath can drop the rune, but rarely: the Sirens and Myrmidons are the most numerous. Kim'jael takes it at the end of the guide, when you are back in the north.
+do 90789 mobs 244188
+tip Mages only: Scalebeard walks east of the ruins (around 53,48).
+do 91568
+tip Use the Treasure Trowel 3000 on the sand mounds along the shore east of the ruins. Sometimes a Makrinni Burrower comes out instead: kill it, it carries fragments too.
+do 91610 at 46.0,52.0 icon use "Fish up 10 Winter Squid along the shore"
+tip Kurll offers this only if you know Fishing; the guide skips it otherwise. Squid bought at the auction house count too.
+
+# Valormok and Archmage Xylem --------------------------------------------------------------------------
+
+turnin 3517 91568 91610 91611
+accept 3561 3541 3518 3542
+tip Jes'rimon, Magatha and Andron Gant are in Orgrimmar, Thunder Bluff and Undercity: the hand-ins at the end. Each sends a payment back to Jediga.
+turnin 91569
+accept 91685
+turnin 91500
+accept 91531
+turnin 91538
+accept 91547
+route off
+turnin 3561 at 28,50
+tip Sanath Lim-yo, at the foot of Xylem's mountain, teleports you up: talk to him. Xylem walks the floors of his tower; Nyrill, at the top, sends you back down when you are done.
+accept 3565 at 28,50
+turnin 8251 at 28,50
+accept 8252 at 28,50
+tip Mages only: six Enchanted Coral from the Spitelash Sirens of the Ruins of Eldarath.
+turnin 90789 at 28,50
+accept 9364 at 28,50 after 90789
+tip Mages only: polymorph the Spitelash naga of the Ruins of Eldarath and kill the clone that appears a few seconds later, fifty times.
+turnin 8234 only rogue at 28,50
+accept 8235 only rogue at 28,50
+tip Rogues only: ten Encoded Fragments from the Forest Oozes, in the east of Azshara.
+route on
+
+# Lake Mennar and the wrecked ship ---------------------------------------------------------------------
+
+do 91685 at 40.4,80.8 "Use the Mana-Siphoning Wand on the Leyline Rift over Lake Mennar, then kill Celegosa for the Tear of Mennar"
+tip Celegosa, a level 54 elite drake with about 21,000 health, waits in the middle of the lake. She can't be crowd-controlled, her breath burns mana and she stuns now and then, but she has no ranged attack and nothing else lives in the basin: kite her if she hits too hard.
+accept 3382
+tip Captain Vanessa Beltis stands by her wrecked ship on the southern shore.
+do 3382 at 52.9,87.8 "Protect Captain Vanessa Beltis from the naga attack"
+tip Taking the quest starts the attack. The captain must survive.
+turnin 3382
+
+# Loramus, Duke Hydraxis, Lord Arkkoroc and Hetaera ----------------------------------------------------
+
+turnin 2744
+tip Loramus Thalipedes lives on an island in the bay.
+accept 3141
+do 3141 icon talk "Listen to Loramus Thalipedes tell his story"
+turnin 3141
+accept 3508
+turnin 3508
+tip Wait for Loramus to finish his spell.
+accept 3509
+accept 91877
+tip Demon Hunter's Hunter is for level 55 and up: it goes to Maerion Thaelemaches on Mount Hyjal, with the hand-ins at the end.
+accept 6804 6805
+tip Duke Hydraxis stands on an island further east. Both quests are for level 55 and up and are done far away, in the Eastern Plaguelands and in Silithus: the guide does them with the hand-ins at the end.
+turnin 3509
+tip Lord Arkkoroc stands in the Temple of Arkkoran, on the east coast.
+accept 3510
+do 3510
+tip Hetaera is a level 55 elite west of the temple (around 59,42): bring help. She carries the three heads.
+do 8231 mobs 6348 6347 6349
+tip Hunters only: Wavethrashers swim off the east coast; about one in four has scales.
+do 8235 only rogue
+tip Rogues only: the Forest Oozes are north-west of the temple (around 68,33). Most carry a fragment.
+turnin 3510
+accept 3511
+turnin 3511
+accept 3602
+do 3602
+tip The Azsharite Formations stand in the far south of Azshara, around the shore of the wrecked ship. Loramus gives you a Felhound Tracker Kit for the search.
+turnin 3602
+accept 3621
+tip The shipment goes to Galvan the Ancient in Stranglethorn Vale, with the hand-ins at the end.
+
+# The Ruins of Eldarath, Ogtinc, Valormok and Loh'atu --------------------------------------------------
+
+do 8252
+tip Mages only: most Spitelash Sirens carry the coral.
+do 9364 at 43.3,54.2
+turnin 8231
+accept 8232
+tip Hunters only: The Green Drake is Morphaz, inside the Temple of Atal'Hakkar: the guide leaves it to the dungeon.
+turnin 91685
+turnin 3565
+route off
+turnin 8252 at 28,50
+accept 8253 at 28,50
+tip Mages only: Destroy Morphaz is done inside the Temple of Atal'Hakkar: the guide leaves it to the dungeon.
+turnin 9364 at 28,50
+turnin 8235 only rogue at 28,50
+accept 8236 only rogue at 28,50
+tip Rogues only: The Azure Key is on Morphaz, inside the Temple of Atal'Hakkar, and goes to Lord Ravenholdt: the guide leaves it to the dungeon.
+route on
+turnin 5535 5536
+
+# The hand-ins: Kalimdor -------------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 3541
+accept 3563
+turnin 91531
+tip Belgrom Rockmaul is in the Valley of Honor.
+turnin 91547
+tip Zevrost is in the Cleft of Shadow.
+accept 91548
+tip Vek'zol is in the Blasted Lands: the guide goes there with the Eastern Kingdoms hand-ins.
+
+map Thunder Bluff
+turnin 3518
+accept 3562
+turnin 92346
+tip Nara Wildmane is on the Elder Rise. Her next task, Get to the Roots of It, is done inside Blackmaw Hold.
+
+map Felwood
+turnin 86798
+tip Gorn One Eye stands inside Timbermaw Hold, along the furbolg tunnel at the north end of Felwood.
+accept 87346
+do 87346
+tip Chieftain Bloodmaw is in the Deadwood camp of Felpaw Village, just south of the hold.
+turnin 87346
+accept 86814
+
+map Mount Hyjal
+turnin 91877
+
+map Silithus
+do 6805
+tip The Dust Stormers and Desert Rumblers roam the north-west of Silithus.
+
+# The hand-ins: the Eastern Kingdoms -------------------------------------------------------------------
+
+map Undercity
+turnin 3542
+accept 3564
+
+map Eastern Plaguelands
+do 6804
+tip The bracers come from Discordant Surges. Duke Hydraxis gave you the Aspect of Neptulon for this.
+
+map Stranglethorn Vale
+turnin 3621
+tip Galvan the Ancient stands in the north of Stranglethorn Vale.
+accept 3625
+do 3625 icon talk "Wait for Galvan to finish forging the weaponry"
+turnin 3625
+accept 3626
+
+map Swamp of Sorrows
+turnin 3626
+accept 3627
+
+map Blasted Lands
+do 3627.2
+tip Grol the Destroyer, Lady Sevine and Archmage Allistarj are level 58-59 elites: bring a group.
+do 3627.3
+do 91548
+tip Vek'zol is a level 55 elite.
+do 3627.1
+
+map Swamp of Sorrows
+turnin 3627
+accept 3628
+
+map Blasted Lands
+do 3628
+tip Razelikh the Defiler is a level 60 elite: bring a full group.
+
+map Swamp of Sorrows
+turnin 3628
+
+# Orgrimmar and back to Azshara ------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 91548
+
+map Azshara
+turnin 3562 3563 3564
+do 86814
+tip Prince Halanox is a level 55 elite in the Legashi Stronghold: bring help.
+turnin 5534
+turnin 86814
+accept 92065
+tip Blackmaw Reclamation is done inside Blackmaw Hold: the guide leaves it to the dungeon.
+turnin 6804 6805
