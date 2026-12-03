@@ -867,28 +867,32 @@ do
     assert(not bang(chips(4)), "no ! chip on a kill step")
     char.guide.step = 3
     assert(not bang(chips(3)), "no ! chip on an object click whose quest has no item")
-    C_Item.GetItemInfo, GetItemInfo, FG.QuestItems = realGet, realInfo, realItems
-    FG.Card.Render, FG.Mini.Render = card, mini
-    useRoute("skip-test")
-end
--- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel.
-do
+    -- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel
+    -- and carries the tip on how to use it.
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
     assert(loadfile("addon/Pathwright_Guide/Builtin/TheHinterlands.lua"))()
     FG.Builtin.Register = register
-    local realGet = C_Item.GetItemInfo
-    C_Item.GetItemInfo = function(id) return id == 9618 and "Wildkin Muisek Vessel" or nil end
-    local found
+    local real
     for _, st in ipairs(def.steps) do
-        if st.k == "objective" and st.q == 3123 and not st.bg then
-            found = true
-            assert(FG.Toolstrip.UseItemId(st) == 9618, "the vessel is the item of Testing the Vessel")
-        end
+        if st.k == "objective" and st.q == 3123 and not st.bg then real = st end
     end
-    C_Item.GetItemInfo = realGet
-    assert(found, "the Hinterlands guide has the Testing the Vessel objective")
+    assert(real, "the Hinterlands guide has the Testing the Vessel objective")
+    assert(FG.Toolstrip.UseItemId(real) == 9618, "the vessel is the item of Testing the Vessel")
+    local noted = false
+    for _, n in ipairs(real.nt or {}) do
+        if n.t:find("Wildkin Muisek Vessel", 1, true) then noted = true end
+    end
+    assert(noted, "the finishing step carries the tip about the vessel")
+    local steps = FG.Routes["use-test"].steps
+    steps[#steps + 1] = real
+    char.guide.step = #steps
+    assert(has(chips(#steps), "! Use Wildkin Muisek Vessel"), "the real Hinterlands step shows the item chip")
+    table.remove(steps)
+    C_Item.GetItemInfo, GetItemInfo, FG.QuestItems = realGet, realInfo, realItems
+    FG.Card.Render, FG.Mini.Render = card, mini
+    useRoute("skip-test")
 end
 print("use step ok")
 
