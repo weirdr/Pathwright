@@ -70,6 +70,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Riverglades (40-43): Step One: Rock is now taken from Hamur after Jom-jom's Escape, when he offers it, instead of on the first visit to Bolder'ok, when he does not.
 
 ### Addon
+- The quest item button in the quest panel now shows the item's cooldown, and the toolstrip's item button does too on clients where it did not.
 - **Full Zone Guides:** a new tab in the Guides window, beside Imported, Default and RestedXP, for guides that do every quest of one zone, at any level. The first is The Hinterlands (Horde): the leveling guide's route plus the Shadra chain to its end, Cortello's Treasure, The Ancient Egg, the quests brought in from other zones with their hand-ins, and the dungeon and class quests with a part in the zone. A quest that follows one you never did is passed by itself.
 - Flight masters: a flight path you get before the guide reaches its step now counts, so the step is passed instead of asking for it again.
 - **Guides window:** the Length line now gives the number of quests the guide itself has, and beside it how many count for your character when some do not (left behind by its level, or their lead-in quest never done): "118 steps, 33 quests (4 for this character)". It showed only the second number, which read as the guide's size.
