@@ -5815,7 +5815,7 @@ do
     FG.Guide:Resync()
     assert(char.guide.step > 3, "too low for the quest: passed, step " .. char.guide.step)
     _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
-    assert(total == 1, "and not counted for this character: " .. total)
+    assert(total == 2, "and counted all the same, whatever the level: " .. total)
     playerLevel = 50
     FG.Guide:Resync()
     assert(char.guide.step == 3, "at its level it is taken: step " .. char.guide.step)
