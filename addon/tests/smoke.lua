@@ -790,8 +790,15 @@ do
 end
 print("recommended level ok")
 
--- A step to use an item says so with a "!" chip naming it; other objectives have none.
+-- A step to use an item says so with a gold "!" chip naming it, and a "!" in the Next list; the
+-- item is the one the step names (`ui`) or its quest's own (QuestItems.lua), whatever the step's
+-- icon. Other objectives have none.
 do
+    local function objective(q, ic, n, extra)
+        local step = { k = "objective", t = n, q = q, o = 1, ic = ic, n = n, e = "item", id = 1, c = 1, m = 1, x = 50, y = 50, lvl = 21 }
+        for k, v in pairs(extra or {}) do step[k] = v end
+        return step
+    end
     FG.Routes["use-test"] = {
         race = 7,
         class = 8,
@@ -799,59 +806,89 @@ do
         fromLevel = 21,
         toLevel = 22,
         steps = {
-            {
-                k = "objective",
-                t = "Filled Etched Phial",
-                q = 1195,
-                o = 1,
-                ic = "use",
-                n = "Filled Etched Phial",
-                e = "item",
-                id = 5868,
-                c = 1,
-                m = 1,
-                x = 50,
-                y = 50,
-                lvl = 21,
-            },
-            {
-                k = "objective",
-                t = "Kill Wolf x5",
-                q = 1196,
-                o = 1,
-                ic = "kill",
-                n = "Wolf",
-                e = "npc",
-                id = 1,
-                m = 1,
-                x = 50,
-                y = 50,
-                lvl = 21,
-            },
+            objective(3123, "get", "Wildkin Muisek"),
+            objective(1197, "get", "Dropped Pick", { ui = 5000 }),
+            objective(1198, "use", "Etched Stone", { e = "object" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            objective(1196, "kill", "Wolf", { e = "npc" }),
+            { k = "turnin", t = "Turn in", q = 1196, n = "Giver", e = "npc", id = 2, m = 1, x = 5, y = 5, lvl = 21 },
+            objective(3123, "get", "Wildkin Muisek", { x = 5, y = 5 }),
         },
     }
+    local names = { [9618] = "Wildkin Muisek Vessel", [5000] = "Prospector's Pick" }
+    local realItems, realGet, realInfo = FG.QuestItems, C_Item.GetItemInfo, GetItemInfo
+    FG.QuestItems = { [3123] = 9618, [1198] = nil }
+    C_Item.GetItemInfo = function(id) return names[id] end
     local shown
     local card, mini = FG.Card.Render, FG.Mini.Render
     FG.Card.Render = function(_, view) shown = view end
     FG.Mini.Render = FG.Card.Render
-    local function useChip(ic)
+    local function chips(index)
         shown = nil
         FG.Guide:Refresh()
         for _, task in ipairs(shown and shown.tasks or {}) do
-            if task.step and task.step.ic == ic then
-                for _, c in ipairs(task.chips or {}) do
-                    if c.text == "! " .. string.format(FG.T("Use %s"), "Filled Etched Phial") then return true end
-                end
-                return false
+            if task.step == FG.Routes["use-test"].steps[index] then
+                local list = {}
+                for _, c in ipairs(task.chips or {}) do list[#list + 1] = c.text end
+                return list
             end
         end
-        error("no task shown for " .. ic)
+        error("no task shown for step " .. index)
+    end
+    local function has(list, text)
+        for _, c in ipairs(list) do if c == text then return true end end
+        return false
+    end
+    local function bang(list)
+        for _, c in ipairs(list) do if c:sub(1, 1) == "!" then return true end end
+        return false
     end
     useRoute("use-test")
-    assert(useChip("use"), "the use step's chip names the item")
-    assert(not useChip("kill"), "no chip on a kill step")
+    char.guide.step = 1
+    assert(has(chips(1), "! Use Wildkin Muisek Vessel"), "the quest item's name on an ic = get step")
+    -- The next steps, as the Next list shows them (the vessel step is away from the wolves).
+    char.guide.step = 4
+    chips(4)
+    local nextMarked = 0
+    for _, v in ipairs(shown.next or {}) do
+        if v.step and v.text and v.text:find("|cffffd100!|r", 1, true) then
+            nextMarked = nextMarked + 1
+            assert(v.step.q == 3123, "the Next list marks only item-use steps")
+        end
+    end
+    assert(nextMarked >= 1, "the Next list carries the ! on an item-use step")
+    -- An item not cached yet: a generic text, never "Use nil".
+    names[9618] = nil
+    assert(has(chips(1), "! " .. FG.T("Use the quest item")), "an uncached item reads as the quest item")
+    names[9618] = "Wildkin Muisek Vessel"
+    char.guide.step = 2
+    assert(has(chips(2), "! Use Prospector's Pick"), "a ui item is named")
+    char.guide.step = 4
+    assert(not bang(chips(4)), "no ! chip on a kill step")
+    char.guide.step = 3
+    assert(not bang(chips(3)), "no ! chip on an object click whose quest has no item")
+    C_Item.GetItemInfo, GetItemInfo, FG.QuestItems = realGet, realInfo, realItems
     FG.Card.Render, FG.Mini.Render = card, mini
     useRoute("skip-test")
+end
+-- The reported step: The Hinterlands' non-background Testing the Vessel objective names the vessel.
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/TheHinterlands.lua"))()
+    FG.Builtin.Register = register
+    local realGet = C_Item.GetItemInfo
+    C_Item.GetItemInfo = function(id) return id == 9618 and "Wildkin Muisek Vessel" or nil end
+    local found
+    for _, st in ipairs(def.steps) do
+        if st.k == "objective" and st.q == 3123 and not st.bg then
+            found = true
+            assert(FG.Toolstrip.UseItemId(st) == 9618, "the vessel is the item of Testing the Vessel")
+        end
+    end
+    C_Item.GetItemInfo = realGet
+    assert(found, "the Hinterlands guide has the Testing the Vessel objective")
 end
 print("use step ok")
 
@@ -2684,10 +2721,7 @@ do
                 local where = def.name .. " variant " .. v .. " step " .. n
                 assert(kinds[s.k], where .. ": kind " .. tostring(s.k))
                 -- A dungeon guide is where they belong; only it goes into a dungeon.
-                assert(
-                    def.dungeon or not (s.q and inDungeon[s.q]),
-                    where .. ": quest " .. tostring(s.q) .. " is done in a dungeon"
-                )
+                assert(def.dungeon or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
                 assert(def.dungeon or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
                 if s.di then
                     local e = n
@@ -5573,16 +5607,7 @@ FG.Routes["dungeon-empty"] = {
     toLevel = 60,
     time = 1,
     steps = {
-        {
-            k = "dungeon",
-            t = "Enter The Deadmines",
-            n = "The Deadmines",
-            ds = true,
-            m = 1436,
-            x = 42,
-            y = 72,
-            lvl = 18,
-        },
+        { k = "dungeon", t = "Enter The Deadmines", n = "The Deadmines", ds = true, m = 1436, x = 42, y = 72, lvl = 18 },
         { k = "grind", t = "Grind", lvl = 60 },
     },
 }
@@ -5807,8 +5832,7 @@ assert(not calls.ConfirmAcceptQuest, "out of a party, nothing is confirmed")
 FG:Save("routeQuestsOnly", nil)
 -- A party member started an escort: the game's question whether to join it is answered yes.
 do
-    local inGroup, inRaid, confirm, hide, titleOf =
-        IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID
+    local inGroup, inRaid, confirm, hide, titleOf = IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID
     local hidden
     ConfirmAcceptQuest = record("ConfirmAcceptQuest")
     StaticPopup_Hide = function(which) hidden = which end
@@ -5824,9 +5848,7 @@ do
     assert(hidden == "QUEST_ACCEPT", "the game's own window is put away")
     FG:Save("routeQuestsOnly", nil)
     -- With the guide's quests only: one the guide still takes, known by its title.
-    C_QuestLog.GetTitleForQuestID = function(q)
-        return q == 9004 and "The Long Walk" or q == 9003 and "Skipped One" or nil
-    end
+    C_QuestLog.GetTitleForQuestID = function(q) return q == 9004 and "The Long Walk" or q == 9003 and "Skipped One" or nil end
     assert(joined("The Long Walk"), "the guide's escort is joined")
     assert(not joined("Shared Escort"), "a quest out of the guide is not")
     assert(not joined("Skipped One"), "nor one marked done by hand")
@@ -5845,8 +5867,7 @@ do
     -- Never in a raid.
     IsInRaid = function() return true end
     assert(not joined("The Long Walk"), "never in a raid")
-    IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID =
-        inGroup, inRaid, confirm, hide, titleOf
+    IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID = inGroup, inRaid, confirm, hide, titleOf
 end
 GetQuestID = questID
 print("guide quests only ok")
@@ -6645,8 +6666,7 @@ FG.Tracker:Refresh()
 assert(#FG.Tracker.shown == 6 and FG.Tracker.lines == 6, "a line a quest, got " .. FG.Tracker.lines)
 -- A quest item button shows the item's cooldown, and clears it once the item is ready.
 do
-    local realInfo, realLogIndex, realCooldown =
-        GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
+    local realInfo, realLogIndex, realCooldown = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
     local realContainer = C_Container
     C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
     GetQuestLogSpecialItemInfo = function(i) return i == 1 and "item:123" or nil, 134 end
@@ -6665,8 +6685,7 @@ do
     cd = { 0, 0 }
     FG.Tracker:Cooldowns()
     assert(applied[1] == 0 and applied[2] == 0, "no spinner once the item is ready")
-    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown =
-        realInfo, realLogIndex, realCooldown
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown = realInfo, realLogIndex, realCooldown
     C_Container = realContainer
     FG.Tracker:Refresh()
 end
@@ -9497,19 +9516,9 @@ local function GuideSelectionTest()
         },
     })
     assert(percent == 33 and done == 1 and total == 3, "one of the three quests handed in: " .. percent)
-    assert(select(
-        4,
-        FG.GuideBrowser.Completion({
-            name = "never opened",
-            route = {
-                steps = {
-                    { k = "turnin", q = 9101 },
-                    { k = "turnin", q = 9102 },
-                    { k = "turnin", q = 9103, lvl = 1 },
-                },
-            },
-        })
-    ) == 3, "the guide's own count, whoever plays it")
+    assert(select(4, FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {
+        { k = "turnin", q = 9101 }, { k = "turnin", q = 9102 }, { k = "turnin", q = 9103, lvl = 1 },
+    } } })) == 3, "the guide's own count, whoever plays it")
     percent, done, total = FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {} } })
     assert(percent == 0 and total == 0, "a guide without quests, not started")
     -- Quests the guide passes for the character are not counted: planned well below its level,

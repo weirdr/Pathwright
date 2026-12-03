@@ -9,7 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
-- Steps that use an item or an object now show a gold "!" and "Use <item>" so they stand out.
+- Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 
 ### Guides
 - Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.
