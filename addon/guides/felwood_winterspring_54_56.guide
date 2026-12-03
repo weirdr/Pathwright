@@ -30,7 +30,8 @@
 #   Top of the Post (93269, Innkeeper Vizzie to Sebelia on Mount Hyjal) <- Winterspring (58-59),
 #     which went to Mount Hyjal for it alone: Unfrozen Deliveries (the mail of the yetis, just
 #     outside Everlook) is now done before the second trip to Hyjal, which carries the post up.
-#     Nami's two-hour crate is taken last, after the mail.
+#     Nami's two-hour crate (Crate Expectations, 92009) is left to Mount Hyjal 1 (58-59): carried
+#     through Moonglade and the Shrine of Aviana it hurt and slowed the steps in between (#218).
 # Left as it is: the trip from Everlook to Gadgetzan and Marshal's Refuge for Linken's chain (Meet
 # at the Grave to Linken's Memory, with Super Sticky). The chain goes Winterspring, Tanaris, Un'Goro,
 # Felwood, and Donova gives its start only once she has the elixir, so no other guide can do it.
@@ -271,7 +272,6 @@ fpath 41861
 
 map Winterspring
 turnin 92008
-tip Leave Nami's next task, the crate, until the mail is done: it is on a two-hour timer.
 turnin 93197
 accept 93406
 do 93406 bg
@@ -282,8 +282,6 @@ accept 93269
 tip Sebelia, the innkeeper of the summit camp on Mount Hyjal, takes the post: you are on your way there.
 do 4521.1
 tip The Raging Owlbeasts roam the hills north of Everlook.
-accept 92009 late
-tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
 map Moonglade
 turnin 92612
 accept 96209
@@ -300,11 +298,8 @@ accept 96930 92171
 turnin 96930
 turnin 92171
 tip Skylord Omnuron waits at the Shrine of Aviana.
-do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
-tip Talk to Highfeather Maverick nearby for a slow fall buff, then jump off the mountain to get down safely.
-turnin 92009
 turnin 93269
-tip Sebelia keeps the inn of the summit camp, up the slope from Kaylaena's workshop.
+tip Talk to Highfeather Maverick at the Shrine of Aviana for a slow fall buff, then jump off the mountain to get down safely. Sebelia keeps the inn of the summit camp, down the slope.
 
 # Winterspring: Darkwhisper Gorge and the owlbeasts ---------------------------------------------------
 
