@@ -8,6 +8,9 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ## Unreleased
 
+### Addon
+- Steps that use an item or an object now show a gold "!" and "Use <item>" so they stand out.
+
 ### Guides
 - Felwood & Winterspring (54-56) and Mount Hyjal 1 (58-59): Stolen Power now has its own step to speak with Orokai and wait until he has finished, before the hand-in.
 - Felwood & Winterspring (54-56): the step that brings the Crate of Exotic Parts to Kaylaena's workshop now says to talk to Highfeather Maverick nearby for a slow fall buff to get down the mountain.

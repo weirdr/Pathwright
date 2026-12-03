@@ -14,6 +14,7 @@ FG.Guide = Guide
 
 local L = {
     recommended = T("Level %d recommended, you are %d"),
+    useIt = T("Use %s"),
     needsLevel = T("Level %d needed to take this quest, you are %d: do the next steps and come back"),
     todo = T("To do"),
     next = T("Next"),
@@ -1381,6 +1382,8 @@ local function TaskView(step, index, withProgress)
             end
         end
         v.sub = title
+        -- A step to use an item or an object: a "!" and what to use, so it stands out.
+        if step.ic == "use" then Chip(v, "! " .. string.format(L.useIt, step.n or step.t), "gold") end
         if step.bg then Chip(v, L.alongTheWay, "lightBlue") end
         -- Danger: elite mobs, or mobs well above the character.
         if step.el then Chip(v, L.elite, "red") end
@@ -1444,6 +1447,7 @@ local function NextView(step, index)
     else
         v.text = step.t
     end
+    if step.ic == "use" then v.text = "|cffffd100!|r " .. (v.text or "") end
     v.text = (v.text or "") .. NoteMark(step, 12)
     return v
 end
