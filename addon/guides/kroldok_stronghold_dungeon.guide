@@ -1,0 +1,99 @@
+# Krol'dok Stronghold (dungeon guide): every quest a Horde character can do in Krol'dok Stronghold,
+# the custom dungeon of the Riverglades, in one guide: taken at their givers, done inside and handed
+# in. Not a leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/kroldok_stronghold_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16842, plus the quests whose givers, takers, objective targets or drops are inside
+# (area 16842), their chains (m_quest_link, next_in_chain) and the quests whose name or text names
+# the dungeon or one of its bosses. Givers, objectives, prerequisites and drop sources are the
+# data's. Not checked against a quest database or in the game.
+#
+# THE ENTRANCE IS A ROUGH PLACE. The dungeon is custom: it is not in the data's `dungeon` table, has
+# no `dungeon_spawn` rows, no area trigger, no meeting stone and no gate with a place, and no NPC or
+# object of the data stands near it. The only thing that places it is the client's world map: the
+# sub-zone "Krol'dok Stronghold" of the Riverglades (area 17780, the dungeon's outside) has a map
+# overlay whose hit rectangle spans about 36-53 across and 16-37 down. The guide gives its middle,
+# 44.4,26.5: the stronghold is there, in the north of the zone between Da'grosh's camp and
+# Bolder'ok, but the portal itself may be anywhere in that rectangle. To be checked in the game.
+#
+# What is in (all Horde only):
+# - A Token of Vengeance (94975): Da'grosh, west of Sunnyglade; 15 Cultist Ears from the Twilight's
+#   Hammer inside.
+# - It Is Time, Brother... (95278): Da'grosh's missive to Krom'rosh in Rog'mar, a walk between two
+#   quest givers. It opens the next two, so the guide does it.
+# - Eye of Mugg (94968): Krom'rosh in Rog'mar; Overlord Mugg's eye.
+# - Tome of Twilight (94972): Tran'gul in Rog'mar; the tome that Nar'gurk carries.
+# - Krol'dok Moulding (94973): the moulding that Tunk drops inside starts it; it goes to Kreza
+#   Darkthorn in Rog'mar, who then gives Key Ingredients (94974): 4 Thick Leather and 12 Iron Bars,
+#   which end the chain.
+#
+# The lead-in left to the addon: A Token of Vengeance and It Is Time, Brother... both follow Bring
+# Me His Head (94768), the end of Da'grosh's story in the Twilight's Shroud (The Wayward Warrior
+# 94744, Carving a Path 94745, Break Their Chains 94748, then 94768, with level 46 elites, after a
+# longer chain of Rog'mar). That is the zone's own story: riverglades_full_zone.guide does it. The
+# addon passes the two accepts, and what follows them, for a character who has not done it; Krol'dok
+# Moulding needs none of it.
+#
+# Left out:
+# - Krol'dok No More! (95056): removed.
+# - The Alliance's quests: Krol'dok No More! (94969, removed), Krol'dok Moulding (94980), Key
+#   Ingredients (94981), Eye of Mugg (94982), Twilight Mementos (94983), Tome of Twilight (94984),
+#   Lingering Essence (94997), Curios of Curiosity (94998) and Vengeance of the Highborne (96771,
+#   Ranath Nightstride in the Alterac Mountains: he is friendly to both factions, but the data gives
+#   the quest to the Alliance's races only).
+# The dungeon has no class, profession, seasonal or repeatable quest in the data.
+#
+# The route: Da'grosh in the west (the missive and the ears), Rog'mar (Krom'rosh and Tran'gul), the
+# dungeon, then Rog'mar again (Krom'rosh, Tran'gul, Kreza Darkthorn) and Da'grosh last. The chain
+# sets this order: the missive has to go from Da'grosh to Rog'mar before the dungeon. Inside, the
+# data has no places, so the steps are grouped by quest: the ears, which fill up along the way, come
+# first, Overlord Mugg, whom the quest calls their leader, comes last; the order of Nar'gurk and Tunk
+# between them is a guess.
+
+guide Krol'dok Stronghold
+faction horde
+levels 38 45
+dungeon
+
+# ---- The quests to bring ----
+
+map Riverglades
+accept 95278
+tip Da'grosh camps far to the west, past Sunnyglade. He gives this and A Token of Vengeance only after Bring Me His Head, the end of his story in the Twilight's Shroud.
+accept 94975
+turnin 95278
+tip Krom'rosh is in Rog'mar.
+accept 94968
+accept 94972
+tip Tran'gul is in Rog'mar too.
+
+# ---- Inside ----
+
+enter Krol'dok Stronghold at 44.4,26.5 in Riverglades
+tip A dungeon for a group. The stronghold is in the north of the Riverglades, between Da'grosh's camp and Bolder'ok: this place is only the middle of its grounds on the map, so look for the way in around it.
+do 94975
+tip The ears drop from the Twilight's Hammer inside: Twilight Grunts, Warlocks, Outriders and Lieutenants, and Twilight Commander Zarmok.
+do 94972
+tip Nar'gurk the Corruptor carries the Tome of Twilight.
+accept 94973 icon kill "Kill Tunk and use the Krol'dok Moulding he drops: it starts a quest"
+tip Tunk is the stronghold's blacksmith. The quest that follows the moulding asks for 4 Thick Leather and 12 Iron Bars.
+do 94968
+tip Overlord Mugg carries the eye.
+exit
+
+# ---- Handing in ----
+
+map Riverglades
+turnin 94968
+turnin 94972
+turnin 94973
+tip Kreza Darkthorn is in Rog'mar.
+accept 94974
+do 94974 at 59.9,46.0 icon text "Bring Kreza Darkthorn 4 Thick Leather and 12 Iron Bars"
+tip Trade goods: from skinning and smelting, other players or the auction house.
+turnin 94974
+turnin 94975
+tip Da'grosh, back in the west.

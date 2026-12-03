@@ -1,0 +1,294 @@
+# Blackrock Depths (dungeon guide): every quest a Horde character can do inside Blackrock Depths,
+# taken at its giver, done inside and handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/blackrock_depths_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 1584, plus the quests whose givers, takers, objective targets or drops are inside
+# (dungeon_spawn, areas 1584 and 1585), and a search of the quest names and texts for the dungeon
+# and its bosses. Givers, objectives, prerequisites and drop sources are the data's; the tips for
+# the givers and for the parts done outside are those of our Burning Steppes, Searing Gorge and
+# Mulgore zone guides. Not checked against a quest database or in the game.
+#
+# In the guide (20 quests with a part inside, 12 that lead to them or follow them):
+# - Kargath's bounty: KILL ON SIGHT: Dark Iron Dwarves (4081), then KILL ON SIGHT: High Ranking Dark
+#   Iron Officials (4082), then Grark Lorkrub (4122) and his escort Precarious Predicament (4121) in
+#   the Burning Steppes, then Operation: Death to Angerforge (4132). Each of the three is given
+#   once the one before is handed in: three visits.
+# - Thunderheart's Disharmony of Flame (3906, Overmaster Pyron, outside the portal) opens Disharmony
+#   of Fire (3907, Lord Incendius), The Last Element (7201) and Commander Gor'shak (3981). Gor'shak,
+#   a prisoner inside, gives What Is Going On? twice (3982, 4001); Thrall follows with The Eastern
+#   Kingdoms (4002) and The Royal Rescue (4003, the Emperor: a second visit), and Princess Moira
+#   with The Princess Saved? (4004), which ends the chain at Thrall.
+# - The Rise of the Machines (4063, Lotwil Veriatus in the Badlands) with its whole lead-in:
+#   Dreadmaul Rock (3821), Krom'Grul (3822), and the first two The Rise of the Machines (4061, 4062).
+# - Lost Thunderbrew Recipe (4134, Kargath), with the errand from the Undercity that leads to it
+#   (Vivian Lagrave, 4133).
+# - Dark Iron Legacy (3801, 3802): Franclorn Forgewright, a ghost in Blackrock Mountain; handed in
+#   inside, at his monument.
+# - Flame Crest's two: Ribbly Screwspigot (4136), with the errand from Steamwheedle Port that leads
+#   to it (Yuka Screwspigot, 4324), and The Heart of the Mountain (4123).
+# - A Taste of Flame (4024, Bael'Gar), after the A Taste of Flame that needs no lead-in (4023, the
+#   Frenzied Black Drake).
+# - Fragment of the Firelands (97197): Alaana Stormwalker at Skywatcher Plateau in Mulgore.
+# - Attunement to the Core (7848): Lothos Riftwaker in Blackrock Mountain; the Molten Core
+#   attunement, done wholly inside this dungeon.
+# - The Love Potion (4201): given and handed in inside by Mistress Nagmara, with three things to
+#   fetch in Kalimdor between two visits.
+# - The Spectral Chalice (4083): given and handed in inside, for miners (Mining 230); it asks for
+#   gems and bars to bring.
+#
+# Lead-in left to the addon: the other A Taste of Flame (4022) follows Trinkets... (3481), the end
+# of Velarok Windblade's long chain in the Searing Gorge, which the Searing Gorge zone guide does.
+# It and 4023 are the same step of the chain: a character who did 4022 is not offered 4023, and the
+# addon passes it.
+#
+# Left out:
+# - Alliance only: the Marshal Windsor chain (4241, 4242, 4264, 4282, 4322), Incendius! (4263), The
+#   Good Stuff (4286), Hurley Blackbreath (4126, 4128), the Kharan Mighthammer chain of King Magni
+#   (4341, 4342, 4361, 4362, 4363), Just Compensation (8933, 84166).
+# - In Demand - Blackrock Legal Records (96075, Pix Xizzix in Booty Bay, level 60): one of its three
+#   papers drops from the Emperor, the two others from Overlord Wyrmthalak and General Drakkisath
+#   in Blackrock Spire. It cannot be done in this dungeon alone.
+# - A Binding Contract (7604): its Sulfuron Ingot drops in the Molten Core: a raid quest.
+# - The dungeon armor set chain: Three Kings of Flame (8961) and The Challenge (9015).
+# - Not in the client or removed: Rocknot's Ale (4295), the Favor Amongst the Brotherhood turn-ins
+#   (6642 to 6646), the Librams (4463, 4482, 4483), the old The Last Element (3911), The Tomb of the
+#   Seven (4299), the old Attunement to the Core (7487), Morndeep the Elder (8619, the Lunar
+#   Festival), the Darkmoon Faire turn-ins (7898, 7903, 7942, 7943, 7946, 8222, 8223), A Broken
+#   Trap (1193), Mokvar's Just Compensation (97412).
+# - Ever After (82062): no known giver.
+# - Tied to the dungeon only by a drop that is found anywhere: the Craftsman's Writs (94316, 94340),
+#   Cryptstalker Armor Doesn't Make Itself... (9124, 9125).
+#
+# Corrected: The Rise of the Machines (4061) is given in Kargath only once Krom'Grul (3822) is
+# handed in there (the data does not say so: `after`, as in the Burning Steppes zone guide).
+#
+# The route: the two errands (Steamwheedle Port, the Undercity) and Mulgore; Kargath; Blackrock
+# Mountain (Franclorn, Overmaster Pyron, Lothos Riftwaker); the Burning Steppes (Flame Crest,
+# Dreadmaul Rock, Cyrus Therepentous); Kargath for what Pyron and Krom'Grul open; the reavers of the
+# Burning Steppes. First visit: everything that needs no other visit, and Gor'shak. Then Lothos,
+# Kargath (the second bounty), Lotwil, Thrall, the things of the Love Potion (Azshara, Un'Goro
+# Crater) and Mulgore. Second visit: the officials, Argelmach, the Love Potion, the Emperor. Then
+# Kargath, the Burning Steppes (Flame Crest and Cyrus for the hand-ins, Grark Lorkrub and his
+# escort), Kargath. Third visit: General Angerforge. Then Kargath, Lotwil and Thrall.
+#
+# Inside, the steps follow the places the data gives (dungeon_spawn), from the cells of Gor'shak and
+# Kharan outwards: Bael'Gar, Lord Incendius, Fineous Darkvire, the Heart of the Mountain, Ribbly
+# and Nagmara, then the second floor of the data (the Spectral Chalice, Magmus, the Emperor). Where
+# the dungeon's portal is on that map, and so which of them a group really meets first, the data
+# does not say; the Core Fragment's place in the order is a guess too.
+
+guide Blackrock Depths
+faction horde
+levels 48 60
+dungeon
+
+# ---- The quests to bring: the errands and Mulgore ---------------------------------------------------
+
+map Tanaris
+accept 4324
+tip Yorba Screwspigot is at Steamwheedle Port. An errand to her brother Yuka at Flame Crest, who gives Ribbly Screwspigot without it too: right-click the step to leave it out.
+
+map Mulgore
+accept 97197
+tip Alaana Stormwalker is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff.
+
+map Undercity
+accept 4133
+tip Apothecary Zinge works in the Apothecarium. An errand to Vivian Lagrave in Kargath, who gives Lost Thunderbrew Recipe without it too: right-click the step to leave it out.
+
+# ---- Kargath ----------------------------------------------------------------------------------------
+
+map Badlands
+turnin 4133
+accept 4134
+accept 4081
+tip The WANTED poster hangs in Kargath.
+accept 3906
+tip Thunderheart patrols around Kargath: find him or wait for him to come back.
+accept 3821
+tip Thal'trak Proudtusk paces the road at the west end of Kargath and only offers the quest when he stops.
+
+# ---- Blackrock Mountain -----------------------------------------------------------------------------
+
+map Burning Steppes
+accept 3801
+tip Franclorn's spirit stands on his monument in the middle of Blackrock Mountain and only the dead see him: fall into the lava, release, and walk back as a ghost.
+turnin 3801
+accept 3802
+tip Resurrect at your body and step out of the lava quickly.
+do 3906 at 34.8,85.3 in Searing_Gorge
+tip Overmaster Pyron, a level 52 elite fire elemental, stands outside the Blackrock Depths portal, down on the lowest level of the mountain: bring help.
+accept 7848
+tip Lothos Riftwaker stands in Blackrock Mountain. He gives it from level 55.
+
+# ---- The Burning Steppes ----------------------------------------------------------------------------
+
+turnin 4324
+tip Flame Crest is the orc camp on the northern ridge, east of the Blackrock Stronghold.
+accept 4136
+accept 4123
+turnin 3821
+tip Sha'ni's remains lie on the altar at the top of Dreadmaul Rock: click them and her spirit appears.
+accept 3822
+do 3822
+tip Krom'Grul walks the caves of Dreadmaul Rock, just north of the altar.
+accept 4023
+tip Cyrus Therepentous waits in the small cave at the eastern edge. Whoever did Trinkets... in the Searing Gorge shows him its molt instead and is not offered this one.
+do 4023
+tip The Frenzied Black Drake is a level 54 elite next to Cyrus' cave: bring help.
+turnin 4023
+accept 4024
+
+# ---- Kargath, then the reavers ----------------------------------------------------------------------
+
+map Badlands
+turnin 3906
+tip Thunderheart patrols around Kargath.
+accept 3907
+accept 3981
+accept 7201
+turnin 3822
+accept 4061 after 3822
+
+map Burning Steppes
+do 4061 mobs 7039 7032 228725
+tip War Reavers walk the slopes just south of Flame Crest; the Greater Obsidian Elementals of the Ruins of Thaurissan and the Firesworn drop shards too.
+
+# ---- First visit ------------------------------------------------------------------------------------
+
+enter Blackrock Depths
+tip A dungeon for five players, at the bottom of Blackrock Mountain. The guide goes in three times: two chains give their next quest only outside. Miners with 230 bring 2 Star Rubies, 20 Gold Bars and 10 Truesilver Bars for the Spectral Chalice.
+do 4081
+tip Guardsmen, Wardens and Footmen stand in the halls around the cells where Commander Gor'shak is held.
+do 7201
+tip The essences drop from the golems, the fireguards and the bosses of fire; they keep dropping on the later visits.
+turnin 3981
+tip Commander Gor'shak is held in a cell inside the dungeon.
+accept 3982
+do 3982 "Defend Commander Gor'shak"
+tip Dwarves attack Gor'shak as soon as you take the quest: keep him alive.
+turnin 3982
+accept 4001
+do 4001 icon talk "Speak with Kharan Mighthammer"
+tip Kharan is held in a cell near Gor'shak's. Hear his whole tale.
+do 4024
+tip Bael'Gar drops the essence.
+do 3907
+tip Lord Incendius drops the Tablet of Kurniya.
+do 3802
+tip Fineous Darkvire drops Ironfel.
+turnin 3802
+tip Place the hammer on the Monument of Franclorn Forgewright, inside the dungeon.
+do 4123
+tip The Heart of the Mountain is an object of that name, near Warder Stilgiss.
+do 4136
+tip Ribbly Screwspigot stands near Plugger Spazzring and Mistress Nagmara.
+do 4134
+tip Hurley Blackbreath and his cronies carry the recipe.
+accept 4201
+tip Mistress Nagmara gives you a vial to fill. The guide brings the potion's three things back on the second visit.
+accept 4083 skill Mining 230
+tip Miners only (Mining 230): the Spectral Chalice is an object inside the dungeon.
+do 4083
+tip The chalice takes gems and bars you bring with you; nothing inside drops them.
+turnin 4083
+do 7848
+tip The Core Fragment lies in front of the Molten Core portal.
+do 97197
+tip Magmus drops the fragment.
+exit
+
+# ---- Between the visits: Blackrock Mountain, Kargath, Lotwil ----------------------------------------
+
+map Burning Steppes
+turnin 7848
+
+map Badlands
+turnin 4081
+accept 4082
+tip The KILL ON SIGHT poster hangs in Kargath, near the first one.
+turnin 3907
+turnin 7201
+turnin 4134
+turnin 4061
+accept 4062
+turnin 4062
+tip Lotwil Veriatus camps in the middle of the Badlands, east of Kargath.
+accept 4063
+
+# ---- Thrall, the Love Potion and Mulgore ------------------------------------------------------------
+
+map Orgrimmar
+turnin 4001
+accept 4002
+turnin 4002
+accept 4003
+ah 4201.1 npc 8673
+
+map Azshara
+do 4201.2
+tip The cliff giants of Azshara drop the veins.
+
+map Felwood
+do 4201.1 at 38.5,49.1
+tip Gromsblood is a herb: herbalists pick it in Felwood, between Jaedenar and Shatter Scar Vale. Without the profession, buy it.
+
+map Un'Goro Crater
+do 4201.3
+tip Fill Nagmara's vial at the Golakka Hot Springs.
+
+map Mulgore
+turnin 97197
+
+# ---- Second visit -----------------------------------------------------------------------------------
+
+enter Blackrock Depths
+do 4082
+tip Medics, Soldiers and Officers stand in the halls around General Angerforge.
+do 4063
+tip Golem Lord Argelmach drops his head; the cores come from the golems and constructs.
+turnin 4201
+do 4003
+tip Princess Moira stands next to the Emperor and takes the quest once he is dead.
+turnin 4003
+accept 4004
+exit
+
+# ---- Kargath, Flame Crest, Cyrus and Grark Lorkrub --------------------------------------------------
+
+map Badlands
+turnin 4082
+accept 4122
+
+map Burning Steppes
+turnin 4136
+turnin 4123
+turnin 4024
+turnin 4122
+tip Grark Lorkrub is in the Blackrock Stronghold, the orc fortress west of the Ruins of Thaurissan.
+accept 4121
+do 4121.2 at 25.7,27.1 "Escort Grark Lorkrub to Blackrock Mountain"
+tip A level 58 escort through the Burning Steppes to the foot of Blackrock Mountain: bring a group.
+
+map Badlands
+turnin 4121
+accept 4132
+
+# ---- Third visit ------------------------------------------------------------------------------------
+
+enter Blackrock Depths
+do 4132
+tip General Angerforge stands in the halls where the officials of the second poster were.
+exit
+
+# ---- Handing in -------------------------------------------------------------------------------------
+
+map Badlands
+turnin 4132
+turnin 4063
+
+map Orgrimmar
+turnin 4004

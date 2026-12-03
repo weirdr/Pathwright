@@ -1,0 +1,96 @@
+# Razorfen Downs (dungeon guide): every quest a Horde character can do inside Razorfen Downs, taken
+# at its giver, done inside and handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/razorfen_downs_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 722, plus the quests whose givers, takers, objective targets or drops are inside
+# (dungeon_spawn, area 722), and a search of the quest names and texts for the dungeon and its
+# bosses. Givers, objectives, prerequisites and drop sources are the data's. Not checked against a
+# quest database or in the game.
+#
+# In the guide (5 quests with a part inside, and 1 that follows):
+# - Bring the End (3341): Andrew Brownell in the Undercity; the skull drops from Amnennar the
+#   Coldbringer.
+# - The Coldbringer's Eye (97196): Sutara Plainstalker at Skywatcher Plateau in Mulgore; the eye is
+#   an object of the same name inside (the data has no place for it).
+# - Agamaggan's Blood (93604): Kog'thug the Brave at the Bristleback Retreat in Shen'dralas; the
+#   blood comes from a creature called Virulent Blood of Agamaggan (the data has no place for it).
+#   Then Not on Squealing Terms (93606), which ends the chain outside: flowers of the Forlorn Gardens
+#   and a hand-in to Quolga the Wise, as the Shen'dralas zone guide does it.
+# - Scourge of the Downs (3523) and Extinguishing the Idol (3525): both given inside by Belnistrasz;
+#   the second is handed in inside, at Belnistrasz's Brazier.
+#
+# Lead-in left to the addon: Agamaggan's Blood follows Passing the Blame (93601), which follows Rot
+# and Regret (93404), whose vial is inside Maraudon: a chain through another dungeon, and the story
+# of Shen'dralas. The Shen'dralas zone guide does it. The addon passes the accept, and the quest's
+# steps, for a character who has not done Passing the Blame.
+#
+# Left out:
+# - A Host of Evil (6626) and An Unholy Alliance (6521, with its start 6522, the Small Scroll that
+#   Charlga Razorflank drops in Razorfen Kraul): done wholly outside the instance, on the quilboars
+#   and on Ambassador Malcin in front of the entrance. The Barrens zone guide does both.
+# - Bring the Light (3636) and the Alliance's The Coldbringer's Eye (96773): Alliance only.
+# - Salve via Gathering (5889, 4110): the Fel Creep it asks for is a herb of Felwood, not of the
+#   dungeon; the Felwood zone guide has it (4110 is not in the client).
+#
+# The route: the Undercity, Shen'dralas, then Mulgore (the nearest to the dungeon) for the quests;
+# inside, Belnistrasz's two quests first (the data does not tell the order in which a group meets
+# him and the bosses, so the steps are grouped by quest); then the hand-ins the
+# other way round: Mulgore, Shen'dralas, the Undercity.
+
+guide Razorfen Downs
+faction horde
+levels 32 45
+dungeon
+
+# ---- The quests to bring ----------------------------------------------------------------------------
+
+map Undercity
+accept 3341
+tip Andrew Brownell is in the Undercity.
+
+map Shen'dralas
+accept 93604
+tip Kog'thug the Brave, at the Bristleback Retreat in the north-east of the zone, gives it after Passing the Blame, the chain of Woodwyrd that goes through Maraudon.
+
+map Mulgore
+accept 97196
+tip Sutara Plainstalker is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff.
+
+# ---- Inside -----------------------------------------------------------------------------------------
+
+enter Razorfen Downs
+tip A dungeon for five players, at the southern end of the Barrens.
+accept 3523
+tip Belnistrasz stands inside the dungeon. He gives you his Oathstone.
+turnin 3523
+tip Speak with Belnistrasz again and hand the Oathstone back.
+accept 3525
+do 3525
+tip Escort Belnistrasz to the quilboars' idol and protect him while he performs the ritual.
+turnin 3525
+tip Belnistrasz's Brazier takes the quest, inside the dungeon.
+do 93604
+tip A creature called Virulent Blood of Agamaggan has it. The Blood of Agamaggan of Razorfen Kraul does not count.
+do 97196
+tip The eye is an object inside the dungeon, called The Coldbringer's Eye.
+do 3341
+tip Amnennar the Coldbringer drops the skull.
+exit
+
+# ---- Handing in -------------------------------------------------------------------------------------
+
+map Mulgore
+turnin 97196
+
+map Shen'dralas
+turnin 93604
+accept 93606
+do 93606 at 66.4,69.7 icon pickup "Pick 5 Vibrant Flowers in the Forlorn Gardens for the Benevolent Bouquet"
+turnin 93606
+tip Quolga the Wise is at the north end of the Bristleback Retreat.
+
+map Undercity
+turnin 3341

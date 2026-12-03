@@ -1,0 +1,99 @@
+# Ragefire Chasm (dungeon guide): every quest a Horde character can do in Ragefire Chasm, the
+# dungeon under the Cleft of Shadow in Orgrimmar, in one guide: taken at their givers, done inside
+# and handed in. Not a leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/ragefire_chasm_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 2437, plus the quests whose givers, takers, objective targets or drops are inside
+# (area 2437), their chains (m_quest_link, next_in_chain) and the quests whose name or text names
+# the dungeon or one of its bosses. Givers, objectives, prerequisites, drop sources and places are
+# the data's. The entrance is the data's (the `dungeon` table: Orgrimmar 52.6,49.0). Not checked
+# against a quest database or in the game.
+#
+# What is in (all Horde only, minimum level 9):
+# - The Power to Destroy... (5725): Varimathras in Undercity; two books from the Searing Blade.
+# - Testing an Enemy's Strength (5723) and Searching for the Lost Satchel (5722): Rahauro in Thunder
+#   Bluff. The satchel quest is handed in inside, to Maur Grimtotem's corpse, which gives Returning
+#   the Lost Satchel (5724) back to Rahauro.
+# - Slaying the Beast (5761): Neeru Fireblade in the Cleft of Shadow; Taragaman the Hungerer's heart.
+# - Hidden Enemies, the whole chain of Thrall: its two parts before the dungeon (5726, a Lieutenant's
+#   Insignia from the Burning Blade of Durotar, and 5727, a talk with Neeru Fireblade), the dungeon
+#   part (5728, kill Bazzalan and Jergosh the Invoker) and the two errands that end it (5729 to
+#   Neeru Fireblade, 5730 back to Thrall). The lead-in is short and outside any dungeon, so the guide
+#   does it; the Durotar full zone guide and the Orc and Troll starter guide do 5726 and 5727 too,
+#   and a character who has done them goes straight to 5728.
+#
+# Left out: nothing. The dungeon has no Alliance, class, profession, seasonal or repeatable quest
+# in the data, and none that is removed or missing from the client.
+#
+# The route: Undercity (Varimathras), Thunder Bluff (Rahauro), then Orgrimmar: Thrall, the insignia
+# in Durotar (Skull Rock, outside Orgrimmar's gate, or Thunder Ridge), Neeru Fireblade (who stands next
+# to the entrance) and back to Thrall. Inside, in the order of the data's places
+# (dungeon_spawn): the troggs and shamans of the first caves, Maur Grimtotem's corpse near
+# Oggleflint, Taragaman the Hungerer, then the Searing Blade (the books), Jergosh the Invoker and
+# Bazzalan at the far end. Handing in: Neeru Fireblade and Thrall in Orgrimmar, then Thunder Bluff,
+# then Undercity.
+
+guide Ragefire Chasm
+faction horde
+levels 9 16
+dungeon
+
+# ---- The quests to bring ----
+
+map Undercity
+accept 5725
+
+map Thunder Bluff
+accept 5723
+accept 5722
+
+map Orgrimmar
+accept 5726
+map Durotar
+do 5726 mobs 3197 3198
+tip The Burning Blade Fanatics and Apprentices of Skull Rock and Thunder Ridge sometimes drop the Lieutenant's Insignia (about one in fifteen).
+map Orgrimmar
+turnin 5726
+accept 5727
+do 5727 icon talk "Show the Lieutenant's Insignia to Neeru Fireblade"
+tip Neeru Fireblade is in his tent in the Cleft of Shadow.
+accept 5761
+turnin 5727
+accept 5728
+
+# ---- Inside ----
+
+enter Ragefire Chasm
+tip A dungeon for five players. The entrance is in the Cleft of Shadow, near Neeru Fireblade.
+do 5723
+tip The Ragefire Troggs and Ragefire Shaman fill the first caves.
+turnin 5722
+tip Maur Grimtotem's corpse lies in the trogg caves, near Oggleflint.
+accept 5724
+do 5761
+tip Taragaman the Hungerer always drops his heart.
+do 5725
+tip Both books drop from the Searing Blade Cultists and Searing Blade Warlocks, in the caves after Taragaman the Hungerer. They are rare drops (about one in twenty each).
+do 5728
+tip Jergosh the Invoker and Bazzalan are at the far end, past the Searing Blade.
+exit
+
+# ---- Handing in ----
+
+map Orgrimmar
+turnin 5761
+turnin 5728
+accept 5729
+turnin 5729
+accept 5730
+turnin 5730
+
+map Thunder Bluff
+turnin 5723
+turnin 5724
+
+map Undercity
+turnin 5725

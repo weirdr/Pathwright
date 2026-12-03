@@ -1,0 +1,103 @@
+# Gnomeregan (dungeon guide): every quest a Horde character can do in Gnomeregan, in one guide: taken
+# at its giver, done inside, handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/gnomeregan_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 133, plus the quests whose givers, takers, objects or drops are inside the instance
+# (areas 721, 133, 10030, 10031, 10032), their chains, and the quests whose text names the dungeon or
+# its bosses. Givers, objectives, prerequisites, drops and the places inside (dungeon_spawn) are the
+# data's. Not checked against a quest database or in the game.
+#
+# The way in: the data has one entrance, in Dun Morogh (24.3,39.8). For the Horde the data shows a
+# second way: Sovik in Orgrimmar sends the character to Scooty in Booty Bay (Chief Engineer Scooty,
+# 2842), who calibrates a Goblin Transponder (Gnomer-gooooone!, 2843); our Stranglethorn guide notes
+# that the transponder on Scooty's pad then takes the character to the entrance. Both quests are in,
+# as the lead-in. The data has no place for the transponder itself, so the `enter` step stays at the
+# Dun Morogh entrance and its tip names the transponder.
+#
+# What is in (8 quests):
+# - Chief Engineer Scooty (2842) and Gnomer-gooooone! (2843): the way in, above.
+# - Rig Wars (2841), from Nogg in Orgrimmar: Thermaplugg's Safe Combination (from Mekgineer
+#   Thermaplugg) and the Rig Blueprints (in Thermaplugg's Safe).
+# - A Fine Mess (2904): Kernobee, inside, is escorted out; handed in to Scooty in Booty Bay.
+# - The Sparklematic 5200! (2951): a Grime-Encrusted Object from the mobs inside, washed in the
+#   machine inside. Taken and handed in at the machine.
+# - Grime-Encrusted Ring (2945): starts from a ring the Dark Iron Agents drop, handed in at the
+#   machine; then Return of the Ring (2949), from the machine to Nogg, and Nogg's Ring Redo (2950),
+#   which wants a Silver Bar, a Moss Agate and 30 silver from outside the dungeon.
+#
+# Left out:
+# - Alliance only: Save Techbot's Brain! (2922) and Tinkmaster Overspark (2923), Essential
+#   Artificials (2924) and Klockmort's Essentials (2925), Gnogaine (2926), The Day After (2927), The
+#   Only Cure is More Green Glow (2962), Gyrodrillmatic Excavationators (2928), The Grand Betrayal
+#   (2929), Data Rescue (2930) and Castpipe's Task (2931), the Alliance Return of the Ring (2947) and
+#   Gnome Improvement (2948).
+# - The Sparklematic 5200! (4602, at another of the machines): the same quest as 2951, exclusive with
+#   it; the builder gives 2951 its id. Its follow-ups of the same name (2952, 4606) have no objective
+#   in the data: they read as the machine's repeat wash of further objects, a repeatable turn-in.
+# - Not in the game: The Sparklematic 5200! (4601, 4605) and More Sparklematic Action (2953, 4603,
+#   4604), The Mad King (80325), <UNUSED> (2971).
+#
+# The route: Orgrimmar (Nogg and Sovik, side by side in the Valley of Honor), Booty Bay (Scooty and
+# the transponder), the dungeon, then Booty Bay again (Scooty) and Orgrimmar (Nogg). Inside, in the
+# order of the data's places: Kernobee and the Sparklematic on the first map, the Dark Iron Agents
+# and Thermaplugg deeper in, then back to the Sparklematic with the ring.
+
+guide Gnomeregan
+faction horde
+levels 25 35
+dungeon
+
+# ---- The quests to bring ---------------------------------------------------------------------------
+
+map Orgrimmar
+accept 2841
+tip Nogg is in the Valley of Honor.
+accept 2842
+tip Sovik is in the building next to Nogg, in the Valley of Honor. He sends you to Scooty in Booty Bay.
+
+map Stranglethorn Vale
+turnin 2842
+accept 2843
+do 2843 at 27.6,77.4 icon text "Wait by Scooty while he calibrates the Goblin Transponder"
+turnin 2843
+tip The transponder on Scooty's pad now takes you to the entrance of Gnomeregan, in Dun Morogh.
+
+# ---- Inside ----------------------------------------------------------------------------------------
+
+enter Gnomeregan
+tip A dungeon for five players. The entrance is in Dun Morogh; a Horde character gets there with the Goblin Transponder on Scooty's pad in Booty Bay, after Gnomer-gooooone!.
+accept 2904
+tip Kernobee stands near the Caverndeep Reavers, on the first map of the dungeon.
+do 2904
+tip Escort Kernobee to the Clockwerk Run exit.
+accept 2951
+tip The Sparklematic 5200 is on the first map, by the Holdout gnomes. Loot a Grime-Encrusted Object on the way: many of the mobs inside drop one.
+do 2951
+turnin 2951
+tip The machine takes the object and 3 silver.
+accept 2945
+tip The Grime-Encrusted Ring drops from the Dark Iron Agents, deeper in. Use it to take the quest.
+do 2841.2
+tip Mekgineer Thermaplugg, the last boss, drops the combination.
+do 2841.1
+tip The Rig Blueprints are in Thermaplugg's Safe, near him.
+turnin 2945
+tip Back at the Sparklematic 5200 on the first map. It takes 3 silver.
+accept 2949
+exit
+
+# ---- Handing in ------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 2904
+
+map Orgrimmar
+turnin 2841
+turnin 2949
+accept 2950
+tip Nogg resizes the Brilliant Gold Ring, the reward of Return of the Ring: keep it for him.
+do 2950 at 76.0,25.4 icon text "Bring the Brilliant Gold Ring, a Silver Bar, a Moss Agate and 30 silver"
+turnin 2950

@@ -1,0 +1,406 @@
+# The Temple of Atal'Hakkar (dungeon guide): every quest a Horde character can do in the Sunken
+# Temple, in the Swamp of Sorrows, in one guide: taken at their givers, done inside, handed in. Not
+# a leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/temple_of_atalhakkar_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 1477 and 1417 (1417 is also the outer temple in front of the instance), plus the
+# quests whose givers, takers, objective targets or drops are inside, the chains they belong to and
+# the class quests with an objective inside. Givers, objectives, prerequisites and places are the
+# data's; the drops named in the tips are m_item_source's; the order inside follows the places of
+# dungeon_spawn as far as they tell. The steps done outside reuse the places and tips of our zone
+# guides (Swamp of Sorrows, the Blasted Lands, the Hinterlands, the Alterac Mountains, Azshara,
+# Felwood, Un'Goro Crater, Tanaris, Feralas, the Barrens). Not checked against a quest database or
+# in the game.
+#
+# What is in (15 quests of the dungeon, and the 32 that lead to them or follow them):
+# - The Temple of Atal'Hakkar (1445, Fel'zerul in Stonard), with its chain from the start: Pool of
+#   Tears (1424), The Atal'ai Exile (1429) and Return to Fel'Zerul (1444).
+# - Jammal'an the Prophet (1446, the Atal'ai Exile in the Hinterlands).
+# - Into the Depths and Secret of the Circle (3446, 3447, Marvon Rivetseeker in Tanaris; both end
+#   inside, at the Altar and the Idol of Hakkar), with their chain: The Sunken Temple (3380, Witch
+#   Doctor Uzer'i in Feralas) and The Stone Circle (3444, Marvon's chest in Ratchet).
+# - The God Hakkar (3528, Yeh'kinya in Steamwheedle Port): only the quest itself, see below.
+# - Zapper Fuel (4146, Liv Rizzlefix in Ratchet: its Atal'ai Haze drops inside), with its chain:
+#   Larion and Muigin (4145), Marvon's Workshop (4147), and Bloodpetal Zapper (4148) after it.
+# - The Essence of Eranikus (3373): it starts from the essence the Shade of Eranikus drops and ends
+#   at the Essence Font beside him. Then, outside, the second The Essence of Eranikus (3374,
+#   Itharius) and In Eranikus' Own Words (3512, to Umbranse in Winterspring).
+# - The level 50 class quests done inside, each with its chain from the trainer on:
+#   hunters: The Hunter's Charm, Courser Antlers, Wavethrashing, The Green Drake (8151, 8153, 8231,
+#   8232); rogues: A Simple Request, Sealed Azure Bag, Encoded Fragments, The Azure Key (8233-8236);
+#   mages: Magecraft, Magic Dust, The Siren's Coral, Destroy Morphaz (8250-8253); priests: Cenarion
+#   Aid, Of Coursers We Know, The Ichor of Undeath, Blood of Morphaz (8254-8257); shamans: Mastering
+#   the Elements, Spirit Totem, Da Voodoo (8411-8413); warlocks: An Imp's Request, The Wrong Stuff,
+#   Trolls of a Feather (8419, 8421, 8422); warriors: A Troubled Spirit, Warrior Kinship, War on the
+#   Shadowsworn, Voodoo Feathers (8417, 8423-8425); druids: Torwa Pathfinder, Bloodpetal Poison,
+#   Toxic Test, A Better Ingredient (9063, 9052, 9051, 9053).
+#
+# The lead-in left to the addon: The God Hakkar follows Yeh'kinya's chain (Screecher Spirits 3520,
+# The Prophecy of Mosh'aru 3527, The Ancient Egg 4787), whose second quest is inside Zul'Farrak. The
+# Tanaris full zone guide does that chain. The addon passes The God Hakkar, and its steps, for a
+# character who never did The Ancient Egg.
+#
+# Left out:
+# - What follows The God Hakkar (The Lost Tablets of Mosh'aru 5065 and the rest): it goes on to
+#   Blackrock Spire and Zul'Gurub.
+# - In Demand - Titan Relics (96088, Pix Xizzix in Booty Bay, level 60): one of its three relics is
+#   on the Shade of Eranikus, the other two are in Blackmaw Hold and the Shaper's Terrace, two
+#   dungeons the data has no entrance for. A quest of three dungeons, left to a level 60 character.
+# - Eranikus, Tyrant of the Dream (8733): a step of the Scepter of the Shifting Sands chain, the
+#   opening of Ahn'Qiraj; it is only given in front of the temple.
+# - Alliance quests: Into The Temple of Atal'Hakkar (1475), Haze of Evil (4143), the paladins'
+#   Forging the Mightstone (8418), the Alliance form of The Sunken Temple (3445).
+# - Elemental Mastery (8410) and Hot and Itchy (8420): the same tasks as Mastering the Elements and
+#   An Imp's Request, only one of each pair can be done.
+# - Removed or seasonal: The Shriveled Heart (2868), A Broken Ritual (82083), Starsong the Elder
+#   (8713, the Lunar Festival).
+#
+# The route: Orgrimmar and Thunder Bluff for the class trainers' errands; Kalimdor (Azshara and
+# Felwood for the class chains, Camp Mojache, Marvon in Tanaris, Un'Goro Crater, Ratchet, Marvon
+# again); then the Eastern Kingdoms (Stonard and the Pool of Tears, the Blasted Lands for warriors,
+# Bath'rah's chain for shamans, the Atal'ai Exile in the Hinterlands, Stonard again); the temple, in
+# one run; then the hand-ins, the Eastern Kingdoms first. Rogues alone start with a trip to
+# Ravenholdt Manor, where their chain begins. Inside: the kills that fill up along the way first,
+# then the Altar and the Idol of Hakkar, the six trolls of the balconies, Jammal'an, the Avatar of
+# Hakkar, Morphaz and the Shade of Eranikus. The data does not tell where the Avatar of Hakkar is
+# called, so its place in that order is a guess.
+
+guide The Temple of Atal'Hakkar
+faction horde
+levels 46 55
+dungeon
+
+# ---- The quests to bring: the class trainers ----
+
+map Orgrimmar
+accept 8151 only hunter
+tip The class quests of this guide are for level 50 and up. Hunters only: Ormak Grimshot, the hunter trainer in the Valley of Honor, sends you to Ogtinc in Azshara. If he doesn't offer it, right-click to skip it.
+accept 8250 only mage
+tip Mages only: Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara. If he doesn't offer it, right-click to skip it.
+accept 8254 only priest
+tip Priests only: Ur'kyo, with the priest trainers in the Valley of Spirits, sends you to Ogtinc in Azshara.
+ah 8256.1 npc 8673 only priest
+tip Priests only: Ogtinc's third task wants an Ichor of Undeath, which drops from the undead of the Plaguelands and Winterspring, none on this route. Buy one here if you can.
+accept 8419 only warlock alt 8420
+tip Warlocks only: Zevrost, with the warlock trainers in the Cleft of Shadow, sends you to Impsy in Felwood with a Felcloth. Without it, Impsy asks for the same cloth himself (Hot and Itchy).
+accept 8417 only warrior
+tip Warriors only: Sorek, the warrior trainer in the Valley of Honor, sends you to the Fallen Hero of the Horde, in the Swamp of Sorrows.
+accept 8233 only rogue
+tip Rogues only: Ormok, in the Cleft of Shadow, sends you to Lord Jorach Ravenholdt.
+
+map Thunder Bluff
+accept 9063 only druid
+tip Druids only: Turak Runetotem, the druid trainer, sends you to Torwa Pathfinder in Un'Goro Crater.
+
+# ---- Rogues: Ravenholdt Manor ----
+
+map Alterac Mountains
+turnin 8233 only rogue
+tip Rogues only: Ravenholdt Manor is in the hills between Hillsbrad and the Alterac Mountains. The chain starts here and goes on in Azshara.
+accept 8234 only rogue
+tip The Sealed Azure Bag is picked from the pockets of furbolg shamans in Azshara, and goes to Archmage Xylem there.
+
+# ---- Azshara: hunters, mages, priests and rogues ----
+
+map Azshara
+route off
+turnin 8250 only mage
+tip Mages only: Sanath Lim-yo stands at the foot of Xylem's mountain, north-east of Valormok. Talk to him again and he teleports you up.
+accept 8251 only mage at 28,50
+tip Mages only: Xylem walks the floors of his tower, up above. He wants ten Glittering Dust from the Blood Elf Surveyors and Reclaimers of the Thalassian Base Camp. Nyrill, at the top, sends you back down.
+route on
+turnin 8151 only hunter
+tip Hunters only: Ogtinc sits on a narrow ledge high on the cliffs: mind the drop on the way up.
+accept 8153 only hunter
+tip Hunters only: two Perfect Courser Antlers from the Mosshoof Coursers. They drop rarely.
+turnin 8254 only priest
+tip Priests only: Ogtinc sits on a narrow ledge high on the cliffs: mind the drop on the way up.
+accept 8255 only priest
+tip Priests only: four Healthy Courser Glands from the Mosshoof Coursers that roam east of Ursolan.
+do 8234 only rogue mobs 6188 237736 at 44.1,24.2 icon use "Pick the pockets of the furbolg shamans for a Sealed Azure Bag"
+tip Rogues only: the Timbermaw Shamans and Blackmaw Shamans around Ursolan carry it; few do.
+do 8255 only priest at 50.0,27.0
+tip Priests only: the Mosshoof Coursers graze south-east of Ursolan; not every one has a healthy gland.
+do 8153 only hunter mobs 8761 at 50.0,27.0
+tip Hunters only: the same coursers; about one in twenty-five has a perfect antler.
+do 8251 only mage at 56.5,28.0
+tip Mages only: the Surveyors and Reclaimers work the Thalassian Base Camp. Nearly every one drops Glittering Dust.
+turnin 8153 only hunter
+accept 8231 only hunter
+tip Hunters only: six Wavethrasher Scales, from the wavethrashers in the sea off the north, east and south coasts.
+turnin 8255 only priest
+accept 8256 only priest
+turnin 8256 only priest
+tip Only with an Ichor of Undeath in your bags: the chain stops here without one.
+accept 8257 only priest
+tip Priests only: the blood comes from Morphaz, inside the temple, and goes to Greta Mosshoof in Felwood.
+route off
+turnin 8251 only mage at 28,50
+accept 8252 only mage at 28,50
+tip Mages only: six Enchanted Coral from the Spitelash Sirens of the Ruins of Eldarath.
+turnin 8234 only rogue at 28,50
+tip Rogues only: Sanath Lim-yo, at the foot of Xylem's mountain, teleports you up: talk to him. Xylem walks the floors of his tower; Nyrill, at the top, sends you back down.
+accept 8235 only rogue at 28,50
+tip Rogues only: ten Encoded Fragments from the Forest Oozes, in the east of Azshara.
+route on
+do 8231 only hunter mobs 6348 6347 6349
+tip Hunters only: Wavethrashers swim off the east coast; about one in four has scales.
+do 8235 only rogue
+tip Rogues only: the Forest Oozes are north-west of the Temple of Arkkoran (around 68,33). Most carry a fragment.
+do 8252 only mage
+tip Mages only: most Spitelash Sirens carry the coral.
+turnin 8231 only hunter
+accept 8232 only hunter
+tip Hunters only: the green drake is Morphaz, inside the temple. Ogtinc wants his tooth.
+route off
+turnin 8252 only mage at 28,50
+accept 8253 only mage at 28,50
+tip Mages only: the Arcane Shard is on Morphaz, inside the temple.
+turnin 8235 only rogue at 28,50
+accept 8236 only rogue at 28,50
+tip Rogues only: the Azure Key is on Morphaz, inside the temple, and goes to Lord Jorach Ravenholdt.
+route on
+
+# ---- Felwood: warlocks ----
+
+map Felwood
+do 8419 only warlock mobs 7110 7106 9454 at 35.7,67.6
+tip Warlocks only: the satyrs of the Ruins of Constellas drop a Felcloth about once in twelve kills, and so does Xavathras, who stands by the moonwell. One bought or brought along does as well.
+turnin 8419 only warlock
+tip Warlocks only: Impsy is at Bloodvenom Post.
+accept 8421 only warlock
+tip Warlocks only: ten Rotting Wood and four Bloodvenom Essence.
+do 8421.1 only warlock
+tip Warlocks only: the Withered Protectors, Irontree Stompers and Irontree Wanderers of Irontree Woods drop the Rotting Wood, about one in twelve.
+do 8421.2 only warlock
+tip Warlocks only: the Tainted Oozes, in and around Jaedenar, drop the Bloodvenom Essence rarely.
+turnin 8421 only warlock
+accept 8422 only warlock
+tip Warlocks only: the voodoo feathers are on the six troll guardians inside the temple.
+
+# ---- Camp Mojache and Marvon Rivetseeker ----
+
+map Feralas
+accept 3380
+tip Witch Doctor Uzer'i is at Camp Mojache.
+
+map Tanaris
+turnin 3380
+tip Marvon Rivetseeker camps in the desert south of Gadgetzan.
+accept 3444
+tip The Stone Circle is in his chest in Ratchet.
+accept 3528
+tip Yeh'kinya, at Steamwheedle Port, gives it after The Ancient Egg, the third quest of his chain; the second is inside Zul'Farrak. The guide passes it if you never did that chain.
+
+# ---- Un'Goro Crater: Larion, and Torwa Pathfinder for druids ----
+
+map Un'Goro Crater
+turnin 9063 only druid
+tip Druids only: Torwa Pathfinder camps at the foot of the slope down from Tanaris.
+accept 9052 only druid
+tip Druids only: eight Bloodcaps and eight Gorishi Stings.
+do 9052.2 bg only druid
+tip The Bloodcaps grow in the Bloodpetal Sprouts, small plants found all over the crater.
+accept 4145
+tip Larion is at Marshal's Refuge, in the north of the crater.
+do 4145.4
+do 4145.1
+tip The Bloodpetals of the marsh, in the east. Their poison hits hard and drains mana, the Threshers and Lashers can disarm, and the Trappers root.
+do 9052.1 only druid
+tip Druids only: every Gorishi of the hive, in the south, can drop a sting.
+do 4145.3
+tip The Bloodpetal Flayers stand north-west of the hive, on the way to Fire Plume Ridge.
+do 4145.2 at 39.0,69.3
+do 9052.2 only druid at 51.1,47.0
+turnin 9052 only druid
+accept 9051 only druid
+do 9051 only druid icon use "Stab a Devilsaur with the Devilsaur Barb"
+tip Devilsaurs are level 54-55 elites that roam the whole floor of the crater.
+turnin 9051 only druid
+accept 9053 only druid
+tip Druids only: the Putrid Vine is on Atal'alarion, the Guardian of the Idol, inside the temple.
+turnin 4145
+accept 4147
+tip Marvon's workshop is in Ratchet.
+
+# ---- Ratchet, and Marvon again ----
+
+map The Barrens
+turnin 4147
+tip Liv Rizzlefix works in Marvon's workshop.
+accept 4146
+tip The Unloaded Zapper wants five Atal'ai Haze, from inside the temple. Larion, at Marshal's Refuge, takes both.
+do 3444
+tip Marvon's Chest stands outside his workshop.
+
+map Tanaris
+turnin 3444
+accept 3446 3447
+tip Both end inside the temple: Into the Depths at the Altar of Hakkar, Secret of the Circle at the Idol of Hakkar.
+
+# ---- Stonard: Fel'zerul, and the Fallen Hero for warriors ----
+
+map Swamp of Sorrows
+accept 1424
+tip Fel'zerul stands upstairs in the big building of Stonard.
+turnin 8417 only warrior
+tip Warriors only: the Fallen Hero of the Horde stands at the top of the pass to the Blasted Lands.
+accept 8423 only warrior
+tip Warriors only: seven Helboars, in the Blasted Lands.
+do 1424
+tip The artifacts lie on the ground around the Pool of Tears and its ruins, in front of the temple.
+turnin 1424
+accept 1429
+tip The bundle is for the Atal'ai Exile, in the Hinterlands.
+
+map Blasted Lands
+do 8423 at 46.4,36.0 only warrior
+tip Warriors only: the Helboars graze around 47,36.
+
+map Swamp of Sorrows
+turnin 8423 only warrior
+accept 8424 only warrior
+tip Warriors only: twenty Adepts, ten Cultists and twenty Thugs of the Shadowsworn, back in the Blasted Lands.
+
+map Blasted Lands
+do 8424 at 63.6,39.2 only warrior
+tip Warriors only: the Shadowsworn of Serpent's Coil, in the north-east. Pull a few at a time.
+
+map Swamp of Sorrows
+turnin 8424 only warrior
+accept 8425 only warrior
+tip Warriors only: the voodoo feathers are on the six troll guardians inside the temple.
+
+# ---- Shamans: Bath'rah the Windwatcher ----
+
+map Alterac Mountains
+accept 8411 only shaman alt 8410
+tip Shamans only, from level 50: Bath'rah camps by the ruins on the east bank of the river, north-east of Tarren Mill. He wants one each of Elemental Air, Earth, Fire and Water. The elemental exiles of the Arathi Highlands drop all four, and players trade them. The shaman trainers send you here with the same task, as Elemental Mastery.
+
+map Arathi Highlands
+do 8411.3 at 25.6,30.5 mobs 2760 only shaman
+tip Shamans only: the Burning Exiles around the Circle of West Binding, in the far north-west, drop Elemental Fire, about one in nine.
+do 8411.2 at 35.7,58.1 mobs 2592 only shaman
+tip Shamans only: the Rumbling Exiles of the Circle of Inner Binding, east of Stromgarde, drop Elemental Earth, about one in ten.
+do 8411.1 at 52.3,50.3 mobs 2762 only shaman
+tip Shamans only: the Thundering Exiles around the Circle of Outer Binding, in the middle of the highlands, drop Elemental Air, about one in eight.
+do 8411.4 at 66.7,30.6 mobs 2761 only shaman
+tip Shamans only: the Cresting Exiles around the Circle of East Binding, west of Hammerfall, drop Elemental Water, about one in eight.
+
+map Alterac Mountains
+turnin 8411 only shaman
+accept 8412 only shaman
+tip Shamans only: 8 Bloodshot Spider Eyes and 8 Thick Black Claws, from the beasts of the Western Plaguelands.
+
+map Western Plaguelands
+do 8412.1 bg only shaman mobs 1822 1809
+do 8412.2 only shaman mobs 1815 1809
+tip Shamans only: the Diseased Black Bears and Carrion Vultures of the west of the Plaguelands drop the claws, the Venom Mist Lurkers and Carrion Vultures the eyes, each fewer than one in ten.
+do 8412.1 only shaman mobs 1822 1809
+
+map Alterac Mountains
+turnin 8412 only shaman
+accept 8413 only shaman
+tip Shamans only: the voodoo feathers are on the six troll guardians inside the temple.
+
+# ---- The Atal'ai Exile, and back to Stonard ----
+
+map The Hinterlands
+turnin 1429
+tip The Atal'ai Exile stands up on a ledge at Shadra'Alor.
+accept 1444
+accept 1446
+tip He wants the head of Jammal'an the Prophet, inside the temple.
+
+map Swamp of Sorrows
+turnin 1444
+accept 1445
+tip Twenty Fetishes of Hakkar, from the Atal'ai trolls inside the temple.
+
+# ---- Inside ----
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, also called the Sunken Temple. The temple stands in the Pool of Tears; the way into the instance is inside it.
+do 1445
+tip The Atal'ai of the temple drop the fetishes: Warriors, Witch Doctors and Mummified Atal'ai, about one in three. The Cursed and Mummified Atal'ai outside the instance drop them too.
+do 4146
+tip The Murk Worms, Saturated Oozes and Deep Lurkers each drop an Atal'ai Haze.
+turnin 3446
+tip The Altar of Hakkar ends Into the Depths: click it.
+turnin 3447
+tip The Idol of Hakkar ends Secret of the Circle. The data puts it where Atal'alarion, the Guardian of the Idol, stands, close to the altar.
+do 9053 only druid
+tip Druids only: Atal'alarion carries the Putrid Vine.
+do 8413 only shaman
+tip Shamans only: six trolls carry the feathers. Gasher and Zul'Lor have the amber ones, Hukku and Mijan the blue ones, Zolo and Loro the green ones.
+do 8422 only warlock
+tip Warlocks only: six trolls carry the feathers. Gasher and Zul'Lor have the amber ones, Hukku and Mijan the blue ones, Zolo and Loro the green ones.
+do 8425 only warrior
+tip Warriors only: six trolls carry the feathers. Gasher and Zul'Lor have the amber ones, Hukku and Mijan the blue ones, Zolo and Loro the green ones.
+do 1446
+tip Jammal'an the Prophet carries his head. Ogom the Wretched stands with him.
+do 3528
+tip The Avatar of Hakkar, called with the Egg of Hakkar, drops the Essence of Hakkar that fills the egg.
+do 8232 only hunter
+tip Hunters only: Morphaz carries the tooth. He stands with Hazzas, another green drake.
+do 8236 only rogue
+tip Rogues only: Morphaz carries the Azure Key. He stands with Hazzas, another green drake.
+do 8253 only mage
+tip Mages only: Morphaz carries the Arcane Shard. He stands with Hazzas, another green drake.
+do 8257 only priest
+tip Priests only: Morphaz carries the blood. He stands with Hazzas, another green drake.
+accept 3373
+tip The Shade of Eranikus drops the Essence of Eranikus: use it to start the quest.
+turnin 3373
+tip The Essence Font stands near the Shade of Eranikus, in his lair.
+exit
+
+# ---- Handing in: the Eastern Kingdoms ----
+
+map Swamp of Sorrows
+turnin 1445
+turnin 8425 only warrior
+accept 3374 at 13.7,71.7
+tip Itharius, in his cave in the south-west corner of the swamp, has the Oathstone of Ysera's Dragonflight, which starts this quest. It asks for the Chained Essence of Eranikus as well, and Itharius keeps it. If he has no oathstone for you, right-click this step.
+do 3374 at 13.7,71.7 "Bring the Chained Essence of Eranikus to Itharius"
+turnin 3374
+accept 3512
+tip His tale goes to Umbranse the Spiritspeaker, in Winterspring.
+
+map The Hinterlands
+turnin 1446
+
+map Alterac Mountains
+turnin 8413 only shaman
+turnin 8236 only rogue
+
+# ---- Handing in: Kalimdor ----
+
+map Azshara
+turnin 8232 only hunter
+turnin 8253 only mage at 28,50
+tip Mages only: Sanath Lim-yo, at the foot of Xylem's mountain, teleports you up.
+
+map Felwood
+turnin 8257 only priest
+tip Priests only: Greta Mosshoof is at the Emerald Sanctuary, in the south of Felwood.
+turnin 8422 only warlock
+
+map Winterspring
+turnin 3512
+tip Umbranse the Spiritspeaker is north-east of Everlook.
+
+map Un'Goro Crater
+turnin 4146
+tip Larion, at Marshal's Refuge.
+accept 4148
+do 4148
+turnin 4148
+turnin 9053 only druid
+
+map Tanaris
+turnin 3528
+tip Yeh'kinya's next quest, The Lost Tablets of Mosh'aru, is not in this guide: it goes on to Blackrock Spire.

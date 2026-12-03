@@ -227,6 +227,7 @@ FG.Locales.deDE = {
     ["Built into the addon"] = "Im Addon enthalten",
     ["Imported"] = "Importiert",
     ["Full Zone Guides"] = "Komplette Zonen-Guides",
+    ["Dungeon Guides"] = "Dungeon-Guides",
     ["From the app"] = "Aus der App",
     ["made for another race or class"] = "für ein anderes Volk oder eine andere Klasse",
     ["No guide yet: import one in /pw"] = "Noch kein Leitfaden: importiere einen in /pw",

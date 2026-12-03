@@ -1,0 +1,163 @@
+# Maraudon (dungeon guide): every quest a Horde character can do in Maraudon, in one guide: taken at
+# its giver, done inside and handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/maraudon_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 2100, plus the quests whose givers, takers, objective targets or objective items are
+# inside the instance (areas 2100 and 10000), and the quests whose name or text names Maraudon or
+# one of its bosses. Givers, objectives, drops, prerequisites and places are the data's; the order
+# inside follows the places of dungeon_spawn. The givers' tips and the outside part of The Pariah's
+# Instructions are those of the Desolace zone guide. Not checked against a quest database or in the
+# game.
+#
+# What is in (9 quests, and one that follows):
+# - Twisted Evils (7028, Willow): 25 Theradric Crystal Carvings from the creatures of Maraudon.
+# - Vyletongue Corruption (7029, Vark Battlescar in Shadowprey Village): the vial is filled at the
+#   orange crystal pool, in the caverns in front of the instance (outside it), and used on the
+#   Vylestem Vines inside.
+# - Legends of Maraudon (7044, Cavindra, in the caverns in front of the instance) and The Scepter of
+#   Celebras (7046), given and handed in inside by Celebras the Redeemed.
+# - The Pariah's Instructions (7067, the Centaur Pariah): the Amulet of Spirits of the Nameless
+#   Prophet and the gems of Kolk, Gelk and Magra are outside the instance, the gems of Maraudos and
+#   Veng inside.
+# - Corruption of Earth and Seed (7064, Selendra): Princess Theradras.
+# - Seed of Life (7066): given inside by Zaetar's Spirit, who stands by Princess Theradras, and
+#   handed in to Keeper Remulos in Moonglade.
+# - An'she's Radiance (96776, Olana Brighthoof at Skywatcher Plateau in Mulgore): a custom quest.
+# - Rot and Regret (93404, Woodwyrd in Shen'dralas): a custom quest; the vial is inside Maraudon,
+#   then it is used on Woodwyrd. Passing the Blame (93601), which follows, is a talk with Kog'thug
+#   the Brave: it is in.
+#
+# Lead-in left out: Rot and Regret follows Word of the Woods (93594), the end of the story of
+# Shen'dralas (Mithera's chain: 92914, 96010, 96018, 93016, 93394, Forlorn Gardens 93341, 93594:
+# seven quests). The Shen'dralas zone guide does that chain. The addon passes Rot and Regret, with
+# its steps and Passing the Blame, for a character who never did it.
+#
+# Where it stops: Agamaggan's Blood (93604), after Passing the Blame, is done inside Razorfen Downs.
+#
+# Left out:
+# - Shadowshard Fragments (7068, Uthel'nay in Orgrimmar): a Maraudon quest by its sort, but its
+#   elementals are only in the caverns in front of the instance. The Desolace zone guide does it whole.
+# - Vyletongue Corruption (7041), Corruption of Earth and Seed (7065), Shadowshard Fragments (7070)
+#   and A Cleansing Cry (93044, whose text names Theradras): Alliance only.
+# - Splitrock the Elder (8635): a Lunar Festival quest, removed in the data.
+# - Chasing A-Me 01 (4244, Un'Goro Crater) and Rite of Vision (771, Mulgore): one of their items can
+#   drop from a boss of Maraudon (a Mithril Casing from Tinkerer Gizlock, about 2%; a Well Stone
+#   from Razorlash), but they are done where they are given. Itching for a Fixing (91564) is
+#   Alliance only.
+#
+# Not placed by the data: the objects that hold An'she's Radiance and the Vial of Earth Song Water
+# have no place in the data (custom quests); their steps say only that they are inside, and are put
+# before Princess Theradras without knowing where a group meets them.
+#
+# Route: Skywatcher Plateau in Mulgore; Woodwyrd in Shen'dralas; Desolace (Willow, the Centaur
+# Pariah, Selendra, Vark Battlescar); the caverns in front of the instance (Cavindra, the orange
+# crystal pool, the three khans outside, the Nameless Prophet); one run inside (the dungeon is one
+# instance: Veng, the vines and Noxxion, Maraudos and Lord Vyletongue, Celebras, then Princess
+# Theradras); the hand-ins in Desolace, Shen'dralas, Mulgore and Moonglade.
+
+guide Maraudon
+faction horde
+levels 41 51
+dungeon
+
+# ---- The quests to bring -----------------------------------------------------------------------------
+
+map Orgrimmar
+accept 7068
+tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, wants ten Shadowshard Fragments from the elementals in front of Maraudon.
+
+map Mulgore
+accept 96776
+tip Olana Brighthoof is at Skywatcher Plateau. She wants the crystal called An'she's Radiance from Maraudon.
+
+map Shen'dralas
+accept 93404
+tip Woodwyrd, in the Forlorn Gardens, gives it after Word of the Woods, the end of the story of Shen'dralas. If you never did that chain, this quest and its steps are passed.
+
+map Desolace
+accept 7028
+tip Willow wants 25 Theradric Crystal Carvings from the creatures of Maraudon.
+accept 7067
+tip The Centaur Pariah walks south-east of the Gelkis Village. He wants the Amulet of Union: the Amulet of Spirits and three gems from the caverns in front of Maraudon, two more gems inside it.
+accept 7064
+tip Selendra stands south-east of Shadowprey Village. She wants Princess Theradras, the last boss of Maraudon, dead.
+accept 7029
+tip Vark Battlescar, in Shadowprey Village, gives you a Coated Cerulean Vial.
+
+# ---- The caverns in front of the instance ------------------------------------------------------------
+
+do 7068
+tip The Shadowshard Rumblers and Smashers (level 40-42 elites) fill the caves in front of the instance, just west of the Valley of Spears.
+accept 7044
+tip Cavindra stands outside the instance, south of the Valley of Spears. She wants the two parts of the Scepter of Celebras.
+do 7029.2 at 33.2,65.7 icon use "Fill the Coated Cerulean Vial at the orange crystal pool"
+tip The Maraudon Orange Crystal Pool is in the caverns in front of the instance, not inside it.
+note "Kill Magra for the Gem of the Third Kahn" at 35.2,60.2 have 17763 7067 after 7067
+tip Kolk, Gelk and Magra, three of the five khans of the Pariah, are level 42-43 elites outside the instance, each with a spirit of the same name that carries the gem too. Maraudos and Veng are inside.
+note "Kill Kolk for the Gem of the First Khan" at 29.8,60.3 have 17761 7067 after 7067
+note "Kill Gelk for the Gem of the Second Kahn" at 29.1,57.1 have 17762 7067 after 7067
+note "Kill the Nameless Prophet for the Amulet of Spirits" at 28.1,63.0 have 17757 7067 after 7067
+tip The Nameless Prophet, a level 41 elite, walks outside Maraudon, south-west of the Valley of Spears.
+
+# ---- Inside ------------------------------------------------------------------------------------------
+
+enter Maraudon
+tip A dungeon for five players, with level 42 to 51 elites. Everything that follows is done inside, in one run.
+do 7028
+tip Almost every creature and boss of Maraudon can drop a carving, about one kill in two: they fill up along the way.
+note "Kill Veng for the Gem of the Fifth Kahn" have 17765 7067 after 7067
+tip Veng, a level 47 elite, or the Spirit of Veng carries the gem.
+do 7029.1 icon use "Use the Filled Cerulean Vial on the Vylestem Vines and kill the Noxxious Scions (8)"
+tip Each Vylestem Vine you use the vial on brings out a Noxxious Scion, level 46: kill eight.
+do 7044.2
+tip Noxxion drops the Celebrian Rod.
+note "Kill Maraudos for the Gem of the Fourth Kahn" have 17764 7067 after 7067
+tip Maraudos, a level 46 elite, or the Spirit of Maraudos carries the gem.
+do 7044.1
+tip Lord Vyletongue drops the Celebrian Diamond.
+do 7067 icon use "Make the Amulet of Union from the Amulet of Spirits and the five gems"
+tip The quest wants the Amulet of Spirits and the gems of all five khans: three from outside, those of Veng and Maraudos from inside.
+turnin 7044
+tip Celebras the Redeemed is at the place of the boss Celebras the Cursed.
+accept 7046
+do 7046 "Assist Celebras the Redeemed while he creates the Scepter of Celebras"
+turnin 7046
+tip Speak with Celebras again once his ritual is over.
+do 96776 icon pickup "Find An'she's Radiance inside Maraudon"
+tip The crystal is taken from an object inside the dungeon. The game data does not say where: look for it on the way.
+do 93404.2 icon pickup "Find a Vial of Earth Song Water inside Maraudon"
+tip The vial is taken from an object inside the dungeon. The game data does not say where: look for it on the way.
+do 7064
+tip Princess Theradras, a level 51 elite, is the last boss, deep in the second part of the dungeon.
+accept 7066 late
+tip Zaetar's Spirit stands by Princess Theradras and gives you the Seed of Life.
+exit
+
+# ---- Handing in --------------------------------------------------------------------------------------
+
+map Desolace
+turnin 7029
+turnin 7064
+turnin 7067
+turnin 7028
+
+map Shen'dralas
+do 93404.1 at 69.5,72.0 icon use "Extinguish Woodwyrd with the Vial of Earth Song Water"
+turnin 93404
+accept 93601
+turnin 93601
+tip Kog'thug the Brave is at the Bristleback Retreat, in the north-east of the zone. His next quest, Agamaggan's Blood, is done inside Razorfen Downs.
+
+map Mulgore
+turnin 96776
+
+map Moonglade
+turnin 7066
+tip Keeper Remulos takes the Seed of Life.
+
+map Orgrimmar
+turnin 7068
+tip Uthel'nay is in the Darkbriar Lodge, in the Valley of Spirits.

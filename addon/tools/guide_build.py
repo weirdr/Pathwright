@@ -26,6 +26,14 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
                                   for its level, and passes a quest whose lead-in quest, taken
                                   outside the guide, was never done, or that the character is
                                   still too low for; `levels` is the zone's own range, for show)
+    dungeon                       a dungeon guide: every quest of one dungeon, taken at its givers,
+                                  done inside and handed in (the addon lists it under "Dungeon
+                                  Guides"; the rules of a zone guide apply to it)
+    enter <dungeon> [at x,y in M] go into the dungeon: one step at its entrance (the data's, or the
+                                  one given), done on entering. The steps up to `exit` are done
+                                  inside: placed at the entrance, shown as one group, in the
+                                  script's order
+    exit                          back outside
     next <guide name>             the guide that follows (the addon opens it when this one ends);
     next horde|alliance <name>    the one that follows for that faction (a guide both factions play)
     carry <quest> ...             quests taken in the guide before, handed in here
@@ -412,6 +420,9 @@ def parse_opts(n, words, quiet=False):
             o["t"] = w; i += 1
         else:
             fail(n, "unknown option " + w)
+    if INSIDE and not o.get("at") and not o.get("spots"):
+        # Inside a dungeon: at its entrance, the only place the world map knows.
+        o["in"], o["at"] = INSIDE[0], (INSIDE[1], INSIDE[2])
     return o
 
 
@@ -507,6 +518,16 @@ def relation(qid, role):
 
 
 route_on = True  # `route off` keeps the script's order of the visits that follow
+INSIDE = None  # inside a dungeon (`enter` ... `exit`): the (uiMap, x, y) of its entrance
+inside_from, route_before = 0, True
+
+
+def leave_dungeon():
+    """The steps since `enter` are done inside the dungeon."""
+    global INSIDE, route_on
+    for st in steps[inside_from:]:
+        st["di"] = True
+    INSIDE, route_on = None, route_before
 
 
 def emit(step, n, opts, filt):
@@ -577,6 +598,31 @@ for n, text in lines:
         continue
     if word == "zone":
         guide["zone"] = True; continue
+    if word == "dungeon" and not rest.strip():
+        guide["zone"] = guide["dungeon"] = True; continue
+    if word == "enter":
+        if INSIDE:
+            fail(n, "enter inside a dungeon: exit first")
+        m = re.match(r"^(.+?)(?:\s+((?:at|in)\s.*))?$", rest.strip())
+        name, optwords = m.group(1).strip().strip('"'), (m.group(2) or "").split()
+        opts = parse_opts(n, optwords)
+        if opts.get("at"):
+            ent = (opts.get("in") or current_map, *opts["at"])
+        else:
+            found = rows("select entrance_zone, entrance_x, entrance_y from dungeon where name=? order by area", name)
+            if not found or area_map.get(int(found[0][0])) is None:
+                fail(n, f"no entrance in the data for {name}: give it with at x,y in <map>")
+            ent = (area_map[int(found[0][0])], float(found[0][1]), float(found[0][2]))
+        step = {"k": "dungeon", "t": "Enter " + name, "n": name, "ds": True, "m": ent[0], "x": ent[1], "y": ent[2]}
+        emit(step, n, {"only": [], "mobs": None}, who([]))
+        INSIDE, inside_from, route_before = ent, len(steps), route_on
+        route_on = False
+        continue
+    if word == "exit":
+        if not INSIDE:
+            fail(n, "exit without enter")
+        leave_dungeon()
+        continue
     if word == "levels":
         a, b = rest.split()
         guide["from"], guide["to"] = int(a), int(b); continue
@@ -974,6 +1020,8 @@ for n, text in lines:
 
     fail(n, "unknown line: " + word)
 
+if INSIDE:
+    leave_dungeon()
 if not guide["name"] or not guide["races"] or current_map is None:
     sys.exit("the script needs guide, races and map lines")
 
@@ -1433,7 +1481,7 @@ def lua(v):
 
 
 ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hn", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
-         "inn", "ia", "pre", "pa", "alt", "line", "sk", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "wp", "wv"]
+         "inn", "ia", "pre", "pa", "alt", "line", "sk", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "di", "ds", "wp", "wv"]
 slug = re.sub(r"[^A-Za-z0-9]", "", guide["name"])
 path = os.path.join(args.out, slug + ".lua")
 src = os.path.relpath(args.script).replace(os.sep, "/")
@@ -1449,6 +1497,8 @@ with open(path, "w", encoding="utf-8") as out:
     if guide.get("zone"):
         # A full zone guide: its own tab in the addon, no step passed for the character's level.
         out.write("    zone = true,\n    levelsIgnored = true,\n")
+    if guide.get("dungeon"):
+        out.write("    dungeon = true,\n")
     if guide["next"]:
         out.write(f"    next = {lua(guide['next'])},\n")
     if carried:

@@ -767,7 +767,18 @@ function IsDone(step, index)
         -- Guides made before: once back out of it.
         local mark = state.marks[index or state.step]
         local inside = route.steps[(index or state.step) + 1]
-        if inside and inside.di then return mark == "inside" or mark == true end
+        -- A guide's visit (`ds`) whose steps inside are all for another class: nothing to enter for.
+        if step.ds and not (inside and inside.di) then return true, true end
+        if inside and inside.di then
+            if mark == "inside" or mark == true then return true end
+            -- Nothing left to do inside (every step there done or passed): no need to go in.
+            local i = (index or state.step) + 1
+            while route.steps[i] and route.steps[i].di do
+                if not IsDone(route.steps[i], i) then return false end
+                i = i + 1
+            end
+            return true, true
+        end
         return mark == true
     elseif step.k == "hearth" then
         if state.marks[index or state.step] then return true end

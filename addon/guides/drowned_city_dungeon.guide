@@ -1,0 +1,117 @@
+# Drowned City (dungeon guide): every quest a Horde character can do in the Drowned City, a custom
+# dungeon of this client whose cavern entrance lies under the sea west of the Vile Reef, off the
+# coast of Stranglethorn Vale, in one guide: taken at its giver, done inside, handed in. Not a
+# leveling guide and not a boss guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/drowned_city_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16550, plus the quests whose objective targets, objects or drops are inside (area
+# 16550), the quests of their chains, and the quests whose text names the dungeon, its tablets, the
+# Saltseers, the Brinescale or its bosses. Givers, objectives, prerequisites, drops and places are
+# the data's; the steps done outside and their tips are those of our Stranglethorn Vale zone guide.
+# Not checked against a quest database or in the game.
+#
+# The entrance: the dungeon is not in the data's `dungeon` table and area 16550 is not in the
+# client's area table. The place given on `enter` (22.4,27.2 in Stranglethorn Vale) is the place of
+# the exploration objective of Locating the Lost City (95770), "Find the Drowned City Entrance",
+# which the data puts at 22.42,27.19: the cavern entrance, not necessarily the instance portal
+# itself, which may lie further inside the cavern.
+#
+# What is in (5 dungeon quests, and the 5 quests that lead to them or follow them):
+# - Kin'weelay's story, from its start at the Grom'gol Base Camp: The Vile Reef (629), The Gurubashi
+#   Legends of Old (95748) and Locating the Lost City (95770), all done outside, then The Drowned
+#   City (95775, rubbings of the four Tablets of I'lalai inside), and A Tale Spun Around the Fire
+#   (96078), which carries the rubbings to Master Gadrin in Sen'jin Village.
+# - Commander Aggro'gosh's Enemies in the Water (95773), done at the Vile Reef, then The Only Good
+#   Brinescale... (95776, Var'Taka inside). The data gives it both 95773 and 95770 as prerequisites.
+# - Krazek's two quests in Booty Bay, for both factions: Shady Saltseers (95789) and The Saltseer
+#   Captain (95791).
+# - Ancient Gurubashi Idol (96774), from the Earthen Ring's camp in Mulgore.
+#
+# Left out:
+# - Alliance quests: Take Two With Water (95787) and Magics of the Drowned City (95788) with their
+#   introduction An Acquaintance in Southshore (95786) and what follows them (The Web of Magic
+#   95798, Findings for the Explorer's League 95799), Ancient Gurubashi Secrets (97130).
+#
+# Prerequisites: none is left to the addon. Every chain is taken from its start, so no accept waits
+# on a quest outside the guide.
+#
+# The route: the camp in Mulgore first (the only giver in Kalimdor), then Booty Bay, then the
+# Grom'gol Base Camp, where the lead-in is done on two trips west (the Vile Reef, then the Ruins of
+# Zul'Kunda and the reef again, ending at the dungeon's entrance); the dungeon; then the hand-ins:
+# Grom'gol, Booty Bay, Sen'jin Village and Mulgore.
+#
+# Inside, the data places nothing (every spawn of the dungeon is without coordinates), so the steps
+# are grouped by quest and not in the order a group meets them: the pirates' artifacts, which fill
+# up along the way, first, then the Saltseer captain, the tablets, the idol and Var'Taka.
+
+guide Drowned City
+faction horde
+levels 30 40
+dungeon
+
+# The quests to bring ---------------------------------------------------------------------------------
+
+map Mulgore
+accept 96774
+tip Mazu'kon is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff. Right-click the step to leave the quest out if Mulgore is not on your way: its other steps are passed with it.
+
+map Stranglethorn Vale
+accept 95789 95791
+tip Krazek, in Booty Bay, gives both from level 34.
+
+# The lead-in at the Grom'gol Base Camp ---------------------------------------------------------------
+
+accept 629
+tip Kin'weelay stands by the Bubbling Cauldron in Grom'gol. His story leads to the Drowned City in three quests done outside.
+do 629
+tip The tablet lies on the sea floor among the sunken ruins of the Vile Reef, west of Grom'gol. Elite murlocs guard it: pull them one at a time and watch your breath.
+turnin 629
+accept 95748
+tip Kin'weelay gives you a hide and charcoal for a tablet in the Ruins of Zul'Kunda.
+do 95748
+tip Use the hide and charcoal on the tablet in the ruins on the hill.
+turnin 95748
+accept 95770
+accept 95773
+tip Commander Aggro'gosh paces around the middle of the camp.
+do 95773
+tip The Brinescale murlocs swim around the Vile Reef, west of Grom'gol.
+do 95770 at 22.4,27.2 icon text "Swim west of the Vile Reef to the cavern entrance of the Drowned City"
+turnin 95773
+accept 95776
+turnin 95770
+accept 95775
+
+# Inside ----------------------------------------------------------------------------------------------
+
+enter Drowned City at 22.4,27.2 in Stranglethorn_Vale
+tip A dungeon for a group, in the cavern you found under the sea west of the Vile Reef. Everything up to the way out is done inside.
+do 95789
+tip The Saltseer pirates drop the Voodoo-Infused Artifacts: Murderers, Cultists, Manhunters and Coroners.
+do 95791
+tip Three Saltseer Coroners and Captain Dreadrise.
+do 95775 icon use "Make rubbings of the four Tablets of I'lalai inside the Drowned City"
+tip Use Kin'weelay's hide and charcoal on each of the four tablets.
+do 96774
+tip The Deathless Marrow carries the Ancient Gurubashi Idol.
+do 95776
+tip Var'Taka is inside the dungeon.
+exit
+
+# Handing in ------------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 95776
+turnin 95775
+accept 96078
+tip Master Gadrin is in Sen'jin Village, in Durotar.
+turnin 95789 95791
+
+map Durotar
+turnin 96078
+
+map Mulgore
+turnin 96774

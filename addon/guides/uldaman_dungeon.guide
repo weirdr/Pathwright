@@ -1,0 +1,162 @@
+# Uldaman (dungeon guide): every quest a Horde character does inside Uldaman, the Titan vault in
+# the north of the Badlands, in one guide: taken at its giver, done inside, handed in. Not a
+# leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/uldaman_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest
+# by zone_or_sort 1517 (the data files every Uldaman quest under the outdoor dig; 1337, the
+# instance, and 10033 have none of their own), plus the quests with a giver, a taker, an objective
+# or a drop inside (m_quest_relation, m_item_source and dungeon_spawn), their chains
+# (m_quest_link, next_in_chain) and a search of the quest names and texts for Uldaman and its
+# bosses. Givers, objectives, prerequisites, drops and places are the data's. The quest givers'
+# tips and the place of the dig are those of the Badlands full zone guide. Not checked against a
+# quest database or in the game.
+#
+# What is in:
+# - Dran Droffers' necklace chain, from its start: Necklace Recovery (2283, the one quest before
+#   the dungeon; its Shattered Necklace drops at the dig site in front of the dungeon), Necklace
+#   Recovery, Take 2 (2284, to the Remains of a Paladin inside), Translating the Journal (2318,
+#   given by the remains, and 2338), Find the Gems and Power Source (2339: three gems and
+#   Archaedas' power source, all inside), Deliver the Gems (2340) and Necklace Recovery, Take 3
+#   (2341). The chain goes in twice, with Jarkal Mossmeld in Kargath between the two runs.
+# - The Platinum Discs: 2278 (given and handed in at the Discs of Norgannon inside), 2280 (from
+#   the discs to Sage Truthseeker in Thunder Bluff), 2440 (to Bena Winterhoof) and Portents of
+#   Uldum (2965, to Nara Wildmane), all talking.
+# - Power in Uldaman (1956, mages): the Obsidian Power Source of the Obsidian Sentinel.
+#
+# Lead-ins left to the addon (it passes the accept, with its steps, for a character who has not
+# done them):
+# - Power in Uldaman follows The Exorcism (1955), the end of Tabetha's mage chain (Return to the
+#   Marsh 1953, The Infernal Orb 1954) through Desolace and Dustwallow Marsh: the Dustwallow Marsh
+#   full zone guide does that chain.
+#
+# Where the chains stop:
+# - Portents of Uldum leads to Seeing What Happens (2966), at the Uldum Pedestal in Tanaris: the
+#   Tanaris full zone guide takes it from there.
+# - Power in Uldaman leads to Mana Surges (1957), a kill quest in Dustwallow Marsh: the Dustwallow
+#   Marsh full zone guide does it.
+#
+# Left out:
+# - The quests done in the tunnels and at the dig site in front of the instance (area 1517), which
+#   the Badlands full zone guide does: Solution to Doom (709, the Ancient Chest in the tunnels),
+#   Reclaimed Treasures (2342, the Garrett Family Chest in the tunnels), Uldaman Reagent Run (2202,
+#   after Badlands Reagent Run 2258) with Badlands Reagent Run II (2203, alchemists), and Power
+#   Stones (2418). The Magenta Cap Clusters of 2202 and the Shadowforge dwarves of 2418 are inside
+#   the instance too, so both can be finished during a run, but neither needs one. Indurium (1108,
+#   Martek the Exiled's chain from Thousand Needles): its flakes drop from the Stonevault troggs
+#   in front of the instance and elsewhere in the Badlands.
+# - Wild Leather Shoulders (2855, leatherworkers, Feralas): the data ties it to Uldaman only
+#   because Olaf can drop a Thick Armor Kit, which leatherworkers make.
+# - The Angry Scytheclaws (905): a Barrens quest, tied to the dungeon by a wrong place in the data.
+# - Craftsman's Writ: Lesser Stoneshield Potion (94258): a random writ for a crafted potion.
+# - Not in the game (client 0): Whirring Bronze Gizmo (7895), Armor Kits for the Field (8787).
+# - Alliance quests: Uldaman Reagent Run (17), Agmond's Fate (704), A Sign of Hope and Amulet of
+#   Secrets (721, 722), The Lost Tablets of Will (1139), Reclaimed Treasures (1360), Talvash's
+#   necklace chain (2198, 2199, 2200, 2201, 2204, 2361, and 3375, not in the game), The Lost
+#   Dwarves and The Hidden Chamber (2398, 2240), The Platinum Discs (2279, 2439), Wild Leather
+#   Shoulders (2848).
+#
+# The levels line: the necklace chain asks for level 37, the discs for 40; The Platinum Discs is a
+# level 47 quest.
+#
+# The route: Orgrimmar (Necklace Recovery), the dig site in front of Uldaman for the Shattered
+# Necklace, Orgrimmar again (Take 2), Dustwallow Marsh for mages; a first, short run to the
+# Remains of a Paladin; Kargath (the journal); the full run: the topaz, the Obsidian Sentinel, the
+# ruby, Grimlok's sapphire, Archaedas' power source, the Discs of Norgannon; then the hand-ins:
+# Kargath, Orgrimmar, Thunder Bluff, Dustwallow Marsh for mages, and Kargath for the necklace.
+# The order inside follows the places of dungeon_spawn (the first level, then the second); it was
+# not walked.
+
+guide Uldaman
+faction horde
+levels 37 47
+dungeon
+
+# ---- The quests to bring ----
+
+map Orgrimmar
+accept 2283
+tip Dran Droffers, of Droffers and Son Salvage, wants a Shattered Necklace: the Shadowforge dwarves of the Badlands dig site carry it. It opens the chain that leads into Uldaman.
+
+map Badlands
+do 2283 mobs 4844 4845 4846
+tip The Shadowforge dwarves of the dig site in front of Uldaman (elites) drop the Shattered Necklace, but rarely: about one dwarf in sixteen has it. The Stonevault troggs of the tunnels and of the dungeon drop it too.
+
+map Orgrimmar
+turnin 2283
+accept 2284
+tip Dran now wants the gems that were in the necklace: the trail starts at the Remains of a Paladin, inside Uldaman.
+
+map Dustwallow Marsh
+accept 1956 only mage
+tip Tabetha gives it to mages after The Exorcism, the end of her chain that starts with Return to the Marsh at a mage trainer.
+
+# ---- Inside, the first run: the Remains of a Paladin ----
+
+enter Uldaman
+tip A dungeon for five players. This first run only has to reach the Remains of a Paladin, on the first level; the rest of the quests wait for the second run, after a visit to Kargath.
+turnin 2284
+tip The Remains of a Paladin lie on the first level of the dungeon, among the Stonevault troggs.
+accept 2318
+tip The remains give the paladin's journal: Jarkal Mossmeld in Kargath can read it.
+exit
+
+# ---- Kargath: the journal ----
+
+map Badlands
+turnin 2318
+accept 2338
+turnin 2338
+accept 2339
+tip Jarkal keeps the necklace and asks for its three gems and a power source, all inside Uldaman.
+
+# ---- Inside, the second run: the gems, Archaedas and the discs ----
+
+enter Uldaman
+tip The full run this time, to Archaedas and the Discs of Norgannon behind him.
+do 2339.3
+tip The Shattered Necklace Topaz is in a Conspicuous Urn on the first level, near where the three dwarves Baelog, Olaf and Eric stand.
+do 1956 only mage
+tip The Obsidian Sentinel, in the west of the first level, drops the Obsidian Power Source.
+do 2339.1
+tip The Shattered Necklace Ruby is in a Shadowforge Cache on the second level, among the Shadowforge dwarves.
+do 2339.2
+tip Grimlok, the trogg chieftain, drops the Shattered Necklace Sapphire.
+do 2339.4
+tip Archaedas, the last boss, drops the Shattered Necklace Power Source.
+accept 2278
+tip The Discs of Norgannon are at the far end of the dungeon, past Archaedas.
+do 2278
+tip Speak with the stone watcher, the Lore Keeper of Norgannon, and hear all its lore, then use the discs again.
+turnin 2278
+accept 2280
+tip The discs give a miniature copy of themselves for the sages of Thunder Bluff.
+exit
+
+# ---- Handing in ----
+
+map Badlands
+turnin 2339
+accept 2340
+
+map Orgrimmar
+turnin 2340
+accept 2341
+
+map Thunder Bluff
+turnin 2280
+accept 2440
+turnin 2440
+accept 2965
+turnin 2965
+tip Nara Wildmane next sends you to the Uldum Pedestal in Tanaris (Seeing What Happens): the guide stops here.
+
+map Dustwallow Marsh
+turnin 1956 only mage
+tip Tabetha's chain goes on with Mana Surges, in the marsh: the guide stops here.
+
+map Badlands
+turnin 2341
+tip The end of the necklace chain.

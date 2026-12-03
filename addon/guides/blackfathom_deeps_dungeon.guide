@@ -1,0 +1,105 @@
+# Blackfathom Deeps: the dungeon guide (Horde).
+#
+# Every Horde quest of Blackfathom Deeps, the sunken temple under the north end of the Zoram Strand
+# in Ashenvale: taken at its giver, done inside, handed in.
+#
+# Research: the game data (dungeon_quests.py over the areas 719, 10020 and 10021; quest_info.py for
+# the chains; m_item_source and dungeon_spawn for what drops where and how deep it is), and our own
+# ashenvale_full_zone and the_barrens_full_zone scripts for the givers and the part done in the
+# tunnels in front of the portal.
+#
+# What is in (6 quests, one of them for warlocks):
+# - Je'neu Sancrea's quests at Zoram'gar Outpost: Amongst the Ruins (6921, the Fathom Core in the
+#   Fathom Stone) and Allegiance to the Old Gods (6565, Lorgus Jett), with its lead-in from its
+#   start: the Damp Note (6564) of the Blackfathom Tide Priestesses, who stand in the tunnels in
+#   front of the portal, not inside.
+# - The two quests that start inside: Blackfathom Villainy (6561, from Argent Guard Thaelrid, the
+#   head of Twilight Lord Kelris, handed in to Bashana Runetotem in Thunder Bluff) and Baron Aquanis
+#   (6922, from the Strange Water Globe the baron drops, handed in to Je'neu Sancrea).
+# - Warlocks: The Orb of Soran'ruk (1740, Doan Karhan in the Barrens). Its three small fragments
+#   drop from the Twilight Acolytes here; its large fragment drops from the Shadowfang Darksouls of
+#   Shadowfang Keep: one step at that keep's entrance, for warlocks, before the hand-in (`enter`
+#   takes no `only`, so it is not a second `enter` part).
+#
+# Left out:
+# - Trouble in the Deeps (6562) and The Essence of Aku'Mai (6563): filed under the dungeon by the
+#   game, but the first is a walk from Stonetalon to Je'neu Sancrea and the sapphires of the second
+#   grow only in the tunnels in front of the portal, none inside. They are quests of the zone:
+#   ashenvale_full_zone does both.
+# - Grimtotem Spying (5064): the data ties its notes to a chest inside by mistake; they are on
+#   Darkcloud Pinnacle (thousand_needles_full_zone).
+# - Seeking the Kor Gem (95042, paladins): not in the client. The Heart of the Void (78917), and the
+#   old Amongst the Ruins and Baron Aquanis (908, 909): removed.
+# - Alliance only: Knowledge in the Deeps (971), In Search of Thaelrid (1198), Twilight Falls
+#   (1199), Blackfathom Villainy (1200), Researching the Corruption (1275), Seeking the Kor Gem
+#   (1442).
+#
+# The route: Doan Karhan near Camp Taurajo (warlocks), Je'neu Sancrea at Zoram'gar Outpost, the
+# note in the tunnels and back to him, then the dungeon. Inside, in the order of the data's places:
+# Thaelrid and Lorgus Jett on the first level, then the Twilight's part with the acolytes, the
+# Fathom Stone and Kelris. Afterwards Zoram'gar, Thunder Bluff, and for warlocks Shadowfang Keep
+# and the Barrens.
+
+guide Blackfathom Deeps
+faction horde
+levels 17 30
+dungeon
+
+# ---- The quests to bring ----
+
+map The Barrens
+accept 1740 only warlock
+tip Warlocks: Doan Karhan stands on the hill east of Camp Taurajo. The three small fragments of his orb are inside Blackfathom Deeps, the large one inside Shadowfang Keep.
+
+map Stonetalon Mountains
+accept 6562
+tip Tsunaman stands up the hill behind the inn of Sun Rock Retreat. He sends you to Je'neu Sancrea: Trouble in the Deeps leads to The Essence of Aku'Mai.
+
+map Ashenvale
+turnin 6562
+accept 6563
+accept 6921
+tip Je'neu Sancrea is inside the big hut of Zoram'gar Outpost, on the west coast.
+accept 6564 at 13.6,12.1 icon kill "Kill Blackfathom Tide Priestesses until one drops a Damp Note, and read it: it starts a quest"
+tip The Tide Priestesses are level 20-21 elites in the tunnels that lead down to Blackfathom Deeps, at the northern end of the Zoram Strand, before the dungeon's portal. About one in three carries the note.
+do 6563 at 13.4,12.6
+tip The Sapphires of Aku'Mai grow on the walls of the same tunnels, before the dungeon's portal.
+turnin 6564
+turnin 6563
+accept 6565
+tip Back to Je'neu Sancrea with the note: he then sends you after Lorgus Jett, inside the dungeon.
+
+# ---- Inside ----
+
+enter Blackfathom Deeps
+tip A dungeon for five players. The portal is at the end of the tunnels where the Tide Priestesses are.
+accept 6561
+tip Argent Guard Thaelrid is on the first level of the dungeon. He gives the quest to both factions.
+do 6565
+tip Lorgus Jett is a level 26 elite, further on the first level, among the Fallenroot satyrs. He is not always in the same place.
+do 1740.1 only warlock
+tip Warlocks: every Twilight Acolyte drops a Soran'ruk Fragment. They are in the last part of the dungeon, among the other Twilight cultists.
+do 6921
+tip The Fathom Core is in the Fathom Stone, in the Twilight's part of the dungeon.
+accept 6922 "Kill Baron Aquanis, loot the Strange Water Globe and use it: it starts a quest"
+tip Baron Aquanis always drops the globe.
+do 6561
+tip Twilight Lord Kelris, past the Fathom Stone, drops his head.
+exit
+
+# ---- Handing in ----
+
+turnin 6565 6921 6922
+tip Je'neu Sancrea, at Zoram'gar Outpost.
+
+map Thunder Bluff
+turnin 6561
+tip Bashana Runetotem is on the Elder Rise.
+
+# ---- Warlocks: the large fragment, in Shadowfang Keep ----
+
+do 1740.2 only warlock at 44.8,67.8 in Silverpine_Forest
+tip Warlocks: the Shadowfang Darksouls inside Shadowfang Keep, the dungeon in Silverpine Forest, drop the Large Soran'ruk Fragment, about one in four. The step is at the keep's entrance.
+
+map The Barrens
+turnin 1740 only warlock

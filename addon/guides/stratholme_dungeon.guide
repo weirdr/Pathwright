@@ -1,0 +1,225 @@
+# Stratholme (dungeon guide): every quest a Horde character can do in Stratholme, in one guide: taken
+# at its giver, done inside and handed in. Not a leveling guide and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/stratholme_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 2017, plus the quests whose givers, takers, objective targets or objective items are
+# inside the instance (areas 2017 and 10001), and the quests whose name or text names Stratholme or
+# one of its bosses. Givers, objectives, drops, prerequisites and places are the data's; the side
+# each quest is on and the order inside follow the places of dungeon_spawn (its map 317 is the main
+# gate side with the Scarlet Bastion, its map 318 the service entrance side with the ziggurats and
+# Baron Rivendare). The `at` fixes and the givers' tips are those of the Eastern Plaguelands zone
+# guide. Not checked against a quest database or in the game.
+#
+# What is in (20 quests):
+# - From Light's Hope Chapel: The Flesh Does Not Lie (5212) and The Active Agent (5213, Betina
+#   Bigglezink), The Great Fras Siabi (5214, Smokey LaRue), Houses of the Holy (5243, Leonid
+#   Barthalomew), The Archivist (5251, Duke Nicholas Zverenhoff) and what follows it: The Truth Comes
+#   Crashing Down (5262, from the Head of Balnazzar), Above and Beyond (5263, Baron Rivendare), Lord
+#   Maxwell Tyrosus (5264) and The Argent Hold (5265).
+# - The Restless Souls: Caretaker Alen's errand to Egan (5281) and Egan's own quest (5282).
+# - Ramstein (6163, Nathanos Blightcaller), Of Love and Family (5848, the painting for Tirion
+#   Fordring) and Menethil's Gift (5463 and 5464), each the dungeon step of a longer chain (below).
+#   Soulbound Keepsake (5465), a walk to Magistrate Marduke, ends the guide's part of the last one.
+# - Aurius' Reckoning (5125), given and taken inside by Aurius. It follows The Medallion of Faith
+#   (5122), which the data marks as not in the client (in the game it is a hand-over to Aurius, not
+#   a quest of the log): the guide has two notes for it, the medallion from Malor's Strongbox on the
+#   main gate side and the hand-over to Aurius on the service entrance side, and takes Aurius'
+#   Reckoning without a prerequisite. The data does not say when Aurius offers it: the guide puts it
+#   at the end of the second run.
+# - For weaponsmiths (Blacksmithing 250): Sweet Serenity (5305, the Crimson Hammersmith) and
+#   Corruption (5307, the Black Guard Swordsmith), both from Everlook. Only one of the three
+#   weaponsmith quests can be done (the third, Snakestone of the Shadow Huntress 5306, is in
+#   Blackrock Spire): Corruption is passed once Sweet Serenity is taken.
+# - In Demand - Plague Records (96087, Pix Xizzix in Booty Bay, a custom quest): papers from Grand
+#   Crusader Dathrohan and Baron Rivendare, and a third from Darkmaster Gandling inside Scholomance
+#   (one step at the entrance of Scholomance).
+#
+# Two runs: the dungeon is one instance with two gates, but The Active Agent is only given once The
+# Flesh Does Not Lie is handed in, and Above and Beyond once the Head of Balnazzar is. So the guide
+# goes in by the main gate (the streets and the Scarlet Bastion), hands in at Light's Hope, and goes
+# in again by the service entrance (the ziggurats, the Slaughter House and Baron Rivendare).
+#
+# Lead-ins left to the addon (it passes the accept, with its steps, for a character who never did
+# them):
+# - Ramstein follows Nathanos Blightcaller's missions (To Kill With Purpose 6022, Un-Life Ain't So
+#   Bad 6042, The Ranger Lord's Behest 6133, then Duskwing, Oh How I Hate Thee... 6135 and The
+#   Corpulent One 6136). The Eastern Plaguelands zone guide does them.
+# - Of Love and Family (5848) follows Tirion Fordring's chain (5542, 5543, 5544, Redemption 5742, Of
+#   Forgotten Memories 5781, Of Lost Honor 5845, Of Love and Family 5846). The Eastern and Western
+#   Plaguelands zone guides do it.
+# - Menethil's Gift (5463) follows The Dying, Ras Frostwhisper (5462), the end of a chain done
+#   inside Scholomance (Doctor Theolen Krastinov, Kirtonos the Herald, The Human, Ras Frostwhisper).
+#
+# Where it stops: after Of Love and Family, Find Myranda (5861) and Scarlet Subterfuge (5862) go on
+# in the Western Plaguelands (the zone guides do them); after Soulbound Keepsake, The Lich, Ras
+# Frostwhisper (5466) is inside Scholomance.
+#
+# Left out:
+# - The dungeon armor set chain ("Tier 0.5", Mokvar in Orgrimmar and Anthion Harmon at the gate):
+#   An Earnest Proposition, Just Compensation, In Search of Anthion (8930), Dead Man's Plea (8945,
+#   Ysida Harmon and the timed run to Baron Rivendare), Proof of Life (8946), Anthion's Strange
+#   Request (8947), Anthion's Parting Words, The Left and The Right Piece of Lord Valthalak's Amulet
+#   (8966-8969, 8991, the summoned bosses Jarien and Sothos).
+# - The level 60 class epic chains: the paladins' Collection of Goods (97179, Ott in Tarren Mill; it
+#   asks for 5 Stratholme Holy Water) and Atiesh, Greatstaff of the Guardian (9257 and the others,
+#   a raid chain).
+# - Alliance only: Collection of Goods (7642), A Wee Bit O' Necromancy (84330), The Crystal of
+#   Zin-Malor and its chain (named after Malor only).
+# - Not in the game: The Medallion of Faith as a quest (5122, see above), To The Victor... (9556),
+#   the old Sweet Serenity (8869), <UNUSED> The Legacy of the Ashbringer (6201), A Broken Trap (1193),
+#   Crypt Fiend Parts (9125), the Libram and Thorium Widget turn-ins (7480, 7485, 7898, 7942).
+# - Seasonal: Farwhisper the Elder (8727, the Lunar Festival), A Light in Dark Places (9319, 9386,
+#   the Midsummer Fire Festival).
+# - Quests of other places whose items can also drop here: Breastplate of the Chromatic Flight
+#   (5166, Blackrock Spire), Cryptstalker Armor Doesn't Make Itself... (9124, Naxxramas), the
+#   Craftsman's Writs (94260, 94340, crafted goods), The Scarlet Oracle, Demetria (6148, on the
+#   roads of the Eastern Plaguelands).
+#
+# Not placed by the data: Ezra Grimm, the Crimson Hammersmith, the Black Guard Swordsmith, Ramstein
+# the Gorger and the Restless Souls have no place (they are not standing there when the dungeon
+# opens). Their steps are put by what the data does place: the box of Premium Grimm Tobacco, the
+# two Blacksmithing Plans, the ghostly citizens, and for Ramstein the Slaughter Square gate in front
+# of Baron Rivendare (the least sure).
+#
+# Route: Pix Xizzix in Booty Bay; the two smiths in Everlook; Artist Renfray at Caer Darrow in the
+# Western Plaguelands; Nathanos at the Marris Stead; Light's Hope Chapel; Egan in Terrordale; the
+# first run by the main gate; Egan and Light's Hope; the second run by the service entrance; the
+# hand-ins at Light's Hope, Nathanos, Tirion Fordring and Caer Darrow (with Scholomance next to it
+# for the Headmaster's Records), then Everlook and Booty Bay.
+
+guide Stratholme
+faction horde
+levels 55 60
+dungeon
+
+# ---- The quests to bring -----------------------------------------------------------------------------
+
+map Stranglethorn Vale
+accept 96087
+tip Pix Xizzix, in Booty Bay, wants three papers: one from Grand Crusader Dathrohan and one from Baron Rivendare in Stratholme, one from Darkmaster Gandling in Scholomance.
+
+map Winterspring
+accept 5305 skill Blacksmithing 250
+tip Lilith the Lithe, in Everlook, offers it to weaponsmiths. Of her quest, Seril Scourgebane's and the third weaponsmith quest (in Blackrock Spire) you can do only one: right-click this step to leave it out if you want Corruption instead.
+accept 5307 skill Blacksmithing 250 alt 5305
+tip Seril Scourgebane stands next to Lilith. He wants the Insignia of the Black Guard.
+
+map Western Plaguelands
+accept 5848
+tip Artist Renfray's ghost stands on the beach of Caer Darrow, the island of Scholomance. She gives it after Tirion Fordring's chain (Of Lost Honor, then Of Love and Family). If you never did that chain, this quest and its steps are passed.
+
+map Eastern Plaguelands
+accept 6163 at 22.4,63.8
+tip Nathanos Blightcaller, at the Marris Stead, gives it after Duskwing, Oh How I Hate Thee... and The Corpulent One. If you never did his missions, this quest and its steps are passed.
+accept 5212
+tip Betina Bigglezink, at Light's Hope Chapel, wants 20 Plagued Flesh Samples from the undead of Stratholme.
+accept 5251
+tip Duke Nicholas Zverenhoff stands next to her. He wants Archivist Galford dead and the Scarlet Archive burned.
+accept 5214
+tip Smokey LaRue wants a box of Grimm's Premium Tobacco from the smoke shop in Stratholme.
+accept 5243
+tip Leonid Barthalomew the Revered, inside the chapel, wants 5 Stratholme Holy Water from the supply crates of the city.
+accept 5463
+tip Leonid gives it after The Dying, Ras Frostwhisper, a chain done inside Scholomance. If you never did it, this quest and its steps are passed.
+accept 5281 at 69.9,53.7
+tip Caretaker Alen tends the graves south of the chapel. He sends you to Egan.
+turnin 5281 at 11.4,26.6
+tip Egan is in a hut in Terrordale, south-west of the main gate of Stratholme.
+accept 5282 at 11.4,26.6
+tip Egan gives you Egan's Blaster.
+
+# ---- The first run: the main gate, the streets and the Scarlet Bastion -------------------------------
+
+enter Stratholme
+tip A dungeon for five players, with level 55 to 62 elites. The guide goes in twice: first by the main gate, for the streets and the Scarlet Bastion.
+do 5212
+tip The cadavers, ghouls and other undead of both sides of the city drop the samples, about one kill in seven: they fill up along the way. Get all 20 in this run, the next quest of Betina is done in the second one.
+do 5243
+tip Search the Supply Crates that lie in the streets. They are on both sides of the city.
+do 5282 useitem 13289 icon use "Free 15 Restless Souls with Egan's Blaster"
+tip Use Egan's Blaster on the Ghostly and Spectral Citizens of the streets, then again on the Restless Soul that breaks free. The citizens are on this side of the city only.
+do 5214
+tip Open the box of Premium Grimm Tobacco in the smoke shop by Fras Siabi's Postbox, close to the main gate. Ezra Grimm, a level 61 elite, carries the tobacco.
+note "Take the Medallion of Faith from Malor's Strongbox"
+tip The strongbox stands by Malor the Zealous, a level 60 elite. The medallion is for Aurius, on the service entrance side: keep it for the second run.
+do 5305
+tip The Crimson Hammersmith, a level 60 elite, carries the apron. The data does not place him: a set of Blacksmithing Plans lies in the Scarlet Bastion, on the way to Cannon Master Willey.
+do 5251
+tip Archivist Galford, a level 60 elite, stands in the Scarlet Bastion. Kill him, then burn the Scarlet Archive beside him.
+do 5848 icon pickup "Take the painting Of Love and Family"
+tip The Unfinished Painting hangs in the archive room of Galford. The quest says the painting is hidden behind one that shows the twin moons.
+do 96087.3
+tip Grand Crusader Dathrohan, a level 62 elite at the end of the Scarlet Bastion, carries Dathrohan's Correspondence. He turns into Balnazzar, who carries it too.
+accept 5262 late
+tip The Head of Balnazzar drops from the same boss and starts the quest, for those who took The Archivist.
+exit
+
+# ---- Between the runs --------------------------------------------------------------------------------
+
+turnin 5282 at 11.4,26.6
+turnin 5212
+accept 5213
+tip Betina now wants the Scourge Data from the ziggurats of Stratholme.
+turnin 5251
+turnin 5262
+accept 5263
+tip Duke Nicholas Zverenhoff now wants the head of Baron Rivendare.
+turnin 5214
+turnin 5243
+
+# ---- The second run: the service entrance, the ziggurats and Baron Rivendare -------------------------
+
+enter Stratholme: Service Entrance at 43.5,19.4 in Eastern_Plaguelands
+tip The service entrance, the eastern gate of the city, for the ziggurats and Baron Rivendare.
+note "Give the Medallion of Faith to Aurius"
+tip Aurius is close to the service entrance, near Magistrate Barthilas.
+do 5307
+tip The Black Guard Swordsmith, a level 61-62 elite, carries the insignia. The data does not place him: a set of Blacksmithing Plans lies near the ziggurat of Baroness Anastari.
+do 5213
+tip The Scourge Data lies in the ziggurats, the three buildings of Nerub'enkan, Baroness Anastari and Maleki the Pallid.
+do 6163
+tip Ramstein the Gorger, a level 61 elite, carries his head. The data does not place him: look for him in the Slaughter Square, in front of Baron Rivendare.
+do 5263
+tip Baron Rivendare, a level 62 elite, is the last boss.
+do 96087.2
+tip Baron Rivendare carries the Grain Shipment Records too.
+turnin 5463
+tip Menethil's Gift is on the floor of the Baron's room. Place the Keepsake of Remembrance there.
+accept 5464
+tip The same place gives you the Soulbound Keepsake.
+accept 5125 nopre late
+tip Aurius gives it to those who brought him the Medallion of Faith, and takes it back at once.
+turnin 5125
+exit
+
+# ---- Handing in --------------------------------------------------------------------------------------
+
+turnin 5213
+turnin 5263
+accept 5264
+turnin 5264
+tip Lord Maxwell Tyrosus is inside the chapel.
+accept 5265
+turnin 5265
+tip Open the Argent Hold, the chest beside him, and choose your reward.
+turnin 5464
+accept 5465
+turnin 6163 at 22.4,63.8
+turnin 5848 at 5.2,35.6
+tip Tirion Fordring lives by the river, on the western edge of the zone. His chain goes on in the Western Plaguelands with Find Myranda.
+
+map Western Plaguelands
+turnin 5465
+tip Magistrate Marduke, at Caer Darrow. His next quest is inside Scholomance.
+do 96087.1 at 69.7,73.2 "Take the Headmaster's Records from Darkmaster Gandling, inside Scholomance"
+tip Inside the Scholomance dungeon, on the same island: this step needs a group. Darkmaster Gandling carries the records.
+
+map Winterspring
+turnin 5305
+turnin 5307
+
+map Stranglethorn Vale
+turnin 96087

@@ -1,0 +1,355 @@
+# Blackrock Spire (dungeon guide): every quest a Horde character can do inside Blackrock Spire, the
+# lower part and the upper part, taken at its giver, done inside and handed in. Not a leveling guide
+# and not a boss guide.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/blackrock_spire_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 1583, plus the quests whose givers, takers, objective targets or drops are inside
+# (dungeon_spawn, area 1583 and its alternates 10003 to 10007), and a search of the quest names and
+# texts for the dungeon and its bosses. Givers, objectives, prerequisites and drop sources are the
+# data's; the tips for the givers and for the parts done outside are those of our Azshara,
+# Silithus, Eastern and Western Plaguelands, Winterspring, Tanaris, Burning Steppes and Desolace
+# zone guides. Not checked against a quest database or in the game.
+#
+# In the guide (25 quests with a part inside, 16 that lead to them or follow them):
+# Lower Blackrock Spire
+# - Kargath's four: The Pack Mistress (4724, Halycon); Warlord's Command (4903, three bosses and
+#   the documents), which Eitrigg's Wisdom (4941) follows to Thrall; Operative Bijou (4981), who
+#   gives Bijou's Belongings (4982) and Bijou's Reconnaissance Report (4983) inside. Blood and
+#   Thunder (98325), which the data files under the dungeon, has no objective: taken and handed in
+#   at Warlord Goretooth.
+# - Flame Crest's three: Kibler's Exotic Pets (4729), En-Ay-Es-Tee-Why (4862) and Mother's Milk
+#   (4866).
+# - Given inside: Urok Doomhowl (4867, Warosh, handed in inside) and Seal of Ascension (4742, then
+#   4743: Vaelan, whom the data calls Scarshield Infiltrator). The second is forged on Emberstrife
+#   in Dustwallow Marsh and handed in inside, at the start of the next visit.
+# - The Final Tablets (4788, Tanaris), then Confront Yeh'kinya (8181) and The Hand of Rastakhan
+#   (8182), which end the chain on Yojamba Isle.
+# - For blacksmiths: Snakestone of the Shadow Huntress (5306, Everlook, Blacksmithing 250) and Hot
+#   Fiery Death (5103, Human Remains inside, 270), which Fiery Plate Gauntlets (5124, 275) follows
+#   at Malyfous Darkhammer: its gauntlets lie beside the remains.
+# Upper Blackrock Spire
+# - For The Horde! (4974, Thrall, after Eitrigg's Wisdom): the head of Rend Blackhand. It opens
+#   the chain to Onyxia's Lair: What the Wind Carries (6566), The Champion of the Horde (6567), The
+#   Testament of Rexxar (6568), then Oculus Illusions (6569), whose eyes are inside: a second visit.
+# - The Darkstone Tablet (4768, Kargath), with the errand from the Undercity that leads to it
+#   (Vivian Lagrave and the Darkstone Tablet, 4769).
+# - Egg Freezing (4734, Flame Crest), then Egg Collection (4735: the second visit) and Leonid
+#   Barthalomew (5522), the delivery that follows.
+# - Eye of the Emberseer (6821, Duke Hydraxis in Azshara), with its two lead-ins, Poisoned Water
+#   (6804, the Eastern Plaguelands) and Stormers and Rumblers (6805, Silithus).
+# - Blackhand's Command (7761): starts from the letter of the Scarshield Quartermaster in Blackrock
+#   Mountain, handed in inside at Drakkisath's Brand. The Blackwing Lair attunement.
+# - Given inside: The Matron Protectorate (5160, Awbee), followed outside by Wrath of the Blue
+#   Flight (5161, 5162) and Catalogue of the Wayward (5164); Finkle Einhorn, At Your Service!
+#   (5047), handed in at Everlook.
+# - For blacksmiths: The Demon Forge (5127, Lorax in Winterspring, 270, the classes the data
+#   names), with Lorax's Tale (5126) before it.
+# - Blood of the Black Dragon Champion (6602, Rexxar): the last step of the Onyxia attunement
+#   done here.
+#
+# Lead-ins left to the addon (it passes the accept, and the quest's steps, for a character who has
+# not done the lead-in):
+# - The Final Tablets follows The Lost Tablets of Mosh'aru (5065), the end of Yeh'kinya's chain
+#   through the Sunken Temple. The Tanaris zone guide does it.
+# - Egg Freezing follows Return to Tinkee (4810): Tinkee's own chain of the Burning Steppes, through
+#   Everlook. The Burning Steppes zone guide does it.
+# - Blood of the Black Dragon Champion follows Ascension... (6601): after Oculus Illusions come
+#   Emberstrife (6570) and the Tests of Skulls (6582 to 6585), four elite dragons of the outside
+#   world. The guide stops the chain at Oculus Illusions and takes Rexxar's last quest for who has
+#   done those.
+#
+# Left out:
+# - Alliance only: Put Her Down (4701), Doomrigger's Clasp (4764 to 4766), Bijou's Belongings and
+#   Message to Maxwell (5001, 5002), Maxwell's Mission (5081), General Drakkisath's Command and
+#   Demise (5089, 5102), Drakefire Amulet (6502). End of the Dark Horde (84377, 97883) is for both
+#   in the data but handed in at Stormwind.
+# - In Demand - Blackrock Legal Records (96075, Pix Xizzix in Booty Bay, level 60): two of its
+#   papers drop here, the third from the Emperor in Blackrock Depths. It cannot be done in this
+#   dungeon alone.
+# - Breastplate of the Chromatic Flight (5166) and Legplates of the Chromatic Defier (5167), after
+#   Catalogue of the Wayward: armor orders that also need things from Stratholme or Scholomance.
+#   The Western Plaguelands zone guide takes them. Malyfous's own orders after Finkle Einhorn
+#   (5063, 5067, 5068) likewise.
+# - What follows in a raid: The Molten Core (6822) after Eye of the Emberseer. What follows in
+#   another dungeon: Betina Bigglezink (5531, to Scholomance) after Leonid Barthalomew.
+# - Tinkee Steamboil (4907): Felnok's messenger quest to Egg Freezing, which Tinkee gives herself.
+# - Sweet Serenity (5305) and Corruption (5307): the two other weaponsmith choices, done in
+#   Stratholme. Falrin's Vendetta (8949): a Dire Maul quest whose beads also drop here.
+# - The dungeon armor set chain (Mokvar's An Earnest Proposition, Just Compensation, Anthion's
+#   Parting Words and Saving the Best for Last; Bodley's Three Kings of Flame 8961, The Left Piece
+#   of Lord Valthalak's Amulet 8966, Mea Culpa, Lord Valthalak 8995, Return to Bodley 8996).
+# - Icy Scale armor (9244 to 9246) and the Craftsman's Writs: only a common material of theirs
+#   drops here too.
+# - Not in the client or removed: A Broken Trap (1193), the Darkmoon Faire turn-ins (7898, 7942,
+#   8222, 8223), Stonefort the Elder (8644, the Lunar Festival), A Light in Dark Places (9319, 9386,
+#   the Midsummer Fire Festival).
+#
+# The route: Kalimdor first (Duke Hydraxis, the blacksmiths' givers in Winterspring, the Dust
+# Stormers of Silithus, Tanaris), then the Eastern Kingdoms (the Undercity, the Eastern
+# Plaguelands, Kargath, Flame Crest) and into the lower part. Between the visits: Kargath and Flame
+# Crest, then Orgrimmar, Azshara, Emberstrife in Dustwallow Marsh, Tanaris and Yojamba Isle, and
+# the Quartermaster's letter on the way back in. After the upper part the hand-ins run from
+# Kargath and Flame Crest over Orgrimmar, Azshara, Winterspring and Desolace to the Western
+# Plaguelands, where Oculus Illusions is taken; a second visit to the upper part does it, Egg
+# Collection and Rexxar's last quest. The data puts both parts on one map without telling the
+# floors apart, so the order inside follows the places of the bosses only roughly: collecting along
+# the way first, the quests handed in inside last.
+#
+# The entrance is the data's, in Blackrock Mountain (given in the Searing Gorge). The Scarshield
+# Quartermaster has no place on a zone map in the data (only on Blackrock Mountain's own): his step
+# is put at the Spire's entrance.
+
+guide Blackrock Spire
+faction horde
+levels 55 60
+dungeon
+
+# ---- The quests to bring: Kalimdor ------------------------------------------------------------------
+
+map Azshara
+accept 6804 6805
+tip Duke Hydraxis stands on an island in the east of Azshara. Both lead to Eye of the Emberseer, his task in the upper part of the Spire.
+
+map Winterspring
+accept 5306 skill Blacksmithing 250
+tip Kilram is in Everlook. His is one of the three weaponsmith choices of blacksmiths, and only one of them can be done.
+accept 5126 skill Blacksmithing 270
+tip Lorax stands in Darkwhisper Gorge, among the demons. He speaks to blacksmiths only.
+do 5126 icon talk "Listen to Lorax's Tale"
+turnin 5126
+accept 5127 skill Blacksmithing 270 only warrior paladin shaman
+tip The Demon Forge is done in the upper part of the Spire, on the second visit.
+
+map Silithus
+do 6805.2 at 23.0,13.0
+do 6805.1 at 22.0,24.0
+
+map Tanaris
+accept 4788
+tip Prospector Ironboot stands in Steamwheedle Port. He gives it after The Lost Tablets of Mosh'aru, the end of Yeh'kinya's chain through the Sunken Temple.
+
+# ---- The quests to bring: the Eastern Kingdoms ------------------------------------------------------
+
+map Undercity
+accept 4769
+tip Apothecary Zinge is in the Undercity.
+
+map Eastern Plaguelands
+do 6804 mobs 8519 8520 at 54.2,68.5 icon use "Use the Aspect of Neptulon on the poisoned elementals for 12 Discordant Bracers"
+tip The bracers come from Discordant Surges. Duke Hydraxis gave you the Aspect of Neptulon for this.
+
+map Badlands
+turnin 4769
+accept 4768
+tip The Darkstone Tablet is in the upper part of the Spire: it is done on the second visit.
+accept 4724
+accept 4903
+accept 4981
+accept 98325
+tip The data gives Blood and Thunder no objective: speak with Warlord Goretooth again.
+turnin 98325
+
+map Burning Steppes
+accept 4729 4862
+accept 4866
+tip Flame Crest is the orc camp on the northern ridge, east of the Blackrock Stronghold.
+accept 4734
+tip Tinkee Steamboil gives it after Return to Tinkee, the end of her errand to Felnok Steelspring in Everlook. It is done in the upper part of the Spire, on the second visit.
+
+# ---- Lower Blackrock Spire --------------------------------------------------------------------------
+
+enter Lower Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip A dungeon for a group, inside Blackrock Mountain. This visit is the lower part, Lower Blackrock Spire.
+accept 4742
+tip Speak with the Scarshield Infiltrator: he is Vaelan.
+accept 4867
+turnin 4981
+accept 4982
+do 4742.4
+tip The orcs, ogres and trolls of the lower part can drop the Unadorned Seal of Ascension.
+do 4982
+tip Her belongings lie in one of several places on the bottom floor of the city.
+do 4903.2
+do 4742.1
+tip Highlord Omokk drops the Gemstone of Spirestone, but not every time.
+note "Take Omokk's Head from Highlord Omokk" have 12534 4867 after 4867
+accept 5103 skill Blacksmithing 270
+tip Blacksmiths only: the Human Remains lie among the Spirestone ogres. Take the Unfired Plate Gauntlets lying beside them too, and keep them.
+do 5306
+tip Shadow Hunter Vosh'gajin drops the snakestone.
+do 4788.1
+tip The Fifth Mosh'aru Tablet stands beside Shadow Hunter Vosh'gajin.
+do 4903.3
+do 4742.2
+tip War Master Voone drops the Gemstone of Smolderthorn, but not every time.
+do 4788.2
+tip The Sixth Mosh'aru Tablet stands beside War Master Voone.
+do 4903.4
+tip The Inconspicuous Documents lie in one of four places.
+do 4862
+tip The Spire Spider Eggs lie among the spiders, around Mother Smolderweb.
+note "Fight Mother Smolderweb until she poisons you" after 4866
+tip Ragged John wants you poisoned by her.
+note "Take a Roughshod Pike" have 12533 4867 after 4867
+do 4867
+tip Use Omokk's Head and the Roughshod Pike at Urok's Tribute Pile to call Urok Doomhowl, who drops the mojo.
+turnin 4867
+do 4729
+tip Use the Empty Worg Pup Cage on a Bloodaxe Worg Pup, around Halycon.
+do 4724
+do 4903.1
+do 4742.3
+tip Overlord Wyrmthalak drops the Gemstone of Bloodaxe, but not every time.
+turnin 4982
+accept 4983
+turnin 4742
+accept 4743
+tip Vaelan gives you his gift: open it for the Unforged Seal of Ascension and the Orb of Draconic Energy.
+exit
+
+# ---- Between the visits -----------------------------------------------------------------------------
+
+map Badlands
+turnin 4724
+turnin 4983
+turnin 4903
+accept 4941
+
+map Burning Steppes
+turnin 4729 4862
+do 4866 icon talk "Speak with Ragged John while you are poisoned"
+turnin 4866
+
+map Orgrimmar
+do 4941 icon talk npc 3144 "Speak with Eitrigg"
+tip Eitrigg stands in Thrall's chamber.
+turnin 4941
+accept 4974
+
+map Azshara
+turnin 6804 6805
+accept 6821
+
+map Dustwallow Marsh
+do 4743 at 56.4,87.8 "Forge the Seal of Ascension on Emberstrife"
+tip Emberstrife is a level 61 elite drake in the Wyrmbog: bring a group. Beat him until his will is broken, place the Unforged Seal of Ascension before him and use the Orb of Draconic Energy on him, then make him breathe on the seal and pick it up.
+
+map Tanaris
+turnin 4788
+accept 8181
+turnin 8181
+tip Yeh'kinya stands near Prospector Ironboot.
+accept 8182
+
+map Stranglethorn Vale
+turnin 8182
+tip Molthor stands on Yojamba Isle, off the north-west coast of Stranglethorn.
+
+accept 7761 at 34.8,85.3 in Searing_Gorge icon kill "Kill the Scarshield Quartermaster for Blackhand's Command, and read it: it starts a quest"
+tip The Scarshield Quartermaster stands inside Blackrock Mountain.
+
+# ---- Upper Blackrock Spire --------------------------------------------------------------------------
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip This visit is the upper part, Upper Blackrock Spire.
+turnin 4743
+tip Vaelan, the Scarshield Infiltrator, takes the forged seal.
+do 6821
+tip Pyroguard Emberseer drops the eye.
+do 4734 "Use the Eggscilloscope Prototype on an egg in the Rookery"
+do 5127.1 only warrior paladin shaman
+tip Kill Goraluk Anvilcrack and use the Blood Stained Pike on his corpse.
+do 5127.2 only warrior paladin shaman
+tip The Unforged Runic Breastplate lies beside Goraluk Anvilcrack.
+do 4974
+tip Warchief Rend Blackhand drops his head.
+accept 5160
+tip Awbee gives it inside the upper part, with a scale to bring to Haleh.
+accept 5047
+tip Given inside the upper part; the data calls its giver Pip Quickwit and has no place for him.
+turnin 7761
+tip Drakkisath's Brand stands beside General Drakkisath.
+do 4768
+tip The Darkstone Tablet lies close to General Drakkisath.
+exit
+
+# ---- After the upper part ---------------------------------------------------------------------------
+
+map Badlands
+turnin 4768
+
+map Burning Steppes
+turnin 4734
+accept 4735
+
+map Orgrimmar
+turnin 4974
+accept 6566
+do 6566 icon talk npc 4949 "Listen to Thrall's tale"
+turnin 6566
+accept 6567
+
+map Azshara
+turnin 6821
+
+map Winterspring
+turnin 5306
+turnin 5103
+accept 5124 skill Blacksmithing 275
+do 5124 at 61.0,38.8 icon get "Bring the Unfired Plate Gauntlets, 6 Enchanted Thorium Bars, 2 Essence of Fire and 4 Star Rubies"
+turnin 5124
+turnin 5047
+tip Malyfous Darkhammer is in Everlook.
+turnin 5127 only warrior paladin shaman
+turnin 5160
+tip Haleh is at Mazthoril, south-west of Everlook.
+accept 5161
+turnin 5161
+accept 5162
+
+map Desolace
+turnin 6567
+tip Rexxar walks the roads of Desolace, from the Stonetalon border in the north to the Feralas border in the south, and passes Ghost Walker Post on the way: the map shows his path.
+path
+accept 6568
+accept 6602
+tip Rexxar gives it after Ascension..., which ends the trials that follow Oculus Illusions: Emberstrife and the Tests of Skulls.
+
+map Western Plaguelands
+turnin 5162
+tip Jeziba works in the ruins of Andorhal.
+accept 5164
+turnin 5164
+tip The Catalogue of the Wayward lies next to Jeziba.
+turnin 6568
+tip Myranda the Hag sits by Sorrow Hill.
+accept 6569
+
+# ---- Upper Blackrock Spire again --------------------------------------------------------------------
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip The upper part, Upper Blackrock Spire, once more: for the quests that open only after the first visit.
+do 6569
+tip The Rage Talon dragonspawn of the upper part drop the eyes.
+do 4735 "Collect 8 Dragon Eggs in the Rookery with the Collectronic Module"
+do 6602
+tip General Drakkisath drops the blood.
+exit
+
+# ---- Handing in -------------------------------------------------------------------------------------
+
+map Burning Steppes
+turnin 4735
+accept 5522
+
+map Eastern Plaguelands
+turnin 5522
+
+map Western Plaguelands
+turnin 6569
+
+map Desolace
+turnin 6602

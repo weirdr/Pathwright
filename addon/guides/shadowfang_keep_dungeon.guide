@@ -1,0 +1,99 @@
+# Shadowfang Keep (dungeon guide): every quest a Horde character can do in Shadowfang Keep, taken at
+# its giver, done inside and handed in. Not a leveling guide and not a boss guide: it follows no
+# guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/shadowfang_keep_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 209, plus the quests whose givers, takers, objective targets or objective items are
+# inside the keep (dungeon_spawn, area 209), and the quests whose text names the keep, Arugal or a
+# boss. Givers, objectives, prerequisites, drops and places are the data's; the tips on the givers
+# are those of our Silverpine Forest and Barrens full zone guides. Not checked against a quest
+# database or in the game.
+#
+# What is in:
+# - Deathstalkers in Shadowfang (1098, High Executor Hadrec at the Sepulcher): handed in inside, to
+#   Deathstalker Vincent.
+# - Arugal Must Die (1014, Dalar Dawnweaver at the Sepulcher): the Head of Arugal.
+# - The Book of Ur (1013, Keeper Bel'dugur in Undercity): the book is an object inside.
+# - Warlocks: The Orb of Soran'ruk (1740, Doan Karhan in the Barrens). Its Large Soran'ruk Fragment
+#   drops from the Shadowfang Darksouls of the keep; its three Soran'ruk Fragments drop from the
+#   Twilight Acolytes of Blackfathom Deeps, another dungeon. The quest is one quest, so the guide
+#   takes it, does the fragment of the keep inside, and has one step at the entrance of Blackfathom
+#   Deeps (in Ashenvale) for the three others before the hand-in.
+# - Rogues: The Horn of Xelthos (78261, the Dead Drop north of Pyrewood Village), done alone inside
+#   the keep. Its step is at the entrance, after the group's run and outside the `enter` part, since
+#   it is not done with the group. Its second part (78307) comes by mail and is handed in at the
+#   same Dead Drop: the data gives it mailboxes as givers, and the guide takes it at the one of
+#   Undercity.
+# None of these quests has a prerequisite in the data, so the guide has no lead-in chain.
+#
+# Left out:
+# - The Test of Righteousness (1654): an Alliance paladin quest (Jordan's Smithing Hammer is inside).
+# - The Eye of Bhossca (78676, 78699), which follows The Horn of Xelthos: a Scarlet Monastery quest.
+# - A Moon-Kissed Blade (95036, Undead paladins, taken at the Sepulcher): none of its items has a
+#   source inside the keep in the data (its Whitestone Oak Lumber is from the Deadmines).
+# - Goblin Lockpicks (78270): not in the client.
+# - Arugal's Folly (99, 422, 423, 424, 98298): done outside, in Silverpine Forest; the Silverpine
+#   Forest full zone guide does them.
+#
+# The route: warlocks take the Orb at Camp Taurajo; Keeper Bel'dugur in Undercity; the Sepulcher;
+# rogues the Dead Drop by Pyrewood Village, next to the keep. Inside, in the order of the floors in
+# the data: Deathstalker Vincent in the courtyard, the Shadowfang Darksouls on the same floor, the
+# Book of Ur on the floor of Fenrus the Devourer, Archmage Arugal at the top. Then the rogue's own
+# run, the Dead Drop, the Sepulcher, Undercity (with the rogue's letter, which goes back to the Dead
+# Drop), and for warlocks Blackfathom Deeps and Doan Karhan.
+
+guide Shadowfang Keep
+faction horde
+levels 18 27
+dungeon
+
+# ---- The quests to bring ----
+
+map The Barrens
+accept 1740 only warlock
+tip Warlocks: Doan Karhan stands on the hill east of Camp Taurajo. One fragment of his orb is inside Shadowfang Keep, the three others inside Blackfathom Deeps.
+
+map Undercity
+accept 1013
+tip Keeper Bel'dugur is in the Apothecarium.
+
+map Silverpine Forest
+accept 1098
+tip High Executor Hadrec is downstairs in the crypt of the Sepulcher.
+accept 1014
+tip Dalar Dawnweaver walks around outside the crypt.
+accept 78261 only rogue
+tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. This job is done alone, not with the group: its step comes after the dungeon run.
+
+# ---- Inside ----
+
+enter Shadowfang Keep
+tip A dungeon for five players.
+turnin 1098
+tip Deathstalker Vincent is in the courtyard.
+do 1740.2 only warlock
+tip Warlocks: the Large Soran'ruk Fragment drops from the Shadowfang Darksouls, on the same floor as the courtyard. Not every one carries it.
+do 1013
+tip The Book of Ur is a book to pick up, on the floor of Fenrus the Devourer.
+do 1014
+tip The Head of Arugal drops from Archmage Arugal, the last boss, at the top of the keep.
+exit
+
+# ---- Handing in ----
+
+do 78261 only rogue at 44.8,67.8
+tip Rogues: go into Shadowfang Keep alone and take the Horn of Xelthos. The halves of the Twin Key are pick-pocketed in the courtyard.
+turnin 78261 only rogue
+turnin 1014
+turnin 1013
+accept 78307 only rogue at 68.2,38.3 in Undercity
+tip Rogues: the second part of The Horn of Xelthos comes by mail after the first. Take it from the letter at a mailbox: this one is in Undercity.
+turnin 78307 only rogue
+tip Rogues: back at the Dead Drop north of Pyrewood Village.
+
+do 1740.1 only warlock at 14.5,14.2 in Ashenvale
+tip Warlocks: the three Soran'ruk Fragments drop from the Twilight Acolytes inside Blackfathom Deeps, another dungeon for five players.
+turnin 1740 only warlock

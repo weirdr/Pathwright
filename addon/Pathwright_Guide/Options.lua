@@ -67,18 +67,21 @@ Options.GuideDetails = GuideDetails
 Options.RaceClass = RaceClass
 
 -- "default": the leveling guides. "zones": the full zone guides, every quest of one zone each.
-local sections = { "imported", "default", "zones", "restedxp" }
+-- "dungeons": the dungeon guides, every quest of one dungeon each.
+local sections = { "imported", "default", "zones", "dungeons", "restedxp" }
 local sectionNames = {
     imported = T("Imported"),
     default = T("Default"),
     zones = T("Full Zone Guides"),
+    dungeons = T("Dungeon Guides"),
     restedxp = "RestedXP",
 }
 -- The tabs' widths: the zone guides' name is the long one.
-local sectionWidths = { imported = 100, default = 100, zones = 150, restedxp = 100 }
+local sectionWidths = { imported = 100, default = 100, zones = 150, dungeons = 140, restedxp = 100 }
 
 local function Section(g)
     if g.source ~= "builtin" then return "imported" end
+    if g.route.dungeon == true then return "dungeons" end
     if g.route.zone == true then return "zones" end
     return (g.route.origin or ""):match("^RXPGuides%s*/") and "restedxp" or "default"
 end
@@ -207,7 +210,7 @@ function Options.GuideFilters(parent, name, changed, themed)
     end
     function bar:Results()
         local list = FG.Import:List()
-        local counts = { imported = 0, default = 0, zones = 0, restedxp = 0 }
+        local counts = { imported = 0, default = 0, zones = 0, dungeons = 0, restedxp = 0 }
         local initial, current = nil, FG.Guide:RouteName()
         for _, g in ipairs(list) do
             local key = Section(g)
@@ -222,6 +225,7 @@ function Options.GuideFilters(parent, name, changed, themed)
                         counts.imported > 0 and "imported"
                         or counts.default > 0 and "default"
                         or counts.zones > 0 and "zones"
+                        or counts.dungeons > 0 and "dungeons"
                         or "restedxp"
                     )
             )

@@ -27,6 +27,15 @@ wrong). No step is passed for a character above its level; a quest the character
 for is passed and comes back with the level, so `levels` only says the zone's own range. `the_hinterlands_full_zone.guide` is the
 first.
 
+## Dungeon guides
+
+A script with a `dungeon` line is a dungeon guide: every quest of one dungeon in one guide, listed
+in the picker under "Dungeon Guides". The rules of a zone guide apply to it. It takes the quests at
+their givers, goes in (`enter <dungeon>`: one step at the entrance, done on entering), does them
+inside (the steps up to `exit`, in the script's order, shown as one group with a "Skip the
+dungeon" button; the quests given inside are taken and handed in there), then hands in. A chain
+that goes in twice has two `enter` ... `exit` parts.
+
 ## Walks
 
 Each step also gets the walk to it from the step before (`wp`, world coordinates, as in an app

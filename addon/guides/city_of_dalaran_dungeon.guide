@@ -1,0 +1,124 @@
+# City of Dalaran (dungeon guide): every quest a Horde character can do in the City of Dalaran, the
+# custom dungeon under the dome of Dalaran in the Alterac Mountains, in one guide: taken at their
+# givers, done inside and handed in. Not a leveling guide and not a boss guide: it follows no guide
+# and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/city_of_dalaran_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the dungeon's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 16544 (and 279, 16558 and 16560, the other Dalaran areas), plus the quests whose
+# givers, takers, objective targets or drops are inside (area 16544), their chains (m_quest_link,
+# next_in_chain) and the quests whose name or text names Dalaran. Givers, objectives,
+# prerequisites, drop sources and places are the data's; the steps and tips of the lead-in are
+# those of our Alterac Mountains full zone guide. The entrance is the data's (the `dungeon` table:
+# Alterac Mountains 8.5,59.2, on the shore of Lordamere Lake west of the dome; the Image of
+# Archmage Modera stands on that shore). The data has no places inside (no dungeon_spawn rows). Not
+# checked against a quest database or in the game.
+#
+# What is in (all Horde only; the dungeon's quests are level 33, offered from level 24):
+# - Source of Power (96988): Doctor Martin Felben in Undercity; six Cracked Sentry Cores.
+# - The Grave Knight (96986): Melisara in Tarren Mill; kill Atrexis the Grave Knight.
+# - Opportunistic Education (96987): given and handed in inside, by Rexxie Copperclutch; a book,
+#   The Founding of Dalaran.
+# - Heart of Disruption (96984): the Image of Archmage Modera, by the entrance; the Arcane Mote of
+#   the Shade of the Archmage, handed in to Magus Wordeen Voidglare in Tarren Mill.
+# - The chain that leads to Heart of Disruption, from its start: Prison Break In (544) and Key to
+#   the City (93680) at the Lordamere Internment Camp, Dalaran Patrols (545) around the dome, and
+#   Blood in the Streets (92434), which sends the character to the Image of Archmage Modera. Four
+#   quests, all outside and a short ride from the entrance, but for level 30 and up: a character
+#   below 30 does the three other dungeon quests and gets these back with the level. The Alterac
+#   Mountains and Hillsbrad Foothills full zone guides do this chain too; a character who has done
+#   it goes straight to the Image.
+# - What follows: Shrewd Negotiations (97287), from Voidglare back to the Image; a talk. The data
+#   also lists the Alliance's Heart of Disruption (92458) as one of its prerequisites, which a
+#   Horde character cannot do: corrected with `after 96984`, as in the zone guides.
+#
+# Left out:
+# - Alliance quests: A Green Sample (92456), Starving Arcane (92457), Heart of Disruption (92458,
+#   the Alliance's half), Power Overwhelming (92489), An Alarming Request (92432), Friend of the
+#   Kirin Tor (92459), and those of the Alliance people of the city (The Web of Magic, Unstable
+#   Magic, A Taste of Home, Thicker Than Water, the cloth donations).
+# - Friend of the Kirin Tor (93689): no giver in the data.
+# - Stone Tokens (556) and Bracers of Binding (557), Keeper Bel'varil's quests around Dalaran:
+#   zone quests done outside, not asked for by any dungeon quest; the zone guides do them.
+#
+# The route: Undercity (Doctor Martin Felben); Tarren Mill (Melisara, Magus Voidglare); the
+# Lordamere Internment Camp, Tarren Mill, the summoners around the dome, Tarren Mill; the Image of
+# Archmage Modera by the lake, and in. Inside, the order is a guess by quest, since the data places
+# nothing inside: Rexxie Copperclutch first (the quest's text puts her near the sewer entrance),
+# the sentries' cores along the way, the book, Atrexis, the Shade of the Archmage, and Rexxie again
+# on the way out. Handing in: Tarren Mill, the Image once more, Undercity.
+
+guide City of Dalaran
+faction horde
+levels 24 35
+dungeon
+
+# ---- The quests to bring ----
+
+map Undercity
+accept 96988
+tip Doctor Martin Felben stands in the lower hall of the Apothecarium.
+
+map Hillsbrad Foothills
+accept 96986
+tip Melisara stands a few steps from the bat handler of Tarren Mill.
+accept 544 93680
+tip Magus Wordeen Voidglare stands indoors, next to Keeper Bel'varil. His quests lead to Heart of Disruption, the main quest of the dungeon. Both are done at the Lordamere Internment Camp.
+
+map Alterac Mountains
+do 544
+tip The Lordamere Internment Camp is the walled compound on a hill south of Dalaran, left of the road. Ricter, Alina, Dermot and Kegan Darkmar are passive undead prisoners (they don't attack first): each carries one Bloodstone piece. The first three are in and around the walled camp; Kegan Darkmar (35) is upstairs in the two-storey house west of it, with guards and a caster who polymorphs: pull the guards first.
+do 93680
+tip The Warden's Footlocker is not inside the walled camp: walk past its west wall to the two-storey house beyond it, go into the second room on the ground floor, and the chest stands at the back by the stairs, near Warden Belamoore.
+
+map Hillsbrad Foothills
+turnin 544 93680
+accept 545
+
+map Alterac Mountains
+do 545.1 at 24.4,57.3
+tip The Dalaran Summoners and their slaves work around the purple barrier of Dalaran.
+do 545.2 at 23.0,54.0
+
+map Hillsbrad Foothills
+turnin 545
+accept 92434
+tip Voidglare wants a way into Dalaran found along Lordamere Lake.
+
+map Alterac Mountains
+turnin 92434
+tip The Image of Archmage Modera stands by Lordamere Lake, on the west side of Dalaran.
+accept 96984
+
+# ---- Inside ----
+
+enter City of Dalaran
+tip A dungeon for a group: everything inside is elite.
+accept 96987
+tip Rexxie Copperclutch waits near the sewer entrance.
+do 96988
+tip The Unstable Sentinels and Fragmented Sentries drop the cores; a broken Fragmented Sentry lying on the ground can be looted for one too.
+do 96987
+tip The book is in a Dalaran Tome.
+do 96986
+do 96984
+tip The Shade of the Archmage drops the Arcane Mote.
+turnin 96987
+exit
+
+# ---- Handing in ----
+
+map Hillsbrad Foothills
+turnin 96986
+turnin 96984
+accept 97287 after 96984
+tip Voidglare sends you back to the Image of Archmage Modera.
+
+map Alterac Mountains
+turnin 97287 npc 269127
+tip Back to the Image of Archmage Modera, by the lake.
+
+map Undercity
+turnin 96988

@@ -227,6 +227,7 @@ FG.Locales.zhTW = {
     ["Built into the addon"] = "插件內建",
     ["Imported"] = "已匯入",
     ["Full Zone Guides"] = "完整區域指南",
+    ["Dungeon Guides"] = "地城指南",
     ["From the app"] = "來自應用程式",
     ["made for another race or class"] = "為其他種族或職業製作",
     ["No guide yet: import one in /pw"] = "還沒有指南：在 /pw 中匯入",
