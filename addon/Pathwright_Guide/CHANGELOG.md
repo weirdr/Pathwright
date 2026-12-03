@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- The Hinterlands steps that finish Wildkin Muisek and Skylord Plume now show their tips.
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 - Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.
 - **Dungeon Guides:** a new tab in the Guides window for guides that do every quest of one dungeon: they take the quests at their givers, lead you to the entrance, list what to do inside as one group (with the quests given inside), and hand everything in. 24 Horde dungeons: Ragefire Chasm, Wailing Caverns, Shadowfang Keep, Blackfathom Deeps, Razorfen Kraul, Gnomeregan, Scarlet Monastery, Razorfen Downs, Uldaman, Zul'Farrak, Maraudon, The Temple of Atal'Hakkar, Blackrock Depths, Blackrock Spire, Dire Maul, Scholomance, Stratholme, and the custom dungeons Excavation Site: Wetlands, City of Dalaran, Ruins of Lordaeron, Drowned City, Krol'dok Stronghold, Alcaz Prison and Blackmaw Hold. A visit with nothing left for your character inside is passed by itself.

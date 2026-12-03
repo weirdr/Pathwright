@@ -1396,7 +1396,7 @@ local function TaskView(step, index, withProgress)
             end
         end
         v.sub = title
-        -- A step to use an item or an object: a "!" and what to use, so it stands out.
+        -- A step where you use an item (its `ui` item or its quest's own item): a gold "!" chip naming it.
         local use = UseItemText(step)
         if use then Chip(v, "! " .. use, "gold") end
         if step.bg then Chip(v, L.alongTheWay, "lightBlue") end

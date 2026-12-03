@@ -104,7 +104,10 @@ do 7839
 tip The tools are a small bucket at one of five spots at a time: on top of Skulk Rock (53.3,38.8), 57.4,42.6, the troll forts at 66.4,44.7 and 71.0,48.6, or the ruins at 72.6,53.0. You can look into the forts from outside; check each as you pass.
 do 7829
 do 3123 mobs 2929 2928 2927
+tip Every kind of owlbeast counts. Loot the owlbeast first, then target its corpse and use the Wildkin Muisek Vessel (the corpse vanishes). The vessel has a 30-second cooldown and works on the other player's kills too.
 do 7830
+tip Razorbeak Skylords are a kind of gryphon, not one named beast: several roam with the wolves and owlbeasts south of Skulk Rock, south of the road (around 53-55,48-50).
+tip Keep every Long Elegant Feather the gryphons and Skylords drop: Otho wants 10 later.
 do 7828.2
 
 # Quel'Danil Lodge ------------------------------------------------------------------------------------
