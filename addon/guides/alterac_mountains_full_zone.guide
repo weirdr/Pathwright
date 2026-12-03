@@ -1,0 +1,470 @@
+# Alterac Mountains (full zone guide): every quest a Horde character can do in the Alterac
+# Mountains and around the Dalaran crater, in one guide, at any level. Not a leveling guide: it
+# follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/alterac_mountains_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 36 and 279 (Dalaran), plus the quests whose givers, takers, objects or drops are in
+# the Alterac Mountains (m_item_source joined with m_spawn for the drops). Givers, objectives,
+# prerequisites and places are the data's. The route through the zone is that of the two leveling
+# guides that pass through it, Hillsbrad Foothills & Arathi Highlands (30-33) and Arathi Highlands,
+# Alterac Mountains & Badlands (38-40), whose Alterac parts this guide contains whole. Not checked
+# against a quest database or in the game.
+#
+# The zone has no Horde town. Its quests are given in Tarren Mill, in the Hillsbrad Foothills just
+# south of it, and by a few people who stand in the zone itself: Henchman Valik, Gol'dir and Elysa,
+# Bath'rah the Windwatcher (warriors, shamans) and Ravenholdt Manor (rogues).
+#
+# What it adds to the leveling guides:
+# - The chains they stopped before their end: The Crown of Will to Mug'thol and back to Undercity
+#   (520, 521; the breadcrumb from Undercity, 495, is taken too); Magus Voidglare's Dalaran chain
+#   after Dalaran Patrols: Blood in the Streets (92434), Heart of Disruption (96984) and Shrewd
+#   Negotiations (97287).
+# - The two lead-ins the Syndicate quests ask for, both from Tarren Mill and done at Durnholde
+#   Keep, a short ride away: The Rescue (498, before Infiltration and Gol'dir) and WANTED:
+#   Syndicate Personnel (549, before WANTED: Baron Vardus).
+# - Elixir of Pain (501, 502): the Mountain Lions of the zone bleed for it as well as those of
+#   Hillsbrad.
+# - Helcular's Revenge (552, 553) whole: the yetis around Growless Cave drop the rod too, and the
+#   Flame of Uzel burns in that cave.
+# - Quests brought from outside: Frostmaw (1136, Thunder Bluff) is taken and handed in here; The
+#   Star, the Hand and the Heart (736, Undercity), whose Star is on Grel'borg the Miser, is done
+#   whole (the Hand in Dustwallow Marsh, the Heart in Stranglethorn Vale).
+# - Class quests. Warriors: The Windwatcher, Cyclonian, Essence of the Exile, The Summoning and
+#   Whirlwind Weapon (1791, 1712, 1714, 1713, 1792), all Bath'rah's. Shamans: The Tempest's Weapons
+#   and With Wind Beneath Your Wings (79442, 79365), then Bath'rah's level 50 chain, Mastering the
+#   Elements, Spirit Totem and Da Voodoo (8411, 8412, 8413). Rogues, at Ravenholdt Manor: The
+#   Manor, Ravenholdt (6681), Syndicate Sabotage (96779), What's the Big Idea? (96781), A Way In to
+#   The Syndicate Sting (96783-96786, in the Arathi Highlands), A Simple Request to The Azure Key
+#   (8233-8236, in Azshara), and Fahrad's Fool Me Twice, The Talisman of Kazdor, Best Laid Plans,
+#   One Last Drop and Biding Our Time (80526, 80411, 80453-80455).
+#
+# A quest taken outside the zone often follows another one (Steelsnap before Frostmaw, To the
+# Undercity for Yagyin's Digest before The Star, the Hand and the Heart, The Affray before The
+# Windwatcher, Heed My Call before The Tempest's Weapons): the guide does not do those. The addon
+# passes such a quest, and its steps, for a character who never did its lead-in (a zone guide
+# judges the prerequisites no guide plans).
+#
+# Dungeons: the City of Dalaran, under the dome, is a dungeon. Heart of Disruption (96984) is done
+# inside it and kept, because Shrewd Negotiations cannot go on without it. The Talisman of Kazdor
+# (80411, rogues) is inside Zul'Farrak and kept for the same reason. Da Voodoo (8413, shamans) and
+# The Azure Key (8236, rogues) are given for the Temple of Atal'Hakkar: they are taken and left to
+# the dungeon.
+#
+# Left out:
+# - The Alterac Valley quests (The Battle for Alterac, Proving Grounds and its ranks, In Defense of
+#   Frostwolf, the graveyards, towers and mines, Hero of the Frostwolf, The Legend of Korrak) and
+#   the other battlegrounds' mark quests, which the data ties to the zone: PvP.
+# - The Grave Knight (96986, Tarren Mill) and Source of Power (96988, Undercity): given outside
+#   the zone and done wholly inside the City of Dalaran.
+# - Vorrel's Revenge (1051): Nancy Vishas, who carries the ring, lives in the Uplands, but the
+#   quest is given inside the Scarlet Monastery.
+# - Tarren Mill's Hillsbrad quests, whose only tie to the zone is a stray drop: Souvenirs of Death
+#   (546), Elixir of Suffering (496), Soothing Turtle Bisque (7321); and Humbert's Sword (547),
+#   done at Dun Garok.
+# - Crystal in the Mountains (635): its pendant is a very rare drop of half the zone's mobs; an
+#   Arathi Highlands quest.
+# - Repeatable hand-ins at Ravenholdt Manor: Syndicate Emblems (6701), Junkboxes Needed (8249).
+# - Elemental Mastery (8410): the shaman trainers' form of Mastering the Elements, which the guide
+#   takes from Bath'rah himself. The shamans' earlier steps of the Tempest chain (Elemental Aid,
+#   Eyes on the Sky, Storm, Earth, and Fire, Heed My Call) can end with Bath'rah but belong to
+#   Thousand Needles.
+# - Defensive Magics 101 (79948): a hidden quest for a book that lies in the zone, one of a
+#   collection handed in in Undercity.
+# - The Craftsman's Writs: random writs for crafted goods, not zone quests.
+# - Alliance quests: Southshore's (Assassin's Contract, Baron's Demise, Noble Deaths, the Alliance
+#   halves of the Dalaran chain), those of the Alliance people inside Dalaran (An Alarming Request,
+#   Friend of the Kirin Tor, The Web of Magic, the cloth donations, Welcome to Azeroth), Covert
+#   Extraction (96782, Alliance rogues), and Friend of the Kirin Tor (93689), which has no giver.
+#
+# The levels line says 50 because the rogues' and shamans' last chains ask for it (A Simple
+# Request, Mastering the Elements); a zone guide passes no step for the character's level. The
+# zone's own quests run from level 22 (the Durnholde lead-ins) to 43 (Mug'thol) and are offered
+# from level 17 to 35. The Crushridge ogres, Mug'thol, Grel'borg, Cyclonian and the City of
+# Dalaran are elites.
+#
+# The route: first the quests to bring (Thunder Bluff, Orgrimmar, the Barrens, Thousand Needles,
+# Undercity); Tarren Mill; Ravenholdt Manor (rogues) and Durnholde Keep; Tarren Mill; Bath'rah,
+# Sofera's Naze, the lions, Growless Cave and the Lordamere Internment Camp; the yetis of Darrow
+# Hill and Tarren Mill; Strahnbrad, the Crushridge ogres, the Flame of Uzel and Dalaran; Tarren
+# Mill; the Ruins of Alterac manor, the ogre lieutenants, the Image of Archmage Modera and the
+# City of Dalaran; Tarren Mill; Mug'thol and the Image again; Tarren Mill. Then the rest of the
+# chains: Helcular's flames and grave and Stanley in Hillsbrad, the Arathi Highlands (the exiles,
+# the rogues' sting), Stranglethorn Vale, Dustwallow Marsh, Thunder Bluff, Thousand Needles,
+# Zul'Farrak and Azshara; back to Bath'rah and Ravenholdt Manor; Undercity, Silverpine and the
+# Western Plaguelands; and Ravenholdt Manor and Bath'rah one last time.
+
+guide Alterac Mountains
+faction horde
+levels 30 40
+zone
+leave 8236 8413
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Thunder Bluff
+accept 1136
+tip The quests of this first part are taken outside the Alterac Mountains and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Melor Stonehoof, on Hunter Rise, gives it after Steelsnap. Frostmaw is a yeti of the Alterac Mountains.
+
+map Orgrimmar
+accept 6681 only rogue at 43.9,54.6 icon text "Read the Elegant Letter: it starts The Manor, Ravenholdt"
+tip Rogues only. The letter comes from the rogue trainers (Ormok, in the Cleft of Shadow, is one of them). No letter? Right-click this step: Ravenholdt's own quests, which follow it, are then passed too.
+accept 8233 only rogue
+tip Rogues only, from level 50: Ormok sends you to Lord Jorach Ravenholdt.
+
+map The Barrens
+accept 1791 only warrior
+tip Warriors only: Klannoc Macleod, on Fray Island off Ratchet, gives it after The Affray. Bath'rah the Windwatcher lives in the Alterac Mountains.
+
+map Thousand Needles
+accept 79442 only shaman
+tip Shamans only: Rau Cliffrunner, at Freewind Post, gives it after Heed My Call. The Eye of the Tempest goes to Bath'rah the Windwatcher.
+
+# The quests to bring: Undercity ----------------------------------------------------------------------
+
+map Undercity
+accept 495
+tip Sharlindra stands in the Royal Quarter. She sends you to Melisara in Tarren Mill.
+accept 736
+tip Keeper Bel'dugur, in the Apothecarium, gives it after To the Undercity for Yagyin's Digest. His note names three things, each on an elite: the Star of Xil'yeh is in the Alterac Mountains, the Hand of Dagun in Dustwallow Marsh and the Legacy Heart in Stranglethorn Vale.
+ah 1712.1 npc 8672 only warrior
+tip Warriors on Cyclonian need 8 Liferoot. Herbalists find it along streams and lake shores (some grows on the shore of Lordamere Lake); everyone else can buy it here.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+fpath 2389
+bind 2388
+turnin 495
+tip Melisara stands a few steps from the bat handler.
+accept 518
+tip Her Crushridge ogres are all elites: bring a friend or come well above their level.
+accept 498
+tip Krusk is indoors, in the house on the east side of the square. Infiltration, which opens the Syndicate chain of the Alterac Mountains, follows this one.
+accept 549
+tip The WANTED poster is on the square. WANTED: Baron Vardus follows it.
+accept 501
+tip Apothecary Lydon wants the blood of mountain lions: those of the Alterac Mountains have it too.
+accept 552
+tip Novice Thaivand wants Helcular's Rod, which a yeti carries.
+accept 544 93680
+tip Magus Wordeen Voidglare and Keeper Bel'varil stand indoors, side by side. Both of the Magus's quests are done at the Lordamere Internment Camp.
+accept 556
+
+# Ravenholdt Manor (rogues) and Durnholde Keep --------------------------------------------------------
+
+map Alterac Mountains
+do 6681 only rogue icon text "Pass the Rite of Cunning on the way up to Ravenholdt Manor"
+tip Rogues only: Ravenholdt Manor hides in the hills between Hillsbrad and the Alterac Mountains, north of Durnholde Keep. The letter says your cunning is tested along the way.
+turnin 6681 only rogue
+accept 96779 only rogue
+tip Myrokos Silentform has three jobs for rogues: one in Durnholde Keep, one in Strahnbrad and one in the Arathi Highlands.
+accept 96781 only rogue
+accept 96783 only rogue
+turnin 8233 only rogue
+accept 8234 only rogue
+tip The Sealed Azure Bag is picked from the pockets of furbolg shamans in Azshara, and goes to Archmage Xylem there.
+accept 80526 only rogue
+tip Fahrad has this from level 45.
+turnin 80526 only rogue
+accept 80411 only rogue
+tip The Talisman of Kazdor is inside Zul'Farrak, a dungeon in Tanaris, and the quest says the job must be done alone.
+
+map Hillsbrad Foothills
+do 549 bg
+do 96779 only rogue
+tip Rogues only: Lord Tomas, level 24, walks about Durnholde Keep.
+do 498.2
+tip Durnholde Keep is the ruined fortress across the river, south-east of Tarren Mill. The chains need keys: Jailor Marlgen carries the Burnished Gold Key and Jailor Eston the Dull Iron Key, and each opens one of the two chains. Both walk about the keep: kill them as you meet them. Tog'thar is chained in the north-east of the keep.
+do 498.1
+tip Drull is chained inside a building on the west side of the keep. Clear the room before you click the chain.
+do 549
+tip The Watchmen fill the keep; the Rogues keep more to its southern edge.
+
+turnin 498
+accept 533
+tip Krusk wants a Syndicate Missive from Sofera's Naze, their camp in the Alterac Mountains.
+turnin 549
+tip High Executor Darthalia stands on the square.
+accept 566
+note "Buy a Southshore Stout from Innkeeper Shay, for Henchman Valik in the Syndicate camp" npc 2388 have 3703 535 after 533
+tip It costs a few copper and saves hunting the Drunken Footpad for it.
+
+# Bath'rah, Sofera's Naze, Growless Cave and the Internment Camp --------------------------------------
+
+map Alterac Mountains
+turnin 1791 only warrior
+tip Bath'rah camps by the ruins on the east bank of the river, north-east of Tarren Mill.
+accept 1712 only warrior
+accept 1714 only warrior
+tip Warriors only. Bath'rah's parchment asks for 8 Liferoot, 30 Bloodscalp Tusks from the Bloodscalp trolls of Stranglethorn Vale, and the Essence of the Exile, which his cauldron makes from the charms of the elemental exiles of the Arathi Highlands. The guide goes for them once the zone is done.
+turnin 79442 only shaman
+accept 79365 only shaman
+tip Shamans only: Bath'rah's potion goes back to Rau Cliffrunner in Thousand Needles, at the end of the guide.
+accept 8411 only shaman alt 8410
+tip Shamans only, from level 50: Bath'rah wants one each of Elemental Air, Earth, Fire and Water. The elemental exiles of the Arathi Highlands drop all four, and players trade them. The shaman trainers send you here with the same task, as Elemental Mastery.
+accept 535
+tip Henchman Valik lies wounded in Sofera's Naze, the Syndicate camp just north of Tarren Mill. Walk past the patrols to him; he is not hostile. He only talks to those on Krusk's Infiltration.
+do 535
+tip No stout? The Drunken Footpad who wanders the camp nearly always drops one.
+turnin 535
+tip Hand it in before you loot any Syndicate Missive: Valik won't take the stout from someone who already carries one. His missive completes Infiltration. He may turn on you after the hand-in: kill him.
+do 533
+tip Done with Valik's missive. Otherwise the Syndicate Footpads and Thieves of the camp drop it, about one in three.
+do 501 at 56.9,68.5
+tip The Mountain Lions prowl around the Syndicate camp and the Hulking Mountain Lions the hills north of it; about one in three bleeds a vial.
+do 552 bg
+tip Any yeti can drop Helcular's Rod, but it is a very rare drop: the Mountain Yetis and Giant Yetis around Growless Cave carry it about half as often as the yetis of the Foothill Caverns in Hillsbrad, where the guide goes next.
+do 1136 at 37.5,66.2 "Kill a Mountain Lion for a Fresh Carcass, put it on the Flame of Uzel and kill Frostmaw for his mane"
+tip The Flame of Uzel burns in Growless Cave, in the middle of the Alterac Mountains; ogres and yetis of level 34-35 stand on the way, and two yetis wait by the flame. Mountain lions roam the slopes south and east of the cave. Frostmaw, a level 37 yeti, comes to the carcass.
+do 556 bg
+tip The Lordamere Internment Camp is the walled compound on a hill south of Dalaran, left of the road. The Dalaran mages around it drop the tokens, the Shield Guards most often. A Shield Guard's red shield hurts whoever hits it in melee: stop meleeing while it is up (spells and ranged attacks can carry on). The elementals nearby see you from far away and drop nothing: go around them.
+do 544
+tip Ricter, Alina, Dermot and Kegan Darkmar are passive undead prisoners (they don't attack first): each carries one Bloodstone piece. The first three are in and around the walled camp; Kegan Darkmar (35) is upstairs in the two-storey house west of it, with guards and a caster who polymorphs: pull the guards first.
+do 93680
+tip The Warden's Footlocker is not inside the walled camp: walk past its west wall to the two-storey house beyond it, go into the second room on the ground floor, and the chest stands at the back by the stairs, near Warden Belamoore.
+do 556
+tip Tokens slow to come? Players find few mages and many hunters here: if it drags on, right-click to skip Stone Tokens (Bracers of Binding, its follow-up, then skips itself).
+
+map Hillsbrad Foothills
+do 552
+tip The yetis' cave (the Foothill Caverns, on Darrow Hill) opens in the hills west of Tarren Mill; any yeti in or just outside it can drop the rod. Players report anything from 20 to over 250 kills. Skinners do well here; everyone else: give it a while, then right-click to skip Helcular's Revenge.
+
+turnin 533
+accept 503
+turnin 552
+accept 553
+tip The Flame of Uzel is in Growless Cave, where Frostmaw lived; the other two flames burn in the Foothill Caverns, and the guide lights them on the way to Helcular's grave.
+turnin 544 93680
+accept 545
+turnin 556
+accept 557
+turnin 501
+accept 502
+tip Keep the elixir for Stanley, a dog of Hillsbrad Fields: the guide goes there after the mountains.
+
+# Strahnbrad, the Crushridge ogres, the Flame of Uzel and Dalaran -------------------------------------
+
+map Alterac Mountains
+do 566 bg at 60.0,43.6
+tip Baron Vardus, level 40, is usually downstairs in the building where Gol'dir is held; he also turns up along the road north toward the Ruins of Alterac.
+do 503.2
+tip Jailor Borhuin carries the key. He is in one of the buildings of Strahnbrad, sometimes upstairs.
+do 503.3 at 60.2,43.9 icon text "Find Gol'dir, held upstairs in a building in the middle of Strahnbrad"
+turnin 503
+accept 506
+accept 95534 at 61.4,45.1 icon kill "Kill the Syndicate Wizards and Argus Shadow Mages of Strahnbrad until one drops a Singed Note, then read it"
+do 95534 at 59.7,46.7
+tip The bellows at Strahnbrad's forge come alive as an Ancient Fire Elemental.
+do 96781 only rogue
+tip Rogues only: Barton, level 36, walks the streets of Strahnbrad. The report is picked from his pocket.
+do 566 at 60.0,43.6
+
+do 518 at 41.5,46.0
+tip The ogres' ruins lie west of Strahnbrad: the Maulers (level 36-37 elites) camp around the huts; the Crushridge Mages (elites too) cast from range, so kill them first when they join. Keep south of the middle: Mug'thol's guards are thicker there.
+do 736.1
+tip Grel'borg the Miser, a level 39 elite ogre, walks among the Crushridge ogres.
+do 553.3
+tip Back in Growless Cave, south of the ogres: use the rod on the Flame of Uzel.
+do 557 bg at 23.0,54.0
+tip The Elemental Slaves drop the bracers; about one in six has a pair.
+do 545.1 at 24.4,57.3
+tip The Dalaran Summoners and their slaves work around the purple barrier of Dalaran.
+do 545.2 at 23.0,54.0
+do 557 at 18.9,76.5
+tip More Elemental Slaves gather south of the barrier.
+
+map Hillsbrad Foothills
+turnin 506
+accept 507
+tip Krusk sends you after Lord Aliden Perenolde, in the manor north of the ogres' ruins.
+turnin 518
+accept 519
+turnin 95534 npc 2402
+tip Shara Blazen stands near Krusk.
+turnin 566
+turnin 545
+accept 92434
+tip Voidglare wants a way into Dalaran found along Lordamere Lake.
+turnin 557
+
+# The manor, the lieutenants and the way into Dalaran -------------------------------------------------
+
+map Alterac Mountains
+do 507 at 39.2,14.9
+tip Lord Aliden Perenolde, level 41, is upstairs in the manor of the Ruins of Alterac. Syndicate rogues in stealth guard the house.
+turnin 507
+tip Elysa stands close by.
+accept 508
+do 519.3 at 40.2,41.6
+tip Glommus, a level 39 elite, is the first lieutenant you reach, in the north of the ogres' ruins.
+do 519.2 at 38.7,47.0
+tip Muckrake, a level 40 elite, keeps to the middle.
+do 519.1 at 39.6,52.9
+tip Targ, a level 41 elite, stands at the south end, by the Warmongers that guard Mug'thol: clear those near him, then pull him back north to fight him.
+turnin 92434
+tip The Image of Archmage Modera stands by Lordamere Lake, on the west side of Dalaran.
+accept 96984
+do 96984 at 68.6,45.2 in Silverpine_Forest "Take the Arcane Mote from the Shade of the Archmage inside the City of Dalaran"
+tip The City of Dalaran is a dungeon, and the Shade of the Archmage an elite: bring a group.
+
+map Hillsbrad Foothills
+turnin 508
+turnin 519
+accept 520
+tip Mug'thol is a level 43 elite, deep among his Warmongers: bring a group.
+turnin 96984
+accept 97287 after 96984
+tip Voidglare sends you back to the Image of Archmage Modera.
+
+map Alterac Mountains
+do 520
+tip Mug'thol stands in the south-west of the ogres' ruins, past where Targ was. One kill gives both his head and the Crown of Will.
+turnin 97287 npc 269127
+tip Back to the Image of Archmage Modera, by the lake.
+
+map Hillsbrad Foothills
+turnin 520
+accept 521
+tip The Crown of Will goes to Sharlindra in Undercity.
+
+# Hillsbrad: Helcular's flames and grave, Stanley -----------------------------------------------------
+
+do 553.1
+tip In the Foothill Caverns: the Flame of Azel is on the top floor, up to the right from the entrance, at the far end.
+do 553.2
+tip The Flame of Veraz is on the bottom floor: take the curving ramp down to the left and follow the tunnel.
+turnin 502
+tip Stanley is Farmer Ray's dog, at the northern farm of Hillsbrad Fields. After he drinks the elixir he turns into Enraged Stanley and attacks.
+turnin 553
+tip Helcular's grave is the easternmost one of the Southshore graveyard, next to the river. The elite Southshore guards see through stealth and daze you. Stay away from the town: come up from the river on the east side and slip between the two trees just before the graveyard, click the grave and leave the same way. If a guard catches you, die near the grave, run back as a ghost, resurrect beside it and click it at once.
+
+# The Arathi Highlands: the exiles, the rogues' sting -------------------------------------------------
+
+map Arathi Highlands
+turnin 96783 only rogue
+tip Rogues only: the Syndicate Footlocker, with the uniform, stands in Northfold Manor, in the north-west of the highlands. Syndicate Pathstalkers hide in stealth around the ruins.
+accept 96784 only rogue
+do 1714.2 bg at 25.6,30.5 mobs 2760 only warrior
+tip Warriors: the Burning Exiles around the Circle of West Binding, in the far north-west, drop the Burning Charms.
+do 8411.3 at 25.6,30.5 mobs 2760 only shaman
+tip Shamans: the Burning Exiles around the Circle of West Binding, in the far north-west, drop Elemental Fire, about one in nine.
+do 1714.2 at 25.6,30.5 mobs 2760 only warrior
+turnin 96784 only rogue
+tip Rogues only: go into Stromgarde Keep disguised in the Syndicate uniform. Anastasia Miller is inside the city.
+accept 96785 only rogue
+do 96785 only rogue
+tip Anastasia's Stash is a little east of her.
+turnin 96785 only rogue
+accept 96786 only rogue
+do 96786 only rogue
+tip The Secret Shipment is north-west of Stromgarde, near the western edge of the highlands. Keep the Syndicate Uniform: Myrokos wants it back with the shipment.
+do 8411.2 at 35.7,58.1 mobs 2592 only shaman
+tip Shamans: the Rumbling Exiles of the Circle of Inner Binding, east of Stromgarde, drop Elemental Earth, about one in ten.
+do 1714.1 bg at 52.3,50.3 mobs 2762 only warrior
+tip Warriors: the Thundering Exiles around the Circle of Outer Binding, in the middle of the highlands, drop the Thundering Charms.
+do 8411.1 at 52.3,50.3 mobs 2762 only shaman
+tip Shamans: the Thundering Exiles drop Elemental Air, about one in eight.
+do 1714.1 at 52.3,50.3 mobs 2762 only warrior
+do 1714.3 bg at 66.7,30.6 mobs 2761 only warrior
+tip Warriors: the Cresting Exiles around the Circle of East Binding, west of Hammerfall, drop the Cresting Charms.
+do 8411.4 at 66.7,30.6 mobs 2761 only shaman
+tip Shamans: the Cresting Exiles drop Elemental Water, about one in eight.
+do 1714.3 at 66.7,30.6 mobs 2761 only warrior
+
+# Stranglethorn Vale ----------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+do 1712.2 only warrior
+tip Warriors: every Bloodscalp troll of the north-west of Stranglethorn can drop a tusk, about one in five.
+do 736.3
+tip Mogh the Undying, a level 44 elite witch doctor of the Skullsplitter trolls, stands in the Ruins of Zul'Mamwe.
+
+# Kalimdor --------------------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+note "Kill Mirefin Oracles for an Enchanted Sea Kelp (for The Star, the Hand and the Heart)" at 61.4,13.0 have 4639 736 after 728
+tip The Mirefin murlocs live on the coast north of Theramore; fewer than one Oracle in ten carries the kelp.
+do 736.2
+tip Use the Enchanted Sea Kelp at the Seaworn Altar, on the small island off the Mirefin coast: Dagun the Ravenous, a level 43 elite, comes out of the sea.
+
+map Thunder Bluff
+turnin 1136
+tip Melor Stonehoof is on Hunter Rise.
+
+map Thousand Needles
+turnin 79365 only shaman
+tip Rau Cliffrunner is at Freewind Post.
+
+map Tanaris
+do 80411 only rogue at 38.7,20.0 "Take the Talisman of Kazdor from the Spellbound War Chest inside Zul'Farrak"
+tip Rogues only: the Spellbound War Chest that holds the talisman is inside Zul'Farrak. The quest says to do the job alone.
+
+map Azshara
+do 8234 only rogue mobs 6188 237736 at 44.1,24.2 icon use "Pick the pockets of the furbolg shamans for a Sealed Azure Bag"
+tip Rogues only: the Timbermaw Shamans and Blackmaw Shamans around Ursolan carry it; few do.
+turnin 8234 only rogue at 28,50
+accept 8235 only rogue at 28,50
+tip Rogues only: ten Encoded Fragments from the Forest Oozes, in the east of Azshara.
+do 8235 only rogue
+tip The Forest Oozes are north-west of the Temple of Arkkoran (around 68,33). Most carry a fragment.
+turnin 8235 only rogue at 28,50
+accept 8236 only rogue at 28,50
+tip Rogues only: The Azure Key is on Morphaz, inside the Temple of Atal'Hakkar, and goes to Lord Jorach Ravenholdt: the guide leaves it to the dungeon.
+
+# Back to Bath'rah and Ravenholdt Manor ---------------------------------------------------------------
+
+map Alterac Mountains
+route off
+turnin 1714 only warrior at 79.3,66.8
+tip Put the three sets of charms in Bath'rah's cauldron for the Essence of the Exile.
+turnin 1712 only warrior
+accept 1713 only warrior
+do 1713 only warrior at 80.3,62.1
+tip Follow Bath'rah up the hill. Cyclonian is a level 40 elite: bring help if you are near his level.
+turnin 1713 only warrior
+accept 1792 only warrior
+turnin 1792 only warrior
+route on
+turnin 8411 only shaman
+accept 8412 only shaman
+tip Shamans only: 8 Bloodshot Spider Eyes and 8 Thick Black Claws, from the beasts of the Western Plaguelands.
+turnin 96779 only rogue
+turnin 96781 only rogue
+turnin 96786 only rogue
+turnin 80411 only rogue
+accept 80453 only rogue after 80411
+turnin 80453 only rogue
+tip Zan Shivsproket works in the basement of the manor.
+accept 80454 only rogue after 80453
+tip The Modified Talisman goes to a dead drop near Pyrewood Village, in Silverpine Forest.
+
+# Undercity, Silverpine and the Western Plaguelands ---------------------------------------------------
+
+map Undercity
+turnin 521
+tip Sharlindra stands in the Royal Quarter.
+turnin 736
+tip Keeper Bel'dugur is in the Apothecarium. Forbidden Knowledge, which he gives next, belongs to the Badlands.
+
+map Silverpine Forest
+turnin 80454 only rogue
+tip Rogues only: the Dead Drop is near Pyrewood Village, in the south of Silverpine.
+accept 80455 only rogue after 80454
+
+map Western Plaguelands
+do 8412.1 bg only shaman mobs 1822 1809
+do 8412.2 only shaman mobs 1815 1809
+tip Shamans only: the Diseased Black Bears and Carrion Vultures of the west of the Plaguelands drop the claws, the Venom Mist Lurkers and Carrion Vultures the eyes, each fewer than one in ten.
+do 8412.1 only shaman mobs 1822 1809
+
+# Ravenholdt Manor and Bath'rah, the last time --------------------------------------------------------
+
+map Alterac Mountains
+turnin 80455 only rogue
+turnin 8412 only shaman
+accept 8413 only shaman
+tip Shamans only: the voodoo feathers are on six trolls inside the Temple of Atal'Hakkar, in the Swamp of Sorrows: the guide leaves Da Voodoo to the dungeon.

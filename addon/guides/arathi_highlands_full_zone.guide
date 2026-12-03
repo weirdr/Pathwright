@@ -1,0 +1,376 @@
+# Arathi Highlands (full zone guide): every quest a Horde character can do in the Arathi Highlands, in
+# one guide, at any level from 36 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/arathi_highlands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 45, plus the quests whose givers, takers, objects or drops are in the Arathi
+# Highlands. Givers, objectives, prerequisites and places are the data's. The routes, places and tips
+# inside the zone are those of our two leveling guides that pass through it, Hillsbrad Foothills &
+# Arathi Highlands (30-33) and Arathi Highlands, Alterac Mountains & Badlands (38-40), which this
+# guide contains for the Arathi Highlands. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The Myzrael chain to its end: Theldurin the Lost (687) and The Lost Fragments (692) in the
+#   Badlands, then Summoning the Princess (656), a level 44 elite called at the Shards of Myzrael.
+# - The Faldir's Cove chain to its end: Sunken Treasure to Booty Bay and back (669, 670), then Death
+#   From Below (667).
+# - Finding Tan'jani (95143) and Dragonmaw Rumors (95663) are handed in (Riverglades, Wetlands).
+# - Quests brought from outside: No Honor Among Thieves (79242, Booty Bay), Eagle's Fist (79975,
+#   Loch Modan) with This Must Be The Place (79976), Horde Trauma (6623, Orgrimmar) with Triage
+#   (6622) for First Aid at 225.
+# - Class quests: the rogues' Syndicate chain from Ravenholdt Manor (96783 to 96786), and for
+#   warlocks the Smoldering Coals of Components for the Enchanted Gold Bloodrobe (4784).
+# - My Little Friends (93176, the Swamp of Sorrows): its Hay Weevil lives here.
+#
+# A quest taken outside the zone often follows another one (Cherry for Your Thoughts? before No
+# Honor Among Thieves, Wet Job before Eagle's Fist, The Manor, Ravenholdt before A Way In): the guide
+# does not do those. The addon passes such a quest, and its steps, for a character who never did its
+# lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Left to other guides (the `leave` line): My Little Friends (93176), whose two other specimens are
+# in Stranglethorn Vale and Desolace, and Components for the Enchanted Gold Bloodrobe (4784), whose
+# other parts come from elsewhere. Only their part in this zone is done here.
+#
+# Left out:
+# - Battleground quests (The Battle for Arathi Basin!, Cut Arathor Supply Lines, More Resource
+#   Crates, Take Four and Five Bases, the Defiler's Care Packages, Conquering Arathi Basin, Battle
+#   of Warsong Gulch, Invaders of Alterac Valley, For Great Honor, Conflict at Darkspear Islands,
+#   the Past Victories): Arathi Basin and Marks of Honor, won in PvP.
+# - The Craftsman's Writs handed in to Muggol Breezebeard and Alyce: random writs for crafted goods.
+# - Crystal in the Mountains (635): it starts from the Pendant of Myzrael, a very rare drop of the
+#   whole world, not of this zone. The Princess Trapped needs no pendant.
+# - Elemental Leatherworking (5146, Brumn Winterhoof): one of three leatherworking specialisations
+#   that shut each other out, a choice the guide does not make.
+# - Essence of the Exile (1714, warriors): not in the game's client data. Its charms drop from the
+#   Exiles at the Stones of Binding; Cyclonian (1712) is a quest of the Alterac Mountains.
+# - Open the Maw (95682), after Dragonmaw Rumors: done inside the Excavation Site, a dungeon.
+# - A Web of Lies: Debunking Myths and Legends (79949): hidden in the data, a book found on the
+#   Witherbark side of the zone and handed in in Undercity.
+# - Legends of the Earth (636): removed. Mug'thol and the rest of Tarren Mill's and the Badlands'
+#   quests: other zones.
+# - Alliance quests (Refuge Pointe, the Northfold and Stromgarde quests of Captain Nials, Skuerto
+#   and Kryten, Hints of a New Plague, the Stromgarde caretakers, the dwarf shamans' Veyric
+#   Thunderhame).
+#
+# The route: first the quests to bring (Orgrimmar and the Barrens; Undercity, Tarren Mill and
+# Ravenholdt Manor; Booty Bay, Grom'gol, the Swamp of Sorrows and Loch Modan), which ends on the
+# road north through the Wetlands and over the Thandol Span. In the zone: the Boulderfist Outpost,
+# the Dabyrie Farmstead and the Shards of Myzrael on the way to Hammerfall; a first loop (the
+# Drywhisker kobolds, the Witherbark trolls, the east coast, Northfold Manor, the Stones of
+# Binding, the Syndicate of Stromgarde, Fozruk); a second (Go'shek Farm, Boulderfist Hall, Skonk,
+# the defenders of Stromgarde); a third (Faldir's Cove, the ogres south-west of Stromgarde,
+# Lieutenant Valorcall); then two short trips to the keep of Stromgarde for Zengu's last sigils.
+# Then the trips: the gryphons of Hillsbrad, Ravenholdt and Undercity; Booty Bay; the Riverglades,
+# the Badlands and the Wetlands; and back into the zone for Death From Below, Skonk's dish and the
+# summoning of Myzrael.
+
+guide Arathi Highlands
+faction horde
+levels 30 40
+zone
+leave 93176 4784
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 6623
+tip The quests of this first part are taken outside the Arathi Highlands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Arnok, the First Aid trainer, sends those with First Aid at 225 to Doctor Gregory Victor in Hammerfall.
+
+map The Barrens
+accept 4784
+tip Warlocks only: Menara Voidrender, at Ratchet, gives it after the earlier parts of the Enchanted Gold Bloodrobe. Its two Smoldering Coals come from the Arathi Highlands.
+
+# The quests to bring: Undercity, Tarren Mill and Ravenholdt ------------------------------------------
+
+map Undercity
+accept 1164
+tip Genavie Callow stands a few steps from the bat master. Her Dabyrie brothers farm in the Arathi Highlands.
+
+map Hillsbrad Foothills
+accept 676
+tip Tallow, in Tarren Mill, sends you against the Boulderfist ogres and on to Hammerfall.
+
+map Alterac Mountains
+accept 96783
+tip Rogues only: Myrokos Silentform, at Ravenholdt Manor, gives it after The Manor, Ravenholdt.
+
+# The quests to bring: Stranglethorn, the Swamp of Sorrows and Loch Modan ------------------------------
+
+map Stranglethorn Vale
+accept 79242
+tip Tokal, in Booty Bay, gives it after On the Lam and Cherry for Your Thoughts?.
+accept 638
+tip Nimboya, at the Grom'gol Base Camp, sends you to Zengu in Hammerfall.
+
+map Swamp of Sorrows
+accept 93176
+tip Amaryllis Webb wants three insects: the Hay Weevil lives in the Arathi Highlands, the two others in Stranglethorn Vale and Desolace, which this guide does not visit.
+
+map Loch Modan
+accept 79975
+tip The Carved Figurine at the Stonewrought Dam gives it after Wet Job. Loch Modan is Alliance land.
+
+# Into the zone: the Boulderfist Outpost, the farmstead and the Shards of Myzrael ----------------------
+
+map Arathi Highlands
+do 676.1
+tip From Loch Modan the road runs north through the Wetlands and over the Thandol Span. The Boulderfist Outpost lies north-east of Stromgarde: the Boulderfist Ogres stand around the mound.
+do 676.2
+tip The Enforcers are inside the cave of the outpost.
+do 93176.2
+tip Hay Weevils are tiny level 1 insects spread over the fields in the middle of the highlands. The quest has you catch one with the tools of the Entomology Starter Kit.
+do 1164
+tip The Dabyrie Farmstead is on the way east to Hammerfall. Kenata and Marcel are inside the buildings; Fardel walks around the farm.
+accept 642
+tip The Shards of Myzrael glitter on the ground west of Hammerfall.
+
+# Hammerfall ------------------------------------------------------------------------------------------
+
+fpath 2851
+bind 9501
+turnin 676
+accept 677
+turnin 638
+tip Trollbane, Nimboya's errand from Grom'gol, ends with Zengu: hand it in before he gives the Sigil of Strom.
+accept 639
+accept 655
+turnin 655
+accept 672
+accept 671
+accept 95143
+tip Tor'gan's brother went south through the Badlands to the Riverglades: it is handed in at the end, with the other trips.
+accept 97539
+tip Doctor Gregory Victor is inside the longhouse.
+turnin 6623
+accept 6622
+do 6622 at 73.4,36.9 "Save 15 patients with the Triage Bandages before 6 of them die"
+tip Critically Injured Soldiers die fastest, then the Badly Injured, then the Injured: bandage them in that order.
+turnin 6622
+accept 95663
+tip Zaruk sends you to a Deathstalker Agent outside the Excavation Site in the Wetlands, a dungeon. It is handed in at the end, with the other trips.
+
+# First loop, east and south: the kobolds, the Stone of East Binding, the Witherbark trolls -------------
+
+do 672 bg
+tip The Highland raptors roam all over the highlands: kill every one you pass for their eyes.
+do 97539 bg
+tip Plains Creepers and Giant Plains Creepers are spread over the plains too.
+do 642
+tip The Drywhisker kobolds work the gorge east of Hammerfall; more are in the mine up the path.
+turnin 642
+tip The Iridescent Shards are at the top of the path inside the kobold mine.
+accept 651
+do 651.2
+tip The Stone of East Binding stands on a hill west of Hammerfall. The Exiles around each stone are level 38-39 elementals.
+do 677.1
+tip The Witherbark trolls camp in the hills south of Hammerfall: Axe Throwers and Witch Doctors in the northern camps, Headhunters around Witherbark Village further south.
+do 677.3
+do 677.2
+accept 92707 at 68.5,79.6 icon kill "Kill the Witherbark Goliath for its Goliath's Wristguards, then use them: they start a quest"
+tip The Goliath, a level 35 elite, stands in the south of Witherbark Village: bring help if you are near its level.
+do 92707
+turnin 79242
+tip Illari Duskfeather stands on the east coast, east of Witherbark Village (around 94,71), next to her loot cache: the quest has you find her and get the key to it.
+
+# First loop, west: the Stones of Binding, Northfold Manor, Stromgarde, Fozruk --------------------------
+
+do 651.3
+tip The Stone of Outer Binding stands in the middle of the highlands.
+do 671
+tip The Syndicate hold Northfold Manor, in the north-west near Thoradin's Wall. Pathstalkers hide in stealth around the ruins.
+turnin 96783
+tip Rogues: the Syndicate Footlocker is at Northfold Manor.
+accept 96784
+do 672 at 38.2,35.5
+tip Highland Thrashers prowl the hills between the manor and the middle of the highlands.
+do 97539 at 42.5,31.9
+tip The Giant Plains Creepers spin their webs east of Northfold Manor.
+do 4784.2
+tip Warlocks: the Burning Exiles around the Stone of West Binding drop the Smoldering Coals, four times in five.
+do 651.1
+tip The Stone of West Binding stands in the far north-west of the highlands.
+turnin 79975
+tip The Messenger Bag lies in the far north-west corner, north-west of the Stone of West Binding.
+accept 79976
+turnin 79976
+tip The Hastily Rolled-Up Satchel lies next to the bag.
+do 639
+tip The Syndicate holds the south of Stromgarde. The sigil is a rare drop, about one in twenty: kill them all.
+turnin 96784
+tip Rogues: Anastasia Miller is in the Syndicate's part of Stromgarde. The quest has you come disguised as one of the Syndicate, in the uniform from the footlocker.
+accept 96785
+do 96785
+tip Anastasia's Stash is close to her, in the same part of Stromgarde.
+turnin 96785
+accept 96786
+turnin 651
+tip The Stone of Inner Binding stands in the circle of stones east of Stromgarde.
+accept 652
+do 652 at 34.2,57.7
+tip Fozruk, a level 42 elite giant, walks a long path across the middle of the highlands and passes by this circle: wait for him here, and bring a group.
+turnin 652
+accept 688
+
+# Hammerfall ------------------------------------------------------------------------------------------
+
+turnin 677
+accept 678
+turnin 92707
+turnin 671
+accept 673
+turnin 672
+accept 674
+turnin 674
+accept 675
+turnin 675
+accept 701
+turnin 639
+accept 640
+turnin 688
+accept 687
+tip Zaruk sends you to Theldurin, in the Badlands: it is handed in at the end, with the other trips.
+turnin 97539
+accept 92519
+
+# Second loop: Go'shek Farm, Boulderfist Hall, Skonk, the defenders of Stromgarde -----------------------
+
+do 92519
+tip The case of tonics is in Jorell's lab, the building of Go'shek Farm.
+do 701 bg
+do 678
+tip The ogres of Boulderfist Hall stand around the cave and inside it.
+accept 79624 at 52.4,76.0 icon kill "Kill the Boulderfist ogres until one drops an Illegible Recipe, then read it"
+do 79624
+do 701
+tip The Highland Fleshstalkers roam the hills around Boulderfist Hall.
+turnin 79624
+tip Skonk cooks alone, east of Boulderfist Hall.
+accept 79677
+do 640
+tip The Stromgarde defenders (elites) drop the fragments: Troll Hunters, Defenders and Vindicators.
+do 673
+tip Marez Cowl, a level 40 elite, leads the Syndicate in the south of Stromgarde.
+
+# Hammerfall ------------------------------------------------------------------------------------------
+
+turnin 678
+accept 679
+accept 680
+turnin 701
+accept 702
+turnin 702
+accept 847
+turnin 847
+turnin 640
+accept 641
+turnin 641
+accept 643
+turnin 673
+turnin 92519
+
+# Third loop: Faldir's Cove, the ogres south-west of Stromgarde, Lieutenant Valorcall -------------------
+
+accept 663
+tip Faldir's Cove is on the south coast, south of Stromgarde. Lolo the Lookout walks around its west side.
+turnin 663
+accept 662
+accept 664
+accept 665
+do 665 at 33.9,80.5 "Escort Professor Phizzlethorpe up to the cave and back"
+tip Daggerspine nagas ambush him at the cave: keep them off him.
+turnin 665
+accept 666
+do 664 bg
+do 666
+tip Wear the Goggles of Gem Hunting to see the Calcified Elven Gems on the sea floor west of the cove.
+do 662
+tip The charts and logs are inside the two sunken ships; come up for air between them.
+do 79677.2
+tip The Sealed Barrel lies by the wrecks.
+do 664
+turnin 662
+turnin 664
+turnin 666
+accept 668
+turnin 668
+accept 669
+tip Shakes sends a gem to Booty Bay: it is taken there at the end, with the other trips.
+do 679 bg
+do 680
+tip Or'Kalar, a level 40 elite, stands in the Boulderfist camp south-west of Stromgarde.
+do 679
+do 96786.1
+tip Rogues: the Secret Shipment is on the west coast, north-west of Stromgarde.
+do 643
+tip Lieutenant Valorcall, a level 38 elite, walks between Stromgarde and the Circle of Inner Binding.
+
+# Hammerfall, and Zengu's last sigils -----------------------------------------------------------------
+
+turnin 679 680
+turnin 643
+accept 644
+do 644
+tip Prince Galen Trollbane, a level 44 elite, holds the keep of Stromgarde, near Trollbane's Tomb: bring a group.
+turnin 644
+accept 645
+turnin 645
+tip Trollbane's Tomb is in the keep of Stromgarde.
+accept 646
+turnin 646
+
+# The gryphons, Ravenholdt and Undercity --------------------------------------------------------------
+
+map Hillsbrad Foothills
+do 79677.1 at 83.5,35.8
+tip For Skonk's dish: the Wild Gryphons nest on the hills beside the road from Tarren Mill east toward the Hinterlands.
+
+map Alterac Mountains
+turnin 96786
+
+map Undercity
+turnin 1164
+tip Genavie Callow stands a few steps from the bat master.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 669
+tip Fleet Master Seahorn is in Booty Bay.
+accept 670
+
+# The Riverglades, the Badlands and the Wetlands -------------------------------------------------------
+
+map Riverglades
+turnin 95143
+tip Tan'jani is at Rog'mar.
+
+map Badlands
+turnin 687
+tip Theldurin the Lost sits alone by the southern mountains.
+accept 692
+do 692
+tip The Enraged Rock Elementals (level 42-43) fight over the fragments south-east of Theldurin; any of them can drop each of the three.
+turnin 692
+accept 656
+
+map Wetlands
+turnin 95663
+tip The Deathstalker Agent waits near the entrance of the Excavation Site, at the Angerfang Encampment, the Dragonmaw camp in the middle of the marsh. Leave the agent's next task: it is done inside the dungeon.
+
+# Back in the zone: Death From Below, Skonk's dish, Myzrael ---------------------------------------------
+
+map Arathi Highlands
+turnin 670
+accept 667
+do 667 at 31.9,81.8 "Defend Shakes O'Breen during the attack on Faldir's Cove"
+tip A level 44 event. Stay by Shakes until the attack is over; the quest also has you use the cannon that stands next to him.
+turnin 667
+turnin 79677
+accept 79678
+turnin 79678
+do 656 at 62.6,34.1 useitem 4472 "Summon Myzrael at the Shards of Myzrael and take her Eldritch Shackles"
+tip Use the Scroll of Myzrael at the shards, west of Hammerfall. Myzrael is a level 44 elite: bring a group. She drops the Eldritch Shackles.
+turnin 656

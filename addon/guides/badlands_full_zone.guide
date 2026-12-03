@@ -1,0 +1,334 @@
+# Badlands (full zone guide): every quest a Horde character can do in the Badlands, in one guide, at
+# any level from 40 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/badlands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 3, plus the quests whose givers, takers, objects or drops are in the Badlands
+# (m_item_source joined with m_spawn for the drops). Givers, objectives, prerequisites and places
+# are the data's. The route through the zone starts from that of Arathi Highlands, Alterac Mountains
+# & Badlands (38-40), the leveling guide, whose Badlands part this guide contains whole. Not checked
+# against a quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - The chains it stopped before their end: Lotwil's This Is Going to Be Hard to the Fam'retor
+#   Guardian (778); Broken Alliances to Blacklash and Hematus (793); Jarkal's reagent runs (Uldaman
+#   Reagent Run 2202, whose Magenta Cap Clusters grow in the tunnels in front of the dungeon, and
+#   Badlands Reagent Run II 2203 for alchemists); Theldurin's two chains: Summoning the Princess
+#   (656, in the Arathi Highlands) and Solution to Doom (709), To the Undercity for Yagyin's Digest
+#   (728), The Star, the Hand and the Heart (736) and Forbidden Knowledge (737).
+# - The quests it only carried or left: Martek the Exiled (1106) is taken here, and News for Fizzle
+#   (1137) and Report to Helgrum (1420) are handed in here.
+# - Quests brought from outside: Neeka Bloodscar (1418, Stonard), Reclaimed Treasures (2342,
+#   Undercity: the Garrett Family Chest stands in the tunnels in front of Uldaman), Necklace Recovery
+#   (2283, Orgrimmar: the Shadowforge dwarves of the dig site drop the Shattered Necklace).
+# - Profession quests: Flash Bomb Recipe (1559, engineers), Dragonscale Leatherworking (5145,
+#   leatherworkers of skill 225).
+# - Class quests: Terror of the Desert Skies (78823, 78830, hunters), whose drawing and whose prey are
+#   here; Storm, Earth, and Fire (79361, shamans), one of whose four totems the ogres and troggs of
+#   the Badlands drop: it is left to its own chain.
+#
+# A quest taken outside the zone often follows another one (Myzrael's Allies before Theldurin the
+# Lost, Salt Flat Venom and Hardened Shells before Martek the Exiled, Eyes on the Sky before Storm,
+# Earth, and Fire): the guide does not do those. The addon passes such a quest, and its steps, for a
+# character who never did its lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Uldaman: the quests whose things are in the tunnels and at the dig site in front of the dungeon
+# are done here (Power Stones, Uldaman Reagent Run, Solution to Doom, Reclaimed Treasures, Necklace
+# Recovery). Those done wholly inside are left out: Necklace Recovery, Take 2 (2284) and all that
+# follows it (Translating the Journal 2318 and 2338, Find the Gems and Power Source 2339, Deliver
+# the Gems 2340, Necklace Recovery, Take 3 2341), and The Platinum Discs (2280; 2278 is forbidden
+# by a test).
+#
+# Left out:
+# - Kargath's quests for the Searing Gorge and the Burning Steppes, done by those zones' guides:
+#   Disharmony of Flame (3906), Dreadmaul Rock and Krom'Grul (3821, 3822), The Rise of the Machines
+#   (4061, 4062), Grark Lorkrub and Precarious Predicament (4122, 4121).
+# - Kargath's quests done wholly inside Blackrock Depths and Blackrock Spire: KILL ON SIGHT (4081,
+#   4082), Disharmony of Fire (3907), The Last Element (7201), Operation: Death to Angerforge
+#   (4132), Lost Thunderbrew Recipe (4134), Lotwil's The Rise of the Machines (4063), The Pack
+#   Mistress (4724), The Darkstone Tablet (4768), Warlord's Command (4903) with Eitrigg's Wisdom
+#   (4941), Operative Bijou and Bijou's Reconnaissance Report (4981, 4983), Blood and Thunder
+#   (98325); and the two errands from Undercity that only lead to them, Vivian Lagrave (4133) and
+#   Vivian Lagrave and the Darkstone Tablet (4769). Commander Gor'shak (3981) is forbidden by a test.
+# - The Burning Beast (81900): the data files it under the Badlands, but its etching is in the
+#   Searing Gorge and its taker in the Blasted Lands; those zones' guides do it.
+# - News for Fizzle is where Martek's chain ends for this guide: Keeping Pace (1190), which follows
+#   it, opens the Mirage Raceway's own chain in Thousand Needles.
+# - Not in the game (client 0, removed or without a giver): Seal of the Earth (795, the seal is
+#   used within Broken Alliances), Unclaimed Baggage (9439), Mirage Mirror (97821).
+# - Mummies: A Guide to the Unsavory Undead (79951): a hidden quest for a book that lies in the
+#   zone, one of a collection handed in in Undercity.
+# - Crystal in the Mountains (635): its pendant is a very rare drop of half the zone's mobs; an
+#   Arathi Highlands quest.
+# - The Craftsman's Writs handed in to Lotwil, Rigglefuzz, Garek and others: random writs for
+#   crafted goods, not zone quests.
+# - Alliance quests (the prospectors of the Hammertoe dig, Sigrun Ironhew, Garek's Tremors of the
+#   Earth, Find Agmond and Murdaloc, Safety Checks, the Ironforge half of Theldurin's chain).
+#
+# The levels line says 40 because Broken Alliances and the profession quests ask for it; the
+# Uldaman tunnels, the dig site, Lethlor Ravine and the three bearers of The Star, the Hand and the
+# Heart are elites up to level 50.
+#
+# The route: first the quests to bring (Orgrimmar, Thousand Needles; Undercity with the auction
+# house list, Hammerfall, Stonard); Kargath; Lotwil's camp and the lesser rock elementals;
+# Rigglefuzz and Martek; south (the rock elementals, Theldurin, the troggs); Lotwil; the west loop
+# (the Dustbowl, the buzzards, Camp Boff, the greater rock elementals, the coyotes); Kargath;
+# Lotwil's last quests; north (the Uldaman tunnels, the Shadowforge dig); Rigglefuzz, Theldurin;
+# east (Thorkaf, Lethlor Ravine); Kargath, and Lethlor Ravine once more for alchemists. Then the
+# hand-ins: the Shards of Myzrael, Undercity, Grel'borg in Alterac, Stonard, Stranglethorn (Mogh,
+# Nesingwary), Dustwallow Marsh (Dagun), Thousand Needles and Orgrimmar; and back to Undercity and
+# Theldurin for Forbidden Knowledge, with the hunters' Gharrik on the way.
+
+guide Badlands
+faction horde
+levels 35 45
+zone
+leave 79361
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 2283
+tip The quests of this first part are taken outside the Badlands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Dran Droffers, of Droffers and Son Salvage, wants a Shattered Necklace: the Shadowforge dwarves of the Badlands dig site carry it.
+
+map Thousand Needles
+accept 1106
+tip Fizzle Brassbolts, at the Mirage Raceway, gives it after Salt Flat Venom and Hardened Shells.
+accept 79361 only shaman
+tip Prate Cloudseer gives it to shamans after Eyes on the Sky. The Twisted Fire Totems come from the ogres and troggs of the Badlands; the other three from the Lost Ones of the Swamp of Sorrows, the Mirefin murlocs of Dustwallow Marsh and the Maraudine centaurs of Desolace. The guide gathers the fire totems and leaves the rest to you.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 2342
+tip Patrick Garrett's family chest is in the tunnels in front of Uldaman, not inside the dungeon.
+ah 713.1 npc 8672
+tip The Badlands have no auction house, and Lotwil and Lucien want five crafted things: Frost Oil, a Gyrochronatom, a Healing Potion, a Lesser Invisibility Potion and Patterned Bronze Bracers. Nothing in the Badlands drops them: buy them now and keep them, or bring your own if you are an alchemist, engineer or blacksmith.
+ah 714.1 npc 8672
+tip Elizabeth Van Talen, the engineering supplier in the Rogues' Quarter, also sells Gyrochronatoms.
+ah 715.1 npc 8672
+tip The two potions are for Liquid Stone, which Lucien gives to alchemists only.
+ah 715.2 npc 8672
+ah 716.1 npc 8672
+ah 705.1 npc 8672
+tip Rigglefuzz wants 9 Blue Pearls, from the clams of the Vile Reef in Stranglethorn Vale. Buy them here and keep them, or skip Pearl Diving.
+
+map Arathi Highlands
+accept 687
+tip Zaruk, in Hammerfall, gives it after Myzrael's Allies, an Arathi Highlands quest.
+
+map Swamp of Sorrows
+accept 1418
+tip Helgrum the Swift, in Stonard, sends you to Neeka in Kargath.
+
+# Kargath ---------------------------------------------------------------------------------------------
+
+map Badlands
+fpath 2861
+bind 9356
+turnin 1418
+tip Neeka Bloodscar keeps watch from the top of a tower.
+accept 1419 1420
+tip Report to Helgrum is for Stonard: keep it, the guide hands it in at the end.
+accept 97663
+accept 2258
+tip Jarkal is upstairs in the building at the back of Kargath.
+accept 782
+
+# Lotwil's camp and the lesser rock elementals --------------------------------------------------------
+
+accept 710 713
+tip Lotwil paces around his machine; Lucien stands next to it. The Frost Oil and the other crafted things were on the Undercity auction house list.
+turnin 713
+tip No Frost Oil? Then skip Gyro... What? and This Is Going to Be Hard: they follow it.
+accept 714
+turnin 714
+accept 715 skill Alchemy
+turnin 715
+do 1419 bg at 18.5,78.7
+do 2258.2 bg at 18.5,78.7
+tip Every Crag Coyote drops a jawbone; only about one in three drops a fang. The Elder Crag Coyotes roam all of the west.
+do 2258.3 bg
+do 79361.3 bg only shaman
+tip The Dustbelcher ogres and the Stonevault troggs drop the Twisted Fire Totems.
+do 710
+tip The Lesser Rock Elementals crowd the slopes west of Lotwil's camp.
+turnin 710
+accept 711
+
+# Rigglefuzz and Martek -------------------------------------------------------------------------------
+
+accept 703 705 2418
+tip Rigglefuzz and Martek share a small camp by the road in the middle of the Badlands.
+turnin 705
+accept 1559 skill Engineering
+turnin 1559
+turnin 1106
+accept 1108
+
+# South: the rock elementals, Theldurin and the troggs ------------------------------------------------
+
+do 711 at 39.0,75.9
+tip Large Stone Slabs drop rarely: the shards for Jarkal come along on the way.
+turnin 687
+tip Theldurin the Lost sits alone by the southern mountains.
+accept 692 709
+do 692
+tip The Enraged Rock Elementals (level 42-43) fight over the fragments south-east of Theldurin; any of them can drop each of the three.
+turnin 692
+accept 656
+tip Theldurin gives you the Scroll of Myzrael: keep it for the Shards of Myzrael in the Arathi Highlands, at the end of the guide.
+do 1108
+tip The Stonevault troggs camp north of Theldurin; the Bonesnappers and Shamans both drop the flakes. Hunters: these troggs and the Dustbelcher ogres can drop a Primitive Drawing, which starts a quest. Keep it.
+turnin 1108
+accept 1137
+tip Martek has news for Fizzle in Thousand Needles: keep it, the guide hands it in at the end.
+turnin 711
+accept 712
+
+# The west loop: the Dustbowl, the buzzards, Camp Boff, the greater rock elementals ------------------
+
+do 97663.1 at 27.2,63.6
+tip Ogres camp in the Dustbowl, south of Lotwil's camp.
+do 97663.2 at 31.7,60.9 icon use "Use Mus'hale's Stolen Supplies on the small etched stone"
+do 97663.3 at 28.2,60.3 icon use "Use Mus'hale's Stolen Supplies on the large etched stone"
+do 703 mobs 2831 at 16.4,60.3
+do 2258.1 mobs 2831 at 16.4,60.3
+tip The Giant Buzzards circle the canyon south-east of Kargath.
+do 782 at 12.6,75.5
+tip Boss Tho'grun (level 41-42) leads the Dustbelcher ogres of Camp Boff, in the south-west; he may be out walking among their camps.
+accept 78823 only hunter at 12.6,75.5
+tip Right-click the Primitive Drawing the ogres and troggs drop. No drawing yet? Kill more Dustbelcher ogres here, or right-click this step to leave the quest out.
+do 78823 only hunter at 12.6,75.5
+do 712
+tip The Greater Rock Elementals (level 42-44) stand in the far south-west corner, just past Camp Boff.
+do 2258.3 mobs 2736 at 3.6,80.2
+do 1419 at 12.2,65.6
+do 2258.2 at 12.2,65.6
+
+# Kargath ---------------------------------------------------------------------------------------------
+
+turnin 782
+accept 793
+tip Keep the Sign of the Earth: it opens the three pillars of Lethlor Ravine, in the far east.
+turnin 97663
+turnin 1419
+turnin 2258
+accept 2202
+
+# Lotwil's last quests --------------------------------------------------------------------------------
+
+turnin 712
+accept 734
+turnin 734
+accept 777
+accept 716
+turnin 716
+turnin 777
+accept 778
+do 778
+tip The Fam'retor Guardian, a level 45 elemental, appears in Lotwil's camp: be ready before you take the quest.
+turnin 778
+
+# North: the Uldaman tunnels and the Shadowforge dig --------------------------------------------------
+
+do 2418 bg
+do 2283 bg
+tip The Shadowforge dwarves of the dig site (elites, level 35-37) drop the power stones: An'Alleum stones often, Dentrium stones about one time in five. The Shattered Necklace is rare: about one dwarf in sixteen has it.
+do 2202
+tip The Magenta Cap Clusters grow in the tunnels that lead to the Uldaman portal, west of the dig site. The Stonevault troggs and Shadowforge dwarves in there are elites: a group helps.
+do 2342 at 34.2,18.6
+tip The Garrett Family Chest stands in the same tunnels, before the dungeon portal.
+do 709 at 39.3,18.8
+tip The Tablet of Ryun'eh lies in an Ancient Chest in the tunnels, outside the dungeon.
+do 2418
+do 2283
+turnin 2418
+turnin 703
+
+# Theldurin, then the east: Thorkaf and Lethlor Ravine ------------------------------------------------
+
+turnin 709
+accept 728
+tip Keeper Bel'dugur is in Undercity: the guide goes there at the end.
+accept 5145 skill Leatherworking 225 alt 5146 5148
+tip Thorkaf Dragoneye camps in the east of the Badlands, on the way to Lethlor Ravine. He wants 2 Tough Scorpid Breastplates, 2 Tough Scorpid Gloves and 10 Worn Dragonscales, all yours to make or bring. Handing it in makes you a Dragonscale leatherworker and closes Elemental and Tribal Leatherworking for good: skip it if you want one of those.
+do 5145 at 62.7,57.4
+turnin 5145
+note "Use the Sign of the Earth at the Pillar of Opal and take the Opal Runestone" at 72.3,66.9 have 4844 793 after 782
+tip Broken Alliances is a group quest: its three pillars stand around Lethlor Ravine, whose Scorched Guardians are level 43-45 elite dragons.
+note "Use the Sign of the Earth at the Pillar of Amethyst and take the Amethyst Runestone" at 81.3,64.3 have 4843 793 after 782
+note "Use the Sign of the Earth at the Pillar of Diamond and take the Diamond Runestone" at 83.5,32.8 have 4845 793 after 782
+do 793
+tip Place the three runestones in the Seal of the Earth, in the middle of Lethlor Ravine (81.5,49.9). That frees Blacklash and Hematus, two level 50 elite dragons: bring a group.
+
+# Kargath, and Lethlor Ravine again for alchemists ----------------------------------------------------
+
+turnin 793
+turnin 2202
+accept 2203 skill Alchemy 210
+tip Jarkal gives it to alchemists of skill 210 and more, with a lockbox of empty thaumaturgy vessels: open it.
+do 2203
+tip Use the vessels on the Scorched Guardians of Lethlor Ravine, level 43-45 elite dragons.
+turnin 2203
+
+# The hand-ins: the Eastern Kingdoms ------------------------------------------------------------------
+
+map Arathi Highlands
+do 656
+tip A group quest. Use the Scroll of Myzrael at the Shards of Myzrael (62,34), west of Hammerfall: Myzrael, a level 44 elite, comes out. Loot her Eldritch Shackles.
+turnin 656
+
+map Undercity
+turnin 2342
+turnin 728
+accept 736
+tip Bel'dugur's Note names three things, each on an elite: the Star of Xil'yeh, the Hand of Dagun and the Legacy Heart. Bring help for all three.
+
+map Alterac Mountains
+do 736.1
+tip Grel'borg the Miser, a level 39 elite ogre, walks the Ruins of Alterac.
+
+map Swamp of Sorrows
+turnin 1420
+
+map Stranglethorn Vale
+do 736.3
+tip Mogh the Undying, a level 44 elite witch doctor of the Skullsplitter trolls, stands in the Ruins of Zul'Mamwe.
+turnin 78823 only hunter
+tip Hemet Nesingwary camps in the north of Stranglethorn Vale.
+accept 78830 only hunter
+tip Hemet hands you an Empty Bait Cage with the quest: keep it. Gharrik is back in the Badlands; the guide passes there once more at the end.
+
+# The hand-ins: Kalimdor ------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+note "Kill Mirefin Oracles for an Enchanted Sea Kelp (for The Star, the Hand and the Heart)" at 61.4,13.0 have 4639 736 after 728
+tip The Mirefin murlocs live on the northern coast of the marsh; fewer than one Oracle in ten carries the kelp.
+do 736.2
+tip Use the Enchanted Sea Kelp at the Seaworn Altar (59,10), by the Mirefin camps: Dagun the Ravenous, a level 43 elite, comes.
+
+map Thousand Needles
+turnin 1137
+
+map Orgrimmar
+turnin 2283
+tip Dran Droffers next sends you into Uldaman itself: the guide stops here.
+
+# Back to the Eastern Kingdoms: Forbidden Knowledge ---------------------------------------------------
+
+map Undercity
+turnin 736
+accept 737
+
+map Badlands
+do 78830 only hunter
+tip Gharrik (level 40) moves around the Dustbowl, south of Lotwil's camp.
+turnin 737
+tip Theldurin the Lost, by the southern mountains of the Badlands.
+
+map Stranglethorn Vale
+turnin 78830 only hunter

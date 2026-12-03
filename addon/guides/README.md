@@ -23,7 +23,8 @@ their end, and names the dungeon quests with a part in the zone (left to the dun
 `leave`). A quest taken outside the zone often follows one the guide does not do: the addon
 passes it, with its steps, for a character who never did that lead-in (in a zone guide a
 prerequisite no guide plans is judged, so `nopre` or `after` must correct the ones the data has
-wrong). No step is passed for the character's level. `the_hinterlands_full_zone.guide` is the
+wrong). No step is passed for a character above its level; a quest the character is still too low
+for is passed and comes back with the level, so `levels` only says the zone's own range. `the_hinterlands_full_zone.guide` is the
 first.
 
 ## Walks

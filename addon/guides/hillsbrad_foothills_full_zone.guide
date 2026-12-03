@@ -1,0 +1,588 @@
+# Hillsbrad Foothills (full zone guide): every quest a Horde character can do in Hillsbrad
+# Foothills, in one guide, at any level from 40 on. Not a leveling guide: it follows no guide and
+# leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/hillsbrad_foothills_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 267, plus the quests whose givers, takers, objects or drops are in Hillsbrad
+# Foothills. Givers, objectives, prerequisites and places are the data's. The route through the zone,
+# the place fixes and most tips are those of Hillsbrad Foothills (22-24), Hillsbrad Foothills &
+# Arathi Highlands (30-33) and the Tarren Mill part of Arathi Highlands, Alterac Mountains &
+# Badlands (38-40), the leveling guides, whose Hillsbrad quests this guide contains whole. Not
+# checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - Tarren Mill's quests in the Alterac Mountains in one place (Infiltration and Gol'dir to
+#   Taretha's Gift 533-508, WANTED: Baron Vardus 566, Strahnbrad Mystery 95534, Dalaran Patrols 545,
+#   Bracers of Binding 557), with the end of The Crown of Will, which no guide had: Mug'thol (520)
+#   and the crown for Sharlindra (521), and its lead-in from Undercity (495).
+# - Voidglare's Dalaran chain after Dalaran Patrols: Blood in the Streets (92434), Heart of
+#   Disruption (96984, done inside the City of Dalaran, a dungeon: kept because Shrewd Negotiations
+#   cannot be had without it) and Shrewd Negotiations (97287).
+# - Lydon's venom chain from the Hinterlands, whole: Venom Bottles (2933) to Venom to the Undercity
+#   (2938), with The Spider God (2936, read inside Zul'Farrak) and Summoning Shadra (2937).
+# - The quests the leveling guides only carried or left: Journey to Tarren Mill (1065) is taken in
+#   Thunder Bluff and Return to Thunder Bluff (1067) handed in there; Regthar Deathgate (1361) is
+#   taken from Krusk; The Hammer May Fall (676) is done and handed in at Hammerfall.
+# - A Quick Grocery Run (79677, Skonk in Arathi): its Hybrid Haunch comes from the Wild Gryphons of
+#   Hillsbrad.
+# - Class quests with a part in the zone: for rogues Hinott's Assistance (2479-2480), The Manor,
+#   Ravenholdt (6681, whose Rite of Cunning is on the Hillsbrad side of the path) and Syndicate
+#   Sabotage (96779, Lord Tomas in Durnholde Keep); for shamans Call of Water (1536, the well of
+#   Tarren Mill); for paladins the forging of the Moonsilver Blade by Ott (95111, 95125, 95126, then
+#   Old Fire-Eye 95140 in Silverpine); for
+#   warriors Brutal Armor (1838, the Powdered Azurite of the Hillsbrad Miners) and for warlocks Tome
+#   of the Cabal (1803, the Moldy Tome on the western shore): these two have other parts elsewhere
+#   and are left in the log.
+# - A dungeon quest given in the zone: The Grave Knight (96986, Melisara), done inside the City of
+#   Dalaran. It is taken and left to the dungeon.
+#
+# A quest taken outside the zone often follows another one (Forsaken Aid before Journey to Tarren
+# Mill, Anyone Can Cook before Skonk's groceries, A Moon-Kissed Blade before Ott's forging): the
+# guide does not do those. The addon passes such a quest, and its steps, for a character who never
+# did its lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Left out:
+# - Alliance quests (Southshore, and the Alliance's side of the Dalaran quests), the removed quests
+#   (Stinking Up Southshore, Syndicate Emblems, Rotten Eggs, Ruined Kegs, the midsummer flame) and
+#   Your First Horse (99326, no giver in the data).
+# - The Craftsman's Writs handed in around Durnholde Keep and Nethander Stead: random writs for
+#   crafted goods, not zone quests.
+# - Vorrel's Revenge (1051): Vorrel Sengutz gives it inside the Scarlet Monastery, a dungeon, and it
+#   is done there; only its hand-in (Monika Sengutz) is in Tarren Mill.
+# - Diplomatic Incident and A Curious Pair (91858, 91859), A Moon-Kissed Blade (95036): paladin
+#   quests whose Trevan Rol is the one at the Sepulcher, in Silverpine Forest.
+# - Ott's Arcanite Barding (Ott of Tarren Mill 97178, Collection of Goods 97179, Ott's Finest Work
+#   97180): three steps in the middle of the level 60 paladin mount chain (97174 on), which starts
+#   at Bandarion Keep and goes on to Dire Maul and Scholomance. They want 150 gold, Arcanite Bars and
+#   Stratholme Holy Water, nothing of Hillsbrad; and the data hands 97180 in to Ott where its text
+#   says Danitha Morr. A level 60 quest here would also set the guide's level to 60.
+# - The class quests that only continue elsewhere: Call of Water after Brine takes the waterskin
+#   (1534 on), Brutal Hauberk (1848), the rest of Tome of the Cabal (1805).
+# - The Flying Machine Airport (1086, Zamah, after Return to Thunder Bluff): a Stonetalon quest.
+#   Call to Arms (677) and the rest of Hammerfall, The Kolkar of Desolace (1362), Taste Testing
+#   (79678, Skonk): quests of other zones that follow hand-ins of this guide.
+# - Crystal in the Mountains (635): it starts from the Pendant of Myzrael, a very rare world drop.
+# - Quests tied to the zone only by common drops (cloth donations, leather, Liquid Stone's and the
+#   blacksmiths' materials) or by a stray spawn (Prove Your Worth 421, Pacify the Centaur 4841,
+#   Camping 101).
+# - Alterac Valley's quests: a battleground.
+#
+# The route: first the quests to bring, Kalimdor then the Eastern Kingdoms (Undercity,
+# the Sepulcher, Skonk in Arathi, the venom bottle in the Hinterlands); into Tarren Mill, whose
+# inn keeps the hearthstone. Then one loop for each step of the Battle of Hillsbrad, each ending in
+# Tarren Mill: east (Ravenholdt for rogues, Durnholde Keep, Nethander Stead); north and west
+# (Sofera's Naze, the yetis of Darrow Hill, the Lordamere Internment Camp, the farms of Hillsbrad
+# Fields); the flames of Helcular, the peasants and Helcular's grave; Deathstalker Masoj's vials and
+# the smithy; the town hall; a flight to Undercity and back for the Elixir of Agony; Azurelode Mine
+# and the coast; Dun Garok. Then the Alterac Mountains, three loops from Tarren Mill: Strahnbrad,
+# the Crushridge Maulers and Dalaran; the Ruins of Alterac and the three lieutenants; Mug'thol and
+# the City of Dalaran. Then the gryphons on the road east, the Hinterlands for the venom sac and
+# Tarren Mill again; the hand-ins: Arathi; Silverpine and Undercity; Sen'jin, the
+# Barrens, Thunder Bluff, the tablet inside Zul'Farrak and Sen'jin again; and back to the
+# Hinterlands to summon Shadra, with the last two hand-ins in Tarren Mill and Undercity.
+
+guide Hillsbrad Foothills
+faction horde
+levels 20 35
+zone
+leave 96986 1803 1838
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 2479 only rogue
+tip Rogues only: Shenthul, the rogue trainer in the Cleft of Shadow, gives it to those who finished his Mission: Possible But Not Probable. Keep the sample for Serge Hinott in Tarren Mill.
+accept 6681 only rogue at 43.0,53.7 icon use "Get an Elegant Letter from a rogue trainer and read it: it starts a quest"
+tip Rogues only, from level 24. The game data names the rogue trainers of the capitals as the letter's source (Shenthul, Gest and Ormok here): try Pick Pocket on one. No letter? Right-click to skip the Ravenholdt quests.
+
+map The Barrens
+accept 1838 only warrior
+tip Warriors only: Thun'grim Firegaze is east of the Crossroads. He gives it after Ruga Ragetotem's Trial at the Field of Giants. Its Powdered Azurite comes from Hillsbrad; the rest (Smoky Iron Ingots, Iron Bars, a Vial of Phlogiston) does not, so the guide leaves the quest in your log.
+accept 1536 only shaman
+tip Shamans only: Brine, south of Camp Taurajo, gives the Empty Red Waterskin once his Call of Water before it is done.
+
+map Thunder Bluff
+accept 1065
+tip The quests of this first part are taken outside Hillsbrad and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Apothecary Zamah is in the Pools of Vision, the cave under Spirit Rise. She gives it after Forsaken Aid.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 495
+tip Sharlindra stands in the Royal Quarter, near the Dark Lady.
+accept 1803 only warlock
+tip Warlocks only: Jorah Annison gives it after the first Tome of the Cabal. The Moldy Tome is in Hillsbrad; the Tattered Manuscript is not, so the guide leaves the quest in your log.
+ah 7321.1 npc 8672
+tip Cooks only: Christoph Jeffcoat in Tarren Mill wants 10 Turtle Meat. Buy it here: in this game the snapjaws around Tarren Mill hardly ever drop it.
+
+map Silverpine Forest
+accept 493
+tip Apothecary Renferrel works at the Sepulcher.
+accept 95111 only paladin
+tip Paladins only: Trevan Rol, at the Sepulcher, gives it once you have brought him the materials of A Moon-Kissed Blade.
+
+map Arathi Highlands
+accept 79677
+tip Skonk cooks alone, east of Boulderfist Hall. He gives it to those who brought him the Illegible Recipe (Anyone Can Cook). His Hybrid Haunch comes from the gryphons of Hillsbrad.
+
+map The Hinterlands
+accept 2933
+tip The Venom Bottles stand in Zun'watha, the Witherbark camp south of the road in the south-west of the Hinterlands: clicking one gives the quest.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+fpath 2389
+bind 2388
+tip Set your hearthstone here: every loop of this guide ends in Tarren Mill.
+note "Buy a Southshore Stout from Innkeeper Shay, for Henchman Valik in the Syndicate camp" npc 2388
+tip It costs a few copper and saves hunting the Drunken Footpad for it.
+route off
+accept 7321 skill Cooking
+do 7321.2 at 62.3,19.0 npc 2393
+tip Christoph Jeffcoat sells the Soothing Spices himself.
+do 7321.1 at 62.3,19.0
+tip Done if you bought the meat in Undercity. Didn't? Farming it is very slow here: right-click to skip Soothing Turtle Bisque.
+turnin 7321
+route on
+turnin 493 1065 2933
+accept 1066 496 501 509 2934
+tip Apothecary Lydon is inside the house on the west side of the square. The venom sac is for the end of the guide: its spiders are level 44-45, in the Hinterlands.
+turnin 2479 only rogue
+accept 2480 only rogue
+do 2480 at 61.6,19.2 only rogue
+tip Rogues only: Serge Hinott, beside Lydon, needs a few moments to brew the cure. Wait by him.
+turnin 2480 only rogue
+tip Use Hinott's Oil from the reward to clear the Touch of Zanzil.
+accept 527
+tip High Executor Darthalia walks around the square.
+accept 549
+tip The WANTED poster is on the square.
+accept 567
+tip The Dangerous! poster is on the square too. Its four humans are spread over Hillsbrad Fields and Azurelode Mine: the guide kills them as it passes.
+accept 498 1361
+tip Krusk is indoors, in the house on the east side of the square. Regthar Deathgate is in the Barrens: the guide goes to him at the end.
+turnin 495
+accept 518 96986
+tip Melisara stands a few steps from the bat handler. The Grave Knight is done inside the City of Dalaran, a dungeon: the guide leaves it to the dungeon.
+accept 544 93680
+accept 556
+tip Keeper Bel'varil and Magus Wordeen Voidglare stand indoors, side by side.
+accept 547
+accept 552
+accept 676
+tip Tallow sends you to Hammerfall in Arathi Highlands: the guide goes there at the end.
+do 1536 only shaman
+tip Shamans only: use the Empty Red Waterskin at the Spring Well in the middle of the square. Keep the filled waterskin for Brine.
+turnin 95111 only paladin
+tip Paladins only: Ott stands at the south end of Tarren Mill.
+accept 95125 only paladin
+do 95125 at 60.4,26.2 only paladin
+tip Stay by Ott while he forges the blade.
+turnin 95125 only paladin
+accept 95126 only paladin
+tip Keep Ott's Masterwork for Trevan Rol at the Sepulcher.
+
+# East: Ravenholdt, Durnholde Keep, Nethander Stead ---------------------------------------------------
+
+do 496.1 bg mobs 2351 2354 at 61.2,34.9
+do 496.2 bg mobs 2350 at 60.7,36.2
+tip Gray Bears and Vicious Gray Bears give the tongues, about one in three; any moss creeper gives the Creeper Ichor, but rarely. Kill the bears and Forest Moss Creepers you pass, on this loop and the next: Lydon takes the elixir back after the loop west.
+do 501 bg mobs 2384
+tip The Starving Mountain Lions roam the hills around Tarren Mill and west of it; about one in three bleeds a vial.
+do 6681 only rogue icon text "Pass the Rite of Cunning on the path up to Ravenholdt Manor"
+tip Rogues only: the path to Ravenholdt Manor climbs into the hills east of Tarren Mill, north of Durnholde Keep. The quest warns that your cunning is tested on the way up.
+map Alterac Mountains
+turnin 6681 only rogue
+tip Fahrad stands at Ravenholdt Manor.
+accept 96779 only rogue
+tip Myrokos Silentform stands beside him.
+map Hillsbrad Foothills
+do 549 bg
+do 1066 bg
+tip Durnholde Keep is the ruined fortress across the river, south-east of Tarren Mill. The Syndicate Shadow Mages drop the vials, about one in three: kill them first, they hit hardest. A few more Syndicate camp in the tower south-west of the keep.
+do 96779 only rogue
+tip Rogues only: Lord Tomas, level 24, is inside Durnholde Keep.
+do 498.2
+tip The chains need keys: Jailor Marlgen carries the Burnished Gold Key and Jailor Eston the Dull Iron Key, and each opens one of the two chains. Both walk about the keep: kill them as you meet them. Tog'thar is chained in the north-east of the keep.
+do 498.1
+tip Drull is chained inside a building on the west side of the keep. Clear the room before you click the chain.
+do 549
+tip The Watchmen fill the keep; the Rogues keep more to its southern edge.
+do 1066
+do 509
+tip The Mudsnout Blossoms grow thickly in the field of Nethander Stead, south of Tarren Mill and east of the river from Southshore, and respawn fast. Gnolls (shamans among them) guard it and respawn quickly in random spots: expect two or three at once.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 498 549
+accept 533
+tip Krusk has Infiltration for those who did The Rescue.
+accept 566
+tip The WANTED poster has a second bounty once the first is paid: Baron Vardus, in Strahnbrad. The guide does the Alterac Mountains after Hillsbrad.
+turnin 1066
+accept 1067
+tip Keep Lydon's Toxin for Apothecary Zamah in Thunder Bluff: the guide goes there at the end.
+turnin 509
+accept 513
+tip Keep the blossoms' sample for Master Apothecary Faranell in Undercity: the guide flies there once, before the loop to the coast.
+
+# North and west: the Syndicate, the yetis, Dalaran's camp, Hillsbrad Fields --------------------------
+
+map Alterac Mountains
+accept 535
+tip Henchman Valik lies wounded in Sofera's Naze, the Syndicate camp just north of Tarren Mill in the Alterac Mountains. Walk past the patrols to him; he is not hostile. He only talks to those on Krusk's Infiltration.
+do 535
+tip No stout? The Drunken Footpad who wanders the camp nearly always drops one.
+turnin 535
+tip Hand it in before you loot any Syndicate Missive: Valik won't take the stout from someone who already carries one. His missive completes Infiltration. He may turn on you after the hand-in: kill him.
+do 533
+tip Done with Valik's missive. Otherwise the Syndicate Footpads and Thieves of the camp drop it, about one in three.
+
+map Hillsbrad Foothills
+do 552
+tip The yetis' cave (the Foothill Caverns, on Darrow Hill) opens in the hills west of Tarren Mill; any yeti in or just outside it can drop the rod. It is a very rare drop: players report anything from 20 to over 250 kills. Give it a while, then right-click to skip Helcular's Revenge.
+
+map Alterac Mountains
+do 556 bg
+tip The Lordamere Internment Camp is the walled compound on a hill south of Dalaran, left of the road. The Dalaran mages around it drop the tokens, the Shield Guards most often. A Shield Guard's red shield hurts whoever hits it in melee: stop meleeing while it is up (spells and ranged attacks can carry on). The elementals nearby see you from far away and drop nothing: go around them.
+do 544
+tip Ricter, Alina, Dermot and Kegan Darkmar are passive undead prisoners (they don't attack first): each carries one Bloodstone piece. The first three are in and around the walled camp; Kegan Darkmar (35) is upstairs in the two-storey house west of it, with guards and a caster who polymorphs: pull the guards first.
+do 93680
+tip The Warden's Footlocker is not inside the walled camp: walk past its west wall to the two-storey house beyond it, go into the second room on the ground floor, and the chest stands at the back by the stairs, near Warden Belamoore.
+do 556
+
+map Hillsbrad Foothills
+do 567.2 bg
+tip Citizen Wilkes walks the road between the town hall and the smithy of Hillsbrad Fields: kill him whenever he crosses your path. The named humans take about half an hour to come back; the guide passes here four more times.
+do 527.1 bg
+do 527.2 bg
+tip The Farmers and Farmhands work the fields and farms on both sides of the road. The Farmers can disarm you.
+do 527.3
+tip Farmer Ray keeps to his farm, the northernmost one: in or behind the house, or under the vines.
+do 527.4
+tip Farmer Getz moves between his house, his barn and the field east of the road: check all three.
+do 527
+do 567.4
+tip Farmer Kalaba works among the trees of the orchard on the east side of the fields, south of the road, near the Peasants.
+accept 494
+tip Deathstalker Lesh waits by the road at the west end of Hillsbrad, where it comes in from Silverpine.
+do 496.2 mobs 2350 at 26.7,39.0
+tip Still short of Creeper Ichor? The Forest Moss Creepers also crawl on the slopes just west of the fields: look there before you turn back east. More crawl around Tarren Mill; Giant Moss Creepers drop it too.
+do 496.1 mobs 2351 2354 at 48.0,46.2
+tip Still short of tongues? The bears roam the hills between the fields and Tarren Mill, most of them south of the road: hunt them on the way back east.
+do 501 mobs 2384
+tip Still short of blood? The Starving Mountain Lions roam the same hills, all the way back to Tarren Mill.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 494 527
+accept 528
+accept 546
+tip Deathguard Samsa stands in the square. Every human of Hillsbrad can drop a skull, but you need 30 and players get only about one in ten in this game: kill every human you pass in the fields, the town and the mine, on the next four loops.
+turnin 501
+accept 502
+turnin 496
+accept 499
+turnin 499
+tip Umpi stands with Lydon.
+turnin 533
+accept 503
+tip Gol'dir is held in Strahnbrad, in the Alterac Mountains: the guide goes there after Hillsbrad.
+turnin 552
+accept 553
+turnin 544 93680
+accept 545
+turnin 556
+accept 557
+
+# The flames of Helcular, Stanley and the peasants, Helcular's grave ----------------------------------
+
+map Alterac Mountains
+do 553.3
+tip The Flame of Uzel burns in Growless Cave, in the middle of the Alterac Mountains due north of the Foothill Caverns. Ogres and yetis of level 34-35 stand on the way, and two yetis wait by the flame: clear them before you use it.
+map Hillsbrad Foothills
+do 553.1
+tip Back in the Foothill Caverns: the Flame of Azel is on the top floor, up to the right from the entrance, at the far end.
+do 553.2
+tip The Flame of Veraz is on the bottom floor: take the curving ramp down to the left and follow the tunnel.
+do 546 bg mobs 2266 2360 2267 2265 2264 2268 2387 2404
+turnin 502
+tip Stanley is Farmer Ray's dog, at the northern farm. After he drinks the elixir he turns into Enraged Stanley and attacks.
+do 528
+tip The Peasants work the southern fields and the farms in the west of Hillsbrad Fields.
+turnin 553
+tip Helcular's grave is the easternmost one of the Southshore graveyard, next to the river. The elite Southshore guards see through stealth and daze you. Stay away from the town: come up from the river on the east side and slip between the two trees just before the graveyard, click the grave and leave the same way. A Lesser Invisibility Potion helps; if a guard catches you, die near the grave, run back as a ghost, resurrect beside it and click it at once.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 528
+accept 529 98094
+
+# Deathstalker Masoj, the three vials and the smithy --------------------------------------------------
+
+turnin 98094
+tip Deathstalker Masoj watches from the high ground north of Nethander Stead, due south of Tarren Mill.
+accept 98095
+do 546 bg mobs 2266 2360 2267 2265 2264 2268 2387 2404
+do 98095.3 icon use "Use the Apothecary Vials on the hills above Dun Garok"
+tip The southern vial goes on the hills that border Dun Garok, the dwarven keep in the south-east: stay on the hills, the dwarves of the keep are elites. Look for the crushed empty vial and use the Apothecary Vials there.
+do 98095.2 icon use "Use the Apothecary Vials on the plateau north of Durnholde Keep"
+tip The northern vial goes on the plateau north of Durnholde Keep.
+map Alterac Mountains
+turnin 96779 only rogue
+tip Rogues only: Ravenholdt Manor is a short way north of the plateau.
+map Hillsbrad Foothills
+do 98095.1 icon use "Use the Apothecary Vials on the ridge above Hillsbrad Fields"
+tip The western vial goes on the ridge of the headland above Hillsbrad Fields, just inside the Alterac Mountains.
+do 529
+tip The smithy stands just north of the road through Hillsbrad Fields: Blacksmith Verringtan (level 26) and his apprentices work there, and the Shipment of Iron is inside the workshop. The apprentices are slow to respawn and seem to need room: clear the other mobs around the smithy if none come back.
+turnin 98095
+tip Masoj stands on his hill north of Nethander Stead.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 529
+accept 532
+
+# The town hall of Hillsbrad Fields -------------------------------------------------------------------
+
+do 546 bg mobs 2266 2360 2267 2265 2264 2268 2387 2404
+do 567.1
+tip Clerk Horrace Whitesteed is inside the town hall, the walled white house in the west of the town, among the Councilmen.
+do 532
+tip Magistrate Burnside stands in the large room of the town hall with the Proclamation in front of him and the Registry (a book) in the corner; the Councilmen are in and around the house. The rooms are packed, with casters that shoot through doorways: pull carefully and expect two or three at once.
+do 567.2
+tip Still no Citizen Wilkes? He walks the road between the town hall and the smithy.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 532
+accept 539
+
+# Undercity and back ----------------------------------------------------------------------------------
+
+map Undercity
+turnin 513
+accept 515
+tip Master Apothecary Faranell is in the Apothecarium.
+ah 515.1 npc 8672
+tip Faranell's quest text asks for a Strong Troll's Blood Elixir, but in this game the item is called Lesser Troll's Blood Elixir: brewed by alchemists, nothing drops it. Buy one here (or ask an alchemist).
+
+# Azurelode Mine, the Torn Fin murlocs, the Daggerspine naga ------------------------------------------
+
+map Hillsbrad Foothills
+do 539
+tip Azurelode Mine is just south of Hillsbrad Fields; the sentries outside call each other for help, the miners inside come one at a time (they run when hurt). Foreman Bonds stands on a raised platform deep inside (the entrance is on its south-west side; take the lower way in, then the first fork right). Below 20% he calls two dwarves: burst him down, or stun him as he gets low.
+do 567.3
+tip Miner Hackett is in the north-east nook of the mine, where you can jump down to a lower level.
+do 1838.2 only warrior
+tip Warriors only: the Hillsbrad Miners drop the Powdered Azurite, about one in ten. The rest of Brutal Armor is not from Hillsbrad: keep the quest.
+do 546 at 29.8,55.5 mobs 2269 2503 2270 2266 2267
+tip Still short of skulls? The miners seem to drop them more often; the Syndicate mages of Durnholde Keep, south-east of Tarren Mill across the river, are another good source. Or right-click to skip Souvenirs of Death.
+do 1803.1 only warlock
+tip Warlocks only: the Moldy Tome lies on the shore south of Azurelode Mine, by the Torn Fin murlocs. The Tattered Manuscript is not in Hillsbrad: keep the quest.
+do 515.3 at 28.0,71.0
+tip The Torn Fin murlocs on the beach just south of Azurelode Mine drop the eyes more often than the big crowd south-west of Southshore. Still only about one in seven: pull the loners, groups of murlocs run for help.
+do 515.2
+tip The Daggerspine naga line the river mouth between Southshore and Nethander Stead, and the coast further south-east. About one in four drops a scale, and Sirens hit hard: fight them one at a time. Alliance players farm here too.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 539
+accept 541
+turnin 546
+turnin 567
+turnin 515
+accept 517
+
+# Dun Garok -------------------------------------------------------------------------------------------
+
+do 547 bg
+tip Any dwarf of Dun Garok can drop Humbert's Sword, but players find it rare in this game. Not dropped by the time the keep is cleared for the Battle of Hillsbrad and the keg? Right-click to skip Humbert's Sword.
+do 541
+tip Dun Garok is the dwarven keep in the far south-east. Its Mountaineers, Riflemen and Priests are elites of level 28-30 that stand close together and respawn fast: bring help, or pull into the doorways, kill the Priests first, and stop runners before they bring friends. Captain Ironhill (elite, 32) is either downstairs in the dining hall or upstairs in a barracks room: clear the room beside his first. If his guards come with him, drag them all outside and keep hitting the Captain until the others give up and go back.
+do 517
+tip One keg of Shindigger Stout sits inside the keep, at one of several spots that change: the two mess halls on either side at the top of the stairs (one hides behind a pile of boxes), the foot of either staircase, or the hall at the bottom of the main stairs by the fireplace. Check them all, and pull the elites one at a time on the way.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+turnin 541
+accept 550
+tip Keep the commendation for Varimathras in Undercity.
+turnin 547
+turnin 517
+accept 524
+turnin 524
+tip The Dusty Rug lies upstairs in the inn, to the left, on the floor between the three Captured Farmers: click it to set the Tainted Keg down.
+
+# The Alterac Mountains: Strahnbrad, the Crushridge Maulers, Dalaran ----------------------------------
+
+map Alterac Mountains
+do 566 bg at 60.0,43.6
+tip Baron Vardus, level 40, is usually downstairs in the building where Gol'dir is held; he also turns up along the road north toward the Ruins of Alterac.
+do 503.2
+tip Jailor Borhuin carries the key. He is in one of the buildings of Strahnbrad, sometimes upstairs.
+do 503.3 at 60.2,43.9 icon text "Find Gol'dir, held upstairs in a building in the middle of Strahnbrad"
+turnin 503
+accept 506
+accept 95534 at 61.4,45.1 icon kill "Kill the Syndicate Wizards and Argus Shadow Mages of Strahnbrad until one drops a Singed Note, then read it"
+do 95534 at 59.7,46.7
+tip The bellows at Strahnbrad's forge come alive as an Ancient Fire Elemental.
+do 566 at 60.0,43.6
+do 518 at 41.5,46.0
+tip At Crushridge Hold, west of Strahnbrad: the Maulers (level 36-37 elites) camp around the ogre huts; the Crushridge Mages (elites too) cast from range, so kill them first when they join. Every ogre of the hold is an elite: bring a group.
+do 557 bg at 23.0,54.0
+tip The Elemental Slaves drop the bracers; about one in six has a pair.
+do 545.1 at 24.4,57.3
+tip The Dalaran Summoners and their slaves work around the purple barrier of Dalaran.
+do 545.2 at 23.0,54.0
+do 557 at 18.9,76.5
+tip More Elemental Slaves gather south of the barrier.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+turnin 506
+accept 507
+turnin 518
+accept 519
+turnin 95534 npc 2402
+tip Shara Blazen stands near Krusk.
+turnin 566
+turnin 545 557
+accept 92434
+
+# The Ruins of Alterac and the three lieutenants ------------------------------------------------------
+
+map Alterac Mountains
+do 507 at 39.2,14.9
+tip Lord Aliden Perenolde is upstairs in the manor of the Ruins of Alterac. Syndicate rogues in stealth guard the house.
+turnin 507
+tip Elysa stands beside him.
+accept 508
+do 519.3 at 40.2,41.6
+tip Glommus, a level 39 elite, is the first lieutenant you reach, in the north of Crushridge Hold. The three lieutenants and the ogres around them are elites: bring a group.
+do 519.2 at 38.7,47.0
+tip Muckrake, a level 40 elite, keeps to the middle of the hold.
+do 519.1 at 39.6,52.9
+tip Targ, a level 41 elite, stands at the south end of the hold, by the Warmongers that guard Mug'thol: clear those near him, then pull him back north to fight him.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+turnin 508
+turnin 519
+accept 520
+
+# Mug'thol and the City of Dalaran --------------------------------------------------------------------
+
+map Alterac Mountains
+do 520 at 35.7,54.3
+tip Mug'thol is a level 43 elite in the heart of Crushridge Hold, ringed by level 38-40 elite Enforcers and Warmongers: bring a group. He carries his head and the Crown of Will.
+
+map Silverpine Forest
+do 92434
+tip The Image of Archmage Modera stands by Lordamere Lake near Dalaran, on the Silverpine side of the border.
+turnin 92434
+accept 96984
+do 96984 at 68.6,45.2 "Take the Arcane Mote from the Shade of the Archmage inside the City of Dalaran"
+tip Inside the City of Dalaran, a dungeon: this step needs a group. Melisara's Grave Knight, Atrexis, is in there too.
+
+# Tarren Mill -----------------------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+turnin 520
+accept 521
+tip Keep the Crown of Will for Sharlindra in Undercity.
+turnin 96984
+accept 97287 after 96984
+
+# The gryphons and the Hinterlands --------------------------------------------------------------------
+
+do 79677.1 at 83.5,35.8
+tip The Wild Gryphons (level 40) nest on the hills beside the road that climbs from Tarren Mill to the Hinterlands.
+
+map The Hinterlands
+do 2934
+tip The Witherbark Broodguards (level 44-45) are the spiders around Shadra'Alor, in the south-west of the Hinterlands. The sac drops from about one in seven.
+
+map Hillsbrad Foothills
+turnin 2934
+accept 2935
+
+# Arathi Highlands ------------------------------------------------------------------------------------
+
+map Arathi Highlands
+do 676.1
+tip The Boulderfist Outpost lies north-east of Stromgarde: the Boulderfist Ogres stand around the mound.
+do 676.2
+tip The Enforcers are inside the cave of the outpost.
+do 79677.2
+tip The Sealed Barrel lies by the wrecks off Faldir's Cove, on the south coast.
+turnin 79677
+tip Skonk cooks alone, east of Boulderfist Hall. Taste Testing, his next quest, is a quest of Arathi.
+turnin 676
+tip Drum Fel stands in Hammerfall. Call to Arms, his next order, is a quest of Arathi.
+
+# Silverpine and Undercity ----------------------------------------------------------------------------
+
+map Silverpine Forest
+turnin 97287 npc 269127
+tip The Image of Archmage Modera stands by Lordamere Lake near Dalaran, on the Silverpine side of the border.
+turnin 95126 only paladin
+tip Paladins only: Trevan Rol is at the Sepulcher.
+accept 95140 only paladin
+tip Lumina Windsinger stands beside him.
+do 95140.1 only paladin
+tip Old Fire-Eye is a level 25 elite in the south of Silverpine Forest: use the Moonsilver Blade on him.
+turnin 95140 only paladin
+
+map Undercity
+turnin 550
+tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+turnin 521
+tip Sharlindra stands near them.
+
+# Kalimdor --------------------------------------------------------------------------------------------
+
+map Durotar
+turnin 2935
+tip Master Gadrin is in Sen'jin Village.
+accept 2936
+
+map The Barrens
+turnin 1361
+tip Regthar Deathgate stands west of the Crossroads. His Kolkar of Desolace is a quest of another zone.
+turnin 1536 only shaman
+tip Shamans only: Brine lives south of Camp Taurajo.
+
+map Thunder Bluff
+turnin 1067
+tip Apothecary Zamah is in the Pools of Vision, the cave under Spirit Rise.
+
+map Tanaris
+do 2936 at 38.7,20.0 "Read the Tablet of Theka inside Zul'Farrak"
+tip The tablet stands in the room of Theka the Martyr, inside the Zul'Farrak dungeon: this step needs a group.
+
+map Durotar
+turnin 2936
+accept 2937
+
+# Shadra ----------------------------------------------------------------------------------------------
+
+map The Hinterlands
+do 2937 mobs 2707 at 34.2,72.8
+tip Shadra is a level 55 elite spider, summoned at the altar of Shadra'Alor, on the islet in its pond: bring a group.
+
+map Hillsbrad Foothills
+turnin 2937
+accept 2938
+
+map Undercity
+turnin 2938
+tip Master Apothecary Faranell is in the Apothecarium.

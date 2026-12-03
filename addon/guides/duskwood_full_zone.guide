@@ -1,0 +1,107 @@
+# Duskwood (full zone guide): every quest a Horde character can do in Duskwood, in one guide, at
+# any level from 37 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/duskwood_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 10, plus the quests whose givers, takers, objects or drops are in Duskwood (area 10).
+# Givers, objectives, prerequisites and places are the data's. The route and the tips are those of
+# Duskwood (42-42), our leveling script for the zone, reworded for one player. Not checked against
+# a quest database or in the game.
+#
+# Duskwood is an Alliance zone. The Horde has one camp in it, Beggar's Haunt, two Forsaken at the
+# east edge of the zone by Deadwind Pass, and one chain: Nothing But The Truth, in four parts
+# (1372, 1383, 1388, 1391). This guide does the whole chain: Deathstalker Zraedus sends you to
+# Apothecary Faustin beside him; Faustin wants three ingredients, two from the Swamp of Sorrows
+# and one from Desolace; the serum goes back to Zraedus, and his brew to Infiltrator Marksen in
+# Stonard.
+#
+# What it adds to the leveling script: the first part (1372), which the leveling chain takes in
+# Stranglethorn Vale & Swamp of Sorrows (41-43). It drops Ongeku (1373), a Desolace quest that
+# script only carried.
+#
+# The Shadow Panther step (1383, the hearts): its place and markers are set by hand with "spots",
+# from m_spawn for npc 768, as in the leveling script: the south-east corner of the Swamp (84,
+# 75.5) is the step's place, the markers are the north shore, the north-east pack and the spot
+# south-east of Stonard. The place is not confirmed in game.
+#
+# Left out:
+# - Every quest of Darkshire, the Night Watch, Raven Hill and the farms (The Legend of Stalvan,
+#   Worgen in the Woods, The Night Watch, Look to the Stars, Morbent Fel, The Valor Family...):
+#   Alliance only.
+# - Grant's Shield (79362), Silvia's Sword (79363), Ira's Dagger (96137) and Merrick's Bow (96138):
+#   no race limit in the data, but they start from items dropped by the ghosts of the zone and all
+#   four end with Sirra Von'Indi in Darkshire, an Alliance NPC in a town whose guards attack the
+#   Horde.
+# - Duskwood Mission I to XVIII (81730-81747) and Awaiting Word (236): removed in the data.
+# - An Unfortunate End (98372, a Night Watch Guard): no objectives, no text, no experience. Not a
+#   quest to route.
+# - Crimes Against Anatomy (78147): hidden in the data, a book found in Duskwood and handed in in
+#   the Undercity.
+# - The Nightmare's Corruption (8735) and Shrouded in Nightmare (8446): the dragons of the Twilight
+#   Grove portal, a world boss and the raid chain of the Scepter of the Shifting Sands.
+# - Rift Away (84213, warriors): a Westfall and Tirisfal quest; one of its golems has a stray place
+#   in Duskwood. Unfinished Business (6004): a Western Plaguelands quest the data ties here by
+#   mistake.
+# - The Craftsman's Writs handed in to Kzixx: random writs for crafted goods, not zone quests.
+#   Digging Through the Dirt (254): Alliance.
+# - No dungeon or class quest has a part in Duskwood for the Horde.
+#
+# The route: Stonard, for its flight path (the Horde has none in Duskwood); west through Deadwind
+# Pass to Beggar's Haunt for the first two parts; back east into the Swamp of Sorrows for the Mire
+# Lord in its north-west corner and the Shadow Panthers in the east; Desolace for a Deepstrider
+# tumor; back to Beggar's Haunt for the serum and the brew, and Stonard to hand it in. The trip to
+# Desolace sits in the middle because the chain asks for it: nothing can be handed in before.
+
+guide Duskwood
+faction horde
+levels 37 42
+zone
+
+# Stonard ---------------------------------------------------------------------------------------------
+
+map Swamp of Sorrows
+
+fpath 6026
+tip Stonard is the nearest Horde flight path: Duskwood has none (Darkshire's is Alliance). Beggar's Haunt is a short ride west of here, through Deadwind Pass.
+
+# Beggar's Haunt ---------------------------------------------------------------------------------------
+
+map Duskwood
+
+accept 1372
+tip Deathstalker Zraedus and Apothecary Faustin stand side by side at Beggar's Haunt, at the east edge of Duskwood. The Night Watch of Darkshire attacks the Horde: stay off the road further west.
+turnin 1372
+accept 1383
+
+# The Swamp of Sorrows: the Mire Lord and the Shadow Panthers ----------------------------------------
+
+map Swamp of Sorrows
+
+do 1383.2 at 5.5,31.4 mobs 1081 "Kill the Mire Lord in the north-west corner of the Swamp for the Mire Lord Fungus"
+tip Coming back through Deadwind Pass, turn north as soon as you enter the Swamp. The Mire Lord is alone, level 42.
+do 1383.1 spots 84.0,75.5 70.0,10.5 86.6,28.1 66.7,67.6 mobs 768 "Kill Shadow Panthers in the east of the Swamp for 5 Shadow Panther Hearts"
+tip Not every panther has a heart. The panthers roam the whole east side of the Swamp, from the south-east corner to the north-east: the markers show the main spots.
+
+# Desolace ----------------------------------------------------------------------------------------
+
+map Desolace
+
+do 1383.3 at 35.0,78.0 mobs 4686 4687 "Kill a Deepstrider Giant or Searcher east of Shadowprey Village for a Deepstrider Tumor"
+tip The giants are elite (38-40) and walk in the valley east of Shadowprey Village: pull one at a time, and bring help if you are near their level.
+
+# Back to Beggar's Haunt and Stonard ------------------------------------------------------------------
+
+map Duskwood
+
+turnin 1383
+accept 1388
+turnin 1388
+accept 1391
+tip Deathstalker Zraedus stands beside Faustin.
+
+map Swamp of Sorrows
+
+turnin 1391
+tip Infiltrator Marksen is held in the north-west part of Stonard, a few steps from the flight master.

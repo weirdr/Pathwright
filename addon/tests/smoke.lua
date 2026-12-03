@@ -5775,6 +5775,21 @@ do
     _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
     assert(total == 2, "both with the lead-in done: " .. total)
     completed[9399] = nil
+    -- A quest the character is too low for is passed, with what follows it, and comes back.
+    FG.Routes["zone-test"].steps[3].min = 50
+    playerLevel = 48
+    completed[9399] = true
+    completed[9301] = true
+    useRoute("zone-test")
+    FG.Guide:Resync()
+    assert(char.guide.step > 3, "too low for the quest: passed, step " .. char.guide.step)
+    _, _, total = FG.GuideBrowser.Completion({ name = "zone-test", route = FG.Routes["zone-test"] })
+    assert(total == 1, "and not counted for this character: " .. total)
+    playerLevel = 50
+    FG.Guide:Resync()
+    assert(char.guide.step == 3, "at its level it is taken: step " .. char.guide.step)
+    completed[9399], completed[9301] = nil, nil
+    FG.Routes["zone-test"].steps[3].min = nil
     -- A leveling guide leaves such a prerequisite alone (and, at level 60, has nothing here to pass
     -- for the lead-in: its steps are judged by their level alone).
     playerLevel = 46

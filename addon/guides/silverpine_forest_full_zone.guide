@@ -1,0 +1,492 @@
+# Silverpine Forest (full zone guide): every quest a Horde character can do in Silverpine Forest, in
+# one guide, at any level (its rogue quests of the dead drop ask for level 45). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/silverpine_forest_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 130, plus the quests whose givers, takers, objects or drops are in Silverpine Forest.
+# Givers, objectives, prerequisites and places are the data's. The route, the places fixed by hand
+# and the tips are those of our three guides that pass through the zone: Silverpine Forest (13-15),
+# Silverpine Forest (17-24) and Hillsbrad Foothills (22-24), which this guide contains for their
+# Silverpine parts. Not checked against a quest database or in the game.
+# Data correction: Wild Hearts (429) needs Lost Deathstalkers (428) handed in first; the data only
+#   calls 428 its breadcrumb, so its accept says `after 428` (as in Silverpine Forest (13-15)).
+#   One Last Drop (80454) has no prerequisite in the data, but its Modified Talisman is the fruit of
+#   Best Laid Plans (80453, Fahrad to Zan Shivsproket): its accept says `after 80453`.
+#   Shrewd Negotiations (97287) lists the Alliance's Heart of Disruption (92458) beside the Horde's
+#   (96984): its accept says `after 96984`.
+#
+# What it adds to those guides:
+# - The quests they only carried in or left: they are taken here (Delivery to Silverpine Forest 445,
+#   Until Death Do Us Part 264, Mura Runetotem 3301) and handed in here (Sample for Helbrim 1358,
+#   Journey to Hillsbrad Foothills 493, A Husband's Revenge 530).
+# - The Dalaran chain that ends at the Image of Archmage Modera, on the shore of Lake Lordamere:
+#   Blood in the Streets (92434, from Tarren Mill), Heart of Disruption (96984, whose Arcane Mote is
+#   inside the City of Dalaran, a dungeon: kept, since the chain cannot go on without it) and Shrewd
+#   Negotiations (97287).
+# - Dungeon quests given in the zone: Deathstalkers in Shadowfang (1098) and Arugal Must Die (1014,
+#   Shadowfang Keep), A Frightened Request (92401, the Ruins of Lordaeron), and for rogues The Horn
+#   of Xelthos (78261, Shadowfang Keep). They are taken and left to the dungeon.
+# - Class quests with a part in the zone:
+#   shamans: Call of Water (63, 100, 96), at the Brazier of Everfount;
+#   Undead rogues: The Deathstalkers (1886, 1898, 1899, 1978), Fenwick Thatros (1998) and Tools of
+#     the Trade (1999, the Ambermill Strongbox);
+#   rogues: One Last Drop (80454) and Biding Our Time (80455), at the dead drop of Pyrewood;
+#   warlocks: Devourer of Souls (1472), Hearts of the Pure (1476, Dalin Forgewright at the Greymane
+#     Wall; Corma Villard is in the Wetlands) and Hearts of the Lovers (65593, Avelina Lilly in
+#     Ambermill; Isaac Pearson is in the Barrens), then the two Bindings (1474, 65597);
+#   Undead and Windshaper paladins: Diplomatic Incident (91858) to The Debt (95034), with Lumina
+#     Windsinger's rescue from Fenris Keep; A Moon-Kissed Blade (95036) is taken and left (see below).
+# - Undead only: Supplying the Sepulcher and its bat errand (6321-6324); the builder keeps them for
+#   Undead characters.
+#
+# A quest taken outside the zone often follows another one (Altered Beings before Mura Runetotem,
+# Dalaran Patrols before Blood in the Streets, Brine's Call of Water before Islen's, Mennet Carkad
+# before The Deathstalkers): the guide does not do those. The addon passes such a quest, and its
+# steps, for a character who never did its lead-in.
+#
+# Left out:
+# - A Moon-Kissed Blade's follow-ups (95111, 95125, 95126, 95140 Old Fire-Eye): the blade's
+#   materials come from outside the zone (the Whitestone Oak Lumber from the Deadmines; the data has
+#   no source for the notes, the ingot and the gem), so the quest is left on the `leave` line and
+#   what follows it is not written.
+# - The Horn of Xelthos (78307, its second part, mailed after the first) and The Eye of Bhossca
+#   (78676, 78699): they follow a quest done alone inside Shadowfang Keep; the Eye is a Scarlet
+#   Monastery quest.
+# - The New Plague (95216, Theodore Griffs in Undercity, after A Recipe For Death 451) and The Book
+#   of Ur (1013, Keeper Bel'dugur in Undercity): given outside the zone and done wholly inside a
+#   dungeon (the Ruins of Lordaeron, Shadowfang Keep).
+# - Stewvul, Ex-B.F.F. and Scrying Goggles? No Problem! (8577, 8578, the crate at the Greymane
+#   Wall): steps of the Scepter of the Shifting Sands chain, a raid chain of Ahn'Qiraj.
+# - The Dalaran Digest (78127) and Ataeric: On Arcane Curiosities (79096): hidden in the data, book
+#   hand-ins without a quest text.
+# - Call of Water (1103, Tiev Mordune) and Water Sapta (972): not in the client.
+# - Graverobbers (358) and Helcular's Revenge (553): quests of Tirisfal Glades and Hillsbrad
+#   Foothills that only touch the zone's edge in the data.
+# - Alliance quests (An Alarming Request, Starving Arcane, Heart of Disruption 92458, Friend of the
+#   Kirin Tor, the Alliance warriors' Burning Blood), seasonal quests (Obsidian the Elder, the
+#   Flickering Flames), and the cloth donations and war effort collections whose goods also drop
+#   here: repeatable or city hand-ins, not zone quests.
+#
+# The route: first the quests to bring (Thunder Bluff, the Barrens, Ravenholdt, Tarren Mill, Brill,
+# Undercity); into the zone by the road from Tirisfal, Erland and the Ivar Patch; the Sepulcher
+# (flight path, hearthstone, everything it gives); a loop north (the wheat farm, the Dead Fields,
+# the Skittering Dark, the worgs); a second one (the Moonrage shackles, Quinn, the murlocs, the
+# Decrepit Ferry); a third (Ivar the Foul, Fenris Isle for the ichor, Alaric's head and Lumina,
+# Grimson the Pale, the Dalaran crate); Undercity and Brill for the chains that pass there; south to
+# Pyrewood Village, Ambermill and Beren's Peril; south again for the Greymane Wall and Ataeric, then
+# the Image of Modera, the islands of Lake Lordamere and Thule Ravenclaw in Fenris Keep. Then the
+# hand-ins: Undercity, Dalaran and Tarren Mill, the Image of Modera once more, Ravenholdt, the
+# Wetlands (warlocks), the Barrens, and Undercity for the warlocks' Bindings.
+
+guide Silverpine Forest
+faction horde
+levels 10 25
+zone
+leave 1014 1098 92401 78261 95036
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Thunder Bluff
+accept 264
+tip The quests of this first part are taken outside Silverpine Forest and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+
+map The Barrens
+accept 3301
+tip Tonga Runetotem, at the Crossroads, gives it after Altered Beings.
+accept 63 only shaman
+tip Islen Waterseer, on the coast south of Ratchet, gives it to shamans who brought her Brine's Call of Water. You need a Water Sapta at the shrine.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Alterac Mountains
+accept 80454 only rogue after 80453
+tip Zan Shivsproket, at Ravenholdt Manor, gives it to rogues who brought him Fahrad's Best Laid Plans: the Modified Talisman goes to a dead drop near Pyrewood Village.
+
+map Hillsbrad Foothills
+accept 92434
+tip Magus Wordeen Voidglare, in Tarren Mill, gives it after Dalaran Patrols.
+
+map Tirisfal Glades
+accept 445
+tip Apothecary Johaan is in the building next to Brill's inn.
+accept 91858 only paladin
+tip Danitha Morr gives it to Undead paladins.
+
+map Undercity
+accept 1886
+tip Undead rogues only: Mennet Carkad is in the Rogues' Quarter. Marion Call, the rogue trainer in Brill, sends you to him.
+accept 1998
+tip Undead rogues only, from level 16.
+accept 1472 only warlock
+tip Carendin Halgar is in the Temple of the Damned, in the Magic Quarter. Not for warlocks who took the Devourer of Souls of Orgrimmar.
+turnin 1472
+accept 1476 65593
+tip Godrick Farsan wants four hearts: Dalin Forgewright's and Avelina Lilly's are in Silverpine Forest, the other two come at the end of the guide.
+
+# Erland and the Ivar Patch ---------------------------------------------------------------------------
+
+map Silverpine Forest
+accept 435
+tip Follow the road from Undercity south-west into Silverpine Forest. Deathstalker Erland waits inside a house north-east of the Ivar Patch, just off the road. If he isn't there, someone else is escorting him: wait for him to come back.
+do 435 at 54.4,13.4
+tip He walks to Rane Yorick at the Ivar Patch, and worgs jump him on the way: keep them off him.
+do 1886 bg
+tip Undead rogues only. Astor Hadren, a messenger, walks the road between the Sepulcher and the north of the forest. Talk to him: he turns hostile, and his letter drops when he dies.
+turnin 435
+accept 449
+tip Wild Hearts, Rane's other quest, opens once Hadrec sends you to him: you come back for it.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+fpath 2226
+tip The Sepulcher is a crypt on the hill west of the road: Karos Razok, the bat master, stands outside.
+bind 6739
+turnin 449
+tip High Executor Hadrec is downstairs in the crypt.
+accept 3221 437 428 1098
+tip Deathstalkers in Shadowfang is a quest of Shadowfang Keep: the guide leaves it to the dungeon.
+turnin 3221 445
+accept 1359 447 493
+tip Apothecary Renferrel stands outside the crypt. Keep the Wolf Heart Samples for Undercity and Renferrel's Findings for Apothecary Lydon in Tarren Mill. Grizzled bears roam all of Silverpine: kill them as you meet them.
+accept 421 1014
+tip Dalar Dawnweaver walks around outside the crypt. Arugal Must Die is a quest of Shadowfang Keep: the guide leaves it to the dungeon.
+accept 477 516
+accept 92401
+tip Tabitha Heartweaver's husband vanished in the Ruins of Lordaeron, a dungeon: the guide leaves her quest to it.
+accept 6321
+tip Undead only: Deathguard Podrig stands by the crypt.
+turnin 6321
+accept 6323
+tip Undead only. Keep Podrig's Order for Undercity.
+turnin 264
+tip Yuriv's Tombstone is in the graveyard of the Sepulcher, a few steps south-east of Shadow Priest Allister: click it to leave Clarice's Pendant.
+turnin 3301
+turnin 91858 npc 248840 only paladin
+accept 91859 only paladin
+turnin 91859 only paladin
+accept 91860 only paladin
+tip Paladins: the Charred Remains are on Fenris Isle, where the guide goes later.
+do 421 at 51.0,40.5
+tip The Moonrage Whitescalps roam the slope just east of the Sepulcher, below the road; more wander north along it.
+turnin 421
+accept 422
+
+# The Brazier of Everfount (shamans) ---------------------------------------------------------------
+
+do 63 only shaman
+tip The shrine of Everfount is on the coast west of the Sepulcher: a tall tree stands against the rocks behind the inn, jump up the rocks beside it, head west over the ridge and drop down to the coast (the falls hurt a little). Stand next to the big standing stone by the ring-shaped pool and drink the Water Sapta: water elementals appear around the pool. Only one can be attacked, the corrupt one near the middle (level 22): kill it for the bracers.
+turnin 63 only shaman
+tip Put the bracers and the Remaining Drops of Purest Water on the Brazier of Everfount.
+accept 100 only shaman
+turnin 100 only shaman
+tip The Minor Manifestation of Water appears on the islet in the middle of the pool a few seconds later. It wanders off if you wait too long, and comes back after a few minutes.
+accept 96 only shaman
+tip Keep the Shard of Water for Islen Waterseer.
+
+# North: the wheat farm, the Dead Fields, the Skittering Dark, the Ivar Patch ---------------------------
+
+do 447.1 bg
+tip About every other bear gives a heart. The Giant Grizzled Bears of the north-west hills count too.
+do 422
+tip The wheat farm is north of the bridge, east of the road. The Dusty Spellbooks lie upstairs in the farmhouse: expect worgen to jump you there.
+do 437.2 at 45.9,21.3
+do 437.1
+tip The rot hide gnolls hold the Dead Fields, west of the road. Kill them until Nightlash, a banshee, appears among them: she carries the essence.
+do 447.2
+tip The Skittering Dark is the mine north-west of the Dead Fields: the Moss Stalkers are around and inside it, the Mist Creepers further north.
+turnin 428
+accept 429 after 428
+do 429
+tip The Mottled Worgs prowl the fields east of the Ivar Patch, towards Malden's Orchard.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+turnin 422
+accept 423
+turnin 437
+accept 438
+turnin 429
+accept 430
+
+# North again: the Moonrage, Quinn, the murlocs, the Decrepit Ferry ------------------------------------
+
+do 423.1 at 42.0,29.6
+do 423.2 at 43.7,31.2
+tip Moonrage Gluttons and Darksouls roam the wooded hills north-west of the Sepulcher, west of the road, and further north-west towards the Dead Fields. A shackle drops about one time in five: it takes a while.
+turnin 430
+tip Quinn Yorick lies upstairs in the farmhouse of the Ivar Patch.
+accept 91920
+do 91920 at 59.0,17.5 mobs 1767 1768
+tip The Vile Fin Shredders and Tidehunters crowd the north-west shore of Lake Lordamere, east of the Ivar Patch; the Lakestalkers and Oracles further east are level 18-20.
+turnin 438
+tip The Decrepit Ferry is on the lake shore east of the Sepulcher. Click the Corpse Laden Boat at the landing. The Ravenclaw undead around it are level 14-16: pull them one at a time.
+accept 439
+do 1998
+tip Undead rogues only: Fenwick Thatros (level 16) is by the Decrepit Ferry.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+turnin 423
+accept 424
+turnin 91920
+accept 91921
+turnin 439
+accept 440 443
+
+# Ivar the Foul, Fenris Isle, Grimson the Pale and the Dalaran crate -----------------------------------
+
+turnin 91921
+accept 425
+do 425
+tip Ivar the Foul waits in the barn of the Ivar Patch. Clear the Ravenclaw Slaves around it first, then fight him.
+turnin 425
+do 91860 only paladin
+tip Paladins: the Charred Remains lie at the south end of Fenris Isle (around 65,34), south of the keep.
+turnin 91860 only paladin
+accept 91861 only paladin
+do 443
+tip Fenris Isle lies in Lake Lordamere, north-east of the Sepulcher: swim across from the shore north of the Decrepit Ferry. The rot hide gnolls fill the isle; a bottle of ichor drops from about one in three. Thule Ravenclaw (an elite of level 24) is for a later trip, and the Rot Hide Bruiser (a rare of level 22) and Snarlmane (a rare of level 23) hit hard: fight them at full health, or leave them.
+turnin 91861 only paladin
+tip Paladins: Lumina Windsinger is held inside Fenris Keep.
+accept 91862 only paladin
+do 91862 only paladin
+tip The Fenris Isle Key drops rarely, from the Rot Hide Savages and Raging Rot Hides around the keep (and from the Bruiser and Snarlmane).
+turnin 91862 only paladin
+accept 96204 only paladin
+do 96204 at 65.5,23.3 only paladin "Escort Lumina Windsinger out of Fenris Keep"
+tip Stay with Lumina until she is safely out of the keep, south of it.
+accept 460 at 65.8,24.5 icon kill "Kill the rot hide gnolls of Fenris Isle until one drops A Talking Head, then read it: it starts a quest"
+tip The head drops rarely, from about one gnoll in fifty: keep killing for a while, or right-click the step to skip Alaric's quests.
+turnin 460
+tip The Shallow Grave is by the stable, at the east side of Fenris Keep.
+accept 461
+turnin 461
+tip The hidden alcove is in the south-west tower of the keep, behind the Dusty Shelf.
+accept 491
+tip Keep the Woven Wand for Bethor Iceshard in Undercity.
+do 424
+tip Swim back to the west shore and follow it south past the Decrepit Ferry: the Deep Elem Mine is in the hills beyond it, among the Moonrage Darksouls. Grimson the Pale is its foreman.
+turnin 477
+tip The Dalaran wizards keep a small camp by the road north of Pyrewood Village: the crate is there. Their Protectors guard it.
+accept 478
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+turnin 443
+accept 444
+tip Keep the Sample Ichor for Bethor Iceshard in Undercity.
+turnin 424
+accept 99
+turnin 478
+accept 481
+turnin 481
+accept 482
+turnin 482
+accept 479 95981
+turnin 96204 only paladin
+tip Paladins: Lumina Windsinger now stands at the Sepulcher.
+accept 95034 only paladin
+do 95034 icon talk npc 259620 only paladin
+turnin 95034 only paladin
+accept 95036 only paladin
+tip A Moon-Kissed Blade asks for materials from far outside Silverpine Forest (the Whitestone Oak Lumber is carried by the Goblin Woodcarvers of the Deadmines): the guide leaves it there.
+
+# Undercity and Brill ---------------------------------------------------------------------------------
+
+map Undercity
+turnin 6323
+tip Undead only: Gordon Wendham sells weapons in the Trade Quarter, where the bat lands.
+accept 6322
+turnin 6322
+accept 6324
+tip Undead only. Keep Gordon's Crate for Podrig.
+turnin 447
+accept 450
+tip Master Apothecary Faranell and Apothecary Zinge are in the Apothecarium, in the south-west of the city.
+turnin 1359
+accept 1358
+tip Keep the sample: Apothecary Helbrim, at the Crossroads, takes it at the end of the guide.
+turnin 444
+accept 446
+tip Bethor Iceshard is in the Magic Quarter, in the east of the city. Keep his scroll for Renferrel.
+turnin 491
+turnin 1886
+accept 1898
+tip Undead rogues only.
+turnin 1898
+accept 1899
+do 1899
+tip Andron Gant's shop is near the Apothecarium: the ledger is on the bookshelf behind him.
+turnin 1899
+accept 1978
+turnin 1978
+tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+turnin 1998
+accept 1999
+tip Undead rogues only. Talk to Estelle Gendry, in the Rogues' Quarter, before you leave: the quest needs her Thieves' Tools for the Ambermill Strongbox.
+map Tirisfal Glades
+turnin 440
+tip Magistrate Sevren is in the town hall of Brill, north of the zeppelin tower.
+accept 441
+map Undercity
+turnin 441
+tip Raleigh Andrean is in the Trade Quarter.
+accept 530
+tip Valdred Moray is at the Greymane Wall, in the far south of Silverpine Forest.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+map Silverpine Forest
+turnin 6324
+tip Undead only.
+turnin 446
+accept 448
+turnin 448
+accept 442
+tip This one is an elite quest: Thule Ravenclaw is an elite of level 24. He is for the last trip to Fenris Isle.
+
+# Pyrewood Village, Ambermill and Beren's Peril ----------------------------------------------------------
+
+turnin 80454 only rogue
+tip Rogues: the Dead Drop is hidden just north of Pyrewood Village.
+accept 80455 only rogue
+accept 78261 only rogue
+tip Rogues: The Horn of Xelthos is taken alone from inside Shadowfang Keep: the guide leaves it to the dungeon.
+accept 452
+tip Deathstalker Faerleia waits in the town hall, in the middle of Pyrewood Village.
+do 452
+tip The six councilmen of Pyrewood, all level 12-13 elites, come in soon after you accept: fight them beside Faerleia. Only Councilman Smithers' death counts.
+turnin 452
+do 99
+tip Every villager of Pyrewood is a level 13-15 elite, human by day and worgen by night: pull them one at a time. A shackle drops close to every other kill.
+do 450
+tip Berard's Bookshelf is in his study, in the village inn on the west side of Pyrewood.
+do 479
+tip From Pyrewood, walk back up the road and take its eastern fork into Ambermill. The Conjurors, at the east end of the village, carry a pendant about every other kill; the Protectors and Mages less often. The Conjurors are level 17-18: pull them one at a time.
+do 1999
+tip Undead rogues only: the Ambermill Strongbox is in the village, among the Dalaran wizards.
+do 65593.1 only warlock
+tip Warlocks: Avelina Lilly (level 22) is in Ambermill.
+do 516 bg
+tip Beren's Peril is the cave in the hills east of Pyrewood Village, south of Ambermill. The Ravenclaw Drudgers and Guardians (level 19-21) fill it: clear it one group at a time.
+accept 95884 at 59.0,71.4 icon kill "Kill the Ravenclaw undead in Beren's Peril until one drops a Note Scrap, then read it: it starts a quest"
+do 95884
+turnin 95884
+tip The Offering Stone stands at the back of the cave.
+accept 95883
+do 95883
+tip The same undead drop the Tortured Soul: keep fighting through the cave.
+turnin 95883
+accept 95885
+do 95885.1 at 58.1,69.8 mobs 212753 icon kill "Use the Tortured Soul at the Offering Stone and kill the Tortured Soul it calls up"
+tip Heal up first: the Tortured Soul is an elite of level 20.
+turnin 95885
+do 516
+tip Still short of Drudgers or Guardians? They come back fast in the cave.
+do 95981
+tip The Dalaran Watchers and Wizards stand in a large group just south-east of the cave, and around Ambermill, further north. The Wizards cast: kill them first, and pull the pairs apart.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+turnin 99
+accept 98298 98299
+turnin 450
+accept 451
+turnin 479 95981
+accept 480
+turnin 516
+
+# The Greymane Wall, Ataeric, the Image of Modera -------------------------------------------------------
+
+do 98298
+tip Follow the road south past Pyrewood towards the Greymane Wall: the Moonrage Bloodhowlers roam the fields on both sides of it.
+do 98299 bg
+tip The refugees camp in the field against the Greymane Wall, at the end of the road. Kill the Haggard and Sickly Refugees (level 18-20) as you come in.
+do 530
+tip Valdred Moray (level 21) stands among the refugees. Clear the ones around him and pull him alone.
+do 1476.1 only warlock
+tip Warlocks: Dalin Forgewright (level 20) is in the same camp.
+do 98299
+tip Not five of each yet? The refugees stand all along the camp, most of them at its east end.
+do 480
+tip Archmage Ataeric (level 22) stands among the Dalaran Conjurors and Warders on the east side of Ambermill: clear them around him, kill the Conjurors first, and pull them one at a time.
+turnin 92434
+tip The Image of Archmage Modera stands on the shore of Lake Lordamere, north-east of Ambermill, towards Dalaran.
+accept 96984
+tip The Arcane Mote is inside the City of Dalaran, a dungeon: it comes at the end of the guide.
+
+# The islands of Lake Lordamere and Fenris Keep ----------------------------------------------------------
+
+do 451.3 bg mobs 1958 1957 1909 1908
+tip The Hardened Tumor drops from any Vile Fin murloc, about one in twenty.
+do 451.1
+tip Swim out to the islands east of Fenris Isle (Lake Frenzies bite in the water). The Lake Skulkers roam the southern island, west of the Elder Lake Skulkers.
+do 451.2
+tip The Lake Creepers walk the island north of it, among the Vile Fin Tidecallers and Shorecreepers; the Elder Lake Creepers the island further north.
+do 451.3 at 78.8,30.9 mobs 1958 1957
+tip No tumor yet? Keep killing the Tidecallers and Shorecreepers around the Lake Creepers' island. At one in twenty it can take a while: right-click the step to skip the quest.
+do 442
+tip Thule Ravenclaw (an elite of level 24) is inside Fenris Keep, on Fenris Isle, west of the islands: bring a group, or come back stronger. Clear the gnolls around him and pull him alone; the Rot Hide Bruiser and Snarlmane roam the keep too.
+
+# The Sepulcher ---------------------------------------------------------------------------------------
+
+turnin 442
+tip High Executor Hadrec, downstairs in the crypt.
+turnin 98298 98299
+turnin 480
+
+# Undercity -------------------------------------------------------------------------------------------
+
+map Undercity
+turnin 451
+tip Master Apothecary Faranell is in the Apothecarium.
+turnin 530
+turnin 1999
+
+# Dalaran, Tarren Mill and the Image of Modera -----------------------------------------------------------
+
+map Alterac Mountains
+do 96984
+tip The Arcane Mote drops from the Shade of the Archmage, inside the City of Dalaran dungeon: this step needs a group.
+
+map Hillsbrad Foothills
+turnin 96984
+accept 97287 after 96984
+turnin 493
+tip Apothecary Lydon is inside the house on the west side of Tarren Mill's square.
+
+map Silverpine Forest
+turnin 97287 npc 269127
+tip The Image of Archmage Modera, on the shore of Lake Lordamere again.
+
+# Ravenholdt, the Wetlands and the Barrens ----------------------------------------------------------------
+
+map Alterac Mountains
+turnin 80455 only rogue
+tip Rogues: Fahrad is at Ravenholdt Manor.
+
+map Wetlands
+do 1476.2 only warlock
+tip Warlocks: Corma Villard (level 22) is in the north of the Wetlands (around 50,13).
+
+map The Barrens
+turnin 1358
+tip Apothecary Helbrim is at the Crossroads.
+turnin 96 only shaman
+do 65593.2 only warlock
+tip Warlocks: Isaac Pearson (level 22) is at Ratchet.
+
+# Undercity: the warlocks' Bindings ------------------------------------------------------------------------
+
+map Undercity
+turnin 1476 only warlock
+accept 1474 only warlock
+do 1474 at 86.6,27.1 mobs 5677 icon use "Use the Pure Hearts on the summoning circle and subdue the Summoned Succubus"
+tip Warlocks: the circle is beside Carendin Halgar, in the Temple of the Damned.
+turnin 1474 only warlock
+turnin 65593 only warlock
+accept 65597 only warlock
+do 65597 at 86.6,27.1 mobs 185335 icon use "Use the Lovers' Hearts on the summoning circle and subdue the Summoned Incubus"
+turnin 65597 only warlock

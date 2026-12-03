@@ -1,0 +1,423 @@
+# Dustwallow Marsh (full zone guide): every quest a Horde character can do in Dustwallow Marsh, in
+# one guide, at any level (most of its quests can be taken from 30 to 48; Bodley's Bloodkelp wants
+# 58). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/dustwallow_marsh_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 15, plus the quests whose givers, takers, objects or drops are in Dustwallow Marsh.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# the three leveling guides that pass through it, Dustwallow Marsh (36-37), Dustwallow Marsh &
+# Tanaris (43-44) and Tanaris & Dustwallow Marsh (47-48), which this guide contains for the marsh.
+# Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The Kor'kron of Alcaz Island: The Missing Kor'kron (95283, from Eitrigg in Orgrimmar), The Elite
+#   of the Elite (95284) and Right Place, Wrong Time (95285). What Sergeant Ulka asks next is done
+#   inside the Alcaz Prison, a dungeon, and is left out.
+# - The chains of the leveling guides to their end: Stinky's Escape (1270, Ratchet), The Black Shield
+#   (1276, Thunder Bluff), The Troll Witchdoctor, Marg Speaks, Report to Zor and Service to the Horde
+#   (1240, 1261, 1262, 7541), Deadmire (1205) and its follow-up Mirrorscale (97378, Feralas), both
+#   Cortello's Riddles (625, 626).
+# - Tabetha: Tabetha's Task (2861) and Tiara of the Deep (2846, a Zul'Farrak quest, left to the
+#   dungeon); the mages' wand chain (1947-1952) and robe chain (1953-1958); the warlocks' Orb of
+#   Orahil (4967, 1799, 4962, 4961, 4976).
+# - Nat Pagle: You Too Good. (6608) and Nat Pagle, Angler Extreme (6607), for fishers at 225. Its
+#   four fish are caught in Feralas, Desolace, Stranglethorn Vale and the Swamp of Sorrows.
+# - Quests of other zones with a part here: Razzeric's Tweaking (1187, the crate by the wreck),
+#   Ledger from Tanaris (4450, the Overdue Package; done whole, as the Tanaris guide does it), I See
+#   Alcaz Island In Your Future... (8970, the Bloodkelp of Alcaz Island).
+# - Two quests whose other parts lie in several other zones are taken, their part of the marsh is
+#   done, and they are left (leave): The Star, the Hand and the Heart (736, the Hand of Dagun; the
+#   Star is in the Alterac Mountains, the Heart in Stranglethorn Vale) and the shamans' Storm, Earth,
+#   and Fire (79361, the Twisted Water Totems of the Mirefin murlocs; the other totems drop in the
+#   Badlands, the Swamp of Sorrows and Desolace).
+#
+# A quest taken outside the zone often follows another one (Cortello's first riddle, Caught!, The
+# Eighteenth Pilot, the dungeon set chain before Bodley's Bloodkelp): the guide does not do those.
+# The addon passes such a quest, and its steps, for a character who never did its lead-in.
+#
+# Left out:
+# - Onyxia's Lair, a raid: its attunement (Emberstrife 6570, the Tests of Skulls 6582-6585,
+#   Ascension... 6601) and its quests. Seal of Ascension (4743), whose seal Emberstrife forges: its
+#   giver stands inside Blackrock Spire, a dungeon.
+# - No Orc Left Behind (95309), A Little Payback (96332) and Blood Red Bandanas (96334): done inside
+#   the Alcaz Prison dungeon.
+# - Jarl Needs a Blade (81570): the other version of 1203 (they exclude each other); it wants an item
+#   that is not in the realm's item data. The guide does 1203.
+# - Safety First (1188, 1189), after Razzeric's Tweaking: Shimmering Flats and Tanaris errands with
+#   no part in the marsh.
+# - RwlRwlRwlRwl! (79952): hidden in the data, a book found in the marsh and handed in in a capital.
+# - Nat's Measuring Tape (8227): its tackle box is inside Zul'Gurub, a raid.
+# - The Craftsman's Writs handed in to Mudcrush, Ugbert, The Ravenous and Tabetha: random writs for
+#   crafted goods, not zone quests.
+# - Alliance quests (Theramore, the Alliance side of the Shady Rest Inn and of Stinky's escape) and
+#   the removed quests of the zone (The "Chow" Quest, Vimes's Report, the Centaur Hoofprints drafts).
+#
+# The route: first the quests to bring, Kalimdor then the Eastern Kingdoms; into the marsh from the
+# Barrens by the burned Shady Rest Inn; Brackenwall Village; a loop east and north (Ogron and
+# Reethe, the spies, Stinky, Jarl, the Seaworn Altar, the Mirefin murlocs, Alcaz Island, the
+# Darkmist cave); Brackenwall; Jarl again, the Theramore docks, then south (Nat Pagle, the wreck,
+# Tabetha, Deadmire, the goblin camp, Stonemaul, the Den of Flame, the Musty Scroll); Brackenwall;
+# the eggs of Onyxia and the duel with Mok'Morokk. Then the hand-ins: Ratchet, Thunder Bluff,
+# Desolace, Feralas, the Shimmering Flats and Gadgetzan; Grom'gol, the Swamp of Sorrows, the
+# Monastery and Arathi for mages, the Hinterlands, Blackrock Mountain; back to the marsh for Marg's
+# pendant; Orgrimmar; and Uldaman and Tabetha a last time for mages.
+
+guide Dustwallow Marsh
+faction horde
+levels 35 48
+zone
+leave 2846 736 79361
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 95283
+tip The quests of this first part are taken outside Dustwallow Marsh and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+accept 2861
+tip Deino, the mage trainer in the Valley of Spirits, gives Tabetha's Task to every class.
+accept 1947 1953 only mage
+accept 6608 skill Fishing 225
+tip Lumak, the fishing trainer in the Valley of Honor, sends you to Nat Pagle.
+accept 4967 only warlock
+ah 1203.1 npc 8673
+tip "Swamp Eye" Jarl in the marsh wants a Moonsteel Broadsword. Nothing drops it: buy one here, or have a blacksmith make it.
+note "Buy 3 Soothing Spices from Xen'to, the cooking supplier, for Jarl" npc 3400
+tip Keep the spices: no Horde vendor in Dustwallow Marsh sells them.
+
+map Thunder Bluff
+accept 1205
+tip Melor Stonehoof stands on the Hunter Rise.
+
+map The Barrens
+turnin 4967 only warlock
+tip Menara Voidrender lives in the tower above Ratchet.
+accept 1799 only warlock
+accept 4962 only warlock alt 4963
+tip Her acolytes offer two paths that exclude each other: Shard of a Felhound, from Acolyte Wytula, or Shard of an Infernal, from Acolyte Magaz. The guide follows the felhound.
+
+map Desolace
+do 1799 only warlock
+tip The Burning Blade Summoners in the south of Desolace carry the Infernal Orb: about one in two drops it.
+do 4962 only warlock
+tip Use the Felhas Ruby on a Mana Eater, a felhound of southern Desolace, to catch its spirit.
+
+map The Barrens
+turnin 4962 only warlock
+
+map Thousand Needles
+accept 1187
+tip Razzeric, at the Mirage Raceway, gives it after The Eighteenth Pilot.
+accept 79361 only shaman
+tip Prate Cloudseer gives it to shamans after Eyes on the Sky. Only its Twisted Water Totems are in Dustwallow Marsh: the guide leaves the others to you (fire from the Dustbelcher ogres and Stonevault troggs of the Badlands, earth from the Lost Ones of the Swamp of Sorrows, air from the Maraudine centaurs of Desolace).
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 736
+tip Keeper Bel'dugur gives it after To the Undercity for Yagyin's Digest. Only the Hand of Dagun is in Dustwallow Marsh: Grel'borg the Miser, in the Alterac Mountains, carries the Star and Mogh the Undying, in Stranglethorn Vale, the Heart. The guide leaves those two to you.
+
+map Searing Gorge
+accept 4450
+tip The Wooden Outhouse at the Grimesilt Dig Site gives it once Caught! is handed in there. Take it before you use the key.
+do 4450.1
+tip The Goodsteel Ledger is in the outhouse.
+do 4450.2
+tip The Glassweb Spiders live around the dig site and north along the east side of the Gorge. Fewer than half drop a Solid Crystal Leg Shaft.
+
+map Swamp of Sorrows
+accept 625
+tip A Soggy Scroll, where the first of Cortello's riddles is handed in, gives the second.
+do 4450.4
+tip Jarquia, a level 46 murloc, walks the coast at the east end of the Swamp of Sorrows. He carries Goodsteel's Balanced Flameberge.
+
+# The Shady Rest Inn ----------------------------------------------------------------------------------
+
+map Dustwallow Marsh
+accept 1268
+tip The road from the Barrens, east of Camp Taurajo, enters the marsh by the burned Shady Rest Inn. Hoofprints, badge and shield are all on the ground at the inn, a few steps apart.
+accept 1269
+tip The badge is tiny: look closely.
+accept 1251
+
+# Brackenwall Village ---------------------------------------------------------------------------------
+
+accept 1177
+tip Mudcrush Durtfeet, an ogre, stands by the way north to Brackenwall.
+fpath 11899
+turnin 95283
+accept 95284
+accept 1201
+turnin 1268 1269 1251
+accept 1321
+turnin 1321
+accept 1322
+accept 1166
+tip The ogre overlord sits on his throne in the middle of the village.
+accept 98192
+accept 1168
+accept 1169
+tip Draz'Zilb stands in the small cave at the south end of the village.
+
+# East and north: Ogron and Reethe, the spies, Stinky, Jarl, the coast and Alcaz Island ---------------
+
+do 1322 bg
+tip Every Darkfang spider of the marsh can drop the venom sacs: kill those on your way all through this loop. The Lurkers are stealthed.
+do 1201 bg
+tip The Theramore Infiltrators are stealthed too: watch for the shimmer around Brackenwall.
+accept 1273
+tip Ogron leads you to Reethe and they talk; then a group attacks. Let Ogron take some of the hits, but keep him alive.
+do 1273 at 42.6,38.1
+do 1201
+tip Most of the spies lurk northeast of Brackenwall.
+accept 1270
+tip Clear the raptors around Stinky first. If he is not there, someone is escorting him: wait for him.
+do 1270 at 48.9,24.6
+tip Follow Stinky south to the bogbean leaves and keep the raptors off him.
+accept 1218
+do 1218 at 55.4,26.3
+turnin 1218
+accept 1206
+tip Jarl lives alone in Swamplight Manor, a ruined house.
+accept 1238
+tip The Loose Dirt is a small mound of earth just north of Jarl's house.
+do 736.2
+tip Dagun the Ravenous, a level 43 elite, carries the hand. His place is the Seaworn Altar, on the coast north of Swamplight Manor; Bel'dugur's Note tells what the altar wants.
+do 79361.1 bg only shaman
+do 1177 at 56.9,15.7
+tip The Mirefin murlocs crowd the shore north and northeast of Swamplight Manor. Shamans get the Twisted Water Totems from them too.
+do 79361.1 only shaman
+turnin 95284
+tip Sergeant Ulka is on Alcaz Island, off the coast north-east of the marsh: swim across. The Strashaz naga who hold the island are level 59-61 elites, so keep away from them.
+accept 95285
+do 95285 icon talk npc 260383 "Speak with Sergeant Ulka"
+turnin 95285
+tip What she asks next is done inside the Alcaz Prison, a dungeon: the guide stops here.
+do 1206
+tip The Darkmist spiders live in and around the Darkmist Cavern, northwest of Brackenwall.
+do 1322 at 39.6,26.3
+
+# Brackenwall Village ---------------------------------------------------------------------------------
+
+turnin 1201
+accept 1202
+turnin 1238
+turnin 1322
+accept 1323
+turnin 1323
+turnin 1273
+accept 1276
+
+# East again, then south: Jarl, the docks, Nat Pagle, the wreck, Tabetha ------------------------------
+
+turnin 1206
+accept 1203
+do 1203 at 55.4,26.3
+turnin 1203
+accept 1239
+tip Dig in the Loose Dirt again.
+do 1202
+tip The footlocker lies underwater beside the docks of Theramore. Swim in from the sea and keep clear of the guards on the piers.
+turnin 6608
+tip Nat Pagle fishes on a small island south of Theramore.
+accept 6607 skill Fishing 225
+tip None of his four fish swims here: the guide catches them on the way to the hand-ins.
+do 1187
+tip The Gizmorium Shipping Crate lies in the middle of the marsh.
+do 4450.3
+tip The Overdue Package is in a Damaged Crate a few steps from it.
+turnin 2861
+tip Tabetha lives in a hut in the middle of the marsh.
+accept 2846
+tip The Tiara of the Deep is carried by Hydromancer Velratha, inside Zul'Farrak: the guide leaves it to the dungeon.
+turnin 1947 1953 only mage
+accept 1948 1949 only mage
+accept 1954 only mage
+tip Tabetha's errands for mages lead far from the marsh: the guide does them with the hand-ins.
+turnin 1799 only warlock
+accept 4961 only warlock
+do 4961 only warlock
+tip The Demon of the Orb, a level 40 elite, comes by the hut, and the quest gives you three minutes to kill it.
+turnin 4961 only warlock
+accept 4976 only warlock
+do 1205
+tip Deadmire, a big pale-white crocolisk (level 45), patrols the river running north-east from Stonemaul Ruins, between about 47,56 and 47,61: follow the river until you spot him.
+
+# The Wyrmbog: the goblin camp, Stonemaul Ruins, the Den of Flame ------------------------------------
+
+accept 98205 98215
+accept 98231
+tip Drazzit and Gizzix stand by their pack kodo, Miss Melly.
+do 98215 bg
+tip Black Shed Dark Dragonscales lie on the ground everywhere in the Wyrmbog; the dragonkin drop them too.
+do 1169 bg
+do 98205 bg
+do 1168.1 bg
+do 1168.2 bg
+do 1168.2
+do 1166.1
+tip The snuff sits in Stonemaul Ruins, the old ogre village north of the goblins, now full of Firemane dragonkin.
+do 1168.1
+do 1166.2
+tip The grog is by the mouth of the Den of Flame, the cave west of Stonemaul Ruins.
+do 1168.3
+tip The Firemane Scalebanes guard the Den of Flame: pull them one at a time.
+do 1166.3
+tip The strongbox is at the back of the Den of Flame.
+do 98192
+tip The red Bloodfen raptors roam the Dragonmurk, just west of the Den of Flame.
+turnin 625
+tip The Musty Scroll lies on a rock inside a small cave in the south-west of the marsh. Mobs respawn fast there: be quick.
+accept 626
+tip The third riddle leads to the Hinterlands.
+do 98231
+tip Wyrmtail is a small plant growing among the whelps, most of it east of the goblin camp.
+do 1169
+tip Tongues and hearts drop from both the hatchlings and the whelps.
+do 98215
+do 98205
+turnin 98205 98215
+turnin 98231
+
+# Brackenwall Village ---------------------------------------------------------------------------------
+
+turnin 1177
+turnin 1166
+turnin 1168
+turnin 98192
+turnin 1169
+accept 1170
+turnin 1170
+accept 1171
+turnin 1171
+accept 1172
+turnin 1202
+turnin 1239
+accept 1240
+tip Nazeer sends the head to a witchdoctor at the Grom'gol Base Camp, in Stranglethorn Vale.
+
+# The eggs of Onyxia and the overlord -----------------------------------------------------------------
+
+do 1172
+tip The eggs sit in nests in broken tree stumps across the Wyrmbog in the far south (around 53,72, 56,75, 52,83 and 56,81), several to a nest, with dragonkin guarding them: clear the guards, then click the eggs to destroy them.
+turnin 1172
+accept 1173
+do 1173 at 36.4,31.4 mobs 4500 icon kill "Fight Overlord Mok'Morokk until he gives up"
+tip He is a level 45 elite but hits like a much bigger one (crits near 800) and has lots of health; he turns on you as soon as you accept and yields at about a third of his health. He can be feared, rooted and kited. Bring help if you are near his level.
+turnin 1173
+
+# The hand-ins: Kalimdor ------------------------------------------------------------------------------
+
+map The Barrens
+turnin 1270
+tip Mebok Mizzyrix is in Ratchet.
+turnin 4976 only warlock
+
+map Thunder Bluff
+turnin 1276
+tip Mosarn is on the Hunter Rise, like Melor Stonehoof.
+turnin 1205
+accept 97378
+
+map Desolace
+do 1954 only mage
+tip The Burning Blade Summoners in the south of Desolace carry the Infernal Orb: about one in two drops it.
+do 6607.3
+tip The Sar'theris Striker is fished off the Sar'theris Strand, the coast of Desolace.
+
+map Feralas
+do 97378
+tip Mirrorscale, a level 48 wind serpent, spawns under the bridge just west of Dire Maul (about 49,46), roughly every 3 minutes.
+do 6607.1
+tip Feralas Ahi is fished in the Verdantis River.
+
+map Thunder Bluff
+turnin 97378
+
+map Thousand Needles
+turnin 1187
+tip Razzeric's next errands, Safety First, have no part in the marsh: the guide leaves them out.
+turnin 1949 only mage
+tip Magus Tirth stands at the Mirage Raceway.
+accept 1950 only mage
+do 1950 only mage
+tip The quest sends you to "Plucky" Johnson, a few steps from Tirth.
+turnin 1950 only mage
+accept 1951 only mage
+
+map Tanaris
+turnin 4450
+tip Krinkle Goodsteel is the smith of Gadgetzan.
+
+# The hand-ins: the Eastern Kingdoms ------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 1240
+tip Kin'weelay stands by his cauldron at the Grom'gol Base Camp.
+accept 1261
+tip The Bubbling Cauldron beside him gives it.
+do 6607.4
+tip The Savage Coast Blue Sailfin is fished off the Savage Coast, the west coast of Stranglethorn Vale.
+
+map Swamp of Sorrows
+do 6607.2
+tip Misty Reed Mahi Mahi is fished off the Misty Reed Strand, the east coast of the Swamp of Sorrows.
+
+map Tirisfal Glades
+do 1951 only mage at 82.6,33.8 "Take the book Rituals of Power inside the Scarlet Monastery"
+tip The book Rituals of Power is inside the Scarlet Monastery, a dungeon: this step needs a group.
+
+map Arathi Highlands
+do 1948.2 only mage
+tip Tabetha's Instructions say how the Bolt Charged Bramble is made.
+do 1948.1 only mage
+tip Jade is a gem: miners find it now and then, and the auction house sells it.
+
+map The Hinterlands
+turnin 626
+tip Cortello's Treasure is a chest behind the big waterfall on the coast: swim in under the falls.
+
+map Searing Gorge
+
+# Back to the marsh: Marg's pendant, Nat Pagle and Tabetha --------------------------------------------
+
+map Dustwallow Marsh
+do 1261 mobs 4405 4404 4403 4401 4402 14236 at 56.0,63.5
+tip Every Muckshell can drop the pendant, but only about one in twenty does: keep killing.
+turnin 6607
+turnin 1948 1951 only mage
+accept 1952 only mage
+turnin 1952 only mage
+turnin 1954 only mage
+accept 1955 only mage
+do 1955.1 only mage
+tip The Demon of the Orb, a level 40 elite, comes by the hut, and the quest gives you three minutes to kill it.
+turnin 1955 only mage
+accept 1956 only mage
+turnin 1261
+accept 1262
+
+# Orgrimmar -------------------------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 1262
+tip Zor Lonetree stands in the Valley of Wisdom.
+accept 7541
+turnin 7541
+
+# Mages: Uldaman and Tabetha's last quests ------------------------------------------------------------
+
+map Badlands
+do 1956 only mage at 44.6,12.1 "Take an Obsidian Power Source from the Obsidian Sentinel inside Uldaman"
+tip The Obsidian Sentinel, a level 42 elite, is inside Uldaman, a dungeon: this step needs a group.
+
+map Dustwallow Marsh
+turnin 1956 only mage
+accept 1957 only mage
+do 1957 only mage
+tip The Mana Surges rise by Tabetha's hut: you have ten minutes for the twelve.
+turnin 1957 only mage
+accept 1958 only mage
+turnin 1958 only mage

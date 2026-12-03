@@ -24,7 +24,8 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
     zone                          a full zone guide: every quest of a zone, whatever the character's
                                   level (the addon lists it under "Full Zone Guides", passes no step
                                   for its level, and passes a quest whose lead-in quest, taken
-                                  outside the guide, was never done)
+                                  outside the guide, was never done, or that the character is
+                                  still too low for; `levels` is the zone's own range, for show)
     next <guide name>             the guide that follows (the addon opens it when this one ends);
     next horde|alliance <name>    the one that follows for that faction (a guide both factions play)
     carry <quest> ...             quests taken in the guide before, handed in here
@@ -1311,6 +1312,8 @@ for qid in sorted({s["q"] for s in steps if s["k"] == "accept"} - left):
         warn(line, f"quest {qid} has objectives but no 'do' step")
 # A quest planned before the character can take it (its minimum level): a grind first.
 for s in steps:
+    if guide.get("zone"):
+        break  # taken at any level: the addon passes a quest the character is too low for
     if s["k"] == "accept" and s.get("min") and s.get("lvl") and s["lvl"] < s["min"] and not s.get("line"):
         warn(s["_line"], f"{s['_q']['name']} ({s['q']}) needs level {s['min']}, planned at {s['lvl']}: add a grind "
              f"before it, or take it later")

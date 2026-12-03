@@ -1,0 +1,920 @@
+# Stranglethorn Vale (full zone guide): every quest a Horde character can do in Stranglethorn Vale,
+# Booty Bay and Grom'gol included, in one guide, at any level from 48 on. Not a leveling guide: it
+# follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/stranglethorn_vale_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 33 and 35 (Booty Bay), plus the quests whose givers, takers, objects or drops are in
+# Stranglethorn Vale. Givers, objectives, prerequisites and places are the data's. The routes
+# through the zone, the places given by hand and most tips are those of the four leveling guides
+# that pass through it: Stranglethorn Vale (37-38), Stranglethorn Vale & Swamp of Sorrows (41-43)
+# and (46-47), and Stranglethorn Vale, Swamp of Sorrows & Blasted Lands (50-51), which this guide
+# contains for their Stranglethorn parts. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The quests they left out for their drop rates or their trips: Bloody Bone Necklaces (596) and
+#   Split Bone Necklace (598), the last two parts of Mok'thardin's Enchantment (571, 573), and All's
+#   Well That Ends Well (95327).
+# - The chains that leave the zone, to their end: Dream Dust in the Swamp and the Fool's Stout
+#   (1116-1120, 1122), the last Goblin Sponsorship (1183), Sunken Treasure (670), Trollbane (638),
+#   Report to Rog'mar (95141), Twice Misplaced Trust (97332), Marg Speaks (1261), Tran'rek (2864),
+#   Stoley's Debt, Stoley's Shipment and Deliver to MacKinley (2872-2874), Cortello's three riddles
+#   (624-626), Whiskey Slim's Lost Grog (580) and Grim Message (2932), both done in the Hinterlands.
+# - Quests taken elsewhere with a part here: Pearl Diving (705, the Badlands) and Encrusted Tail
+#   Fins (1107, the Shimmering Flats), both at the Vile Reef; The Hand of Rastakhan (8182), handed in
+#   on Yojamba Isle; The Formation of Felbane and what Galvan the Ancient makes of it (3621, 3625,
+#   3626); On the Lam, Cherry for Your Thoughts? and No Honor Among Thieves (79235, 79236, 79242);
+#   the three OOX robots (648, 836, 2767) and An OOX of Your Own (3721); Basilisks: Should
+#   Petrification be Feared? (79535), a book in the Crystalvein Mine; State Secrets (96379).
+# - The Drowned City (95775): Kin'weelay's tablets are inside the Drowned City, a dungeon, but A Tale
+#   Spun Around the Fire (96078), handed in at Sen'jin Village, cannot be had without it.
+# - Profession quests: the Mithril Order of the blacksmiths (2757, 2760-2765), Gnome Engineering
+#   (3637, 3642, 3643), Tribal Leatherworking (5148).
+# - Class quests: Components for the Enchanted Gold Bloodrobe (4781, 4782, warlocks), Terror of the
+#   Desert Skies (78823, 78830, hunters).
+# - Quests of other zones with one part here, which the guide does and then leaves to you (the
+#   leave line): The Star, the Hand and the Heart (736: the Legacy Heart of Mogh the Undying; the
+#   Star is in the Alterac Mountains, the Hand in Dustwallow Marsh), Warsong Supplies (6571: the Axe
+#   Shipment on the docks of Booty Bay; the rest is in Ashenvale), My Little Friends (93176: the
+#   Arbor Tarantula; the two other insects are in the Arathi Highlands and Desolace), Nat Pagle,
+#   Angler Extreme (6607, fishers: the Savage Coast Blue Sailfin; three more fish in Feralas,
+#   Desolace and the Swamp of Sorrows) and Cyclonian (1712, warriors: the Bloodscalp Tusks).
+#
+# A quest taken outside the zone often follows another one (Delivery to the Gnomes before The
+# Rumormonger, Highway Robbery before On the Lam, the distress beacons before the OOX robots,
+# Confront Yeh'kinya before The Hand of Rastakhan...): the guide does not do those. The addon passes
+# such a quest, and its steps, for a character who never did its lead-in (a zone guide judges the
+# prerequisites no guide plans).
+#
+# Left out:
+# - Zul'Gurub, a raid: the quests of the Zandalar on Yojamba Isle (the class trinkets 8041-8148, the
+#   Paragons of Power 8053-8079, The Heart of Hakkar 8183, A Collection of Heads 8201, the coins,
+#   bijous and honor tokens 8195-8246).
+# - Events: the Stranglethorn Fishing Extravaganza (Master Angler 8193 and the rare fish) and the
+#   arena chest (Arena Master 7810, Arena Grandmaster 7838).
+# - The Bloodsail Buccaneers' own quests (Dressing the Part 9272, Avast Ye, Scallywag 1036, Avast Ye,
+#   Admiral! 4621): they want Bloodsail reputation and the death of Baron Revilgaz and Fleet Master
+#   Seahorn, who give half of Booty Bay's quests. Traitor to the Bloodsail (9259) is a repeatable
+#   reputation turn-in.
+# - Inside the Drowned City, a dungeon, and leading to nothing more: The Only Good Brinescale...
+#   (95776), Shady Saltseers (95789), The Saltseer Captain (95791).
+# - A Fine Mess (2904): given inside Gnomeregan. The Sparklematic 5200! (2951) is done there too.
+# - Pix Xizzix's level 60 errands (Show Me the Money! 83934, In Demand 96075-96088): their papers
+#   and coins come from the last bosses of dungeons and raids.
+# - The Troll Scroll (79731, priests): the data does not say where the Deciphered Troll Scroll comes
+#   from.
+# - The Craftsman's Writs handed in to goblins of the zone: random writs for crafted goods.
+# - Not in the game: the old Smotts quests (615, 618, 620), Enticing Negolash (619, the lifeboat's own
+#   hidden quest), Filling the Soul Gem (593), Fool's Stout (1127), Membership Card Renewal (3645),
+#   Fine Gold Thread (4785). Stranglethorn Fever at Unbagwa (349) is hidden too, but it is how the
+#   fangs are spent and Mokk is called: the guide keeps it.
+# - Alliance quests (the Rebel Camp, Kurzen, the Stone of the Tides...) and seasonal quests (the two
+#   Lunar Festival elders).
+# - What follows the chains that only pass through: Death From Below (667, Arathi), Sigil of Strom
+#   (639, Arathi), The Eighteenth Pilot (1186, the Shimmering Flats), Report to Zor (1262), Tran'rek's
+#   Scarab Shells (inside Zul'Farrak), the rest of the Bloodrobe (4783 on), Uniting the Shattered
+#   Amulet (3627, the Blasted Lands).
+#
+# The route: first the quests to bring, the Eastern Kingdoms then Kalimdor, ending in Ratchet for
+# the boat. Booty Bay, and three loops from it (north: the trunk, Mok'rash, the cove, the naga, the
+# gorillas and Mokk, Gorlash; the Wild Shore and Negolash; the Bloodsail ships, the bottles and
+# Jaguero Isle). Grom'gol, the weeds and the Vile Reef. Nesingwary's camp and its loops, as the
+# leveling guide rides them (around the camp; west to Zul'Kunda and Yojamba Isle; south and east to
+# the lake, the Venture Co. camp, Galvan and the Kurzen compound; Sin'Dall and Bhag'thera).
+# Grom'gol; down the road past Se'Jib and the Jungle Stalkers to Booty Bay; the ogres, the Snapjaws,
+# the camp and Zul'Kunda again; the Vile Reef and Zul'Kunda a third time for the heads; the Mosh'Ogg
+# mound, the Skullsplitter ruins and Tethis; the south (the Venture Co. site, the Crystalvein Mine,
+# the Zanzil camps, the gorillas) to Booty Bay; the elder crocolisks, the camp, Mai'Zoth and King
+# Bangalash; Booty Bay, the Holy Spring and Yenniku; Grom'gol and the camp a last time. Then the
+# hand-ins: the Swamp of Sorrows and Booty Bay, the Badlands, Arathi, the Riverglades, Undercity,
+# Sen'jin, Ratchet, Dustwallow Marsh, the Shimmering Flats and Tanaris, Booty Bay, the Shimmering
+# Flats again with the Fool's Stout, the Hinterlands, and Booty Bay, Grom'gol and the camp to end.
+
+guide Stranglethorn Vale
+faction horde
+levels 30 50
+zone
+leave 736 1712 6571 6607 93176
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 736
+tip The quests of this first part are taken outside Stranglethorn Vale and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Keeper Bel'dugur, in the Apothecarium, gives it after To the Undercity for Yagyin's Digest. Only the Legacy Heart is in Stranglethorn Vale: the Star is in the Alterac Mountains and the Hand in Dustwallow Marsh, and the guide leaves those to you.
+
+map Alterac Mountains
+accept 1712 only warrior
+tip Bath'rah the Windwatcher gives it to warriors after The Windwatcher. Its 30 Bloodscalp Tusks drop only in Stranglethorn Vale; the Liferoot and the Essence of the Exile are yours to find.
+
+map The Hinterlands
+accept 836
+tip The robot OOX-09/HL gives it once its distress beacon, a rare drop in the Hinterlands, has led you to it.
+do 836 at 79.1,61.4 "Escort OOX-09/HL to the shore beyond Overlook Cliff"
+tip The robot sits on the biggest island of the lake west of Skulk Rock. It walks east to the coast; stay with it. When it calls out danger, ride ahead and take the ambush off it: three owlbeasts (46) south of Skulk Rock that enrage when low (kill one at a time), then three Vilebranch Ambushers (47) in the woods north of Jintha'Alor that execute below 20%.
+
+map Arathi Highlands
+accept 669
+tip Shakes O'Breen, at Faldir's Cove, sends a gem to Booty Bay once the first two Sunken Treasure quests are done.
+
+map Badlands
+accept 705
+tip Rigglefuzz camps by the road in the middle of the Badlands. His Blue Pearls are in the Giant Clams of the Vile Reef.
+accept 78823 only hunter at 12.6,75.5
+do 78823 only hunter at 12.6,75.5
+tip Hunters only: right-click the Primitive Drawing the Dustbelcher ogres and Stonevault troggs drop. Hemet Nesingwary takes it.
+
+map Swamp of Sorrows
+accept 93176
+tip Amaryllis Webb stands in the west of the swamp. Only her Arbor Tarantula lives in Stranglethorn Vale: the Hay Weevil is in the Arathi Highlands and the Flesh Picker in Desolace, and the guide leaves those to you. Keep her Entomology Starter Kit.
+
+map Riverglades
+accept 95295
+tip Friz Frazzlespark, at Powderfuse Port, gives it after Smuggler's Bargain.
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+ah 339.1 npc 8673
+tip Barnil Stonepot at Nesingwary's camp collects the 15 pages of The Green Hills of Stranglethorn. They drop rarely, from all over the jungle; the auction house sells them for a few silver each. Only the 15 page numbers listed here exist (1, 4, 6, 8, 10, 11, 14, 16, 18, 20, 21, 24, 25, 26 and 27).
+ah 339.2 npc 8673
+ah 339.3 npc 8673
+ah 339.4 npc 8673
+ah 340.1 npc 8673
+ah 340.2 npc 8673
+ah 340.3 npc 8673
+ah 340.4 npc 8673
+ah 341.1 npc 8673
+ah 341.2 npc 8673
+ah 341.3 npc 8673
+ah 341.4 npc 8673
+ah 342.1 npc 8673
+ah 342.2 npc 8673
+ah 342.3 npc 8673
+note "Buy 10 Barbecued Buzzard Wings at the auction house, for Negolash (optional)" npc 8673
+tip Negolash only comes when someone puts 10 Barbecued Buzzard Wings and 5 Junglevine Wine (sold in Booty Bay) in Captain Smotts' lifeboat. A cook can make the wings from Buzzard Wings with the recipe instead. No wings? Skip Facing Negolash.
+accept 2842
+tip Sovik is in the building next to Nogg, in the Valley of Honor. He sends you to Scooty in Booty Bay.
+accept 2757 skill Blacksmithing 210
+tip Ox, in the Valley of Honor, gives it to blacksmiths after The Old Ways.
+
+map Azshara
+accept 3621
+tip Loramus Thalipedes, on his island in the Bay of Storms, gives it after Azsharite: a long chain that starts with the Fallen Hero of the Horde. Galvan the Ancient forges the weapon.
+
+map Ashenvale
+accept 6571
+tip Locke Okarr is at the camp down the road south of Splintertree Post. Only his Axe Shipment waits in Booty Bay: the saw blades, the oil and the rope are in Ashenvale, and the guide leaves those to you.
+
+map Desolace
+accept 5763
+tip Roon Wildmane, at Shadowprey Village, sends you to Hemet Nesingwary.
+accept 79235
+tip Bibbly F'utzbuckle, at Kormek's Hut, gives it after Highway Robbery.
+
+map Feralas
+accept 2767
+tip The robot OOX-22/FE gives it once its distress beacon, a rare drop in Feralas, has led you to it: it waits just past the first part of the yeti cave.
+do 2767 at 45.6,43.4 icon text "Escort OOX-22/FE to the dock on the Forgotten Coast"
+tip It is hard alone: three ambushes come along the way. Three yetis (46) just outside the cave before the road, three gorillas (43) after the robot turns north on the main road, then four gnolls (41-43, one a caster) at the fork after the stone bridge by a waterfall. Save your long cooldowns for the gnolls.
+
+map Tanaris
+accept 648
+tip The robot OOX-17/TN gives it once its distress beacon, a rare drop in Tanaris, has led you to it.
+do 648 at 66.8,24.0 "Escort OOX-17/TN to Steamwheedle Port"
+tip The robot walks on its own and is weak (level 42): stay close, or you fail the escort. Two ambushes come: three scorpids (47) at the first ridge, and three Wastewander near the end; kill the Scofflaw among them first, it executes anyone under 20% health.
+accept 8182
+tip Prospector Ironboot, at Steamwheedle Port, gives it after Confront Yeh'kinya, the end of a chain through Zul'Farrak and the Sunken Temple. Molthor is on Yojamba Isle.
+
+map Thousand Needles
+accept 1115
+tip Kravel Koalbeard stands in the camp of the Mirage Raceway, on the Shimmering Flats. The Rumormonger follows Delivery to the Gnomes.
+accept 5762
+accept 1107
+tip Wizzle Brassbolts wants the fins of the Saltscale murlocs of the Vile Reef, once Salt Flat Venom and Hardened Shells are done.
+
+map Dustwallow Marsh
+accept 1240
+tip Nazeer Bloodpike, at Brackenwall Village, gives it after The Severed Head.
+accept 6607 skill Fishing 225
+tip Nat Pagle sits on a small island off the coast of Dustwallow Marsh, south-west of Theramore. Only one of his four fish swims off Stranglethorn Vale: the three others are in Feralas, Desolace and the Swamp of Sorrows, and the guide leaves those to you.
+
+map The Barrens
+accept 1180
+tip Gazlowe is upstairs in the big house in the middle of Ratchet. He sends you on to Wharfmaster Lozgil in Booty Bay, once the first Goblin Sponsorship is done.
+accept 3637 skill Engineering 200
+tip Tinkerwiz, in Ratchet, hands engineers the Manual of Engineering Disciplines. Only for those who want to be gnome engineers: Oglethorpe's pledge is for good.
+accept 4781 only warlock
+do 4781 only warlock at 62.5,35.5 icon text "Have a Gold Bar in your bags"
+tip Menara Voidrender, in Ratchet, sends warlocks to Xizk Goodstitch with a Gold Bar, after the first Components for the Enchanted Gold Bloodrobe: bring one.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+fpath 2858
+tip Gringer keeps his bats on the balcony at the top of the inn.
+bind 6807
+turnin 1180
+tip Wharfmaster Lozgil stands on the docks at the north of the bay.
+accept 1181
+do 6571.2
+tip The Warsong Axe Shipment is a crate on the docks.
+turnin 1181
+accept 1182
+tip Baron Revilgaz is on the top floor of the inn, on the balcony.
+turnin 669
+tip Fleet Master Seahorn stands on the same balcony. Leave his Sunken Treasure for the way out.
+turnin 1115
+tip Krazek and Kebok stand on the top floor of the inn; Crank Fizzlebub is on its ground floor. Leave Dream Dust in the Swamp, Tran'rek, Zanzil's Secret and the other errands out of the zone: the guide takes them when it leaves for them.
+accept 201
+accept 189 213
+accept 605
+turnin 79235
+tip Tokal is in the inn.
+accept 79236
+do 79236 at 27.0,77.2 npc 2832 icon talk "Buy a Cherry Grog from Nixxrax Fillamug"
+tip Nixxrax Fillamug tends the bar of the inn.
+turnin 79236
+turnin 2842
+accept 2843
+do 2843 at 27.6,77.4 icon text "Wait by Scooty while he calibrates the Goblin Transponder"
+turnin 2843
+tip The transponder on Scooty's pad now takes you to the entrance of Gnomeregan, a dungeon, in Dun Morogh.
+turnin 648
+tip Oglethorpe Obnoticus is in the hut right above First Mate Crazz on the main dock of Booty Bay: take the ramp up.
+turnin 836
+turnin 2767
+accept 3721
+tip He offers it once all three robots are home.
+turnin 3721
+turnin 3637
+accept 3642 skill Engineering 200
+do 3642 at 28.4,76.3 icon use "Sign Oglethorpe's Pledge of Secrecy"
+tip Signing makes you a gnome engineer for good: leave these steps out if you want goblin engineering.
+turnin 3642
+accept 3643 skill Engineering 200
+do 3643 at 28.4,76.3 icon text "Make 6 Mithril Tubes, an Accurate Scope and 2 Advanced Target Dummies"
+tip All three are made by engineers.
+turnin 3643
+turnin 2757
+accept 2760 skill Blacksmithing 210
+turnin 4781
+turnin 95295
+tip Caravaneer Ruzzgot stands by the docks.
+accept 95322
+accept 96379
+tip Rix Xizzix takes the Document Box of Alcaz Island, for those who found it at the end of More Valuable Than Gold.
+do 96379 at 28.5,75.8 icon text "Give Rix Xizzix the Document Box"
+turnin 96379
+accept 575
+tip Drizzlik has a shop on the upper walkway on the far side of the bay.
+accept 595
+tip First Mate Crazz stands on the main dock.
+accept 606
+tip "Sea Wolf" MacKinley is on the top floor of the house under the big hanging shark.
+accept 617
+tip Privateer Bloads walks around the docks.
+accept 348
+tip Fin Fizracket lies under an upturned, broken boat on the lowest level of Booty Bay.
+accept 8551
+tip Captain Hecklebury Smotts stands on the docks at the north of the bay.
+
+# North of Booty Bay: the trunk, Mok'rash, the cove, the naga, the gorillas and Gorlash ----------------
+
+do 95322 at 29.9,71.0 icon use "Open the Bloodsail Trunk on the hill just outside Booty Bay"
+tip The trunk looks like a treasure chest, behind a tree on the hill right outside the Booty Bay tunnel. Two level 36 pirates jump you when you open it.
+accept 8552 at 23.3,72.1 "Kill Mok'rash for the Monogrammed Sash, then read it"
+tip Mok'rash is a level 50 elite ogre who walks the shore just north-west of Booty Bay: bring a group, or kite him. He hits hard but can be feared and slowed, and he can be pulled back to the Booty Bay guards once he is well hurt. He respawns slowly: skip him if he isn't up.
+turnin 595
+tip The letter lies on top of a barrel in the middle of the pirate camp, in the cove north of Booty Bay.
+accept 597
+do 617
+tip The naga explorers hunt along the beach north of the cove.
+do 606
+tip The Elder Mistvale Gorillas live in the jungle east of the cove, across the road, and more of them just west of the road.
+note "Kill Elder Mistvale Gorillas and Silverback Patriarchs for ten Gorilla Fangs" at 33.2,65.2 have 2799 349 x10
+tip The fangs are for Witch Doctor Unbagwa, who calls Mokk the Savage with them.
+accept 349
+tip Witch Doctor Unbagwa hides in a small cave just north-east of the gorillas. He offers Stranglethorn Fever only to a player who carries the ten Gorilla Fangs: take the quest and hand it in at once.
+do 349 at 35.1,60.7 icon text "Hold the ten Gorilla Fangs"
+turnin 349
+tip Hand in as soon as you have taken the quest: the ten fangs are spent here and the waves start.
+do 348
+tip The fangs start Unbagwa's summoning: three gorillas, then four with a named one, then Mokk the Savage (a white gorilla) with the last wave. You get a few seconds to eat and drink between waves. Keep your cooldowns for the second wave; in the third, kill only Mokk and loot his heart, which counts even if you die afterwards.
+do 8551
+tip Gorlash is a level 47 elite sea giant who walks the shore east of Booty Bay: bring a group. Too strong? Pull him back to the Booty Bay guards at the tunnel: the chest still drops as long as you do more than half of the damage.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 95322
+accept 95325
+tip The ledger Ruzzgot sends you to is in the Venture Co. camp by Lake Nazferiti, far to the north.
+turnin 597
+accept 599
+turnin 599
+accept 604
+tip Fleet Master Seahorn stands on the balcony upstairs.
+accept 587
+tip Deeg is upstairs in the inn.
+accept 576
+turnin 606
+tip "Shaky" Phillipe waits on the dock where the boats land.
+accept 607
+turnin 607
+tip Leave MacKinley's next quest, Voodoo Dues, for a later visit: its three Zanzil henchmen are for the ride south from Grom'gol.
+turnin 617
+turnin 348
+turnin 8551
+turnin 8552
+accept 8553
+turnin 8553
+tip Sprogger stands a few steps from the captain.
+accept 8554
+note "Buy 5 Junglevine Wine from Nixxrax Fillamug at the bar of the inn (only if you have the wings)" npc 2832
+
+# The Wild Shore: the Bloodsail pirates and Negolash --------------------------------------------------
+
+do 604.1 bg
+do 587 bg
+do 576 bg
+accept 95385 at 29.4,81.3 "Loot a Torn Mystical Scroll from a Bloodsail Warlock and read it"
+tip The warlocks fight in the pirate camps on the Wild Shore.
+do 604.2
+do 604.3
+tip The charts and the orders each lie at one of three spots: the big pirate camp on the peninsula (around 26,82: on a crutch by the tailoring trainer, or on the northern pile of crates by a tent), the little rowboat beside it (27,83), or the tent of the small camp (29,80).
+do 604.1
+do 587
+do 576
+tip Any Bloodsail pirate can carry Dizzy's Eye, about one in ten.
+do 8554
+tip Click Captain Smotts' Ruined Lifeboat (around 32,82, a little bump of the Bloodsail beach before the first tent) and put in the 10 wings and 5 wines: Negolash, a level 52 elite giant, wades in from the north. Bring a group, or pull him to the Booty Bay guards, as long as you do most of the damage.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 604
+accept 608
+turnin 587
+turnin 576
+turnin 95385
+tip Dudd Fizzlescroll takes the scroll.
+turnin 8554
+
+# The Bloodsail ships, the bottles and Jaguero Isle --------------------------------------------------
+
+do 608.2
+tip Each captain waits in the back room one staircase down (no deeper) in his own Bloodsail ship south of Booty Bay: Keelhaul in the western ship, Firallon in the middle one, Stillwater in the lone eastern one. The crews respawn fast, flee when hurt, and the swabbies' Gouge drops a pet's hold on them.
+do 608.3
+accept 624 at 30.6,90.2 "Find Cortello's Riddle, a rolled-up scroll below deck on one of the ships, and read it"
+tip The scroll lies below deck on one ship only, often Stillwater's lone eastern ship: look on each as you clear it. It is the first of three riddles: the second is in the Swamp of Sorrows.
+do 608.1
+accept 594 at 36.6,77.1 "Open Half-Buried Bottles on the beach until one holds a Carefully Folded Note, then read it"
+tip The small green bottles lie at the water's edge along the beaches east of Booty Bay. Several kinds of note come out of them: only the Carefully Folded Note starts the quest.
+turnin 594
+tip Princess Poobah stands on a small hill in the north-east of Jaguero Isle (around 38,80). Level 50 beasts roam the isle, stealthed panthers among them; none follows you into the sea.
+accept 630
+do 630
+tip King Mukla is a level 50 elite ape on the south of the isle: bring a group. He fears: clear the apes around him first, so a fear doesn't run you into them.
+turnin 630
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 608
+tip Fleet Master Seahorn, on the balcony at the top of the inn.
+
+# Grom'gol Base Camp ----------------------------------------------------------------------------------
+
+fpath 1387
+turnin 1240
+tip Kin'weelay stands by the Bubbling Cauldron in Grom'gol. Leave Marg Speaks, which the cauldron offers next, and the errands of Nimboya and the Commander out of the zone: the guide takes them when it leaves.
+accept 629 596
+accept 568
+tip Commander Aggro'gosh paces around the middle of the camp.
+accept 581
+tip Nimboya stands in the north part of the camp.
+accept 570
+tip Far Seer Mok'thardin wants claws and a fang from the Shadowmaw Panthers and tigresses far to the north-east: you get them on a loop from Nesingwary's camp.
+accept 97453
+tip Gemmil is a child standing inside the camp.
+
+# Around the camp and west: the weeds and the Vile Reef ---------------------------------------------
+
+do 97453
+tip The Carnivorous Weeds grow just outside the walls of Grom'gol, north and east of it.
+do 1107 bg
+do 705 bg
+do 629
+tip The tablet lies on the sea floor among the sunken ruins of the Vile Reef, west of Grom'gol. Elite murlocs guard it: pull them one at a time and watch your breath.
+do 705
+tip The Giant Clams lie on the sea floor all over the reef; each holds a pearl.
+do 1107
+tip Every Saltscale murloc of the reef has a fin. They are elite, and you fight them under water.
+do 6607.4
+tip Fishers only: the Savage Coast Blue Sailfin is fished off the Savage Coast, the west coast of Stranglethorn Vale.
+
+# Nesingwary's camp -----------------------------------------------------------------------------------
+
+do 201 at 35.7,10.6 icon text "Find Nesingwary's camp, by the river north of Grom'gol"
+turnin 5762
+turnin 5763
+turnin 78823 only hunter
+accept 78830 only hunter
+tip Hemet hands hunters an Empty Bait Cage with the quest: keep it. Gharrik is back in the Badlands, where the guide goes at the end.
+accept 583
+turnin 583
+accept 194
+accept 185
+accept 190
+accept 338 339 340 341 342
+tip Barnil Stonepot takes the pages of The Green Hills of Stranglethorn, a chapter at a time.
+do 339 340 341 342 bg
+tip Every page you loot or buy counts; you hand in the chapters before the guide rides on to Grom'gol.
+
+# Around the camp: young tigers, young panthers, crocolisks -------------------------------------------
+
+do 575 bg
+tip The River Crocolisks swim in the river beside the camp and further east; not every one has a good skin.
+do 185
+tip The Young Stranglethorn Tigers prowl all around the camp.
+do 190
+tip The Young Panthers stalk the jungle east of the camp.
+do 575
+turnin 185
+accept 186
+turnin 190
+accept 191
+
+# West: tigers, panthers, the Ruins of Zul'Kunda, Yojamba Isle, raptors and basilisks ----------------
+
+do 186 bg at 29.8,10.4
+do 191 bg
+tip Tigers and panthers share the hills between the camp and the ruins.
+accept 97328 late
+tip The Thoroughly Scavenged Supplies are the wreckage of a crashed zeppelin on the hill west of the camp.
+do 97328 bg
+tip The Stolen Shipments are crates lying around the Ruins of Zul'Kunda.
+do 189 bg
+do 581 bg
+do 596 bg
+tip About one Bloodscalp troll in six carries a Bloody Bone Necklace, and Kin'weelay wants 25: the guide comes back to these ruins twice more, so take what drops and move on.
+tip Warriors on Cyclonian: collect only Nimboya's 9 tusks here. Players report that handing in Hunt for Yenniku takes every Bloodscalp Tusk you carry, so Bath'rah's 30 come after it, on the next visit to the ruins.
+accept 97329
+tip Zimmix Sputterspark, a goblin, is locked in a cage in the south of the ruins.
+do 97329
+tip The key is a rare drop from any of the Bloodscalp trolls in the ruins: it will come while you collect the rest.
+do 97328
+do 189
+do 581
+turnin 97329
+accept 97331
+do 97331 at 26.9,11.4 icon text "Escort Zimmix Sputterspark out of the ruins to the east"
+tip Zimmix makes for the east edge of the ruins: stay close and pull the trolls off him.
+turnin 8182
+tip Molthor stands on Yojamba Isle, off the coast west of the ruins: swim across.
+do 605 bg
+do 194
+tip The Stranglethorn Raptors hunt in the jungle south of the ruins.
+do 605
+tip The Crystal Spine Basilisks bask on the rocks south of the ruins, beside the raptors.
+do 186 at 29.8,10.4
+do 191
+turnin 186
+accept 187
+turnin 191
+accept 192
+turnin 194
+accept 195
+
+# South and east: the elder tigers, the Lashtail raptors, the Venture Co. camp, the Shadowmaw
+# panthers, Galvan and the Kurzen compound -------------------------------------------------------------
+
+do 192 bg at 48.7,21.9
+do 187
+tip The Elder Stranglethorn Tigers keep to the hills south of Nesingwary's camp.
+do 195 at 37.9,19.8
+tip The Lashtail Raptors hunt in the jungle south-west of Lake Nazferiti; more roam south toward Grom'gol.
+do 568 at 37.9,19.8
+do 1182
+tip Kill Foreman Cozzle in his house in the Venture Co. camp, on the shore of Lake Nazferiti, for his key, then open the footlocker beside him.
+turnin 95325
+tip The ledger is upstairs in the Venture Co. building by the lake.
+accept 95326
+do 95326
+tip The agent waits inside the building but respawns only every 7-10 minutes. If he is dead, do what is around and come back for him.
+do 213
+tip The Venture Co. Geologists work around the same camp.
+do 93176.1
+tip The Arbor Tarantulas crawl around the Venture Co. camp. Use what is in Amaryllis Webb's Entomology Starter Kit to catch one.
+do 570 at 48.7,22.2
+tip The Shadowmaw Panthers prowl unseen east of the lake. The fang drops rarely from the Stranglethorn Tigresses among them: kill every tigress you see.
+do 192 at 48.7,21.9
+turnin 2760
+tip Galvan the Ancient, of the Mithril Order, camps east of the lake, between Zul'Gurub and the Mosh'Ogg mound.
+accept 2761 2762 2763 skill Blacksmithing 210
+do 2761 at 50.6,20.5 icon text "Bring 40 Iron Bars and 40 Mithril Bars"
+tip Galvan's three lessons each cost bars, and the last two a few Truesilver Bars and Citrines: bring them, or come back with them.
+do 2762 at 50.6,20.5 icon text "Bring 40 Mithril Bars and 5 Truesilver Bars"
+do 2763 at 50.6,20.5 icon text "Bring 40 Mithril Bars and 4 Citrines"
+turnin 2761 2762 2763
+accept 2764 skill Blacksmithing 210
+tip Trenton Lighthammer is in Gadgetzan: the guide goes there at the end.
+accept 2765 skill Blacksmithing 210
+do 2765 at 50.6,20.5 icon text "Claim your reward from Galvan the Ancient"
+turnin 2765
+turnin 3621
+accept 3625
+do 3625 icon text "Wait for Galvan to forge your weapon"
+turnin 3625
+tip Choose the sword, the dagger or the staff.
+accept 3626
+tip The Fallen Hero of the Horde is in the Swamp of Sorrows: the first stop on the way out.
+accept 97047
+tip Wendel is locked in a cage at the edge of the Kurzen compound, north of the lake.
+do 97047
+tip The key drops from the Kurzen soldiers; the uniform is in a supply crate inside the compound.
+turnin 97047
+accept 97048
+tip Wendel wants word taken to Booty Bay.
+turnin 187
+accept 188
+turnin 192
+accept 193
+turnin 195
+accept 196
+tip The Jungle Stalkers are far down the road south: the guide rides there from Grom'gol.
+turnin 339 340 341 342
+do 338 at 35.66,10.53 icon get
+tip Barnil binds each chapter for you when you hand in its pages. A page short? Keep the chapters you have: the guide comes back to Barnil three more times.
+turnin 338
+
+# Sin'Dall and Bhag'thera -------------------------------------------------------------------------------
+
+do 188
+tip Sin'Dall, a rare silver tigress, prowls the top of the hill south-west of the camp, among the elder tigers.
+do 193
+tip Bhag'thera, a level 40 elite panther, spawns at about 48,20 or 48,28 and prowls the hills between them, east of the lake.
+
+# Grom'gol --------------------------------------------------------------------------------------------
+
+turnin 568
+accept 569
+turnin 581
+accept 582
+turnin 570
+accept 572
+turnin 629
+accept 95748
+tip Kin'weelay gives you a hide and charcoal for a tablet in the Ruins of Zul'Kunda.
+turnin 97453
+tip Nerrist, the cook of the camp, takes the weeds.
+
+# Down the road to Booty Bay: Se'Jib and the Jungle Stalkers ------------------------------------------
+
+accept 5148 skill Leatherworking 225 alt 5145 5146
+tip Se'Jib stands south-east of Grom'gol, on the way down the road. He wants a Wild Leather Vest and a Wild Leather Helmet, yours to make, after Master of the Wild Leather. Handing it in makes you a Tribal leatherworker for good, and closes Dragonscale and Elemental Leatherworking.
+do 5148 at 36.5,34.1 icon text "Make a Wild Leather Vest and a Wild Leather Helmet"
+turnin 5148
+do 572 bg
+do 196
+tip The Jungle Stalkers hunt west of the road, north-west of the Gurubashi Arena.
+do 572
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 201
+turnin 189 213
+accept 209
+turnin 605
+accept 600
+accept 621 late
+accept 609 late
+tip "Sea Wolf" MacKinley, on the top floor of the house under the big hanging shark.
+turnin 1182
+tip Baron Revilgaz, on the balcony at the top of the inn. Leave his next errand, back to the Shimmering Flats, for the way out.
+turnin 97048
+turnin 575
+accept 577
+turnin 97328
+tip Wharfmaster Lozgil stands on the docks at the north of the bay.
+turnin 97331
+turnin 95326
+tip Caravaneer Ruzzgot. Leave his last errand for the way out.
+
+# From Grom'gol: the ogres, the Snapjaws, the camp and Zul'Kunda again ----------------------------------
+
+do 569
+tip The ogres camp on the hill just east of Grom'gol.
+do 577
+tip The Snapjaw Crocolisks lie along the river north-east of the ogres, toward Lake Nazferiti.
+turnin 188
+turnin 193
+turnin 196
+accept 197
+do 582 bg
+tip The Shrunken Heads drop from the same Bloodscalp trolls as before, in the Ruins of Zul'Kunda.
+do 596 bg
+do 1712.2 bg only warrior
+tip Warriors only: Bath'rah's 30 Bloodscalp Tusks drop from the same trolls. Hunt for Yenniku is handed in, so they are safe now.
+do 95748
+tip Use the hide and charcoal on the tablet in the ruins on the hill.
+do 582
+do 1712.2 only warrior
+
+# Grom'gol --------------------------------------------------------------------------------------------
+
+turnin 569
+accept 97386
+turnin 582
+accept 584
+turnin 95748
+accept 95770
+accept 95773
+turnin 572
+accept 571
+tip The Aged Gorilla Sinew is a very rare drop of the Elder Mistvale Gorillas north of Booty Bay, about one gorilla in sixty: the guide hunts it on its ride through the south.
+
+# The Vile Reef, and the Bloodscalp chiefs ------------------------------------------------------------
+
+do 95773 bg
+do 95770 at 22.4,27.2 icon text "Swim west of the Vile Reef to the cavern entrance of the Drowned City"
+do 95773
+tip The Brinescale murlocs swim around the Vile Reef, west of Grom'gol.
+do 584
+tip Gan'zulah and Nezzliok are in the upper ruins of the Bloodscalp camp, Zul'Kunda, north of the reef, among many trolls: clear a path first.
+do 596
+tip The last of the 25 necklaces: any Bloodscalp troll can carry one.
+
+# Grom'gol --------------------------------------------------------------------------------------------
+
+turnin 95773
+turnin 95770
+accept 95775
+tip The four tablets are inside the Drowned City, the dungeon whose entrance you just found: it needs a group. Without one, right-click the next step: the tale for Sen'jin Village is passed with it.
+turnin 584
+accept 585 586
+tip The Bubbling Cauldron stands next to Kin'weelay: it gives both.
+turnin 596
+accept 598
+do 95775 at 22.4,27.2 icon use "Make rubbings of the four Tablets of I'lalai inside the Drowned City"
+tip Use Kin'weelay's hide and charcoal on each tablet, inside the dungeon.
+turnin 95775
+accept 96078
+tip Master Gadrin is in Sen'jin Village, in Durotar: the guide goes there at the end.
+
+# The Mosh'Ogg mound, the Skullsplitter ruins and Tethis -----------------------------------------------
+
+do 97386
+tip The Mosh'Ogg of the mound, far east of Grom'gol, are level 43-44 elites: pull them one at a time.
+do 209 bg
+do 598 bg
+tip About one Skullsplitter troll in six carries a Split Bone Necklace, and Kin'weelay wants 25.
+do 586.1 bg
+tip The hunters roam the lower level of the ruins. The headhunters and berserkers stand on the upper level to the east (around 48,43), only four or five of each: kill the mystics there too, their spawns can come back as headhunters.
+do 586.2 bg
+do 586.3 bg
+accept 95384 at 45.4,35.6 "Kill Skullsplitter Mystics until one drops the Partial Mystical Notes, and read them to start the quest"
+do 95384
+do 585.1
+tip The three trophy skull piles stand in three different Skullsplitter ruins.
+do 585.3
+do 585.2
+do 586.4
+tip Ana'thek the Cruel waits with two guards in a cave on the lower level of the Ruins of Zul'Mamwe (around 44,44): skirt the ruins along the right-hand wall to reach it, and clear the guards before you pull him. He has an execute that hits very hard on a wounded target, so keep your health up.
+do 736.3
+tip Mogh the Undying, a level 44 elite witch doctor of the Skullsplitter trolls, stands in the Ruins of Zul'Mamwe: bring help.
+do 586.1
+do 586.2
+do 586.3
+do 209
+do 598
+do 197
+tip Tethis is a level 43 elite raptor that spawns at one of three spots north-west of the Gurubashi Arena (around 31,43, 28,43 or 31,40, by a broken wagon), west of the Skullsplitter ruins across the road. Clear the pairs of raptors around first. His Tendon Rip slows you, but he can be slowed and feared too.
+
+# Grom'gol --------------------------------------------------------------------------------------------
+
+turnin 97386
+turnin 585 586
+accept 588
+turnin 588
+accept 589
+tip The shards come from the basilisks of a mine in the south: the ride that follows goes there.
+turnin 598
+
+# The south: the Venture Co. site, the Crystalvein Mine, the Zanzil camps and the gorillas -------------
+
+do 600
+tip The Venture Co. miners, tinkerers and surveyors work the big site south of the Skullsplitter ruins, by the Crystalvein Mine.
+do 589
+tip Only the Ironjaw Basilisks inside the Crystalvein Mine drop the shards, and often do; the Thrashtail Basilisks outside don't. The entrance is at about 41.8,50.1, east of the Ruins of Jubuwal across the road.
+accept 79535 at 41.5,50.8 "Pick up the Research Notes in the Crystalvein Mine and read the book"
+do 79535 at 41.5,50.8 icon get "Keep the book in your bags"
+tip Owen Thadd, in Undercity, takes the book: the guide goes there at the end.
+do 621 bg
+do 609.1
+do 609.2
+tip Maury and Jon-Jon are at the Ruins of Jubuwal, west of the mine across the road: Jon-Jon by the campfire, Maury inside a set of walls.
+do 609.3
+tip Chucky "Ten Thumbs" is at the Ruins of Aboraz, the Zanzil camp by the sea, south of the mine: on the beach side, just outside the walls in a corner.
+do 621
+tip Farm the mixture at the Ruins of Aboraz by the sea (around 40,59): the mobs there stand apart and pull one at a time, while Jubuwal's are packed together. Leave Zanzil the Outcast himself alone; the witch doctors flee when they are hurt.
+do 571
+tip The Elder Mistvale Gorillas, north of Booty Bay on both sides of the road. About one in sixty has the sinew: right-click the step to leave Mok'thardin's last two quests out.
+
+# Booty Bay -------------------------------------------------------------------------------------------
+
+turnin 609
+accept 613
+tip Maury's Key is on the Mosh'Ogg ogres of the mound.
+turnin 621
+turnin 600
+turnin 209
+turnin 95384
+turnin 577
+accept 628
+
+# From Grom'gol: the elder crocolisks, the camp, Mai'Zoth and King Bangalash ----------------------------
+
+turnin 589
+accept 591
+turnin 571
+accept 573
+do 628
+tip The Elder Saltwater Crocolisks are level 38 elites on the beach north of Grom'gol (around 29,24). They share spawn points with the plain Saltwater Crocolisks: if no elder is up, kill plain ones along the beach until one appears.
+turnin 197
+accept 208
+do 613
+tip The Mosh'Ogg ogres of the mound, east of Lake Nazferiti, are elites: pull them one at a time. Any of them can drop the key, the lords and the butchers most often.
+do 591
+tip Mai'Zoth, a level 47 elite ogre, waits in the last room of the cave at the back of the Mosh'Ogg mound, with a guard that joins the fight: bring a group. Crowd-control the guard if you can and kill Mai'Zoth first.
+do 208
+tip King Bangalash, a level 43 elite white tiger, stands among the bones on the hilltop at about 38,34, east of the road south of Grom'gol. Clear the panthers around the hill first. At half health he calls two tigers, and they stay if you fail, with two more each new try: make the first attempt count.
+turnin 591
+accept 592
+
+# Booty Bay, the Holy Spring and Yenniku --------------------------------------------------------------
+
+turnin 628
+turnin 613
+accept 1116 late
+tip From here on the guide takes the errands that lead out of the zone. Krazek's dust comes from the Swamp of Sorrows.
+accept 2864 late
+accept 1183 late
+tip Baron Revilgaz: the last Goblin Sponsorship goes back to Pozzik at the Shimmering Flats.
+accept 670 late
+tip Fleet Master Seahorn sends you back to Shakes O'Breen in the Arathi Highlands.
+accept 79242 late
+tip Tokal, in the inn.
+accept 580 late
+tip Whiskey Slim tends the bar. His bottles are on the beaches of the Hinterlands.
+accept 2872 late
+accept 4782 late only warlock
+tip Xizk Goodstitch, for Menara Voidrender in Ratchet.
+accept 97332 late
+tip Wharfmaster Lozgil's package is for Wharfmaster Whizzbuzz at Powderfuse Port, in the Riverglades.
+accept 95327 late
+tip Caravaneer Ruzzgot's shipment goes back to Friz Frazzlespark at Powderfuse Port.
+do 573.1
+tip The naga explorers hunt along the beach north of the pirates' cove, north of Booty Bay.
+do 573.2
+tip The Holy Spring is a pool at the Nek'mani Wellspring, just east of that beach.
+do 592 icon use "Use the Soul Gem on Yenniku, then talk to him"
+tip Yenniku stands inside the first corridor of the Ruins of Aboraz (around 39,58). Don't fight him: the gem stuns him, and after a few seconds you can talk to him to fill it.
+
+# Grom'gol and Nesingwary's camp, on the way out -------------------------------------------------------
+
+turnin 592
+turnin 573
+accept 638 late
+tip Nimboya sends you to Zengu in Hammerfall, in the Arathi Highlands.
+accept 2932 late
+tip He also gives you his pike, for the Witherbark trolls of the Hinterlands.
+accept 95141 late
+tip Krom'rosh is at Rog'mar, in the Riverglades.
+accept 1261 late
+tip Marg Speaks comes from the Bubbling Cauldron next to Kin'weelay. The pendant is on the Muckshells of Dustwallow Marsh.
+turnin 208
+tip Hemet Nesingwary, at the hunters' camp north of Grom'gol.
+
+# The Swamp of Sorrows, and Booty Bay -------------------------------------------------------------------
+
+map Swamp of Sorrows
+do 1116 at 13.4,61.0 mobs 741 740
+tip The whelps at the western entrance of the swamp drop the dust; the dragonkin of the east drop it too.
+turnin 624
+tip The Soggy Scroll is under water, below the bridge on the road west to Deadwind Pass.
+accept 625
+tip The second riddle leads to a cave in Dustwallow Marsh.
+turnin 3626
+tip The Fallen Hero of the Horde stands alone by the road in the south-west of the swamp. Leave Uniting the Shattered Amulet: it is a group quest of the Blasted Lands.
+
+map Stranglethorn Vale
+turnin 1116
+accept 1117
+
+# The Badlands, Arathi, the Riverglades and Undercity ---------------------------------------------------
+
+map Badlands
+turnin 705
+do 78830 only hunter
+tip Hunters only: Gharrik (level 40) moves around the Dustbowl, south of Lotwil's camp.
+
+map Arathi Highlands
+turnin 670
+tip Shakes O'Breen is at Faldir's Cove. Leave Death From Below, his next quest.
+turnin 79242
+tip Illari Duskfeather stands on the east coast, east of Witherbark Village (around 94,71), next to her loot cache: the quest has you find her and get the key to it.
+turnin 638
+tip Zengu is in Hammerfall. Leave the Sigil of Strom.
+
+map Riverglades
+turnin 95141
+turnin 97332
+tip Wharfmaster Whizzbuzz stands a little east of Friz Frazzlespark, on the docks of Powderfuse Port.
+turnin 95327
+
+map Undercity
+turnin 79535
+tip Owen Thadd takes the book.
+
+# Kalimdor: Sen'jin, Ratchet, Dustwallow Marsh, the Shimmering Flats and Tanaris -----------------------
+
+map Durotar
+turnin 96078
+tip Master Gadrin is in Sen'jin Village.
+
+map The Barrens
+turnin 4782 only warlock
+tip Menara Voidrender, in Ratchet. Leave the rest of the robe.
+
+map Dustwallow Marsh
+do 1261 mobs 4405 4404 4403 4401 4402 14236 at 56.0,63.5
+tip Every Muckshell can drop the pendant, but only about one in twenty does: keep killing.
+turnin 1261
+tip Nazeer Bloodpike, at Brackenwall Village. Leave Report to Zor.
+turnin 625
+tip The Musty Scroll lies on a rock inside a small cave in the south-west of the marsh. Mobs respawn fast there: be quick.
+accept 626
+tip The third riddle leads to a treasure in the Hinterlands.
+
+map Thousand Needles
+turnin 1117
+tip Kravel Koalbeard, at the Mirage Raceway.
+accept 1118
+turnin 1107
+tip Wizzle Brassbolts takes the fins.
+turnin 1183
+tip Pozzik. Leave The Eighteenth Pilot.
+
+map Tanaris
+turnin 2864
+tip Tran'rek is in Gadgetzan. Leave his Scarab Shells: they are inside Zul'Farrak.
+turnin 2764
+tip Trenton Lighthammer works in Gadgetzan.
+turnin 2872
+tip Stoley is at Steamwheedle Port.
+accept 2873 late
+do 2873
+tip The stolen cargo is on the second floor of the house on the west side of the pirates' cove, Lost Rigger Cove. Four or five pirates wait at the foot of its stairs and come together: be ready for the whole group.
+turnin 2873
+accept 2874
+
+# Booty Bay, and the Fool's Stout ---------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 2874
+turnin 1118
+tip Crank Fizzlebub. Bring Kravel's Scheme with you.
+accept 1119
+tip The Fool's Stout spoils two hours after you take it, and the quest's timer keeps running while you are logged out: go straight to Kravel at the Shimmering Flats.
+
+map Thousand Needles
+turnin 1119
+tip Kravel first: the Fool's Stout has a two-hour timer.
+accept 1120
+turnin 1120
+tip Give the stout to the Gnome Pit Boss next to Kravel.
+accept 1122
+tip Kravel offers it once the gnomes have their stout. It is for Crank Fizzlebub in Booty Bay.
+
+# The Hinterlands -------------------------------------------------------------------------------------
+
+map The Hinterlands
+do 2932 bg mobs 2649 2650 2651 2652 2653 2654 "Kill Witherbark trolls for 20 Witherbark Skulls"
+tip The Scalpers and Zealots of Zun'watha, the Witherbark camp south of the road in the west of the Hinterlands, drop the skulls Nimboya wants; so do the trolls of Hiri'watha, the bigger village to the east (around 31,58).
+do 2932 at 23.4,58.1 icon use "Load the skulls onto Nimboya's Pike, then plant Nimboya's Laden Pike in Zun'watha"
+tip With 20 skulls, right-click Nimboya's Pike to turn it into Nimboya's Laden Pike, then use the laden pike in the middle of the village.
+do 580
+tip Whiskey Slim's Pupellyverbos Port: small cobalt-blue bottles standing on the shore north and south of Revantusk Village, on the east coast, a few inside the village; none under water. Turning ground clutter down makes them easy to spot.
+turnin 626
+tip Cortello's Treasure is a chest behind the big waterfall on the coast north of Revantusk Village: swim in under the falls.
+
+# Booty Bay, Grom'gol and Nesingwary's camp, to end -----------------------------------------------------
+
+map Stranglethorn Vale
+turnin 1122
+turnin 580
+turnin 2932
+tip Nimboya, at Grom'gol.
+turnin 78830 only hunter
+tip Hunters only: Hemet Nesingwary, at his camp.

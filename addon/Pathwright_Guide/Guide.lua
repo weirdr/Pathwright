@@ -697,6 +697,9 @@ function IsDone(step, index)
         if ParentDone(step) then return true, true end
         -- Profession quest (optional): skipped without the skill it needs.
         if ProfessionMissing(step) then return true, true end
+        -- A zone guide takes its quests at any level: one the character is still too low for is
+        -- passed, with its steps, and comes back with the level.
+        if route.zone == true and step.min and UnitLevel("player") < step.min then return true, true end
         return false
     elseif step.k == "objective" then
         if QuestLog.IsQuestFlaggedCompleted(q) then return true end
@@ -2396,6 +2399,8 @@ function Guide:QuestsPassed(r, name)
     -- A step left behind by its level, or whose alternative is done or in the log.
     local function StepPassed(s)
         if leveled and s.lvl and level - s.lvl >= OUTDATED_LEVELS then return true end
+        -- A zone guide's quest the character is too low for.
+        if r.zone == true and s.k == "accept" and s.min and level < s.min then return true end
         for _, other in ipairs(s.alt or {}) do
             if Open(other) then return true end
         end

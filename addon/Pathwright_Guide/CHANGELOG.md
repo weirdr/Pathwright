@@ -5,6 +5,8 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- **Full Zone Guides:** 21 more Horde zones, which covers the rest of the Horde's questing zones: The Barrens, Durotar, Mulgore, Tirisfal Glades, Zephras Isle, Silverpine Forest, Stonetalon Mountains, Ashenvale, Hillsbrad Foothills, Thousand Needles, Alterac Mountains, Arathi Highlands, Desolace, Shen'dralas, Stranglethorn Vale, Dustwallow Marsh, Badlands, Swamp of Sorrows, Riverglades, Felwood and Duskwood.
+- Full Zone Guides: a quest your character is still too low for is passed by itself, with its steps, and comes back once you have the level.
 - Felwood & Winterspring (54-56) and Mount Hyjal 1 (58-59): Stolen Power now has its own step to speak with Orokai and wait until he has finished, before the hand-in.
 - **Full Zone Guides:** twelve more Horde zones, each with every quest of the zone in one guide: Un'Goro Crater, Feralas, Tanaris, Searing Gorge, Burning Steppes, Blasted Lands, Azshara, Winterspring, Mount Hyjal, Silithus, Western Plaguelands and Eastern Plaguelands.
 - The quest item button in the quest panel now shows the item's cooldown, and the toolstrip's item button does too on clients where it did not.
