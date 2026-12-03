@@ -294,6 +294,8 @@ local function ItemButton(i)
     b.icon = b:CreateTexture(nil, "ARTWORK")
     FG.Skin:Track(b.icon)
     b.icon:SetAllPoints()
+    b.cooldown = CreateFrame("Cooldown", nil, b, "CooldownFrameTemplate")
+    b.cooldown:SetAllPoints(b.icon)
     b:SetScript("OnEnter", function(self)
         if self.link then
             GameTooltip:SetOwner(self, "ANCHOR_LEFT")
@@ -306,6 +308,23 @@ local function ItemButton(i)
     b:Hide()
     buttons[i] = b
     return b
+end
+
+--- The cooldown spinner of each quest item button: set when the cooldown starts, cleared when the
+--- item is ready (a start of 0). Safe in combat: it touches only the spinner, not the secure button.
+function Tracker:Cooldowns()
+    for _, b in pairs(buttons) do
+        if b.link and b:IsShown() then
+            local read = C_Container and C_Container.GetItemCooldown or GetItemCooldown
+            local start, duration
+            if b.questIndex and GetQuestLogSpecialItemCooldown then
+                start, duration = GetQuestLogSpecialItemCooldown(b.questIndex)
+            elseif read then
+                start, duration = read(tonumber(b.link:match("item:(%d+)")))
+            end
+            b.cooldown:SetCooldown(tonumber(start) or 0, tonumber(duration) or 0)
+        end
+    end
 end
 
 --- Where it was dragged; else under the full guide, or on the right with the minimal one.
@@ -576,8 +595,10 @@ function Tracker:Refresh()
                     b:SetAttribute("type", "item")
                     b:SetAttribute("item", link)
                     b.link = link
+                    b.questIndex = q.index
                     b.icon:SetTexture(icon)
                     b:Show()
+                    Tracker:Cooldowns()
                 end
             end
         end
@@ -753,3 +774,4 @@ for _, event in ipairs({
 }) do
     FG:On(event, Schedule)
 end
+FG:On("BAG_UPDATE_COOLDOWN", function() Tracker:Cooldowns() end)

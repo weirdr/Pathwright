@@ -974,6 +974,23 @@ do
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
     assert(#def.steps == 181, "the guide keeps its steps")
 end
+-- The crate step on Mount Hyjal tells the player to take Highfeather Maverick's slow fall buff (#205).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
+    FG.Builtin.Register = register
+    local found
+    for _, st in ipairs(def.steps) do
+        if st.k == "objective" and st.q == 92009 and st.x == 60.4 and st.y == 62.1 then
+            for _, n in ipairs(st.nt or {}) do
+                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then found = true end
+            end
+        end
+    end
+    assert(found, "the crate step names Highfeather Maverick's slow fall")
+end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
 do
@@ -6471,6 +6488,31 @@ C_QuestLog.GetInfo = function(i) return { questID = 8100 + i, title = "Quest " .
 FG:Set("trackerAll", true)
 FG.Tracker:Refresh()
 assert(#FG.Tracker.shown == 6 and FG.Tracker.lines == 6, "a line a quest, got " .. FG.Tracker.lines)
+-- A quest item button shows the item's cooldown, and clears it once the item is ready.
+do
+    local realInfo, realLogIndex, realCooldown = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
+    local realContainer = C_Container
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
+    GetQuestLogSpecialItemInfo = function(i) return i == 1 and "item:123" or nil, 134 end
+    local cd = { 100, 30 }
+    GetQuestLogSpecialItemCooldown = function() return cd[1], cd[2], 1 end
+    FG.Tracker:Refresh()
+    local button
+    for _, f in ipairs(frames) do
+        if f:GetName() == "PathwrightItemButton1" then button = f end
+    end
+    assert(button and button.link == "item:123", "the quest item button is made")
+    local applied
+    button.cooldown.SetCooldown = function(_, start, duration) applied = { start, duration } end
+    FG.Tracker:Cooldowns()
+    assert(applied and applied[1] == 100 and applied[2] == 30, "the cooldown shows on the quest item button")
+    cd = { 0, 0 }
+    FG.Tracker:Cooldowns()
+    assert(applied[1] == 0 and applied[2] == 0, "no spinner once the item is ready")
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown = realInfo, realLogIndex, realCooldown
+    C_Container = realContainer
+    FG.Tracker:Refresh()
+end
 -- A click on a quest makes the game track it, as from the game's own tracker.
 for _, f in ipairs(frames) do
     if rawget(f, "questID") == 8102 and f._shown then
@@ -10383,6 +10425,8 @@ FG.testBlock = (function()
         steps = {
             { k = "accept", t = "Before", q = 991101, m = 1426, x = 60, y = 60 },
             { k = "flight_master", t = "Get the flight path", e = "npc", id = 995, m = 1426, x = 50, y = 50 },
+            { k = "flight_master", t = "Another master's path", e = "npc", id = 996, m = 1426, x = 50, y = 50 },
+            { k = "flight_master", t = "A path with no place" },
         },
     }
     useRoute("early-flight-test")
@@ -10396,6 +10440,22 @@ FG.testBlock = (function()
     fire("TAXIMAP_OPENED")
     UnitGUID = realGUID
     assert(FG.Guide:IsDone(steps[2], 2), "flight master talked to before its step: step done")
+    assert(not FG.Guide:IsDone(steps[3], 3), "another flight master's step is not done")
+    assert(not FG.Guide:IsDone(steps[4], 4), "a later step with no data is not done")
+
+    -- The current step with no data is still taken to be this flight master; an unreadable
+    -- NPC does not mark a later step that names one.
+    FG.Routes["current-flight-test"] = {
+        steps = {
+            { k = "flight_master", t = "Get the flight path" },
+            { k = "flight_master", t = "Later path", e = "npc", id = 997 },
+        },
+    }
+    useRoute("current-flight-test")
+    local now = FG.Routes["current-flight-test"].steps
+    fire("TAXIMAP_OPENED")
+    assert(FG.Guide:IsDone(now[1], 1), "current step with no data is marked")
+    assert(not FG.Guide:IsDone(now[2], 2), "later npc step is not marked when the npc is unread")
     print("early flight path ok")
 end)()
 
