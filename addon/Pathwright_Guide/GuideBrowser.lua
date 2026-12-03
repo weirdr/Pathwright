@@ -55,7 +55,9 @@ local LevelColor = FG.Options.GuideLevelColor
 --- The quests a route hands in (each counted once; those it only takes or works on when it hands
 --- none in) that are for this character: how many it has done, how many there are. Those the
 --- guide passes without their being done (Guide:QuestsPassed) are not counted, so a guide with no
---- step left to do is complete. Last: how many the guide has in all, whoever plays it.
+--- step left to do is complete. A zone guide's quest the character is still too low for is
+--- counted all the same: the zone is done at any level, and the quest comes back with the level.
+--- Last: how many the guide has in all, whoever plays it.
 local function Quests(r, name)
     local seen, all, total, done = {}, {}, 0, 0
     local flagged = FG.QuestLog.IsQuestFlaggedCompleted
@@ -69,7 +71,7 @@ local function Quests(r, name)
         end
     end
     if not turnins then seen = all end
-    local passed = FG.Guide:QuestsPassed(r, name)
+    local passed = FG.Guide:QuestsPassed(r, name, true)
     local guide = 0
     for q in pairs(seen) do
         guide = guide + 1
@@ -367,7 +369,7 @@ function Browser:Details(g, open, current)
     local step, total = FG.Guide:Progress(g.name)
     local percent, done, quests, inGuide = Completion(g)
     -- The guide's own size, and beside it how many of its quests count for this character when
-    -- some do not (left behind by its level, or their lead-in quest never done).
+    -- some do not (their lead-in quest never done, or another class's).
     local length = string.format(L.steps, #(r.steps or {}), inGuide)
     if quests ~= inGuide then length = length .. " " .. string.format(L.forYou, quests) end
     local color = Skin.Hex(LevelColor(r.fromLevel, r.toLevel))

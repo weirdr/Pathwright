@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Guides window: a Full Zone Guide's quest count no longer drops for quests your character is still too low for. Every quest of the zone is counted at any level.
 - The Hinterlands steps that finish Wildkin Muisek and Skylord Plume now show their tips.
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 - Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.

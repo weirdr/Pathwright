@@ -2404,8 +2404,9 @@ end
 --- taken, carried in from an earlier guide and not in the log, a profession it lacks, a recipe it
 --- has already, a parent quest done, or needing a quest that is itself passed. Told from the route alone, by the rules of IsDone, so that a guide
 --- never opened is judged as the guide followed is. (Not judged here: a prerequisite an earlier
---- guide of the chain was to take.)
-function Guide:QuestsPassed(r, name)
+--- guide of the chain was to take.) With `anyLevel`, a zone guide's quest the character is still too
+--- low for is not passed: it comes back with the level, so it stays in the guide's count.
+function Guide:QuestsPassed(r, name, anyLevel)
     local saved = state and type(state.saved) == "table" and state.saved[name]
     local skipped = state and name == state.route and state.skippedQuests
         or type(saved) == "table" and saved.skippedQuests
@@ -2430,7 +2431,7 @@ function Guide:QuestsPassed(r, name)
     local function StepPassed(s)
         if leveled and s.lvl and level - s.lvl >= OUTDATED_LEVELS then return true end
         -- A zone guide's quest the character is too low for.
-        if r.zone == true and s.k == "accept" and s.min and level < s.min then return true end
+        if r.zone == true and not anyLevel and s.k == "accept" and s.min and level < s.min then return true end
         for _, other in ipairs(s.alt or {}) do
             if Open(other) then return true end
         end
