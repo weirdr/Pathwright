@@ -253,6 +253,7 @@ FG.Locales.esES = {
     ["Open in a tab"] = "Abierta en una pestaña",
     ["Made for another race or class"] = "Hecha para otra raza o clase",
     ["%d steps, %d quests"] = "%d pasos, %d misiones",
+    ["(%d for this character)"] = "(%d para este personaje)",
     ["Levels %d-%d"] = "Niveles %d-%d",
     ["Then: %s"] = "Después: %s",
     ["You are at step %d of %d"] = "Estás en el paso %d de %d",

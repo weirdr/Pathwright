@@ -253,6 +253,7 @@ FG.Locales.zhTW = {
     ["Open in a tab"] = "已在分頁中打開",
     ["Made for another race or class"] = "為其他種族或職業製作",
     ["%d steps, %d quests"] = "%d 步，%d 個任務",
+    ["(%d for this character)"] = "（此角色 %d 個）",
     ["Levels %d-%d"] = "等級 %d-%d",
     ["Then: %s"] = "之後：%s",
     ["You are at step %d of %d"] = "你在第 %d 步，共 %d 步",

@@ -16,6 +16,7 @@ local L = {
     inTab = T("Open in a tab"),
     forOther = T("Made for another race or class"),
     steps = T("%d steps, %d quests"),
+    forYou = T("(%d for this character)"),
     progress = T("Step %d of %d"),
     percent = T("%d%% complete"),
     questsDone = T("Quests %d of %d"),
@@ -54,7 +55,7 @@ local LevelColor = FG.Options.GuideLevelColor
 --- The quests a route hands in (each counted once; those it only takes or works on when it hands
 --- none in) that are for this character: how many it has done, how many there are. Those the
 --- guide passes without their being done (Guide:QuestsPassed) are not counted, so a guide with no
---- step left to do is complete.
+--- step left to do is complete. Last: how many the guide has in all, whoever plays it.
 local function Quests(r, name)
     local seen, all, total, done = {}, {}, 0, 0
     local flagged = FG.QuestLog.IsQuestFlaggedCompleted
@@ -69,26 +70,29 @@ local function Quests(r, name)
     end
     if not turnins then seen = all end
     local passed = FG.Guide:QuestsPassed(r, name)
+    local guide = 0
     for q in pairs(seen) do
+        guide = guide + 1
         if flagged and FG.Readable(flagged(q)) == true then
             done, total = done + 1, total + 1
         elseif not passed[q] then
             total = total + 1
         end
     end
-    return done, total, next(seen) ~= nil
+    return done, total, next(seen) ~= nil, guide
 end
 
 --- How far the character is in a guide, opened or not: the percentage of its quests done (of its
 --- steps passed for a guide without quests), the quests done, the quests there are for the
---- character. A guide whose quests are all passed for the character has nothing left: complete.
+--- character, and the quests the guide has in all. A guide whose quests are all passed for the
+--- character has nothing left: complete.
 local function Completion(g)
-    local done, total, quests = Quests(g.route, g.name)
-    if total > 0 then return math.floor(done / total * 100), done, total end
-    if quests then return 100, 0, 0 end
+    local done, total, quests, guide = Quests(g.route, g.name)
+    if total > 0 then return math.floor(done / total * 100), done, total, guide end
+    if quests then return 100, 0, 0, guide end
     local step, steps = FG.Guide:Progress(g.name)
-    if step and steps > 0 then return math.floor((math.min(step, steps) - 1) / steps * 100), 0, 0 end
-    return 0, 0, 0
+    if step and steps > 0 then return math.floor((math.min(step, steps) - 1) / steps * 100), 0, 0, 0 end
+    return 0, 0, 0, 0
 end
 
 Browser.Completion = Completion
@@ -361,7 +365,11 @@ function Browser:Details(g, open, current)
     frame.dStatus:SetText(g.name == current and L.following or open[g.name] and L.inTab or "")
     frame.dRule:Show()
     local step, total = FG.Guide:Progress(g.name)
-    local percent, done, quests = Completion(g)
+    local percent, done, quests, inGuide = Completion(g)
+    -- The guide's own size, and beside it how many of its quests count for this character when
+    -- some do not (left behind by its level, or their lead-in quest never done).
+    local length = string.format(L.steps, #(r.steps or {}), inGuide)
+    if quests ~= inGuide then length = length .. " " .. string.format(L.forYou, quests) end
     local color = Skin.Hex(LevelColor(r.fromLevel, r.toLevel))
     -- Against the guide's plan, where the character is in it: the level planned, how far from it.
     local delta, plannedLevel
@@ -372,7 +380,7 @@ function Browser:Details(g, open, current)
     local list = {
         { L.lLevels, color .. string.format("%d-%d", r.fromLevel or 0, r.toLevel or 0) .. "|r" },
         { L.lFor, ForWhom(g) },
-        { L.lLength, string.format(L.steps, #(r.steps or {}), quests) },
+        { L.lLength, length },
         {
             L.lProgress,
             string.format(L.percent, percent)
