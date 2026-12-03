@@ -2518,8 +2518,9 @@ end
 FG:On("TAXIMAP_OPENED", function()
     if not route then return end
     local _, npc = FG.ParseGUID(UnitGUID("npc"))
-    for _, index in ipairs(CurrentGroup()) do
-        local step = route.steps[index]
+    -- Every flight master step of the guide, not only the current ones: a flight path learned
+    -- before its step comes up is learned all the same, and the step must not ask for it again.
+    for index, step in ipairs(route.steps) do
         if step.k == "flight_master" then
             local learned
             if step.e == "taxi" then
