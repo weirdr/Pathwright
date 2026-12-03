@@ -275,6 +275,7 @@ tip Dendrite Starblaze stands in Nighthaven.
 turnin 96209
 accept 95006
 tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
+do 95006 at 40.7,43.6 "Speak with Orokai and wait until he has finished speaking"
 turnin 95006
 accept 93773
 

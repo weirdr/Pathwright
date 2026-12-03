@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796262907,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -199,7 +199,8 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept The Ancient, Orokai from Dendrite Starblaze", q = 96209, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, min = 54, pa = { 92612 }, nt = { { l = 2, t = "Dendrite Starblaze stands in Nighthaven." } }, lvl = 59, px = 21277 },
         { k = "turnin", t = "Turn in The Ancient, Orokai to Orokai", q = 96209, n = "Orokai", e = "npc", id = 216289, m = 1450, x = 41.45, y = 43.63, lvl = 59, px = 21902, wp = { 8020, -2679, 7988, -2646, 7979, -2621, 7904, -2554, 7904, -2521, 7879, -2496, 7879, -2379, 7838, -2338 } },
         { k = "accept", t = "Accept Stolen Power from Orokai", q = 95006, n = "Orokai", e = "npc", id = 216289, m = 1450, x = 41.45, y = 43.63, min = 54, pa = { 96209 }, nt = { { l = 2, t = "Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks." } }, lvl = 59, px = 21902 },
-        { k = "turnin", t = "Turn in Stolen Power to Dendrite Starblaze", q = 95006, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, lvl = 59, px = 22527, wp = { 7820, -2338, 7921, -2338, 7963, -2379, 7971, -2513, 7979, -2538, 8013, -2571, 8013, -2671 } },
+        { k = "objective", t = "Speak with Orokai and wait until he has finished speaking", q = 95006, o = 1, ic = "text", m = 1450, x = 40.7, y = 43.6, lvl = 59, px = 21902 },
+        { k = "turnin", t = "Turn in Stolen Power to Dendrite Starblaze", q = 95006, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, lvl = 59, px = 22527, wp = { 7820, -2321, 7838, -2338, 7921, -2338, 7963, -2379, 7971, -2513, 7979, -2538, 8013, -2571, 8013, -2671 } },
         { k = "accept", t = "Accept The Pact from Dendrite Starblaze", q = 93773, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, min = 54, pa = { 95006 }, lvl = 59, px = 22527 },
         { k = "turnin", t = "Turn in Rub Some Dirt In It to Hyacinth", q = 91754, n = "Hyacinth", e = "npc", id = 248367, m = 2482, x = 54.05, y = 84.39, lvl = 59, px = 25427 },
         { k = "turnin", t = "Turn in Leaves to Ligatures to Hyacinth", q = 91755, n = "Hyacinth", e = "npc", id = 248367, m = 2482, x = 54.05, y = 84.39, lvl = 59, px = 31227 },
