@@ -625,7 +625,7 @@ guide: it is taken and handed in there.
 - 3141 Loramus (level 57) **(added)**; level 57 vs guide 54-54
 - 6805 Stormers and Rumblers (level 57) **(added)**; level 57 vs guide 54-54
 
-## 21. Felwood & Winterspring (54-56) — 57 quests
+## 21. Felwood & Winterspring (54-56) — 56 quests
 
 - 7816 Gammerita, Mon! (level 48)
 - 626 Cortello's Riddle (level 51); Zygor takes it in guide 14, hands it in in guide 21
@@ -668,7 +668,6 @@ guide: it is taken and handed in there.
 - 5086 Toxic Horrors (level 56)
 - 6603 Trouble in Winterspring! (level 56) **(added)**
 - 90487 Ancient Allies (level 56) **(added)**
-- 92009 Crate Expectations (level 56) **(added)**
 - 93406 Unfrozen Deliveries (level 56) **(added)**
 - 93747 Violence Into Verdure (level 56) **(added)**
 - 93759 The Bounty of Nature (level 56) **(added)**
