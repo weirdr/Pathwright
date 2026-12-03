@@ -2879,8 +2879,27 @@ do
     assert(line and line:find("0:18", 1, true) and line:find(" pts", 1, true), tostring(line))
     local claw = S:StepLine({ k = "objective", q = 901, e = "item", n = "Wolf Claw" })
     assert(claw and claw:find("50%", 1, true), tostring(claw))
-    -- Handed in: only its facts stay, sealed, and go to the friends.
+    -- Handed in: only its facts stay, sealed, and go to the friends who have the addon. A friend
+    -- who never answered is not whispered to: one hello a session is all they get.
     S:TurnedIn(900)
+    drain()
+    assert(#sent == 0, "nothing whispered to friends not known to have the addon: " .. #sent)
+    S:HelloAll()
+    drain()
+    assert(#sent == 2 and sent[1].text:sub(1, 2) == "H|" and sent[2].text:sub(1, 2) == "H|", "one hello each")
+    clockNow, wallNow = clockNow + 1000, wallNow + 1000
+    S:HelloAll()
+    drain()
+    assert(#sent == 2, "and no second hello to those who never answered: " .. #sent)
+    wallNow = wallNow - 1000
+    for _, name in ipairs(S.Friends().whispers) do
+        PathwrightDB.stats.peers[name] = PathwrightDB.stats.peers[name] or { q = {} }
+        assert(S.Known(name), "known once they have answered")
+    end
+    for i = #sent, 1, -1 do
+        sent[i] = nil
+    end
+    S:Finished(900, rec)
     drain()
     assert(rec.d == wallNow and rec.seal and not rec.area and not rec.mobs, "handed in: final, only its facts kept")
     local q = sent[1]
