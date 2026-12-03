@@ -353,7 +353,9 @@ end
 --- went on without it), its accept passed without taking it, or (built-in guides) carried in or
 --- taken by an earlier guide of the chain and never done. A quest no guide plans is not judged:
 --- the game data may list prerequisites the game does not ask for (in an "any of" group, see
---- OpenAlternatives).
+--- OpenAlternatives). A full zone guide (`zone`) judges it: it takes quests whose lead-in is
+--- taken in another zone, by no guide, and passes them for who never did that lead-in (its
+--- script names the prerequisites the data has wrong).
 local function PrerequisiteLost(p, index)
     if QuestLog.IsQuestFlaggedCompleted(p) then return false end
     -- Skipped by hand counts even while the quest is still in the log (an optional quest the player
@@ -370,7 +372,7 @@ local function PrerequisiteLost(p, index)
         if at >= index or (route.steps[at].hd and Held(route.steps[at])) then return false end
         return (IsDone(route.steps[at], at))
     end
-    return Planned(p)
+    return Planned(p) or route.zone == true
 end
 
 --- Which alternatives of the "any of" group of `step` (taken at `index`) are open, as a set, and
@@ -2406,7 +2408,7 @@ function Guide:QuestsPassed(r, name)
         if skipped[p] then return true end
         local at = accept[p]
         if at then return at < index and AcceptPassed(p) end
-        return r.builtin == true and turnin[p] ~= nil
+        return r.zone == true or (r.builtin == true and turnin[p] ~= nil)
     end
     function AcceptPassed(q)
         if acceptPassed[q] ~= nil then return acceptPassed[q] end
@@ -2516,8 +2518,9 @@ end
 FG:On("TAXIMAP_OPENED", function()
     if not route then return end
     local _, npc = FG.ParseGUID(UnitGUID("npc"))
-    for _, index in ipairs(CurrentGroup()) do
-        local step = route.steps[index]
+    -- Every flight master step of the guide, not only the current ones: a flight path learned
+    -- before its step comes up is learned all the same, and the step must not ask for it again.
+    for index, step in ipairs(route.steps) do
         if step.k == "flight_master" then
             local learned
             if step.e == "taxi" then

@@ -226,6 +226,7 @@ FG.Locales.ruRU = {
     ["Click: follow this guide"] = "Щелчок: следовать этому руководству",
     ["Built into the addon"] = "Встроенные в аддон",
     ["Imported"] = "Импортированные",
+    ["Full Zone Guides"] = "Полные гайды по зонам",
     ["From the app"] = "Из приложения",
     ["made for another race or class"] = "для другой расы или класса",
     ["No guide yet: import one in /pw"] = "Руководств нет: импортируйте в /pw",

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796259845,
+    created = 1796261053,
     next = "Western & Eastern Plaguelands (56-58)",
     carry = { 980, 1123, 3542, 3568, 3909, 5084, 5159, 92346 },
     variants = {
@@ -186,7 +186,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept The Ancient, Orokai from Dendrite Starblaze", q = 96209, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, min = 54, pa = { 92612 }, lvl = 56, px = 17474 },
         { k = "turnin", t = "Turn in The Ancient, Orokai to Orokai", q = 96209, n = "Orokai", e = "npc", id = 216289, m = 1450, x = 41.45, y = 43.63, lvl = 56, px = 18099, wp = { 8020, -2679, 7988, -2646, 7979, -2621, 7904, -2554, 7904, -2521, 7879, -2496, 7879, -2379, 7838, -2338 } },
         { k = "accept", t = "Accept Stolen Power from Orokai", q = 95006, n = "Orokai", e = "npc", id = 216289, m = 1450, x = 41.45, y = 43.63, min = 54, pa = { 96209 }, nt = { { l = 2, t = "Orokai, an ancient, stands south-west of Nighthaven." } }, lvl = 56, px = 18099 },
-        { k = "turnin", t = "Turn in Stolen Power to Dendrite Starblaze", q = 95006, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, lvl = 56, px = 18724, wp = { 7820, -2338, 7921, -2338, 7963, -2379, 7971, -2513, 7979, -2538, 8013, -2571, 8013, -2671 } },
+        { k = "turnin", t = "Turn in Stolen Power to Dendrite Starblaze", q = 95006, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, nt = { { l = 2, t = "Before you hand it in, speak with Orokai to complete the quest: Dendrite Starblaze only takes it once Orokai has spoken." } }, lvl = 56, px = 18724, wp = { 7820, -2338, 7921, -2338, 7963, -2379, 7971, -2513, 7979, -2538, 8013, -2571, 8013, -2671 } },
         { k = "accept", t = "Accept The Pact from Dendrite Starblaze", q = 93773, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, min = 54, pa = { 95006 }, lvl = 56, px = 18724 },
         { k = "turnin", t = "Turn in The Pact to Ketharas", q = 93773, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, lvl = 56, px = 21824 },
         { k = "accept", t = "Accept The Capricious Corvid from Ketharas", q = 96930, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pa = { 93773 }, lvl = 56, px = 21824 },

@@ -320,6 +320,7 @@ FG.Locales.frFR = {
     ["Click: follow this guide"] = "Clic : suivre ce guide",
     ["Built into the addon"] = "Intégrés à l'addon",
     ["Imported"] = "Importés",
+    ["Full Zone Guides"] = "Guides de zone complets",
     ["From the app"] = "De l'application",
     ["made for another race or class"] = "fait pour une autre race ou classe",
     ["No guide yet: import one in /pw"] = "Aucun guide : importez-en un dans /pw",

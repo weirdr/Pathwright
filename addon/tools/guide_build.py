@@ -21,6 +21,10 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
     races <race id> ...           the races it is for: one variant per race and class
     faction horde|alliance        or every race of a faction (a zone guide)
     levels <from> <to>
+    zone                          a full zone guide: every quest of a zone, whatever the character's
+                                  level (the addon lists it under "Full Zone Guides", passes no step
+                                  for its level, and passes a quest whose lead-in quest, taken
+                                  outside the guide, was never done)
     next <guide name>             the guide that follows (the addon opens it when this one ends);
     next horde|alliance <name>    the one that follows for that faction (a guide both factions play)
     carry <quest> ...             quests taken in the guide before, handed in here
@@ -570,6 +574,8 @@ for n, text in lines:
     if word in ("carry", "leave"):
         (carried if word == "carry" else left).update(int(w) for w in rest.split())
         continue
+    if word == "zone":
+        guide["zone"] = True; continue
     if word == "levels":
         a, b = rest.split()
         guide["from"], guide["to"] = int(a), int(b); continue
@@ -1437,6 +1443,9 @@ with open(path, "w", encoding="utf-8") as out:
     out.write(f"    fromLevel = {guide['from']},\n    toLevel = {guide['to']},\n")
     out.write('    locale = "enUS",\n    version = 1,\n    format = 2,\n')
     out.write(f"    created = {int(os.path.getmtime(args.script))},\n")
+    if guide.get("zone"):
+        # A full zone guide: its own tab in the addon, no step passed for the character's level.
+        out.write("    zone = true,\n    levelsIgnored = true,\n")
     if guide["next"]:
         out.write(f"    next = {lua(guide['next'])},\n")
     if carried:

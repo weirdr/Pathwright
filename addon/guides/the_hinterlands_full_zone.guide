@@ -1,0 +1,342 @@
+# The Hinterlands (full zone guide): every quest a Horde character can do in the Hinterlands, in one
+# guide, at any level from 42 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/the_hinterlands_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 47, plus the quests whose givers, takers, objects or drops are in the Hinterlands.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# The Hinterlands (48-49), the leveling guide, which this guide contains whole. Not checked against
+# a quest database or in the game.
+#
+# What it adds to the leveling guide:
+# - The Shadra chain to its end: Venom Bottles (2933), Undamaged Venom Sac (2934), Consult Master
+#   Gadrin (2935), The Spider God (2936, read inside Zul'Farrak), Summoning Shadra (2937) and Venom
+#   to the Undercity (2938).
+# - Cortello's Treasure (626), behind the waterfall, for who followed the riddle from Stranglethorn.
+# - The Ancient Egg (4787), for who did The Prophecy of Mosh'aru in Zul'Farrak.
+# - The quests it only carried: they are taken here (Ripple Recovery 649-650, The Atal'ai Exile 1429,
+#   Grim Message 2932, Whiskey Slim's Lost Grog 580, Testing the Vessel 3123, Sprinkle's Secret
+#   Ingredient 2641, Lines of Communication 2995) and handed in here (Ripple Delivery 81, Return to
+#   Fel'Zerul 1444, Rescue OOX-09/HL! 836, Oran's Gratitude 8273, Sprinkle's chain 2661-2662).
+# - Dungeon quests with a part in the zone: Jammal'an the Prophet (1446, the Sunken Temple) is taken
+#   from the Atal'ai Exile; Gahz'rilla (2770, Zul'Farrak) gets its Sacred Mallet from Qiaga the
+#   Keeper and is tempered at the altar of Jintha'Alor. Both are left to the dungeon.
+# - A class quest: Wisdom of the Guardians (81924, Tauren druids), whose Moonkin Avatar is here.
+#
+# A quest taken outside the zone often follows another one (Pool of Tears before The Atal'ai Exile,
+# the Thirsty Goblin before Sprinkle, the first two riddles before Cortello's third): the guide does
+# not do those. The addon passes such a quest, and its steps, for a character who never did its
+# lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Left out:
+# - Battleground quests (Battle of Warsong Gulch, Conquering Arathi Basin, Conflict at Darkspear
+#   Islands, For Great Honor, Invaders of Alterac Valley): Marks of Honor, won in PvP.
+# - The Craftsman's Writs handed in to Juo: random writs for crafted goods, not zone quests.
+# - The Temple of Atal'Hakkar (1445) and The God Hakkar (3528): given outside the zone, done wholly
+#   inside the Sunken Temple.
+# - Hippogryph Muisek (3124) and the rest of Uzer'i's vessels: Feralas and other zones.
+# - Alliance quests (Aerie Peak), seasonal quests and the removed Hinterlands Missions.
+#
+# The route: first the quests to bring, Kalimdor then the Eastern Kingdoms; into the zone from
+# Tarren Mill; the venom bottle at Zun'watha and a short ride back to Tarren Mill for its follow-up;
+# Shadra'Alor (the venom sac, the Atal'ai Exile); Revantusk Village; the leveling guide's loop
+# (coast, wilds and Skulk Rock, Quel'Danil, Hiri'watha, the lake, the Altar of Zul); Aerie Peak and
+# Zun'watha; Jintha'Alor; the OOX robot and Rin'ji's secret. Then the hand-ins: Tarren Mill and
+# Undercity, Sen'jin, Orgrimmar, Tanaris (the tablet inside Zul'Farrak), Feralas, Sen'jin again,
+# Booty Bay, Grom'gol and Stonard; and back to Shadra'Alor to summon Shadra, with the last two
+# hand-ins in Tarren Mill and Undercity.
+
+guide The Hinterlands
+faction horde
+levels 46 55
+zone
+leave 1446 2770 81924
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 649
+tip The quests of this first part are taken outside the Hinterlands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+turnin 649
+accept 650
+
+map Tanaris
+accept 2641
+tip Sprinkle, in Gadgetzan, gives it once The Thirsty Goblin and In Good Taste are done.
+accept 4787
+tip Yeh'kinya, at Steamwheedle Port, gives it after The Prophecy of Mosh'aru, a Zul'Farrak quest.
+
+map Thousand Needles
+accept 2770
+tip Wizzle Brassbolts is at the Mirage Raceway. Gahz'rilla is a Zul'Farrak quest: its Sacred Mallet comes from the Hinterlands.
+
+map Feralas
+accept 3123
+tip Witch Doctor Uzer'i, at Camp Mojache, gives it after A Strange Request and Return to Witch Doctor Uzer'i.
+accept 81924 only druid
+tip Tyrisius gives it to Tauren druids: one of its three avatars is in the Hinterlands.
+
+map Dustwallow Marsh
+accept 626
+tip The Musty Scroll lies under water, by the wreck off the coast south of Theramore: the third riddle is taken as the second is handed in.
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Stranglethorn Vale
+accept 580
+tip Whiskey Slim tends bar in Booty Bay.
+accept 2932
+tip Nimboya, at the Grom'gol Base Camp, gives you his pike.
+
+map Swamp of Sorrows
+accept 1429
+tip Fel'zerul, in Stonard, gives it after Pool of Tears.
+
+map Undercity
+accept 2995
+tip Oran Snakewrithe stands in the Magic Quarter.
+
+# Into the Hinterlands --------------------------------------------------------------------------------
+
+map The Hinterlands
+turnin 650
+tip From Tarren Mill take the road east past Durnholde Keep up into the Hinterlands. Aerie Peak, the Wildhammer town by the road, is hostile: ride past it. Gilveradin camps by the road east of it.
+accept 77
+accept 2933
+tip The Venom Bottles stand in Zun'watha, the Witherbark camp south of the road, and in Hiri'watha east of it: clicking one gives the quest.
+
+map Hillsbrad Foothills
+turnin 2933
+tip Apothecary Lydon is in Tarren Mill, a short ride back down the road. Going now lets you find the venom sac on your first pass through the zone.
+accept 2934
+
+# Zun'watha and Shadra'Alor ---------------------------------------------------------------------------
+
+map The Hinterlands
+do 2932 bg mobs 2649 2650 2651 2652 2653 2654 "Kill Witherbark trolls for 20 Witherbark Skulls"
+tip The Scalpers and Zealots of Zun'watha drop the skulls Nimboya wants; so do the Hideskinners and Venombloods of Hiri'watha, the bigger village to the east (around 31,58). Keep Nimboya's Pike in your bags: you plant it here later.
+do 2934
+tip The Witherbark Broodguards are the spiders around Shadra'Alor. The sac drops from about one in seven.
+turnin 1429
+tip The Atal'ai Exile stands up on a ledge at Shadra'Alor.
+accept 1444
+accept 1446
+tip Jammal'an the Prophet is a quest of the Sunken Temple, in the Swamp of Sorrows: the guide leaves it to the dungeon.
+
+# Revantusk Village -----------------------------------------------------------------------------------
+
+fpath 4314
+bind 14731
+accept 7850 7845
+accept 7840
+accept 7815 7816
+accept 7839
+accept 98203
+accept 7828 7829 7830 7849
+accept 7841
+accept 7844
+accept 7861 7862
+tip The Jintha'Alor quests and the Call to Arms board are level 50-51 elites: they are done last.
+
+# North along the coast -------------------------------------------------------------------------------
+
+do 7815 bg
+do 580 bg
+tip Whiskey Slim's Pupellyverbos Port: small cobalt-blue bottles standing on the shore north and south of Revantusk, a few inside the village; none under water. Turning ground clutter down makes them easy to spot.
+do 580
+do 7815
+tip The Saltwater Snapjaws crawl along the whole coast between Revantusk and the island.
+do 7816
+tip Gammerita is a level 48 elite turtle who walks the shore among the snapjaws, anywhere from the beach just north of Revantusk (around 77,75) up to 81,49: look for her as you go north. Clear the snapjaws near her first. She is back about six minutes after a kill.
+turnin 626
+tip Cortello's Treasure is a chest behind the big waterfall on the coast: swim in under the falls.
+do 7840
+tip Lard's picnic basket sits on the small island north-east of the big waterfall (around 84,41). Opening it brings three level 49 Vilebranch Kidnappers, one of them carrying the lunch. They have Execute, so keep your health above 20%.
+
+# Shaol'watha, the wilds and Skulk Rock --------------------------------------------------------------
+
+do 7844 bg
+do 7828 bg
+do 7829 bg
+do 3123 bg mobs 2929 2928 2927
+tip Every kind of owlbeast counts. Loot the owlbeast first, then target its corpse and use the Wildkin Muisek Vessel (the corpse vanishes). The vessel has a 30-second cooldown.
+do 7830 bg
+tip Razorbeak Skylords are a kind of gryphon, not one named beast: several roam with the wolves and owlbeasts south of Skulk Rock, south of the road (around 53-55,48-50).
+tip Keep every Long Elegant Feather the gryphons and Skylords drop: Otho wants 10 later.
+do 7828.1
+do 77
+tip The Horde Supply Crates hold one to three bottles each. Most are inside Skulk Rock's cave (the centre pit, the east room, the top of the ramp right of the entrance), one just outside its entrance (57,38). They respawn in about five minutes.
+do 7839
+tip The tools are a small bucket at one of five spots at a time: on top of Skulk Rock (53.3,38.8), 57.4,42.6, the troll forts at 66.4,44.7 and 71.0,48.6, or the ruins at 72.6,53.0. You can look into the forts from outside; check each as you pass.
+do 7829
+do 3123 mobs 2929 2928 2927
+do 7830
+do 7828.2
+do 81924.2 only druid
+tip The Moonkin Avatar stands in the wilds south-east of Skulk Rock (around 66,53).
+
+# Quel'Danil Lodge ------------------------------------------------------------------------------------
+
+do 7841 bg
+tip The scouts and outrunners roam the front of the lodge and the field beside it; the rangers and marksmen keep to the back, inside, and by a gazebo at the lake. Rangers cast Faerie Fire, so you can't slip away from them.
+do 2995.1
+tip The records and the notes lie on the ground around the lodge, the report on a table.
+do 2995.2
+do 2995.3
+accept 2742 late
+tip Rin'ji is locked in a cage by the lake at the back of the lodge. Clear the way out before you free him. If he is gone, someone just took him: wait for him to come back.
+do 2742 at 34.6,56.3 "Escort Rin'ji out of Quel'Danil Lodge"
+tip Two groups of three elves jump you on the way out, and he likes to walk into owlbeasts. When he nears Shadra'Alor he runs off on his own: that's the end of it.
+do 7841
+turnin 77
+accept 81
+
+# Hiri'watha, the river and the Altar of Zul ------------------------------------------------------------
+
+do 98203
+tip Ti'ik is in a cave west of Hiri'watha. He hits hard. He is back three minutes after a kill.
+do 2641
+tip The Violet Tragan is a mushroom at the bottom of Valorwind Lake (around 40,60), north-west of the Altar of Zul: dive for it. Don't eat it.
+do 7844.2
+tip The Altar of Zul is full of Soothsayers and Scalpers. The Scalpers have Execute: keep your health above 20%. Spawn points change kind, so kill everything; the river forts at Shaol'watha have more.
+do 7844.1 at 46.4,66.6
+do 2770.1
+tip Qiaga the Keeper is a level 50 elite at the top of the Altar of Zul, with a second elite beside her: bring help. She carries the Sacred Mallet.
+
+# Revantusk Village -----------------------------------------------------------------------------------
+
+turnin 7815 7816
+turnin 7840
+turnin 7839
+turnin 98203
+turnin 7828 7829 7830
+turnin 7844
+turnin 7841
+accept 7842
+do 7842 mobs 2659 221324 at 63.2,47.2
+tip Short of feathers? Razorbeak Skylords and Grief-Crazed Gryphons drop them in the wilds north-west of the village.
+turnin 7842
+accept 7843
+tip The Call to Arms! board stands in the middle of the village.
+
+# Aerie Peak and Zun'watha ----------------------------------------------------------------------------
+
+do 7843 at 14.4,48.0 icon use "Use the Final Message to the Wildhammer by the well in the middle of Aerie Peak"
+tip It flags you for PvP and the Wildhammer guards are elite: ride straight to the well, use the spear and ride out.
+do 2932 at 23.4,58.1 icon use "Load the skulls onto Nimboya's Pike, then plant Nimboya's Laden Pike in Zun'watha"
+tip Zun'watha is on the way from Aerie Peak to Jintha'Alor. With 20 skulls, right-click Nimboya's Pike to turn it into Nimboya's Laden Pike, then use the laden pike in the middle of the village. Short of skulls? Its trolls drop them.
+
+# Jintha'Alor -----------------------------------------------------------------------------------------
+
+do 7850 bg
+do 7862 bg
+tip The Soul Eaters keep to the second terrace, the Berserkers the third, the Blood Drinkers and Shadow Hunters the fourth and fifth. Every troll here is elite: pull one at a time.
+do 7862.1
+do 7850
+tip The Vessels of Tainted Blood stand all over the terraces.
+do 7862.2
+do 7849.2
+tip The Pile of Bones lies in the middle of the slime pit, one level below the top (around 62,75).
+do 7862.3
+do 7862.4
+do 7849.1
+tip The Pile of Skulls is on the top level of Jintha'Alor, the same as the priestess: turn right at the top, past a walled area with trolls, into the wolf pen (around 58,65). Pull one wolf; you can loot the skull beside the other.
+turnin 7845
+tip Elder Torntusk is chained at the top of Jintha'Alor.
+accept 7846
+do 7861.1
+tip Vile Priestess Hexx walks around the altar at the very top; clear the guards first. Her hex is a heavy damage-over-time spell she can cast again and again: dispel or heal through it.
+do 2770.2 at 59.6,77.6 icon use "Use the Sacred Mallet at the altar of Jintha'Alor"
+tip The altar is the one Vile Priestess Hexx walks around. Using the mallet there tempers it into the Mallet of Zul'Farrak, which calls Gahz'rilla inside the dungeon.
+do 7846
+tip Hitah'ya the Keeper is at the back of the cave behind the altar: take the middle tunnel, keep to the left wall (the right one is a dead end), and go up a level to a room with a green pillar. About a dozen Aman'zasi guards stand on the way, which finishes that kill count. She walks with two guards that come together: three elites at once.
+do 4787
+tip The Ancient Egg lies in the same cave as Hitah'ya the Keeper, who also carries one.
+do 7861.2
+turnin 7846
+accept 7847
+
+# Revantusk Village -----------------------------------------------------------------------------------
+
+turnin 7843
+turnin 7849
+turnin 7850
+turnin 7847
+turnin 7861 7862
+
+# The OOX robot and Rin'ji's secret ----------------------------------------------------------------
+
+accept 485 at 49.4,37.7 "Use the OOX-09/HL Distress Beacon"
+tip The beacon drops rarely from any mob here. Without one, skip ahead to Rin'ji's secret.
+turnin 485
+accept 836
+do 836 at 79.1,61.4 "Escort OOX-09/HL to the shore beyond Overlook Cliff"
+tip The robot sits on the biggest island of the lake west of Skulk Rock. It walks east to the coast; stay with it. When it calls out danger, ride ahead and take the ambush off it: three owlbeasts (46) south of Skulk Rock that enrage when low (kill one at a time), then three Vilebranch Ambushers (47) in the woods north of Jintha'Alor that execute below 20%.
+turnin 2742
+tip Rin'ji's secret is a big stone tablet on the little island with a stone arch off the coast (86,59), about due east of the path down to the turtle beach, not on the cliffs the quest names: swim to it.
+accept 2782
+
+# Tarren Mill and Undercity ---------------------------------------------------------------------------
+
+map Hillsbrad Foothills
+turnin 2934
+accept 2935
+
+map Undercity
+turnin 2995
+turnin 2782
+accept 8273
+turnin 8273
+
+# Kalimdor --------------------------------------------------------------------------------------------
+
+map Durotar
+turnin 2935
+tip Master Gadrin is in Sen'jin Village.
+accept 2936
+
+map Orgrimmar
+turnin 81
+
+map Tanaris
+do 2936 at 38.7,20.0 "Read the Tablet of Theka inside Zul'Farrak"
+tip The tablet stands in the room of Theka the Martyr, inside the Zul'Farrak dungeon: this step needs a group.
+turnin 2641
+accept 2661
+turnin 2661
+accept 2662
+turnin 2662
+turnin 4787
+
+map Feralas
+turnin 3123
+
+map Durotar
+turnin 2936
+accept 2937
+
+# The Eastern Kingdoms --------------------------------------------------------------------------------
+
+map Stranglethorn Vale
+turnin 580
+turnin 836
+tip Oglethorpe Obnoticus works in Booty Bay.
+turnin 2932
+
+map Swamp of Sorrows
+turnin 1444
+
+# Shadra ----------------------------------------------------------------------------------------------
+
+map The Hinterlands
+do 2937 mobs 2707 at 34.2,72.8
+tip Shadra is a level 55 elite spider, summoned at the altar of Shadra'Alor, on the islet in its pond: bring a group.
+
+map Hillsbrad Foothills
+turnin 2937
+accept 2938
+
+map Undercity
+turnin 2938
