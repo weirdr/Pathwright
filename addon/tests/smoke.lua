@@ -2637,7 +2637,8 @@ do
             end
             count = count + 1
         end
-        assert(walks > 0 or not wantWalks, def.name .. ": no walk")
+        -- A dungeon guide may go from city to city to the entrance, with nothing to walk between.
+        assert(walks > 0 or not wantWalks or def.dungeon, def.name .. ": no walk")
         if walks > 0 then walked = walked + 1 end
     end
     for _ = before + 1, #FG.Builtin.defs do
