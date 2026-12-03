@@ -290,6 +290,7 @@ accept 96209
 turnin 96209
 accept 95006
 tip Orokai, an ancient, stands south-west of Nighthaven.
+do 95006 at 40.7,43.6 "Speak with Orokai and wait until he has finished speaking"
 turnin 95006
 tip Before you hand it in, speak with Orokai to complete the quest: Dendrite Starblaze only takes it once Orokai has spoken.
 accept 93773

@@ -972,7 +972,29 @@ do
     end
     assert(turnin and owl and mail, "the steps are in the guide")
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
-    assert(#def.steps == 181, "the guide keeps its steps")
+    assert(#def.steps == 182, "the guide keeps its steps")
+end
+-- Stolen Power (95006) has its own objective step to speak with Orokai, between its accept and its
+-- turn-in, in both guides that run it (#212).
+for _, file in ipairs({ "FelwoodWinterspring5456", "MountHyjal15859" }) do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file .. ".lua"))()
+    FG.Builtin.Register = register
+    local accept, obj, turnin
+    for i, st in ipairs(def.steps) do
+        if st.q == 95006 then
+            if st.k == "accept" then accept = i end
+            if st.k == "objective" then
+                obj = i
+                assert(st.m == 1450 and math.abs(st.x - 40.7) < 0.5 and math.abs(st.y - 43.6) < 0.5, "Orokai's place")
+            end
+            if st.k == "turnin" then turnin = i end
+        end
+    end
+    assert(accept and obj and turnin, file .. " has the Stolen Power steps")
+    assert(accept < obj and obj < turnin, file .. ": the Orokai step sits between accept and turn-in")
 end
 -- The crate step on Mount Hyjal tells the player to take Highfeather Maverick's slow fall buff (#205).
 do
