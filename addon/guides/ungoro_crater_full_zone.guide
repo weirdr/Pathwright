@@ -1,0 +1,429 @@
+# Un'Goro Crater (full zone guide): every quest a Horde character can do in Un'Goro Crater, in one
+# guide, at any level from 55 on. Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/ungoro_crater_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 490, plus the quests whose givers, takers, objects or drops are in Un'Goro Crater.
+# Givers, objectives, prerequisites and places are the data's. The route through the zone is that of
+# Feralas & Un'Goro Crater (49-50) and Un'Goro Crater (53-54), the leveling guides, whose Un'Goro
+# parts this guide contains whole; Linken's chain outside the zone follows Felwood & Winterspring
+# (54-56) and Winterspring (58-59). Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - Linken's chain in one guide, from the wrecked raft to its end: It's a Secret to Everybody
+#   (3844, 3845, 3908), The Videre Elixir (3909), Meet at the Grave (3912), A Grave Situation (3913),
+#   Linken's Sword (3914), A Gnome's Assistance (3941), Linken's Memory (3942), Silver Heart (4084),
+#   Aquementas (4005), Linken's Adventure (3961) and It's Dangerous to Go Alone (3962).
+# - Krakle's chain to its end: The New Springs (980) and Strange Sources (4842), in Winterspring.
+# - Quests from outside with a part in the crater: Super Sticky (4504, Gadgetzan), Melding of
+#   Influences (4642, Undercity), Fire Plume Forged (5802, Gadgetzan to the Bulwark), Are We There,
+#   Yeti? (5163, Everlook) and Hol'anyee's Big Book of Big Lizards (92020, to Mount Hyjal).
+# - The quests the leveling guides carried in or left to others: they are taken here (Bone-Bladed
+#   Weapons 4300, March of the Silithid 4494, Un'Goro Soil 3761 with its lead-in 3762, Volcanic
+#   Activity 4502) and handed in here.
+# - Dungeon quests with a part in the zone, left to the dungeon: Zapper Fuel (4146: its Atal'ai Haze
+#   is in the Sunken Temple, its hand-in at Marshal's Refuge) and, for druids, A Better Ingredient
+#   (9053, the Sunken Temple). The Love Potion (4201) is left out: it is given and handed in inside
+#   Blackrock Depths, and only its vial is filled here.
+# - A class chain: Torwa Pathfinder (9063), Bloodpetal Poison (9052) and Toxic Test (9051), druids.
+#
+# A quest taken outside the zone often follows another one (Rise of the Silithid or the Zukk'ash
+# Report before March of the Silithid, the two Felwood slime quests before Melding of Influences,
+# Mold Rhymes With... before Fire Plume Forged, the first Are We There, Yeti? before the second): the
+# guide does not do those. The addon passes such a quest, and its steps, for a character who never
+# did its lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Left out:
+# - Bloodpetal Zapper (4148): it follows Zapper Fuel, which needs the Sunken Temple.
+# - Morrowgrain Research (3786) and what follows: Morrowgrain is grown from seeds over days, not
+#   found in the crater. The first Morrowgrain Research (3782), a hand-in beside the soil's, is kept.
+# - Araj's Scarab (5804) and A Yeti of Your Own (8798): they follow quests of this guide but have
+#   no part in the crater.
+# - The New Frontier (1000), Rabine Saturna (1123) and Mirrorscale (97378), which the leveling guide
+#   did on its way through Thunder Bluff: not Un'Goro quests.
+# - Stave of the Ancients (7636, hunters): it follows a Molten Core drop, and three of its four
+#   demons are in other zones.
+# - Quests not in the game: the six pylon crystal quests (4381-4386), Dadanga is Hungry! (5150),
+#   Ravasaur Provisions (94399), The Gadgetzan Run (3885), Testing for Impurities (4561), and
+#   Microcrystal Contamination (87494, no known giver).
+# - The Craftsman's Writs handed in at Marshal's Refuge and to Torwa, the seasonal quests (Thunderhorn
+#   the Elder, Wild Fires in Kalimdor) and the Alliance quests (Muigin's chain, the Alliance Un'Goro
+#   Soil and March of the Silithid).
+#
+# The route: first the quests to bring, the Eastern Kingdoms (Undercity, Blackrock Depths) then
+# Kalimdor (Everlook, Orgrimmar, Thunder Bluff, Ratchet, Gadgetzan); down the slope from Tanaris to
+# Torwa Pathfinder and the south-east (the raft, the ravasaurs); north along the east side
+# (Lar'korwi, the gorillas) to Marshal's Refuge and the power crystals; one big loop (the north and
+# east, Torwa again, the hive, Terror Run, the west, Fire Plume Ridge and Ringo back to the refuge);
+# U'cha and A-Me 01 in the gorilla cave; Torwa a last time. Then Linken's chain, which leaves the
+# crater twice: Gadgetzan, Ratchet, Winterspring, Gregan Brewspewer in Feralas, Winterspring again,
+# the Gadgetzan graveyard; the refuge and the Gorishi queen; Felwood and Aquementas in Tanaris; the
+# refuge and Blazerunner. Last the hand-ins: Orgrimmar, Thunder Bluff, Mount Hyjal, Undercity and
+# the Bulwark.
+
+guide Un'Goro Crater
+faction horde
+levels 55 58
+zone
+leave 4146 9053
+
+# The quests to bring: the Eastern Kingdoms ----------------------------------------------------------
+
+map Undercity
+accept 4642
+tip The quests of this first part are taken outside Un'Goro Crater and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Chemist Fuely, in the Apothecarium, gives it after A Sample of Slime... and ... and a Batch of Ooze, his two Felwood quests. Keep the Encased Corrupt Ooze he hands you.
+
+# The quests to bring: Kalimdor ----------------------------------------------------------------------
+
+map Winterspring
+accept 5163
+tip Umi Rumplesnicker, in Everlook, gives it after the first Are We There, Yeti?, her quest for Pristine Yeti Horns.
+do 5163.1 icon use "Use the Mechanical Yeti on Legacki"
+tip Legacki is in Everlook.
+
+map Orgrimmar
+ah 4244.1 npc 8673
+tip A-Me 01, a robot in Un'Goro Crater, needs a Mithril Casing. Nothing in the crater drops it: buy it here, or have an engineer make it.
+accept 4300
+tip Jes'rimon waits on a balcony above the Drag.
+accept 4494
+tip Zilzibin Drumlore, upstairs in the Drag, gives it after Rise of the Silithid or the Zukk'ash Report.
+
+map Thunder Bluff
+accept 3762
+tip Innkeeper Pala sends you up to the Elder Rise.
+turnin 3762
+accept 3761
+accept 9063 only druid
+tip Turak Runetotem, the druid trainer, sends druids to Torwa Pathfinder.
+
+map The Barrens
+accept 4502
+tip Liv Rizzlefix works in Marvon's workshop in Ratchet.
+
+map Tanaris
+turnin 4494
+accept 4496
+accept 4504
+accept 5802
+tip Krinkle Goodsteel, the smith of Gadgetzan, gives it after Mold Rhymes With..., a quest from the Bulwark in the Western Plaguelands. Bring 2 Thorium Bars with the Skeleton Key Mold.
+
+# Un'Goro Crater: Torwa Pathfinder and the south-east -------------------------------------------------
+
+map Un'Goro Crater
+accept 4290 4289 87492
+tip Torwa Pathfinder camps at the foot of the slope down from Tanaris.
+turnin 9063 only druid
+accept 9052 only druid
+do 4300 bg
+tip Ravasaurs of every kind drop the claws, but only about one in five.
+do 4496.2 bg icon pickup at 44.5,53.5
+tip Un'Goro Dirt Piles lie all over the crater, and the oozes and tar beasts drop soil too. Gather 25: 5 for Gadgetzan, 20 for Thunder Bluff.
+do 9052.2 bg only druid
+tip The Bloodcaps grow in the Bloodpetal Sprouts, small plants found all over the crater.
+do 87492
+tip The damaged crystal lies just west of Torwa's camp.
+accept 3844
+tip The wrecked raft lies at the edge of the small pond west of Torwa.
+turnin 3844
+accept 3845
+tip The pack is under water, just off the raft.
+do 3845.1 at 63.1,69.1 icon use "Open A Small Pack: the Large Compass"
+do 3845.2 at 63.1,69.1 icon use "Open A Small Pack: the Curled Map Parchment"
+do 3845.3 at 63.1,69.1 icon use "Open A Small Pack: the Lion-headed Key"
+do 4290
+tip Lar'korwi's kill lies in the open plain to the north. Watch for the devilsaurs that roam there.
+turnin 4290 87492
+accept 4291
+do 4291 at 67.2,73.0
+tip Walk onto a ravasaur egg nest (around 60,72, 62,65, 63,77, 67,73 or 67,67): a Lar'korwi Mate runs in to defend it. Each nest calls only one, so use a different nest for the next, and clear the ravasaurs around it first.
+do 4300
+turnin 4291
+accept 4292
+accept 3884 at 61.8,73.5
+tip Any beast of the crater can drop A Mangled Journal, the ravasaurs most often: it starts this quest for Williden Marshal. If it has not dropped yet, keep killing ravasaurs.
+
+# North along the east side: Lar'korwi and the gorillas ----------------------------------------------
+
+do 4292
+tip Open Torwa's Pouch. Follow the trail up into the eastern hills to the clearing strewn with huge bones: put the meat down there, then use the pheromone mixture on it to call Lar'korwi, a level 56 raptor.
+do 4289
+tip The gorillas, stompers and thunderers live in and around the cave in the north-east. Gorillas call for help from far away, and the Thunderers have a hard-hitting instant shock: pull carefully.
+
+# Marshal's Refuge ------------------------------------------------------------------------------------
+
+fpath 10583
+accept 4145
+accept 3881
+turnin 3884
+accept 3883 92020
+tip Hol'anyee's book goes to a druid at the summit of Mount Hyjal: the guide hands it in at the end.
+accept 3882
+tip Larion, Williden, Hol'anyee and Spark stand together at the refuge.
+accept 4501
+tip The sign by Spraggle Frock starts it.
+accept 4492
+accept 4503
+accept 4243 late
+turnin 3845
+tip Linken camps by the pool at the north end of the refuge.
+accept 3908
+tip Keep Linken's sword: it goes to Donova Snowden in Winterspring once the crater is done.
+accept 4284 late
+tip J.D. Collie is inside the cave at the back of Marshal's Refuge.
+do 5163.3 icon use "Use the Mechanical Yeti on Quixxil"
+tip Quixxil is at Marshal's Refuge.
+do 4284 at 57.0,10.5 icon pickup
+tip The Power Crystals grow in colored clusters all over the crater; many are on the slopes just east of the refuge. Looting one makes another color spawn nearby.
+turnin 4284
+accept 4288 4285 4287
+
+# The north: the tar pits, the Northern Pylon and the Pterrordax ---------------------------------------
+
+do 4504 at 45.5,18.5
+tip Every tar elemental drops the tar: the Lurkers and Lords pool just south of the refuge.
+do 4642 mobs 6557 at 55.0,19.0 icon use "Use the Encased Corrupt Ooze on a Primal Ooze and kill the Gargantuan Ooze for the Merged Ooze Sample"
+tip Primal Oozes creep around the tar pits south-east of the refuge; more live south of Fire Plume Ridge. The Gargantuan Ooze it turns into carries the sample.
+do 4503.2 bg
+do 4503.1 bg
+tip Every pterrordax and diemetradon of the crater can drop the scales, about one kill in four, so expect plenty of kills. Pterrordax gather on the hills of the south (around 44,89 and 55,88) and near the crystal pylons.
+do 4501.1 bg
+do 4285
+tip The Northern Crystal Pylon stands on the hill east of the refuge.
+
+# The marsh in the east ------------------------------------------------------------------------------
+
+do 4145.4
+do 4145.1
+do 3881.1
+tip The crate lies in the marsh among the Bloodpetals. Their poison hits hard and drains mana, the Threshers and Lashers can disarm, and the Trappers root.
+do 3882 bg mobs 9162 at 72.2,34.9
+tip The young diemetradons of the marsh drop Dinosaur Bones; so do the stegodons of Terror Run later.
+
+# The Eastern Pylon, and Torwa ----------------------------------------------------------------------
+
+do 4287
+tip The Eastern Crystal Pylon stands on the ledge near Lar'korwi's lair.
+turnin 4289 4292
+accept 4301
+
+# The south: the Pterrordax and the Gorishi hive ----------------------------------------------------
+
+do 4501.1 at 57.0,89.7
+do 4496.1 bg
+do 9052.1 bg only druid
+do 3883 at 48.7,85.3 icon use "Use the Unused Scraping Vial on the Gorishi Hive Hatchery"
+tip The hatchery is deep inside the hive, in a chamber with larvae hanging from the walls. Clear the way as you go: the hive is crowded.
+do 4496.1
+tip Every Gorishi can drop the gland, but only about one in seven does.
+do 9052.1 only druid
+tip Every Gorishi can drop a sting.
+do 4145.3
+tip The Bloodpetal Flayers stand north-west of the hive, on the way to Fire Plume Ridge.
+
+# Terror Run and the west -------------------------------------------------------------------------
+
+do 3881.2 icon pickup at 38.5,66.1
+tip The Research Equipment lies at the wrecked camp in Terror Run.
+do 4145.2 at 39.0,69.3
+do 3882 at 32.0,71.8
+tip The bones lie on the ground in Terror Run; the stegodons drop them too.
+do 4288
+tip The Western Crystal Pylon is on the ridge west of Terror Run.
+do 4501.2
+do 4503
+tip The Frenzied Pterrordax and Elder Diemetradons roam the west of the crater. The Elder Diemetradons' Pummel interrupts spells.
+accept 974
+tip Krakle stands by the hot springs.
+
+# Fire Plume Ridge -----------------------------------------------------------------------------------
+
+do 974 icon use "Use Krakle's Thermometer at the top of Fire Plume Ridge"
+tip The hottest spot is at the lava lake on the very top.
+do 5802 at 48.9,47.0 icon use "Use the Skeleton Key Mold by the lava lake of Fire Plume Ridge"
+tip It takes 2 Thorium Bars to forge the Unfinished Skeleton Key.
+do 4502 mobs 6521 6520 at 49.1,48.1
+tip The Living Blazes and Scorching Elementals of the ridge drop the ash.
+do 4496.2 icon pickup at 51.1,47.0
+do 9052.2 only druid at 51.1,47.0
+note "Gather Un'Goro Soil until you have 25: 5 for Gadgetzan, 20 for Thunder Bluff" at 51.1,47.0 have 11018 x25
+turnin 974
+accept 980
+tip The New Springs goes to Donova Snowden in Winterspring, with Linken's sword.
+turnin 4492
+accept 4491
+tip Ringo sits at the foot of Fire Plume Ridge.
+do 4491 at 51.9,49.9 "Escort Ringo to Spraggle Frock at Marshal's Refuge"
+tip When Ringo faints, use Spraggle's Canteen on him. He walks: don't ride ahead, or you lose him.
+
+# Marshal's Refuge -----------------------------------------------------------------------------------
+
+turnin 4491 4501
+turnin 3882
+turnin 3881
+turnin 3883
+turnin 4145
+accept 4147
+turnin 4503
+turnin 4288 4285 4287
+accept 4321
+turnin 4321
+
+# The gorilla cave: U'cha and A-Me 01 -------------------------------------------------------------
+
+do 4301
+tip U'cha, a red level 55 gorilla, waits at the very back of the gorilla cave (around 68,12). Clear the Thunderers and Stompers on the way before the plain gorillas, which call for help when hurt; they respawn quickly, so don't linger.
+turnin 4243
+tip A-Me 01 sits inside the cave: keep to the right-hand wall as you go in.
+accept 4244
+do 4244 at 67.7,16.8 icon text "Give A-Me 01 the Mithril Casing"
+turnin 4244
+accept 4245
+do 4245 at 67.7,16.8 "Escort A-Me 01 to Karna Remtravel at Marshal's Refuge"
+tip The robot walks slowly; keep the gorillas off her on the way out of the cave.
+turnin 4245
+
+# Torwa a last time ----------------------------------------------------------------------------------
+
+turnin 4301
+turnin 9052 only druid
+accept 9051 only druid
+do 9051 only druid icon use "Stab a Devilsaur with the Devilsaur Barb"
+tip Devilsaurs are level 54-55 elites that roam the whole floor of the crater.
+turnin 9051 only druid
+accept 9053 only druid
+tip The Putrid Vine comes from the guardian at the bottom of the Sunken Temple: the guide leaves it to the dungeon.
+
+# Out of the crater: Gadgetzan and Ratchet -----------------------------------------------------------
+
+map Tanaris
+turnin 4496
+accept 4507
+tip Pestlezugg's next task hands you a Gorishi Queen Lure: the queen is called on your next visit to the crater.
+turnin 4504
+do 5163.2 icon use "Use the Mechanical Yeti on Sprinkle"
+tip Sprinkle is in Gadgetzan.
+
+map The Barrens
+turnin 4147 4502
+accept 4146
+tip Zapper Fuel needs 5 Atal'ai Haze from the Sunken Temple and is handed in to Larion at Marshal's Refuge: the guide leaves it to the dungeon.
+
+# Winterspring, Gregan Brewspewer, and Winterspring again --------------------------------------------
+
+map Winterspring
+turnin 3908
+tip Donova Snowden camps by the hot springs.
+accept 3909
+turnin 980
+accept 4842
+do 4842 at 59.8,74.2 "Discover Darkwhisper Gorge"
+tip Follow the road south from Everlook to the mouth of Darkwhisper Gorge; turn back once you see it, the demons inside are stronger.
+
+map Feralas
+do 3909 at 45.1,25.6 "Get the Videre Elixir from Gregan Brewspewer in northern Feralas"
+tip Gregan camps in the hills of northern Feralas, a ride north from Camp Mojache, and makes the elixir from an Evoroot. Do not drink it yet.
+
+map Winterspring
+turnin 3909
+accept 3912
+tip Do not drink the Videre Elixir yet: it kills you (or leaves you near death), and only in the Gadgetzan graveyard is that useful.
+turnin 4842
+turnin 5163
+tip Umi Rumplesnicker stands in Everlook.
+
+# The Gadgetzan graveyard ----------------------------------------------------------------------------
+
+map Tanaris
+note "Drink the Videre Elixir in the Gadgetzan graveyard. It kills you: release your spirit and stay a ghost" at 54.0,28.8 after 3912
+turnin 3912
+tip As a ghost, ride north to the mountains: Gaeriyan waits in a crevice, visible only to the dead.
+accept 3913
+note "Go back to your body and resurrect" at 54.0,28.8 after 3913
+tip Eat or bandage before you leave the graveyard.
+turnin 3913
+tip The conspicuous gravestone stands in the graveyard itself.
+accept 3914
+
+# Marshal's Refuge and the Gorishi queen -------------------------------------------------------------
+
+map Un'Goro Crater
+turnin 3914
+accept 3941
+turnin 3941
+accept 3942
+tip J.D. Collie is inside the cave at the back of Marshal's Refuge. Listen to him and Linken talk before you leave.
+do 4507 at 43.9,81.4
+tip Deep in the Gorishi hive, in the south of the crater: by the tall crystal in its last chamber, use the Gorishi Queen Lure. Three waves of Gorishi come first (step back into the room outside to rest between them), then the Gorishi Hive Queen, level 56. Loot her brain.
+
+map Tanaris
+turnin 4507
+accept 4509
+tip Pestlezugg sends a report to Zilzibin Drumlore in Orgrimmar.
+
+# Felwood: Eridan Bluewind ---------------------------------------------------------------------------
+
+map Felwood
+turnin 3942
+accept 4084
+tip The Emerald Sanctuary is the night elf camp at the south end of Felwood; Horde are welcome.
+do 4084.1
+tip The Felpaw wolves and Angerclaw bears roam all around the sanctuary and all the way up Felwood.
+do 4084.2
+tip Irontree Stompers and Wanderers walk the dead woods of the north.
+turnin 4084
+accept 4005
+tip Open Eridan's Supplies: the Book of Aquor, the Silvery Claws and the Irontree Heart are inside. Keep them for Tanaris.
+
+# Tanaris: Aquementas --------------------------------------------------------------------------------
+
+map Tanaris
+do 4005
+tip At Lost Rigger Cove, stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
+
+# Marshal's Refuge and Blazerunner -------------------------------------------------------------------
+
+map Un'Goro Crater
+turnin 4005
+accept 3961
+tip J.D. Collie is in the cave at the back of the refuge.
+turnin 3961
+accept 3962
+tip Linken's last task: kill Blazerunner and bring back the Golden Flame. Carry the Silver Totem of Aquementas he gives you.
+do 3962.1 at 49.4,49.3
+tip Blazerunner, a level 56 elite, roams the top of Fire Plume Ridge in the middle of the crater, wrapped in a fire aura. Use the Silver Totem of Aquementas near him to put out the aura, then fight him: bring help.
+do 3962.2 at 50.3,50.0 icon pickup "Take the Golden Flame from the Ornate Chest by Blazerunner's lair"
+turnin 3962
+
+# The hand-ins: Kalimdor -----------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 4300
+turnin 4509
+tip Zilzibin Drumlore is in the Drag, upstairs.
+accept 4511
+turnin 4511
+tip Karus, the banker of the Valley of Strength, takes the last report.
+
+map Thunder Bluff
+do 3761 at 77.5,22.0 icon text "Bring Ghede the 20 Un'Goro Soil you gathered in the crater"
+turnin 3761
+tip Ghede stands on the Elder Rise.
+accept 3782
+turnin 3782
+
+map Mount Hyjal
+turnin 92020
+tip Tiala Whitemane is the druid at the summit.
+
+# The hand-ins: the Eastern Kingdoms -----------------------------------------------------------------
+
+map Undercity
+turnin 4642
+
+map Western Plaguelands
+turnin 5802
+tip Apothecary Dithers is at the Bulwark.

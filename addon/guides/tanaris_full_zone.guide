@@ -1,0 +1,627 @@
+# Tanaris (full zone guide): every quest a Horde character can do in Tanaris, in one guide, at any
+# level (its last chains ask for level 55). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/tanaris_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 440, plus the quests whose givers, takers, objects or drops are in Tanaris. Givers,
+# objectives, prerequisites and places are the data's. The route through the zone is that of the two
+# leveling guides, Dustwallow Marsh & Tanaris (43-44) and Tanaris & Dustwallow Marsh (47-48), which
+# this guide contains for their Tanaris parts. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The chains that leave the zone, to their end: the silithid chain of Gadgetzan (Rise of the
+#   Silithid 32, March of the Silithid 4494, Bungle in the Jungle 4496, Pawn Captures Queen 4507, Calm
+#   Before the Storm 4509 and 4511); Marvon's Stone Circle (3444); Sprinkle's chain (2641, 2661,
+#   2662); Yeh'kinya's chain (Screecher Spirits 3520, The Prophecy of Mosh'aru 3527, The Ancient Egg
+#   4787, The God Hakkar 3528, The Lost Tablets of Mosh'aru 5065, The Final Tablets 4788, Confront
+#   Yeh'kinya 8181, The Hand of Rastakhan 8182); Return to Apothecary Zinge (864), Deliver to
+#   MacKinley (2874), Consolation Prize (95472), Overseas Delivery (95144), Yuka Screwspigot (4324).
+# - The quests brought from outside: Into the Field with its two errands in Undercity (232, 238,
+#   243), Tran'rek (2864), Stoley's Debt (2872), Razzeric's Tweaking and both Safety First (1187,
+#   1188, 1189), The Sunken Temple (3380), Caught! and Ledger from Tanaris (4449, 4450), Shipping and
+#   Handling (95296), Seeing What Happens with The Stone Watcher, Return to Thunder Bluff and A Future
+#   Task (2966, 2954, 2967, 2968), Linken's chain from Meet at the Grave to It's Dangerous to Go
+#   Alone (3912, 3913, 3914, 3941, 3942, 4084, 4005, 3961, 3962: Aquementas is called in Tanaris),
+#   Are We There, Yeti? (5163, Sprinkle is one of the three goblins) and the Scholomance key from
+#   Mold Rhymes With... on (5514, 5802, 5804, 5511).
+# - Profession quests: cooking (To Gadgetzan You Go! 6611, Clamlette Surprise 6610), blacksmithing
+#   (Galvan's Finest Pupil 2764, Trenton's three orders 2771-2773, Did You Lose This? 3321, A Blue
+#   Light Bargain 7652), engineering (Goblin Engineering 3526, The Pledge of Secrecy 3638, Show Your
+#   Work 3639, A Yeti of Your Own 8798), tailoring (The Undermarket 3402).
+# - Class quests: Challenge of the Desert Wolf (95753, shamans); Beach Bot, Mechanical Romance and
+#   Frosty Favors (84135, 84137, 84138, warriors).
+# - Dungeon quests given in the zone, left to their dungeon: Divino-matic Rod (2768, Zul'Farrak),
+#   Into the Depths and Secret of the Circle (3446, 3447, the Sunken Temple).
+#
+# A quest taken outside the zone often follows another one (the Uldaman discs before Seeing What
+# Happens, The Videre Elixir before Meet at the Grave, Skeletal Fragments before the mold): the guide
+# does not do those. The addon passes such a quest, and its steps, for a character who never did its
+# lead-in (a zone guide judges the prerequisites no guide plans).
+#
+# Kept although done inside a dungeon, because Yeh'kinya's chain cannot go on without them: The
+# Prophecy of Mosh'aru (Zul'Farrak), The God Hakkar (the Sunken Temple) and The Final Tablets
+# (Blackrock Spire). Each has a tip that says so.
+#
+# Left out:
+# - Scarab Shells (2865) and Troll Temper (3042): Zul'Farrak quests no guide of ours may take (a test
+#   forbids them). Gahz'rilla, Tiara of the Deep, Nekrum's Medallion and The Spider God are
+#   Zul'Farrak quests given in other zones.
+# - Not in the game (client 0 or removed): Another Power Source? (841), the repeatable Water Pouch
+#   Bounty (1878), the four egg quests of Curgle Cranklehop (2747-2750), the repeatable Super
+#   Egg-O-Matic (8893), Cuergo's Gold (2882), Membership Card Renewal (3644), War at Sea (9268), the
+#   Changing of Paths quests (8764-8766), the unnamed test quests (1157, 1158, 3064).
+# - Seasonal: the Lunar Festival elders, Winter Veil (Metzen the Reindeer, Winter's Presents), New
+#   Year Celebrations, Shadows of Doom (the Scourge invasion).
+# - PvP: Field of Honor (duels and battlegrounds). Craftsman's Writs handed in at Gadgetzan and
+#   Steamwheedle Port: random writs for crafted goods.
+# - Raid chains: the Scepter of the Shifting Sands (Anachronos and Narain Soothfancy, 8303 to 8742
+#   and 8575 to 8729), the Ahn'Qiraj ring paths (8747-8761), The Savior of Kalimdor (8802), Atiesh
+#   (9250-9271).
+# - The dungeon set chain of Mux Manascrambler (A Supernatural Device 8923 to Return to Mokvar 8978):
+#   it follows class quests of Mokvar in Orgrimmar that ask for dungeon set pieces, sends the player
+#   five times to Mux between Silithus, Winterspring, the Eastern Plaguelands and the Burning Steppes,
+#   and goes on inside Stratholme, Scholomance and Blackrock Spire.
+# - The Imperial Plate plans of Derotain Mudsipper (7653-7659): each is a plan paid for with 20 to
+#   60 Thorium Bars, a purchase more than a quest. A Blue Light Bargain, which opens them, is taken.
+# - The rest of the warriors' chain after Frosty Favors (Red Bag Blues 84146, Poacher's Den 84211,
+#   Bookin' it Back 84212, Rift Away 84213): the Burning Steppes, Winterspring again, Tanaris again
+#   and Tirisfal Glades, three more crossings for one class.
+# - An OOX of Your Own (3721): it needs the robots of Feralas and the Hinterlands too.
+# - Alliance quests (Gnomish Garbage, Handle With Care, The Borrower, the Alliance copies of the
+#   silithid, Uldum, Sunken Temple, engineering and Scholomance quests).
+#
+# The route: first the quests to bring, the Eastern Kingdoms then Kalimdor, ending at the Shimmering
+# Flats; Gadgetzan, where everything is taken at once; the Wastewander camp by the town and back; the
+# field samples and Sandsorrow Watch to the west and back; east (Waterspring, Steamwheedle Port, Lost
+# Rigger Cove); the long loop south-west (Broken Pillar, the Noxious Lair, the Dunemaul Compound, the
+# ruins, Uldum, Thistleshrub Valley) ending with Tooga's walk to Steamwheedle Port; the Gaping Chasm,
+# the south coast and OOX-17/TN. Then the chains: Orgrimmar, Ratchet and Feralas; Tanaris and
+# Zul'Farrak; Un'Goro Crater; Felwood and Winterspring; Aquementas; Un'Goro again; the hand-ins of
+# Kalimdor, then of the Eastern Kingdoms (with the Ancient Egg and the Violet Tragan in the
+# Hinterlands); and the last quests of Yeh'kinya's chain, each a journey of its own.
+
+guide Tanaris
+faction horde
+levels 55 60
+zone
+leave 2768 3446 3447
+
+# The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
+
+map Undercity
+accept 232
+tip The quests of this first part are taken outside Tanaris and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+turnin 232
+accept 238
+turnin 238
+accept 243
+tip Keep the Field Testing Kit: Tanaris Field Sampling needs it.
+accept 3526 skill Engineering 200
+tip Graham Van Talen gives it to engineers who have not chosen between goblin and gnomish engineering.
+
+map Tirisfal Glades
+accept 5514
+tip Apothecary Dithers, at the Bulwark, gives it after Skeletal Fragments. Krinkle Goodsteel asks 15 gold for the mold.
+
+map Searing Gorge
+accept 3402 skill Tailoring 230
+tip Nilith Lokrav gives it to tailors after Shadoweaver and the first Undermarket quest.
+accept 4449
+tip Someone is locked inside the Wooden Outhouse at the Grimesilt Dig Site. Hand in Caught! before you free him with the key: once he is out, Caught! can't be handed in.
+do 4449.1
+do 4449.2 mobs 5839 8637 5843 at 63.3,60.6
+tip Silk drops slowly from the Geologists and Watchmen here. Only about five Geologists stand at the dig: a second camp lies north along the road, so alternate between them.
+turnin 4449
+accept 4450
+tip Take this before you use the key. The ledger lists three things: 20 leg shafts from the spiders here, a blade carried by Jarquia in the Swamp of Sorrows, and a package from a crate in Dustwallow Marsh.
+do 4450.1
+tip The Goodsteel Ledger is in the outhouse.
+do 4450.2
+tip The Glassweb Spiders live around the dig site and north along the east side of the Gorge. Fewer than half drop a Solid Crystal Leg Shaft.
+
+map Swamp of Sorrows
+do 4450.4
+tip Jarquia, a level 46 murloc, walks the coast at the east end of the Swamp of Sorrows. He carries Goodsteel's Balanced Flameberge.
+
+map Stranglethorn Vale
+accept 2764 skill Blacksmithing 210
+tip Galvan the Ancient, in the north of Stranglethorn, gives it to blacksmiths after Smelt On, Smelt Off.
+accept 2864
+accept 2872
+tip Krazek and "Sea Wolf" MacKinley are in Booty Bay.
+
+# The quests to bring: Kalimdor -----------------------------------------------------------------------
+
+map Orgrimmar
+accept 6611 skill Cooking 225
+tip Zamja, the cooking trainer, is in the Drag. Dirge Quikcleave will ask for 20 Alterac Swiss: Innkeeper Pala in Thunder Bluff, the next stop, sells it.
+
+map Thunder Bluff
+accept 2966
+tip Nara Wildmane, on the Elder Rise, gives it after Portents of Uldum, which follows The Platinum Discs of Uldaman.
+
+map Winterspring
+accept 3912
+tip Donova Snowden, by the hot springs, gives it after The Videre Elixir. Do not drink the elixir yet: it kills you (or leaves you near death), and only in the Gadgetzan graveyard is that useful.
+accept 5163
+tip Umi Rumplesnicker, in Everlook, gives it after the two yeti hide quests of the same name.
+do 5163.1 icon use "Use the Mechanical Yeti on Legacki"
+tip Legacki is in Everlook.
+
+map Riverglades
+accept 95296
+tip Friz Frazzlespark, at Powderfuse Port, gives it after Smuggler's Bargain.
+
+map Feralas
+accept 3380
+tip Witch Doctor Uzer'i is at Camp Mojache.
+
+map Thousand Needles
+accept 1187
+tip Razzeric, at the Mirage Raceway, gives it after The Eighteenth Pilot.
+
+map Dustwallow Marsh
+do 1187
+tip The Gizmorium Shipping Crate lies in the middle of the marsh.
+do 4450.3
+tip The Overdue Package is in a Damaged Crate a few steps from it.
+
+map Thousand Needles
+turnin 1187
+accept 1188
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+map Tanaris
+fpath 7824 at 51.6,25.4
+tip Bulkrek Ragefist, the wind rider master, stands at the north edge of town.
+bind 7733
+turnin 2864
+tip Tran'rek's Scarab Shells is done inside Zul'Farrak: the guide leaves it out.
+turnin 243
+turnin 1188
+accept 1189
+turnin 6611
+accept 6610 skill Cooking 225
+tip Dirge Quikcleave wants 12 Giant Eggs from the rocs of Tanaris, 10 Zesty Clam Meat from Big-mouth Clams and 20 Alterac Swiss, which innkeepers sell.
+turnin 3526
+accept 3638 skill Engineering 200
+tip Taking the pledge makes you a goblin engineer for good: leave these steps out if you want gnomish engineering.
+turnin 2764
+accept 2771 2772 2773 skill Blacksmithing 210
+accept 7652 skill Blacksmithing 265
+turnin 7652
+tip Derotain Mudsipper then sells the Imperial Plate plans for Thorium Bars.
+turnin 3402
+turnin 4450
+tip Krinkle Goodsteel is the smith of Gadgetzan.
+turnin 5514
+accept 5802
+tip Keep the Skeleton Key Mold and bring 2 Thorium Bars: the key is forged in Un'Goro Crater later.
+accept 992
+accept 379 1690
+accept 2768
+tip The Divino-matic Rod is carried by Sergeant Bly inside Zul'Farrak: the guide leaves this quest to the dungeon.
+accept 1707
+accept 97534 at 51.1,27.9
+accept 2605
+accept 3362 4504
+accept 5863
+accept 2781 at 51.8,27.0
+accept 2875 at 51.8,27.0
+tip The two WANTED notes hang on the poster by the north gate.
+accept 95144
+tip Any mob in Tanaris can drop an OOX-17/TN Distress Beacon, about one in a hundred: keep it if one drops, the guide uses it later.
+do 5163.2 icon use "Use the Mechanical Yeti on Sprinkle"
+do 6610.1 bg mobs 5428 5429 5430
+
+# Gadgetzan: the profession quests --------------------------------------------------------------------
+
+do 3638 at 52.3,27.2 icon use "Sign Nixx's Pledge of Secrecy"
+turnin 3638
+accept 3639 skill Engineering 200
+do 3639 at 52.3,27.2 icon text "Make 20 Big Iron Bombs, 20 Solid Dynamite and 5 Explosive Sheep"
+tip All three are made by engineers.
+turnin 3639
+do 2771 at 51.5,28.6 icon text "Forge 2 Mithril Coifs and an Ornate Mithril Shoulder"
+do 2772 at 51.5,28.6 icon text "Forge 2 Heavy Mithril Boots and Ornate Mithril Pants"
+do 2773 at 51.5,28.6 icon text "Forge 2 Heavy Mithril Breastplates and Ornate Mithril Gloves"
+tip Trenton Lighthammer wants mithril armor you forge yourself: each order is two plain pieces and one ornate one.
+turnin 2771 2772 2773
+accept 3321 skill Blacksmithing 210
+do 3321 icon talk
+turnin 3321
+
+# The graveyard ---------------------------------------------------------------------------------------
+
+note "Drink the Videre Elixir in the Gadgetzan graveyard. It kills you: release your spirit and stay a ghost" at 54.0,28.8 after 3912
+turnin 3912
+tip As a ghost, go north to the mountains: Gaeriyan waits in a crevice, visible only to the dead.
+accept 3913
+note "Go back to your body and resurrect" at 54.0,28.8 after 3912
+turnin 3913
+tip The conspicuous gravestone stands in the graveyard itself.
+accept 3914
+
+# The Wastewander camp east of Gadgetzan -------------------------------------------------------------
+
+do 97534 bg
+tip The Gnomish Garbage piles lie all over the sand around Gadgetzan: loot them whenever you pass one.
+do 379 bg at 64.4,32.8
+do 1690
+tip The bandits and thieves fill the camp east of Gadgetzan, south of Steamwheedle Port.
+do 1707 at 64.4,32.8 "Collect 10 Wastewander Water Pouches: Slake That Thirst and Water Pouch Bounty each take 5"
+tip Every Wastewander drops pouches. The quest log counts only 5, so keep killing until the bags hold 10, and don't sell them.
+do 97534
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+turnin 97534 at 51.1,27.9
+turnin 379 1690
+accept 1691
+turnin 1707
+accept 654 at 53.2,31.2 "Just south of Gadgetzan, use the Model 4711-FTZ Power Source to start Tanaris Field Sampling"
+tip Using the Power Source starts a two-hour timer: use it only once outside the town, ready to hunt. It needs the Field Testing Kit from Into the Field.
+
+# West of Gadgetzan: the samples, Sandsorrow Watch ---------------------------------------------------
+
+do 654.3 bg mobs 5422 5423 at 53.9,33.8 icon get
+do 654.2 bg mobs 5425 5426 8208 at 52.3,33.5 icon get
+tip Use each Untested Sample you loot: the Field Testing Kit turns it into an Acceptable one.
+do 654.1 mobs 5419 5420 at 50.0,37.5 icon get
+tip The Glasshide basilisks also graze west toward Sandsorrow Watch.
+accept 95753
+tip An Odd Totem by the giant skeleton west of Gadgetzan, for shamans who did Odd Totems. You have a minute and a half to reach the other totem at the far end of the skeleton.
+do 95753 at 45.7,37.8 "Run to the other Odd Totem before the time runs out"
+turnin 95753
+do 992 at 39.0,29.0 icon use "Use the Untapped Dowsing Widget at the pool by Sandsorrow Watch"
+tip The Sandfury trolls around the pool are level 42-44 elites: clear the nearest ones, or tap the water and run.
+do 654.2 mobs 5425 5426 8208 at 44.7,26.2 icon get
+do 654.3 mobs 5422 5423 at 48.7,28.9 icon get
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+turnin 654
+tip Hand it in before the two hours run out, or the samples are lost.
+accept 864
+tip Keep the Sealed Field Testing Kit for Undercity.
+turnin 992
+accept 82
+
+# East: Waterspring, Steamwheedle Port, Lost Rigger Cove ---------------------------------------------
+
+do 2781 bg
+tip Caliph Scorpidsting spawns at the Waterspring camp (around 59,39) and walks between the water towers (60-63,31-37) with two stealthed Wastewander Rogues. Don't fight him in the camp, where the shadow mages join in: catch him out by a tower. He respawns in under ten minutes.
+do 1691 at 58.7,37.8
+tip The Wastewander Rogues and Assassins are stealthed: they show only when close, so look for extra ones around every group. Each shadow mage brings a voidwalker.
+do 2781
+turnin 2872
+accept 2873
+turnin 95296
+accept 95383
+turnin 95383
+accept 95312
+accept 8365
+accept 3520
+tip Screecher Spirits is done in Feralas, later in the guide: keep Yeh'kinya's Bramble.
+accept 8366
+accept 97530
+accept 4324
+do 6610.2 mobs 14123 at 68.2,30.0 "Kill Steeljaw Snappers for Big-mouth Clams and open them for 10 Zesty Clam Meat"
+tip Stoley and Security Chief Bilgewhizzle stand inside the building by the docks.
+do 8365 bg
+tip The cove lies behind the cliffs: a small tunnel on the coast at about 68.5,41.4 leads into it.
+tip All four kinds of Southsea pirate drop hats, about two kills in five.
+accept 2876 at 73.6,46.6 "Kill Southsea pirates until a Pirate's Footlocker drops, open it, and use the Ship Schedule inside"
+tip Not every footlocker holds a schedule. Kregg Keelhaul, a level 47 rare in the cove, drops footlockers too.
+do 8366
+tip Dock workers fill the piers; more pirates stand on the wooden platforms and inside the huts.
+do 2873
+tip The stolen cargo is on the second floor of the house on the west side of the cove. Four or five pirates wait at the foot of its stairs and come together: be ready for the whole group.
+do 2875
+tip Andre Firebeard stands by the campfire in the middle of the walled pirate town (around 73,47) with two pirates. Clear what is around first and pull him apart from them if you can.
+do 8365
+turnin 8365
+turnin 8366
+turnin 2873
+accept 2874
+turnin 2875
+turnin 2876
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+turnin 1691
+turnin 2781
+turnin 95312
+accept 95321
+
+# South-west: Broken Pillar, the Noxious Lair, Dunemaul, Uldum, Thistleshrub Valley -------------------
+
+turnin 3380
+accept 3444
+tip The Stone Circle is in Ratchet: the guide goes there once Tanaris is done.
+accept 3161
+do 3161 bg
+tip Put on the Gahz'ridian Detector (a helmet): while you wear it, the buried ornaments show on the minimap as little piles of sand to loot. They lie all over the south of Tanaris and respawn quickly; the ogre ruins have the most.
+do 82
+tip The Centipaar insects fill the Noxious Lair, the hive west of Broken Pillar; about one in three drops parts. Stay on its edges: the swarmers call up lots of little adds (they look like critters) and draw others from far away, and every Centipaar thrashes.
+do 97530 bg
+do 5863
+tip Gor'marok the Ravager waits alone in a shallow cave at the south end of the compound, visible from outside. Clear the ogres at its mouth first; he hits hard and uses Mortal Strike. Avoid the Dunemaul Warlocks if you can: their Curse of Thorns hurts.
+do 97530
+tip The bangle drops only from the ogres of the Dunemaul Compound itself, not from the two smaller ogre camps nearby.
+do 3161 at 45.5,65.8
+tip The richest ornament fields are the Eastmoon Ruins (around 46,65) and the Southmoon Ruins (around 40,73, fewer ogres).
+turnin 2966
+tip The Uldum Pedestal stands before the great stone doors in the far south of Tanaris.
+accept 2954
+do 2954 icon talk
+tip The Stone Watcher of Norgannon appears at the pedestal: hear him out.
+turnin 2954
+accept 2967
+do 6610.1 mobs 5430 at 38.1,68.6
+tip Searing Rocs fly over the south-west of Tanaris, between the ruins and Thistleshrub Valley.
+do 2605 bg
+do 3362
+do 2605
+tip Only the Thistleshrub Dew Collectors drop the gland, and only now and then. They share spawn points with the other Thistleshrubs, so killing those for Thistleshrub Valley brings more collectors.
+accept 1560
+tip Tooga stands at the north of Thistleshrub Valley (around 29,60) or near the crashed zeppelin (around 31,74), where he spawns before walking north. He has a long respawn: skip him if he isn't up. You can't take his quest while another timed quest runs.
+tip Tooga has half an hour to get home, so do everything else first. He follows you on foot and slowly: walk. If something attacks, stop and kill it, or he stays behind to fight it.
+do 1560 bg
+accept 97540 at 41.2,54.3 late "Lead Tooga to the little pool in the Dunemaul Compound and take Oasis from him"
+tip The pool lies in the middle of the compound, under a half-circle of red awnings. Tooga stops to swim in it: talk to him then. If he doesn't offer it there, look for it again when he reaches Torta.
+turnin 97540 at 41.2,54.3 "Hand Oasis back to Tooga"
+turnin 3161
+tip Walk Tooga past Broken Pillar to hand in the ornaments on the way.
+turnin 1560
+turnin 95321
+accept 95472
+turnin 97530
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+turnin 82
+accept 10
+turnin 3362
+turnin 2605
+accept 2606
+turnin 2606
+accept 2641
+tip The Violet Tragan grows in the Hinterlands: the guide goes there with the hand-ins of the Eastern Kingdoms.
+turnin 5863
+
+# South: the Gaping Chasm, the south coast and OOX-17/TN ---------------------------------------------
+
+do 10
+tip Scrimshank's gear lies deep in the hive: go down the spiral ramp, through a big round room and the one tunnel beyond it into a big square room shaped like a butterfly. The gear, a little machine, stands in that room's north-west corner with one guard. The Hazzali swarmers call up adds fast: keep to the walls.
+accept 84135 only warrior
+tip The Half-Buried Mech lies on the beach of the south coast.
+turnin 84135 only warrior
+accept 84137 only warrior
+turnin 84137 only warrior
+tip Sebastian Jurgens stands further west along the south coast.
+accept 84138 only warrior
+accept 351 at 60.2,64.7 "Use the OOX-17/TN Distress Beacon, if one dropped"
+tip No beacon yet? Kill what is around you for a while, or skip the robot.
+turnin 351
+accept 648
+do 648 at 66.8,24.0 "Escort OOX-17/TN to Steamwheedle Port"
+tip The robot walks on its own and is weak (level 42): stay close, or you fail the escort. Two ambushes come: three scorpids (47) at the first ridge, and three Wastewander near the end; kill the Scofflaw among them first, it executes anyone under 20% health.
+
+# Gadgetzan -------------------------------------------------------------------------------------------
+
+turnin 10
+accept 110
+turnin 110
+accept 113
+turnin 113
+accept 32
+do 6610.3 at 52.6,28.0 icon text "Bring 20 Alterac Swiss"
+turnin 6610
+
+# The chains: Orgrimmar, Ratchet and Feralas -----------------------------------------------------------
+
+map Orgrimmar
+turnin 32
+tip Zilzibin Drumlore is in the Drag, upstairs.
+accept 4494
+
+map The Barrens
+do 3444
+tip Marvon's Chest stands outside his workshop in Ratchet.
+
+map Feralas
+do 3520 mobs 5308 at 46.9,48.3
+tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears. More screechers fly north of the dock on the Forgotten Coast, around 45,40.
+note "Take a Hippogryph Egg from the nests (for The Super Egg-O-Matic)" at 57.1,76.3 have 8564 2741
+tip The Egg-O-Matic in Gadgetzan gives The Super Egg-O-Matic only to who carries an egg. The nests are up the hill behind the ruins in the far south (around 57-59,75-76), and you can carry only one egg.
+
+# The chains: Tanaris and Zul'Farrak ------------------------------------------------------------------
+
+map Tanaris
+turnin 4494
+accept 4496
+accept 2741 late
+tip The Egg-O-Matic gives The Super Egg-O-Matic only when you carry a Hippogryph Egg from Feralas: skip this and the hand-in if you have none.
+do 2741 at 52.4,27.0 icon text "Carry the Hippogryph Egg from Feralas"
+turnin 2741
+note "Open the Egg Crate and hand the egg inside to Curgle Cranklehop, next to the Egg-O-Matic (only if you brought a Hippogryph Egg from Feralas)" npc 7763
+turnin 3444
+accept 3446 3447
+tip Into the Depths and Secret of the Circle are both done inside the Sunken Temple, in the Swamp of Sorrows: the guide leaves them to the dungeon.
+turnin 3520
+accept 3527
+do 3527 at 38.7,20.0 "Take the First and Second Mosh'aru Tablets inside Zul'Farrak"
+tip Both tablets are inside the Zul'Farrak dungeon: Theka the Martyr carries the first, Hydromancer Velratha the second. This step needs a group.
+turnin 3527
+accept 4787
+tip The Ancient Egg is in the Hinterlands: the guide goes there with the hand-ins of the Eastern Kingdoms.
+
+# The chains: Un'Goro Crater ---------------------------------------------------------------------------
+
+map Un'Goro Crater
+turnin 3914
+accept 3941
+turnin 3941
+accept 3942
+tip J.D. Collie is inside the cave at the back of Marshal's Refuge. Listen to him and Linken talk before you leave.
+do 5163.3 icon use "Use the Mechanical Yeti on Quixxil"
+tip Quixxil is at Marshal's Refuge.
+do 4496.2 bg icon pickup at 44.5,53.5
+tip Un'Goro Dirt Piles lie all over the crater, and the oozes and tar beasts drop soil too.
+do 4504 at 45.5,18.5
+tip Every tar elemental drops the tar: the Lurkers and Lords pool just south of the refuge.
+do 5802 at 48.9,47.0 icon use "Use the Skeleton Key Mold by the lava lake at the top of Fire Plume Ridge"
+tip The mold needs 2 Thorium Bars in your bags.
+do 4496.2 icon pickup at 51.1,47.0
+do 4496.1
+tip The Gorishi fill the hive in the south of the crater. Every one can drop the gland, but only about one in seven does.
+
+map Tanaris
+turnin 4496
+accept 4507
+tip Pestlezugg's next task hands you a Gorishi Queen Lure. It is hard: the queen comes out only after three waves of Gorishi. Skipping it? Right-click this step: its other steps go with it.
+turnin 4504
+
+# The chains: Felwood and Winterspring ----------------------------------------------------------------
+
+map Felwood
+turnin 3942
+accept 4084
+tip The Emerald Sanctuary is the night elf camp at the south end of Felwood; Horde are welcome.
+do 4084.1 at 49.5,81.1
+tip The Felpaw wolves and Angerclaw bears roam all around the sanctuary.
+do 4084.2
+tip Irontree Stompers walk the dead woods of the north of Felwood.
+turnin 4084
+accept 4005
+tip Open Eridan's Supplies: the Book of Aquor, the Silvery Claws and the Irontree Heart are inside. Keep them for Tanaris.
+
+map Winterspring
+turnin 5163
+accept 8798 skill Engineering 250
+turnin 8798
+turnin 84138 only warrior
+tip Nami stands in Everlook. Her next errand leads to the Burning Steppes: the guide stops here.
+
+# The chains: Aquementas, and Un'Goro Crater again ----------------------------------------------------
+
+map Tanaris
+do 4005
+tip At Lost Rigger Cove, stand in the circle of stones on the easternmost point and read the Book of Aquor to call Aquementas; stay inside the circle until it is beaten.
+
+map Un'Goro Crater
+turnin 4005
+accept 3961
+tip J.D. Collie is in the cave at the back of the refuge.
+turnin 3961
+accept 3962
+tip Linken's last task: kill Blazerunner and bring back the Golden Flame. Carry the Silver Totem of Aquementas he gives you.
+do 3962.1 at 49.4,49.3
+tip Blazerunner, a level 56 elite, roams the top of Fire Plume Ridge in the middle of the crater, wrapped in a fire aura. Use the Silver Totem of Aquementas near him to put out the aura. Bring help.
+do 3962.2 at 50.3,50.0 icon pickup "Take the Golden Flame from the Ornate Chest by Blazerunner's lair"
+turnin 3962
+do 4507 at 43.9,81.4
+tip Deep in the Gorishi hive, in the south of the crater: by the tall crystal in its last chamber, use the Gorishi Queen Lure: three waves of Gorishi come first (step back into the room outside to rest between them), then the Gorishi Hive Queen, level 56. Loot her brain.
+
+map Tanaris
+turnin 4507
+accept 4509
+
+# The hand-ins: Kalimdor ------------------------------------------------------------------------------
+
+map Thousand Needles
+turnin 1189
+
+map Riverglades
+turnin 95472
+turnin 95144
+
+map Orgrimmar
+turnin 4509
+accept 4511
+turnin 4511
+tip Karus, the banker of the Valley of Strength, takes the last report.
+
+map Thunder Bluff
+turnin 2967
+accept 2968
+turnin 2968
+
+# The hand-ins: the Eastern Kingdoms -----------------------------------------------------------------
+
+map Undercity
+turnin 864
+
+map Tirisfal Glades
+turnin 5802
+accept 5804
+
+map Western Plaguelands
+do 5804
+tip Araj the Summoner, a level 61 elite lich, stands in the middle of the ruins of Andorhal with a crowd of undead around him: bring a group. The scarab is in the phylactery he leaves behind.
+
+map Tirisfal Glades
+turnin 5804
+accept 5511
+turnin 5511
+
+map The Hinterlands
+do 2641
+tip The Violet Tragan is a mushroom at the bottom of Valorwind Lake (around 40,60), north-west of the Altar of Zul: dive for it. Don't eat it.
+do 4787
+tip The Ancient Egg lies in the cave behind the altar at the top of Jintha'Alor, the troll city of elites in the south: bring a group. Hitah'ya the Keeper, who walks there, also carries one.
+
+map Burning Steppes
+turnin 4324
+tip Yuka Screwspigot stands at Flame Crest. Her quest, Ribbly Screwspigot, is done inside Blackrock Depths.
+
+map Stranglethorn Vale
+turnin 2874
+turnin 648
+tip Oglethorpe Obnoticus works in Booty Bay.
+
+# The end of Sprinkle's and Yeh'kinya's chains --------------------------------------------------------
+
+map Tanaris
+turnin 2641
+accept 2661
+turnin 2661
+accept 2662
+turnin 2662
+turnin 4787
+accept 3528
+
+map Swamp of Sorrows
+do 3528 at 69.1,54.7 "Fill the Egg of Hakkar inside the Sunken Temple"
+tip Inside the Sunken Temple dungeon: the Avatar of Hakkar, called with the Egg of Hakkar, drops the essence that fills the egg. This step needs a group.
+
+map Tanaris
+turnin 3528
+accept 5065
+
+map Eastern Plaguelands
+do 5065
+tip The Third and Fourth Mosh'aru Tablets stand in the far north of the Eastern Plaguelands.
+
+map Tanaris
+turnin 5065
+tip Prospector Ironboot stands in Steamwheedle Port.
+accept 4788
+
+map Burning Steppes
+do 4788 at 29.8,28.7 "Take the Fifth and Sixth Mosh'aru Tablets inside Blackrock Spire"
+tip Both tablets are inside Blackrock Spire, the dungeon in Blackrock Mountain: this step needs a group.
+
+map Tanaris
+turnin 4788
+accept 8181
+turnin 8181
+accept 8182
+
+map Stranglethorn Vale
+turnin 8182
+tip Molthor stands on Yojamba Isle, off the north-west coast of Stranglethorn.

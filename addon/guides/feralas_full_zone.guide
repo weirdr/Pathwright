@@ -1,0 +1,396 @@
+# Feralas (full zone guide): every quest a Horde character can do in Feralas, in one guide, at any
+# level from 54 on (the Dire Maul quests ask for 54). Not a leveling guide: it follows no guide and leads to none.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/feralas_full_zone.guide --db data/forever.sqlite
+#
+# Research (December 2026): the zone's quests from the game data (data/forever.sqlite): m_quest by
+# zone_or_sort 357, plus the quests whose givers, takers, objects or drops are in Feralas. Givers,
+# objectives, prerequisites and places are the data's. The route through the zone is that of
+# Feralas (45-46) and of the Feralas half of Feralas & Un'Goro Crater (49-50), the leveling guides,
+# which this guide contains. Not checked against a quest database or in the game.
+#
+# What it adds to the leveling guides:
+# - The quests they only carried or passed on: they are taken here (A Threat in Feralas 2981,
+#   Screecher Spirits 3520, The Videre Elixir 3909, Mirrorscale 97378, On the Other Side 95033) and
+#   followed to their end (Return to Witch Doctor Uzer'i 3122, Testing the Vessel 3123 with its
+#   owlbeasts of the Hinterlands, The Strength of Corruption 4120 with its beasts of Felwood, The
+#   Super Egg-O-Matic 2741).
+# - The Sunken Temple (3380), Uzer'i's errand to Marvon Rivetseeker, and Marvon's The Stone Circle
+#   (3444), which ends at his chest in Ratchet.
+# - The Wild Leather quests of Jangdor Swiftstrider (2854-2860), for leatherworkers.
+# - Wisdom of the Guardians (81924), for Tauren druids: Tyrisius gives it in Feralas, and its
+#   avatars stand in Feralas, the Hinterlands and Azshara.
+# - Dungeon quests with a part in the zone: Camp Mojache (7492) is brought to Talo Thornhoof, who
+#   gives Lethtendris's Web (7489); Sage Korolusk gives Elven Legends (7481) and Azj'Tordin, at the
+#   Lariss Pavilion, Pusillin and the Elder Azj'Tordin (7441). The three are done inside Dire Maul
+#   and left to the dungeon.
+#
+# A quest taken outside the zone often follows another one (Deadmire before Mirrorscale, It's a
+# Secret to Everybody before The Videre Elixir): the guide does not do those. The addon passes such
+# a quest, and its steps, for a character who never did its lead-in (a zone guide judges the
+# prerequisites no guide plans).
+#
+# Left out:
+# - Again With the Zapped Giants (7725), Refuel for the Zapping (7726), Perfect Yeti Hide (7738),
+#   Gregan's own The Videre Elixir (4041), To the Top (3567) and Corrupted Songflower (2878): not in
+#   the client (client=0). Zorbin's two are repeatable too.
+# - The Feralas Missions and Fight the Nightmare Incursions (81855-81874, 82068), the Wild Leather
+#   Vest copy (82656): removed. Corrupted Nature (95555): no giver known.
+# - The Lunar Festival elders (8679, 8685): seasonal. The Craftsman's Writs handed in to Scout
+#   Raroul: random writs for crafted goods, not zone quests.
+# - The Prophecy of Mosh'aru (3527), after Screecher Spirits: done inside Zul'Farrak. Into the Depths
+#   (3446), after The Stone Circle: done inside the Sunken Temple.
+# - Meet at the Grave (3912) and the rest of Linken's chain after The Videre Elixir: a chain of
+#   Un'Goro Crater that only passes through Feralas for the elixir.
+# - Tribal Leatherworking (5148), after Master of the Wild Leather: one of three leatherworking
+#   specialisations that shut each other out, a choice the guide does not make.
+# - The other quests of Dire Maul: given and done inside the dungeon.
+# - Alliance quests (Feathermoon Stronghold, Thalanaar, the Sprite Darter eggs, Shay Leafrunner).
+#
+# The route: first the quests to bring (Orgrimmar, Thunder Bluff, Riverglades, Tanaris,
+# Winterspring); Camp Mojache; the leveling guide's loops from the camp (the gnolls, ogres and
+# Grimtotem to the north, the horns and the alphas, the battle plans, then the Zukk'ash hive, the
+# Ruins of Isildien, Feral Scar Vale, OOX-22/FE and the coast). Then Orgrimmar for the hand-ins and
+# Neeru Fireblade, back to the camp for the first Muisek vessel, and one trip for it and for Talo:
+# the Hinterlands, Azshara (druids) and Felwood. Back at the camp, the rest of the Muisek chain: the
+# hippogryphs, the faerie dragons and treants, and a loop west and north (the Rage Scar yetis,
+# Zorbin, the giants, the harpies, the Evoroot and Gregan). Last the hand-ins: Thunder Bluff,
+# Winterspring, Gadgetzan, Ratchet and Gadgetzan again for the Stone Circle, and Booty Bay.
+
+guide Feralas
+faction horde
+levels 54 60
+zone
+leave 7441 7481 7489
+
+# The quests to bring ----------------------------------------------------------------------------------
+
+map Orgrimmar
+accept 2981
+tip The quests of this first part are taken outside Feralas and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
+tip Belgrom Rockmaul stands in the Valley of Honor.
+accept 7492
+tip Warcaller Gorlach, in Orgrimmar, gives it (so do the criers of Undercity and Thunder Bluff) and sends you to Camp Mojache for a quest of Dire Maul.
+
+map Thunder Bluff
+accept 97378
+tip Melor Stonehoof, on Hunter Rise, gives it after Deadmire.
+
+map Riverglades
+accept 95033
+tip Tan'jani is in Rog'mar.
+
+map Tanaris
+accept 3520
+tip Yeh'kinya stands at Steamwheedle Port.
+
+map Winterspring
+accept 3909
+tip Donova Snowden camps by the hot springs. She gives it after It's a Secret to Everybody, which Linken gives in Un'Goro Crater.
+
+# Camp Mojache ----------------------------------------------------------------------------------------
+
+map Feralas
+fpath 8020
+turnin 95033
+accept 3121
+tip Keep the Shrunken Head: Neeru Fireblade in Orgrimmar wants it.
+accept 3380
+turnin 2981 at 75.8,43.6
+tip Rok Orhan patrols the road through the camp, in red armor.
+accept 2975 at 75.8,43.6
+accept 2987
+accept 92878
+tip Blaise Montgomery cannot speak: he lost his jaw to the Grimtotem.
+accept 2973
+accept 2862
+accept 2822
+accept 2854
+tip The Wild Leather quests are for leatherworkers: Jangdor wants Thick Leather first, then goods you craft.
+turnin 7492
+tip Talo Thornhoof stands inside the big tent.
+accept 7489
+tip Lethtendris's Web is a quest of Dire Maul: the guide leaves it to the dungeon.
+accept 3062 3063
+accept 4120
+tip The Strength of Corruption's bears and wolves are in Felwood: the guide goes there later and comes back.
+accept 7481
+tip Elven Legends is a quest of Dire Maul too.
+bind 7737
+
+# The Wild Leather quests (leatherworkers) ------------------------------------------------------------
+
+do 2854 at 74.4,42.9 icon text "Bring Jangdor 10 Thick Leather"
+turnin 2854
+accept 2855 2856 2857
+do 2855 at 74.4,42.9 icon text "Craft 6 Thick Armor Kits and bring a Wildvine"
+tip Jangdor takes the crafted goods of these quests in any order; each one teaches a Wild Leather pattern. Every one also asks for Wildvine.
+do 2856 at 74.4,42.9 icon text "Craft 2 Turtle Scale Breastplates and 2 Turtle Scale Gloves, and bring a Wildvine"
+do 2857 at 74.4,42.9 icon text "Craft 2 Nightscape Tunics and 2 Nightscape Headbands, and bring a Wildvine"
+turnin 2855 2856 2857
+accept 2858 2859
+do 2858 at 74.4,42.9 icon text "Craft 2 Nightscape Pants and 2 Nightscape Boots, and bring 2 Wildvine"
+do 2859 at 74.4,42.9 icon text "Craft 2 Turtle Scale Helms and 2 Turtle Scale Bracers, and bring 2 Wildvine"
+turnin 2858 2859
+accept 2860
+tip Una, the leatherworking trainer in Thunder Bluff, takes it at the end.
+
+# North: the Woodpaw gnolls, the Gordunni ogres, the Grimtotem -----------------------------------------
+
+do 2862 at 72.6,37.6 mobs 5251 5253 5249
+tip The Woodpaw camp just north of Camp Mojache is the nearest. Trappers drop manes most often (brutes and mongrels less), and they cast a net that roots you for 10 seconds.
+tip The southern camps (around 70,53 and 76,54) have more gnolls if this one runs dry.
+do 2975.1 bg
+tip The ogre camp is on the hills north of Camp Mojache: the path up starts at about 77,34, lit by torches.
+do 2975.2 bg
+do 2975.3 bg at 77.6,33.9
+accept 7441
+tip Azj'Tordin stands at the Lariss Pavilion, north of Camp Mojache. Pusillin, who has his book, is inside Dire Maul: the guide leaves the quest to the dungeon.
+do 2987
+tip Look for small blue glows on the ground around the ogre camp and use Orwin's Shovel next to one: a Gordunni Dirt Mound appears. Loot it; only mounds that glow blue hold cobalt.
+accept 2978 at 75.1,29.7 "Pick up the Gordunni Scroll lying in the ogre camp and read it"
+tip Scrolls also lie at 74.5,27.9 and 80.5,34.3.
+do 2975.1
+do 2975.2
+do 2975.3 at 77.6,33.9
+do 92878
+tip Namida Grimtotem (level 43 elite) waits in a hut at the top of the path behind the Grimtotem compound: the path starts at about 68.5,39.6.
+tip Three guards stand with her: pull the two on the sides one at a time; the middle one comes with her. Clear around the hut first.
+do 2973
+tip The Sprite Darters around 68,48 don't attack first and drop a wing almost every time; the Captured Sprite Darters in the Grimtotem camp drop them too.
+tip They shrug off most spells except Holy: melee or a wand works best.
+
+# Camp Mojache --------------------------------------------------------------------------------------
+
+turnin 2862
+accept 2863
+tip Alpha Strike has a one-hour timer: go for the alphas soon.
+turnin 2975 at 75.8,43.6
+accept 2980 at 75.8,43.6
+turnin 2978 at 75.8,43.6
+accept 2979 at 75.8,43.6
+turnin 2987
+turnin 92878
+turnin 2973
+accept 2974
+
+# West and south: the Grimtotem horns, the Woodpaw alphas -------------------------------------------
+
+do 2974
+tip The Grimtotem camp west of Camp Mojache is the closest. Almost every Grimtotem drops a horn, often two; the raiders cast a net that roots you.
+do 2863
+tip Each alpha stands in the middle of a small gnoll camp with two or three guards. More camps lie around 71-74,56, south of the little lake near the battle map, and alphas respawn quickly.
+turnin 2863
+accept 2902
+turnin 2974
+accept 2976
+tip Keep the Crate of Grimtotem Horns for Belgrom Rockmaul in Orgrimmar.
+
+# South-east: the old key, the battle plans -----------------------------------------------------------
+
+accept 95599 at 76.6,48.0 icon pickup "Take the Old Key from the Old Crate south-east of Camp Mojache"
+tip The Old Crate stands next to the tent.
+turnin 95599
+tip The Old Chest lies under water at 79.2,49.4. Handing in the key makes three elementals appear and attack: be ready.
+turnin 2902
+tip The battle plans lie on a crate at the camp with a bonfire (the others have campfires), around 71,55. Pull the five or six gnolls around it one or two at a time: opening the plans takes a few seconds and any hit stops it.
+accept 2903
+turnin 2903
+accept 7730
+accept 7731
+
+# The Zukk'ash hive, the Ruins of Isildien, Feral Scar Vale and the coast ----------------------------
+
+do 7730 bg
+do 7731
+tip Stinglasher (level 47) patrols between the two entrances of the Zukk'ash hive, inside and out, wrapped in a poison cloud: he hits harder than the other wasps. Keep a cooldown for him.
+do 7730
+do 2979 bg
+do 2980.1
+tip Follow the road south-west over the bridge: the Gordunni hold the ruins on the left (Ruins of Isildien).
+tip Shamans are few and spawn slowly: kill every one you see. Clearing the mobs around the little stone gazebo (a level 46 Warlord stands in it) brings more shamans there.
+do 2980.2
+accept 81924 only druid
+tip Tyrisius gives it to Tauren druids. Its three avatars stand in Feralas, the Hinterlands and Azshara.
+note "Take a Hippogryph Egg from the nests (for The Super Egg-O-Matic)" at 57.1,76.3 have 8564 2741
+tip The Egg-O-Matic in Gadgetzan gives The Super Egg-O-Matic only to who carries an egg; the guide goes there at the end. The nests are up the hill behind the ruins in the far south (around 57-59,75-76), and you can carry only one egg.
+do 2979
+tip Only Gordunni Mage-Lords drop the orb, rarely (about 3%): kill every Mage-Lord you meet in the ruins.
+tip If no orb has dropped once the ogre kills are done, skip Dark Ceremony (right-click its step) rather than farm it for hours.
+do 2980.3
+tip The maulers guard the ogre camp further north, with more warlocks.
+do 81924.1 only druid
+tip The Treant Avatar stands north of the ruins, east of Feral Scar Vale (around 59,52).
+do 2822
+tip The yetis of Feral Scar Vale (south of the road past Dire Maul, through the cave mouth around 55,56) drop a hide about 40% of the time; skinners get a second hide by skinning them.
+accept 2766
+tip The OOX-22/FE Distress Beacon is a rare drop of almost any mob in Feralas. Without one, skip the OOX-22/FE steps, here and in Booty Bay.
+turnin 2766
+tip The robot waits just past the first part of the yeti cave, in a small clearing before the next cave: kill the yetis on the way in, they respawn quickly.
+accept 2767
+do 2767 at 45.6,43.4 icon text "Escort OOX-22/FE to the dock on the Forgotten Coast"
+tip It is hard alone: three ambushes come along the way. Three yetis (46) just outside the cave before the road, three gorillas (43) after the robot turns north on the main road, then four gnolls (41-43, one a caster) at the fork after the stone bridge by a waterfall. Save your long cooldowns for the gnolls.
+tip Let the robot take a hit before you pull everything off it, or it keeps walking and leaves you fighting behind. If it doesn't move at all, another player is escorting it: wait for it to come back.
+tip Players on WoW Forever have reported the robot refusing the escort ("You don't meet the requirements"). If that happens, skip the escort and its turn-in in Booty Bay.
+do 3520 mobs 5308 at 46.9,48.3
+tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears. More screechers fly north of the dock on the Forgotten Coast, around 45,40.
+do 97378
+tip Mirrorscale, a level 48 wind serpent, spawns under the bridge just west of Dire Maul (about 49,46), roughly every 3 minutes.
+
+# Camp Mojache --------------------------------------------------------------------------------------
+
+turnin 2822
+accept 7734
+turnin 7730 7731
+accept 7732
+turnin 2980 at 75.8,43.6
+turnin 2979 at 75.8,43.6
+accept 3002 at 75.8,43.6
+
+# Orgrimmar ------------------------------------------------------------------------------------------
+
+map Orgrimmar
+turnin 3002
+tip Uthel'nay is with the mage trainers in the Darkbriar Lodge, in the Valley of Spirits.
+turnin 3121
+tip Neeru Fireblade is in a hut in the Cleft of Shadow, beside the mushroom vendor near the Ragefire Chasm entrance.
+accept 3122
+turnin 7732
+tip Zilzibin Drumlore is on the upper level of the Drag: take the ramp past the cooking trainer and keep climbing; he is in the next house up, through a small door, across from the leatherworkers.
+turnin 2976
+tip Belgrom Rockmaul stands at the gate of the Valley of Honor.
+
+# Camp Mojache: the first vessel ------------------------------------------------------------------------
+
+map Feralas
+turnin 3122
+accept 3123 3128
+tip The first Muisek vessel is for the owlbeasts of the Hinterlands. Natural Materials is gathered in Feralas along the rest of the chain.
+
+# The Hinterlands, Azshara and Felwood ----------------------------------------------------------------
+
+map The Hinterlands
+do 3123 mobs 2929 2928 2927
+tip Every kind of owlbeast counts; they roam the wilds in the middle of the zone, south of Skulk Rock. Loot the owlbeast first, then target its corpse and use the Wildkin Muisek Vessel (the corpse vanishes). The vessel has a 30-second cooldown.
+do 81924.2 only druid
+tip The Moonkin Avatar stands in the wilds south-east of Skulk Rock (around 66,53).
+
+map Azshara
+do 81924.3 only druid
+tip The Hippogryph Avatar stands in the middle of Azshara (around 35,49).
+
+map Felwood
+do 4120.1 bg
+do 4120.2
+tip The grizzlies and the Felpaw Ravagers roam the woods on both sides of the road from Irontree Woods up to Timbermaw Hold, in northern Felwood.
+do 4120.1
+
+# Camp Mojache --------------------------------------------------------------------------------------
+
+map Feralas
+turnin 4120
+turnin 3123
+accept 3124
+
+# The hippogryphs south-west of the camp ------------------------------------------------------------
+
+do 3128.1 bg at 55.0,67.5
+tip A few Wandering Forest Walkers roam among the hippogryphs: kill them for Splintered Logs.
+do 3124
+tip Kill a hippogryph, loot it, then use the Hippogryph Muisek Vessel on its corpse. The vessel has a cooldown and takes one corpse at a time, even from a pile. The Frayfeathers are thickest around 55-56,63-68.
+do 3128.3
+do 3128.4 mobs 5305 5304 5300 5306 at 55.1,71.8
+turnin 81924 only druid
+tip Tyrisius takes it once the three avatars are done.
+turnin 3124
+accept 3125
+
+# The faerie dragons and treants by the camp -------------------------------------------------------
+
+do 3128.2 bg mobs 5278 at 68.0,47.6
+do 3125 mobs 5278 at 68.0,47.6
+tip Loot each Sprite Darter, then use the Faerie Dragon Muisek Vessel on its corpse (one corpse at a time, with a cooldown).
+turnin 3125
+accept 3126
+do 3126 at 76.0,40.5
+tip The Wandering Forest Walkers walk long paths from fixed spawn spots and come back about six minutes after a kill: the big tree at about 73,57, south of Woodpaw Hills, is closest to the camp; another spawn is at 58,75 behind the Ruins of Isildien. Wait on their path rather than chase them. Cursed Sycamores don't count.
+do 3128.1 at 76.0,40.5
+turnin 3126
+accept 3127
+
+# West: the Rage Scar yetis -----------------------------------------------------------------------
+
+do 7734
+tip The yetis live in Rage Scar Hold: a hidden path climbs to its cave at about 51,32, east of the road between Dire Maul and the Twin Colossals. About one yeti in three or four drops a hide; skinners get more by skinning them.
+
+# The Forgotten Coast: Zorbin's shrinker first ----------------------------------------------------
+
+accept 7003 7721
+tip Zorbin stands at the end of the dock. His Ultra-Shrinker lasts two hours and he won't give you another, so the giants come next.
+
+# The giants, the Northspring harpies and Gregan -----------------------------------------------------
+
+do 7003 bg mobs 5357 5358 14604 14640 at 39.4,23.2
+do 3128.4 bg mobs 5357 5358 at 39.4,23.2
+do 3127
+tip Land Walkers and Cliff Giants are level 48-50 elites, but Zorbin's Ultra-Shrinker shrinks one to a normal mob: zap it, kill it, loot the residue, then use the Mountain Giant Muisek Vessel on the corpse. The darker giants attack from range.
+do 3128.2 mobs 5357 5358 at 39.4,23.2
+do 3063 bg
+do 3062 at 40.5,8.6
+tip Every harpy can drop a Horn of Hatetalon. Blow it by the Hatetalon stones at the north end of the ruins to call Edana Hatetalon, a level 50 elite.
+do 3063
+note "Pick an Evoroot in the ruins of the harpies (for The Videre Elixir)" at 44.5,10.2 have 11242 3909 after 3909
+tip The Evoroot grows east of the harpies' ruins (around 44.5,10.2). Gregan Brewspewer makes the elixir from it.
+do 3909 at 45.1,25.6 "Bring the Evoroot to Gregan Brewspewer for the Videre Elixir"
+tip Gregan camps in the hills of northern Feralas, south of the harpies (around 45,26). Do not drink the elixir: Donova Snowden wants it.
+do 7003 mobs 5357 5358 14604 14640 at 39.4,23.2
+tip Short of residue? Zap and kill more giants on the way back south.
+
+# Back to Zorbin ------------------------------------------------------------------------------------
+
+do 7721
+tip The Sea Elementals and Sea Sprays float along the shore just south of the dock.
+turnin 7003 7721
+
+# Camp Mojache --------------------------------------------------------------------------------------
+
+turnin 3062 3063
+turnin 7734
+turnin 3127 3128
+accept 3129
+turnin 3129
+tip Uzer'i takes a moment to make the weapons: wait by him and talk to him again.
+
+# The hand-ins ----------------------------------------------------------------------------------------
+
+map Thunder Bluff
+turnin 97378
+turnin 2860
+tip Una is the leatherworking trainer.
+
+map Winterspring
+turnin 3909
+
+map Tanaris
+turnin 3380
+tip Marvon Rivetseeker camps in the desert south of Gadgetzan.
+accept 3444
+turnin 3520
+accept 2741
+tip The Egg-O-Matic in Gadgetzan gives The Super Egg-O-Matic only when you carry a Hippogryph Egg from Feralas: skip this and the hand-in if you have none.
+do 2741 at 52.4,27.0 icon text "Carry the Hippogryph Egg from Feralas"
+turnin 2741
+note "Open the Egg Crate and hand the egg inside to Curgle Cranklehop, next to the Egg-O-Matic (only if you brought a Hippogryph Egg from Feralas)" npc 7763
+
+map The Barrens
+do 3444
+tip Marvon's Chest stands outside his workshop in Ratchet.
+
+map Tanaris
+turnin 3444
+tip Marvon's next quest, Into the Depths, is done inside the Sunken Temple.
+
+map Stranglethorn Vale
+turnin 2767
+tip Oglethorpe Obnoticus is in the hut right above First Mate Crazz on the main dock of Booty Bay: take the ramp up.
