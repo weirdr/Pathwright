@@ -253,6 +253,7 @@ FG.Locales.koKR = {
     ["Open in a tab"] = "탭에서 열림",
     ["Made for another race or class"] = "다른 종족 또는 직업용",
     ["%d steps, %d quests"] = "%d단계, 퀘스트 %d개",
+    ["(%d for this character)"] = "(이 캐릭터는 %d개)",
     ["Levels %d-%d"] = "레벨 %d-%d",
     ["Then: %s"] = "다음: %s",
     ["You are at step %d of %d"] = "%d/%d 단계 진행 중",

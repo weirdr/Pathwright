@@ -253,6 +253,7 @@ FG.Locales.deDE = {
     ["Open in a tab"] = "In einem Reiter geöffnet",
     ["Made for another race or class"] = "Für ein anderes Volk oder eine andere Klasse",
     ["%d steps, %d quests"] = "%d Schritte, %d Quests",
+    ["(%d for this character)"] = "(%d für diesen Charakter)",
     ["Levels %d-%d"] = "Stufen %d-%d",
     ["Then: %s"] = "Danach: %s",
     ["You are at step %d of %d"] = "Du bist bei Schritt %d von %d",
