@@ -1007,6 +1007,17 @@ do
     for _, st in ipairs(def.steps) do
         assert(st.q ~= 92009, "the guide has no Crate Expectations step")
     end
+    local slow
+    for _, st in ipairs(def.steps) do
+        if st.k == "turnin" and st.q == 93269 then
+            for _, n in ipairs(st.nt or {}) do
+                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then
+                    slow = true
+                end
+            end
+        end
+    end
+    assert(slow, "the Sebelia turn-in names Highfeather Maverick's slow fall (#205)")
 end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.
