@@ -10296,6 +10296,28 @@ FG.testBlock = (function()
     print("optional planned level ok")
 end)()
 
+-- A flight path learned before its step is the current one still counts when the step comes up.
+FG.testBlock = (function()
+    FG.Routes["early-flight-test"] = {
+        steps = {
+            { k = "accept", t = "Before", q = 991101, m = 1426, x = 60, y = 60 },
+            { k = "flight_master", t = "Get the flight path", e = "npc", id = 995, m = 1426, x = 50, y = 50 },
+        },
+    }
+    useRoute("early-flight-test")
+    local steps = FG.Routes["early-flight-test"].steps
+    assert(char.guide.step == 1 and not FG.Guide:IsDone(steps[2], 2), "flight step not done yet")
+    local realGUID = UnitGUID
+    UnitGUID = function(unit)
+        if unit == "npc" then return "Creature-0-1-2-3-995-00A" end
+        return realGUID(unit)
+    end
+    fire("TAXIMAP_OPENED")
+    UnitGUID = realGUID
+    assert(FG.Guide:IsDone(steps[2], 2), "flight master talked to before its step: step done")
+    print("early flight path ok")
+end)()
+
 -- Visits with nothing to do are passed: a flight path known already, a class trainer seen at this
 -- level with nothing left to learn, a merchant while the bags are half empty.
 FG.testBlock = (function()
