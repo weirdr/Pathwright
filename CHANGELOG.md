@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Guides
+- Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.
 - Felwood & Winterspring (54-56) and Mount Hyjal 1 (58-59): Stolen Power now has its own step to speak with Orokai and wait until he has finished, before the hand-in.
 - Felwood & Winterspring (54-56): the step that brings the Crate of Exotic Parts to Kaylaena's workshop now says to talk to Highfeather Maverick nearby for a slow fall buff to get down the mountain.
 - Felwood & Winterspring (54-56): the Stolen Power hand-in step now says you have to speak with Orokai to complete the quest.

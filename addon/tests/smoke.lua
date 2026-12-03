@@ -996,22 +996,17 @@ for _, file in ipairs({ "FelwoodWinterspring5456", "MountHyjal15859" }) do
     assert(accept and obj and turnin, file .. " has the Stolen Power steps")
     assert(accept < obj and obj < turnin, file .. ": the Orokai step sits between accept and turn-in")
 end
--- The crate step on Mount Hyjal tells the player to take Highfeather Maverick's slow fall buff (#205).
+-- Crate Expectations (92009) is not in the Felwood & Winterspring guide any more: its timer and
+-- debuff upset the steps in between (#218).
 do
     local def
     local register = FG.Builtin.Register
     FG.Builtin.Register = function(d) def = d end
     assert(loadfile("addon/Pathwright_Guide/Builtin/FelwoodWinterspring5456.lua"))()
     FG.Builtin.Register = register
-    local found
     for _, st in ipairs(def.steps) do
-        if st.k == "objective" and st.q == 92009 and st.x == 60.4 and st.y == 62.1 then
-            for _, n in ipairs(st.nt or {}) do
-                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then found = true end
-            end
-        end
+        assert(st.q ~= 92009, "the guide has no Crate Expectations step")
     end
-    assert(found, "the crate step names Highfeather Maverick's slow fall")
 end
 -- Krang Stonehoof (3063) stands at 48.3, 63.6 in Bloodhoof Village (#64), not at 49.12, 61.58, the
 -- average of the data's spawns: every step with him must say so, whatever builds the file.

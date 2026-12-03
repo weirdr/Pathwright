@@ -282,8 +282,6 @@ accept 93269
 tip Sebelia, the innkeeper of the summit camp on Mount Hyjal, takes the post: you are on your way there.
 do 4521.1
 tip The Raging Owlbeasts roam the hills north of Everlook.
-accept 92009 late
-tip The crate must reach Kaylaena within two hours: go on to Moonglade and Hyjal without stopping to farm. Flights and fighting are safe, but riding a mount makes it blow up in your face now and then: walk the short bits, or keep jumping while you ride.
 map Moonglade
 turnin 92612
 accept 96209
@@ -300,9 +298,6 @@ accept 96930 92171
 turnin 96930
 turnin 92171
 tip Skylord Omnuron waits at the Shrine of Aviana.
-do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
-tip Talk to Highfeather Maverick nearby for a slow fall buff, then jump off the mountain to get down safely.
-turnin 92009
 turnin 93269
 tip Sebelia keeps the inn of the summit camp, up the slope from Kaylaena's workshop.
 
