@@ -299,6 +299,7 @@ turnin 96930
 turnin 92171
 tip Skylord Omnuron waits at the Shrine of Aviana.
 do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
+tip Talk to Highfeather Maverick nearby for a slow fall buff, then jump off the mountain to get down safely.
 turnin 92009
 turnin 93269
 tip Sebelia keeps the inn of the summit camp, up the slope from Kaylaena's workshop.
