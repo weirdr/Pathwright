@@ -899,6 +899,28 @@ do
 end
 print("use step ok")
 
+-- Scarlet Diversions' Flame in a Bottle: the shipped guides gate the Mickey Levine accept on a note
+-- done once the item is in the bags, so the guide waits at the Box of Incendiaries.
+do
+    local register = FG.Builtin.Register
+    for _, file in ipairs({ "WesternEasternPlaguelands5658", "WesternPlaguelands" }) do
+        local def
+        FG.Builtin.Register = function(d) def = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file .. ".lua"))()
+        FG.Builtin.Register = register
+        local flame, accept
+        for i, st in ipairs(def.steps) do
+            if st.k == "note" and st.hv == 12807 then flame = i end
+            if st.k == "accept" and st.q == 5901 then accept = i end
+        end
+        assert(flame and accept, file .. " has the Flame in a Bottle note and the A Plague Upon Thee accept")
+        assert(def.steps[flame].hq == 5096, file .. ": the flame note belongs to Scarlet Diversions")
+        if file == "WesternEasternPlaguelands5658" then
+            assert(flame < accept, "the flame is picked up before Mickey Levine's quest is taken")
+        end
+    end
+end
+
 -- An accept step whose quest asks a level the character lacks says so while it is the current step.
 do
     FG.Routes["minlevel-test"] = {

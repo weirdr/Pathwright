@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796310535,
     next = "Winterspring (58-59)",
     carry = { 1123, 3564, 5601, 6029, 6030, 84399, 86814, 92346 },
     variants = {
@@ -60,7 +60,8 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Argent Dawn Commission to Argent Officer Garush", q = 5405, n = "Argent Officer Garush", e = "npc", id = 10839, m = 1420, x = 83.19, y = 68.45, nt = { { l = 2, t = "Put the Argent Dawn Commission on as a trinket while you quest here: the Scourge then drop Minion's Scourgestones for the Argent Dawn." } }, lvl = 56, px = 3100 },
         { k = "turnin", t = "Turn in A Call to Arms: The Plaguelands! to High Executor Derrington", q = 5094, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, lvl = 56, px = 3570 },
         { k = "accept", t = "Accept Scarlet Diversions from High Executor Derrington", q = 5096, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, min = 50, lvl = 56, px = 3570 },
-        { k = "accept", t = "Accept A Plague Upon Thee from Mickey Levine", q = 5901, n = "Mickey Levine", e = "npc", id = 11615, m = 1420, x = 83.29, y = 72.34, min = 48, nt = { { l = 2, t = "Pick up a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington before you go: it burns the Scarlet tent." } }, lvl = 56, px = 3570, wp = { 1761, -723, 1704, -721, 1696, -729 } },
+        { k = "note", t = "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent", n = "High Executor Derrington", e = "npc", id = 10837, hv = 12807, hq = 5096, m = 1420, x = 83.13, y = 68.94, lvl = 56, px = 3570 },
+        { k = "accept", t = "Accept A Plague Upon Thee from Mickey Levine", q = 5901, n = "Mickey Levine", e = "npc", id = 11615, m = 1420, x = 83.29, y = 72.34, min = 48, lvl = 56, px = 3570, wp = { 1761, -723, 1704, -721, 1696, -729 } },
         { k = "objective", t = "Burn the Scarlet command tent with the Flame in a Bottle and plant the Scourge Banner", q = 5096, o = 1, ic = "use", m = 1422, x = 40.7, y = 52, nt = { { l = 2, t = "The Scarlets around the tent come in linked groups: pull carefully and clear them before you burn the tent." } }, lvl = 56, px = 3570, wp = { 1658, -730, 1679, -746, 1696, -746, 1729, -779, 1729, -796, 1813, -879, 1821, -979, 1871, -1029, 1871, -1138, 1879, -1146 } },
         { k = "turnin", t = "Turn in Scarlet Diversions to High Executor Derrington", q = 5096, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, lvl = 56, px = 8820, wp = { 1876, -1333, 1746, -1196, 1746, -821, 1729, -779, 1729, -754 } },
         { k = "accept", t = "Accept All Along the Watchtowers from High Executor Derrington", q = 5098, n = "High Executor Derrington", e = "npc", id = 10837, m = 1420, x = 83.13, y = 68.94, min = 50, pa = { 5096 }, lvl = 56, px = 8820 },

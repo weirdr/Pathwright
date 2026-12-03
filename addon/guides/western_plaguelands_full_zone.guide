@@ -100,7 +100,7 @@ tip The key to Scholomance, late in this guide, costs 15 gold and 2 Thorium Bars
 map Tirisfal Glades
 turnin 5094
 accept 5096
-tip Pick up a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington before you go: it burns the Scarlet tent.
+note "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent" npc 10837 have 12807 5096
 turnin 6029
 accept 5405
 turnin 5405
