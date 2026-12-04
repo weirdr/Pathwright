@@ -1,9 +1,8 @@
--- The guide part's pages in the game's options (under the addon's: Pathwright_Profile/Options.lua).
--- On the main page, the guides in use: the one this character follows, another to follow, start
--- over, delete, import. Then a page per group of the settings' schema (SettingsSchema.lua), its
--- sections as headers, each setting one of the game's controls (check box, slider, drop-down)
--- reading and writing FG:Get / FG:Save, and the addon's language. A change is saved and applied at
--- once; after one applied only after a /reload, the game's dialog offers to reload.
+-- The guide part's block on the addon's page of the game's options (Pathwright_Profile/Options.lua):
+-- a button to the settings window, then the guides in use (the one this character follows, another
+-- to follow, start over, delete, import). The settings themselves are in the addon's own window
+-- (SettingsWindow.lua), which draws them from what this file knows of them: their choices, their
+-- values, how one is saved (a change is saved and applied at once), the player's own colors.
 
 local FG = Pathwright
 local T = FG.T
@@ -329,6 +328,22 @@ end
 
 local guideRows = {}
 
+-- The settings: in the addon's own window.
+Options.hintText =
+    T("/pw opens the settings window. The guide's actions are on its buttons and in the game's key bindings (Pathwright).")
+Options:AddBlock(function(parent)
+    local block = CreateFrame("Frame", nil, parent)
+    block:SetHeight(56)
+    local heading = Options.Heading(block, T("Settings"))
+    heading:SetPoint("TOPLEFT", 0, 0)
+    local open = Options.Button(block, T("Open the Pathwright settings"), 220, function()
+        if SettingsPanel and SettingsPanel.Hide then pcall(SettingsPanel.Hide, SettingsPanel) end
+        FG:OpenSettings()
+    end, T("The addon's settings have their own window: this button, /pw, or the cog on the guide."))
+    open:SetPoint("TOPLEFT", heading, "BOTTOMLEFT", 0, -10)
+    return block
+end)
+
 Options:AddBlock(function(parent)
     local block = CreateFrame("Frame", nil, parent)
     local heading = Options.Heading(block, T("Guides"))
@@ -456,9 +471,6 @@ function Options:GuideRows() return guideRows end
 
 -- The settings' pages -----------------------------------------------------------------------
 
-local PREFIX = "Pathwright_" -- the settings' variables in the game's options
-local VAR_TYPES = { bool = "Boolean", number = "Number", select = "String" }
-
 -- Language names in their own language.
 local LANGUAGE_NAMES = {
     enUS = "English",
@@ -490,12 +502,10 @@ local FONT = {
     kind = "select",
     default = "",
     label = "Addon font",
-    help = "The font of the addon's windows: any font your addons share (LibSharedMedia), or the game's own. With a UI suite's look, the default is the suite's font.",
+    help = "The font of the addon's windows: any font your addons share (LibSharedMedia), or the game's own.",
     after = "uiTheme",
 }
 
-local settings = {} -- key -> the game's setting
-local writing -- the key a control is writing (no notice back to it)
 local reloadAsked
 
 --- Whether the setting `option` depends on is on (or it depends on none).
@@ -557,9 +567,10 @@ StaticPopupDialogs["PATHWRIGHT_RELOAD"] = {
     hideOnEscape = true,
 }
 
---- After a change applied only after a /reload: the game's dialog offers to reload, once for the
---- changes made together (the page's Defaults button changes several).
+--- After a change applied only after a /reload: the settings window says so when it is open; else
+--- the game's dialog offers to reload, once for the changes made together.
 local function AskReload()
+    if FG.SettingsWindow and FG.SettingsWindow:IsShown() then return FG.SettingsWindow:NeedReload() end
     if reloadAsked then return end
     reloadAsked = true
     C_Timer.After(0, function()
@@ -759,111 +770,11 @@ local function Write(option, v)
         v = math.floor(v * 1e6 + 0.5) / 1e6
     end
     if v == option.default then v = nil end
-    writing = option.key
     FG:Save(option.key, v)
-    writing = nil
-    -- The player's own theme: its colors are chosen in their window.
-    if option.key == "uiTheme" and v == "custom" then Options:ToggleColors(true) end
     if option.reload then AskReload() end
 end
 
-local function Tooltip(option)
-    local text = option.help and T(option.help) or nil
-    if option.reload then
-        text = (text and text .. "\n\n" or "") .. "|cffff8040" .. T("Applied after /reload.") .. "|r"
-    end
-    return text
-end
-
---- One setting's control on page `category`; `controls`: the page's, by key (those it depends on).
-local function Control(category, option, controls)
-    local setting = Settings.RegisterProxySetting(
-        category,
-        PREFIX .. option.key,
-        Settings.VarType[VAR_TYPES[option.kind]],
-        T(option.label),
-        option.default,
-        function() return Value(option) end,
-        function(v) Write(option, v) end
-    )
-    settings[option.key] = setting
-    local control
-    if option.kind == "bool" then
-        control = Settings.CreateCheckbox(category, setting, Tooltip(option))
-    elseif option.kind == "number" then
-        local slider = Settings.CreateSliderOptions(option.min, option.max, option.step)
-        slider:SetLabelFormatter(MinimalSliderWithSteppersMixin.Label.Right, function(v) return Shown(option, v) end)
-        control = Settings.CreateSlider(category, setting, slider, Tooltip(option))
-    else
-        local function Entries()
-            local container = Settings.CreateControlTextContainer()
-            for _, choice in ipairs(Choices(option)) do
-                container:Add(choice.value, choice.label)
-            end
-            return container:GetData()
-        end
-        control = Settings.CreateDropdown(category, setting, Entries, Tooltip(option))
-    end
-    -- Greyed while the setting it needs is off (under it when on the same page).
-    if option.requires then
-        local function Met() return RequirementMet(option) end
-        if controls[option.requires] then
-            control:SetParentInitializer(controls[option.requires], Met)
-        else
-            control:AddModifyPredicate(Met)
-        end
-    end
-    controls[option.key] = control
-end
-
---- A group's page: its sections (the options of this edition only), each with a header when titled.
-local function GroupPage(parent, group)
-    local category = Settings.RegisterVerticalLayoutSubcategory(parent, T(group.title))
-    local layout = SettingsPanel:GetLayout(category)
-    local controls = {}
-    for _, section in ipairs(group.sections) do
-        local options = {}
-        for _, option in ipairs(section.options) do
-            if not option.only or option.only == FG.Edition then options[#options + 1] = option end
-        end
-        if #options > 0 then
-            if section.title then
-                layout:AddInitializer(CreateSettingsListSectionHeaderInitializer(T(section.title)))
-            end
-            for _, option in ipairs(options) do
-                Control(category, option, controls)
-                -- The buttons that belong with it (Options:AddButton).
-                for _, button in ipairs(Options.buttons[option.key] or {}) do
-                    layout:AddInitializer(Options.ButtonInitializer(button))
-                end
-            end
-        end
-    end
-end
-
--- The groups' pages; on the first one the font after the setting it belongs with, and the
--- language at the end.
-Options:AddPage(function(parent)
-    for i, group in ipairs(FG.SettingsSchema or {}) do
-        if i == 1 then
-            local sections = {}
-            for _, section in ipairs(group.sections) do
-                local options = {}
-                for _, option in ipairs(section.options) do
-                    options[#options + 1] = option
-                    if option.key == FONT.after then options[#options + 1] = FONT end
-                end
-                sections[#sections + 1] = { title = section.title, options = options }
-            end
-            sections[#sections + 1] = { title = "Language", options = { LANGUAGE } }
-            group = { title = group.title, sections = sections }
-        end
-        GroupPage(parent, group)
-    end
-end)
-
--- A setting changed elsewhere (the guide's buttons, a key binding) shows in the options.
-FG:OnSetting("*", function(key)
-    if key == writing or not settings[key] or not (Settings and Settings.NotifyUpdate) then return end
-    Settings.NotifyUpdate(PREFIX .. key)
-end)
+-- What the settings window (SettingsWindow.lua) draws its controls from.
+Options.LANGUAGE, Options.FONT = LANGUAGE, FONT
+Options.Choices, Options.Value, Options.Shown, Options.Write = Choices, Value, Shown, Write
+Options.RequirementMet, Options.PickColor, Options.COLOR_ROWS = RequirementMet, PickColor, COLOR_ROWS

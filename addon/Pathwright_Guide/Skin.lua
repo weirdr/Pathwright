@@ -1,9 +1,7 @@
 -- Look of the addon's frames, decided in one place: Pathwright's own (a theme's colors, the
--- setting `uiTheme`) or, with the setting `suiteSkin`, the style of a loaded UI suite (ElvUI,
--- EllesmereUI, SpartanUI); skins registered through PathwrightAPI apply on top. A theme is
--- applied at once (Skin:Apply): the colors are one table changed in place, and every texture and
--- text painted with one of them is repainted. The suite's style is read when frames are created:
--- changing it needs a /reload.
+-- setting `uiTheme`); skins registered through PathwrightAPI apply on top. A theme is applied at
+-- once (Skin:Apply): the colors are one table changed in place, and every texture and text
+-- painted with one of them is repainted.
 --
 -- Frame kinds: "window" (the guide: full card or minimal strip), "panel" (secondary boxes: quest
 -- tracker, the minimal mode's next steps and labels), "button" (a text button), "icon" (a quest
@@ -490,11 +488,6 @@ end
 local fonts = {}
 --- Every font object made: { font, size, flags }, given another face when the setting changes.
 local made = {}
---- The font strings that went through Font (theirs changes with the setting), and those a UI
---- suite wrote its font on: the game then keeps that text's face whatever font object it has, so
---- another face is to be written on the text itself.
-local texts = setmetatable({}, { __mode = "k" })
-local pinned = setmetatable({}, { __mode = "k" })
 --- The size last asked for a text through Resize: text -> size and flags.
 local sized = setmetatable({}, { __mode = "k" })
 
@@ -744,111 +737,18 @@ local function Base(frame, kind)
     end
 end
 
--- UI suites ---------------------------------------------------------------------
-
--- Each suite: `ready` once it can style frames, `apply(frame, kind, fonts)`. Tried in order.
-local suites = {}
-
 local function Refresh()
     for _, entry in ipairs(Skin.frames) do
         Skin:Style(entry.frame, entry.kind, entry.fonts, true)
     end
 end
 
---- The theme changed: the frames in Pathwright's own style take its ground and edge (those a UI
---- suite styled keep the suite's).
+--- The theme changed: the frames take its ground and edge.
 function Skin:Restyle()
     for _, entry in ipairs(self.frames) do
         local styled = done[entry.frame]
         if styled and styled.base then pcall(Base, entry.frame, entry.kind) end
     end
-end
-
--- ElvUI: its Skins module, once it has loaded us.
-if ElvUI then
-    local elv = { name = "ElvUI" }
-    local E = unpack(ElvUI)
-    local S = E and E.GetModule and E:GetModule("Skins", true)
-    if S and S.AddCallbackForAddon then
-        S:AddCallbackForAddon("Pathwright_Guide", "Pathwright", function()
-            elv.ready = true
-            Refresh()
-        end)
-        elv.apply = function(frame, kind, fonts)
-            if kind == "window" or kind == "panel" then
-                frame:SetTemplate("Transparent")
-            elseif kind == "button" and field(frame, "Left") then
-                S:HandleButton(frame)
-            elseif kind == "icon" then
-                S:HandleItemButton(frame, true)
-            end
-            for _, fs in ipairs(fonts or {}) do
-                if fs.FontTemplate then
-                    local _, size = fs:GetFont()
-                    fs:FontTemplate(nil, size)
-                end
-            end
-        end
-        elv.font = function(fs)
-            if fs.FontTemplate then
-                local _, size = fs:GetFont()
-                fs:FontTemplate(nil, size)
-            end
-        end
-        suites[#suites + 1] = elv
-    end
-end
-
--- EllesmereUI: its third-party skinning API (Retail and Forever).
-if EllesmereUI and EllesmereUI.RegisterSkin then
-    local eui = { name = "EllesmereUI" }
-    EllesmereUI.RegisterSkin("Pathwright", function(S)
-        eui.S = S
-        eui.ready = true
-        Refresh()
-    end)
-    eui.apply = function(frame, kind, fonts)
-        local S = eui.S
-        if kind == "window" then
-            S.Shell(frame, { noTopBar = true })
-        elseif kind == "panel" then
-            S.Panel(frame)
-        elseif kind == "button" then
-            S.Button(frame)
-        elseif kind == "icon" and field(frame, "icon") then
-            S.SquareIcon(frame.icon, frame)
-        end
-        for _, fs in ipairs(fonts or {}) do
-            S.Font(fs)
-        end
-    end
-    eui.font = function(fs) eui.S.Font(fs) end
-    suites[#suites + 1] = eui
-end
-
--- SpartanUI: its Skins handler.
-if SUI and SUI.Skins and SUI.Skins.Register then
-    local sui = { name = "SpartanUI" }
-    SUI.Skins:Register("Pathwright", function()
-        sui.ready = true
-        Refresh()
-    end)
-    sui.apply = function(frame, kind)
-        if kind == "window" or kind == "panel" then
-            SUI.Skins.SetTemplate(frame)
-        elseif kind == "button" and field(frame, "Left") then
-            SUI.Skins.SkinObj("Button", frame, nil, "Pathwright")
-        end
-    end
-    suites[#suites + 1] = sui
-end
-
-local function ActiveSuite()
-    if not FG:Get("suiteSkin") then return nil end
-    for _, suite in ipairs(suites) do
-        if suite.ready then return suite end
-    end
-    return nil
 end
 
 -- Styling -------------------------------------------------------------------------
@@ -857,23 +757,9 @@ end
 --- skins registered later. Safe to call again.
 function Skin:Style(frame, kind, fonts, again)
     if not again then self.frames[#self.frames + 1] = { frame = frame, kind = kind, fonts = fonts } end
-    local suite = ActiveSuite()
     local styled = done[frame] or {}
     done[frame] = styled
-    if suite then
-        if not styled[suite.name] then
-            styled[suite.name] = true
-            if field(frame, "accent") then frame.accent:Hide() end
-            local ok, err = pcall(suite.apply, frame, kind, fonts)
-            if not ok then FG:Debug("%s skin: %s", suite.name, tostring(err)) end
-            -- The suite wrote its font on these: the font chosen in the settings goes over it.
-            local chosen = Skin.FontFile() ~= nil
-            for _, fs in ipairs(fonts or {}) do
-                texts[fs], pinned[fs] = true, true
-                if chosen then self:Font(fs) end
-            end
-        end
-    elseif not styled.base then
+    if not styled.base then
         styled.base = true
         Base(frame, kind)
     end
@@ -886,35 +772,16 @@ function Skin:Style(frame, kind, fonts, again)
     end
 end
 
---- Give a font string its face, same size: the font chosen in the settings (its font object has
---- it: written on the text only when a UI suite's font is), else the UI suite's (rows created
---- after the frame), else the game's.
-function Skin:Font(fs)
-    texts[fs] = true
-    local path = Skin.FontFile()
-    local suite = not path and ActiveSuite() or nil
-    if suite and suite.font then
-        pinned[fs] = true
-        pcall(suite.font, fs)
-    elseif pinned[fs] then
-        pcall(function()
-            local _, size, flags = fs:GetFont()
-            if type(size) ~= "number" then return end
-            local game = GameFontNormal and GameFontNormal:GetFont()
-            if not path or fs:SetFont(path, size, flags or "") == false then fs:SetFont(game, size, flags or "") end
-        end)
-    end
-end
+--- A font string of the addon: its face is its font object's, which follows the font chosen in
+--- the settings (ApplyFont).
+function Skin:Font() end
 
 --- The font chosen in the settings changed (or its addon has just shared it): every font object
---- and every text takes it.
+--- takes it.
 function Skin:ApplyFont()
     local path = Skin.FontFile()
     for _, f in ipairs(made) do
         pcall(Face, f.font, path, f.size, f.flags)
-    end
-    for fs in pairs(texts) do
-        self:Font(fs)
     end
 end
 
@@ -931,28 +798,20 @@ FG:On("PLAYER_LOGIN", function()
     end
 end)
 
---- Give a font string letters of `size` (and `flags`), at any time. A UI suite writes its font
---- on the text itself (Font, above), and the game then keeps that text's face and size whatever
---- font object it is given later: so the size is written on the text too, when the font object
---- did not give it.
+--- Give a font string letters of `size` (and `flags`), at any time. A skin may write a font on
+--- the text itself, and the game then keeps that text's face and size whatever font object it is
+--- given later: so the size is written on the text too, when the font object did not give it.
 function Skin:Resize(fs, size, flags, shadowed)
     -- A row drawn again asks for the size it has: nothing to do.
     local asked = size .. (flags or "") .. (shadowed and "+" or "")
     if sized[fs] == asked then return end
     sized[fs] = asked
     fs:SetFontObject(self.FontObject(size, flags, shadowed))
-    self:Font(fs)
     pcall(function()
         local path, current, style = fs:GetFont()
         if type(path) ~= "string" or type(current) ~= "number" then return end
         if math.abs(current - size) > 0.05 then fs:SetFont(path, size, style or flags or "") end
     end)
-end
-
---- Name of the UI suite styling the addon, nil when none.
-function Skin:Suite()
-    local suite = ActiveSuite()
-    return suite and suite.name
 end
 
 -- Public API for other skins (AddOnSkins, NDui, a skin of your own) ---------------

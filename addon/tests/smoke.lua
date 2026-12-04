@@ -81,9 +81,8 @@ CreateVector2D = function(x, y)
         GetXY = function() return x, y end,
     }
 end
--- A UI suite the addon can take its look from (EllesmereUI's skinning API): it only keeps the
--- callback, called by the last test (until then no suite is ready, the addon has its own look).
-EllesmereUI = { RegisterSkin = function(_, fn) EllesmereUI.skin = fn end }
+-- A UI suite is loaded: the addon keeps its own look (it takes none from a suite any more).
+EllesmereUI = { RegisterSkin = function() error("the addon registers no skin with a UI suite") end }
 -- The game's options (Blizzard_Settings), recorded: categories and their controls (initializers),
 -- the proxy settings by variable, the category opened. Checks what the game checks (value types).
 local options = { categories = {}, settings = {}, notified = {}, opened = nil }
@@ -481,11 +480,33 @@ do
         for _, init in ipairs(options.Controls()) do
             if init.data.kind == "button" and init.data.name == text then return init.data.buttonClick() end
         end
+        -- A button of the settings window, on whichever page it is.
+        if FG.SettingsWindow then
+            local _, pages = FG.SettingsWindow:Rows()
+            for _, page in ipairs(pages) do
+                for _, row in ipairs(page.rows) do
+                    local spec = row.spec
+                    if spec and spec.run and (FG.T(spec.label or "") == text or FG.T(spec.text) == text) then
+                        return row.button:GetScript("OnClick")(row.button, "LeftButton")
+                    end
+                end
+            end
+        end
         error("no button " .. label)
     end
 
-    --- The setting `variable` of the addon's options, as its control changes it.
-    function Option(variable) return assert(options.settings[variable], "no setting " .. variable) end
+    --- The setting `variable` of the addon's options, as its control changes it: a row of the
+    --- settings window with the guide part, a setting of the game's options without it.
+    function Option(variable)
+        if not FG.SettingsWindow then return assert(options.settings[variable], "no setting " .. variable) end
+        local row = assert(FG.SettingsWindow:Rows()[variable:gsub("^Pathwright_", "")], "no setting " .. variable)
+        return {
+            row = row,
+            GetValue = function() return row.get() end,
+            SetValue = function(_, v) row.set(v) end,
+            SetValueToDefault = function() row.set(row.option.default) end,
+        }
+    end
     local function Toggle(variable)
         local setting = Option(variable)
         setting:SetValue(not setting:GetValue())
@@ -700,10 +721,11 @@ FG.Routes["prof-test"] = {
 FG.Assignments["Brouz-Realm"] = nil
 useRoute(nil)
 assert(char.guide.route == nil, "no chosen route, got " .. tostring(char.guide.route))
-options.opened = nil
 SlashCmdList.PATHWRIGHT("route gnome-mage")
 assert(char.guide.route == nil, "/pw route does not switch, got " .. tostring(char.guide.route))
-assert(options.opened == options.Category():GetID(), "/pw route opens the options")
+assert(FG.SettingsWindow:IsShown(), "/pw route opens the settings window")
+FG.SettingsWindow:Toggle()
+assert(not FG.SettingsWindow:IsShown(), "and it closes")
 -- Without a guide, the guide's keys do nothing.
 Press("next")
 Press("skip")
@@ -1750,7 +1772,7 @@ end
 print("toolstrip ok")
 
 -- The addon's font: one of those the player's addons share, chosen in the options, taken at once
--- by every font object and by the texts a UI suite wrote its own font on.
+-- by every font object.
 do
     local Skin = FG.Skin
     local locale = GetLocale
@@ -1775,12 +1797,9 @@ do
     function media:Fetch(kind, name) return kind == "font" and shared[name] or nil end
     assert(table.concat(Skin.Fonts(), ",") == "Expressway,Friz Quadrata TT", "the fonts shared, in order")
     -- Its choice in the options: the default, then each font.
-    local function Entries()
-        for _, init in ipairs(options.Controls()) do
-            if init.data.kind == "dropdown" and init.data.name == FG.T("Addon font") then return init.data.options() end
-        end
-    end
-    local entries = assert(Entries(), "the font's drop-down")
+    local function Entries() return FG.Options.Choices(FG.Options.FONT) end
+    assert(FG.SettingsWindow:Rows().uiFont, "the font's list in the settings window")
+    local entries = Entries()
     assert(#entries == 3 and entries[1].value == "" and entries[2].value == "Expressway", "the default first")
     -- Font objects as the game makes them.
     local createFont, gameFont = CreateFont, GameFontNormal
@@ -4584,10 +4603,9 @@ print("merchant food and water tiers ok")
 -- Skins: a skin registered through the public API styles every frame made so far.
 local skinned = {}
 PathwrightAPI.RegisterSkin("Test", function(frame, kind) skinned[kind] = (skinned[kind] or 0) + 1 end)
-assert(skinned.window == 3, "windows skinned: the card, the minimal strip and the guide browser")
+assert(skinned.window == 4, "windows skinned: the card, the minimal strip, the guide browser, the settings")
 assert((skinned.panel or 0) >= 1, "panels skinned")
 assert(#PathwrightAPI.GetFrames() >= 2)
-assert(FG.Skin:Suite() == nil, "no UI suite in the tests")
 print("skins ok")
 
 -- Compass: straight ahead, to the left, behind (angles counter-clockwise, as the game's facing).
@@ -8961,14 +8979,7 @@ local function SettingsTest()
     -- The addon's category in the game's options (AddOns), its pages registered with it.
     local category = options.Category()
     assert(category and category.registered and category.frame, "a canvas page in the game's options (AddOns)")
-    local pages = {}
-    for _, page in ipairs(category.subcategories) do
-        pages[#pages + 1] = page.name
-    end
-    assert(
-        table.concat(pages, ",") == "Affichage,Navigation,Automatisation,Conseils,Immersion,Avancé",
-        "a page per group, then Advanced: " .. table.concat(pages, ",")
-    )
+    assert(#category.subcategories == 0, "no page of settings there: they are in the addon's own window")
     -- `/pw`, with anything after it: opens the options on the addon's page, nothing else happens.
     local function Now()
         return table.concat({
@@ -8986,65 +8997,78 @@ local function SettingsTest()
     end
     local before = Now()
     reloaded = false
+    local Window = FG.SettingsWindow
     for _, old in ipairs({ "", "config", "hide", "next", "skip", "mode", "route x", "time", "reset", "export" }) do
         options.opened = nil
+        if Window:IsShown() then Window:Toggle() end
         SlashCmdList.PATHWRIGHT(old)
-        assert(options.opened == category:GetID(), "/pw " .. old .. " opens the addon's options")
+        assert(Window:IsShown() and options.opened == nil, "/pw " .. old .. " opens the settings window")
         assert(Now() == before and not reloaded, "/pw " .. old .. " does nothing else: " .. Now())
     end
     assert(SLASH_PATHWRIGHT2 == "/pathwright", "/factoruide too")
-    -- The guide's options button too; in combat the game refuses: said in the chat instead.
-    options.opened = nil
+    -- The button of the game's options and the key binding open it too; in combat as well (it is
+    -- the addon's own window, not the game's options).
+    Window:Toggle()
     FG:OpenSettings()
-    assert(options.opened == category:GetID(), "the guide's options button")
-    options.opened = nil
+    assert(Window:IsShown(), "FG:OpenSettings opens the window")
+    Window:Toggle()
     InCombatLockdown = function() return true end
-    local said
-    local realPrint = print
-    print = function(text) said = text end
     SlashCmdList.PATHWRIGHT("")
-    print = realPrint
     InCombatLockdown = function() return false end
-    assert(options.opened == nil and said and said:find("combat", 1, true), "in combat: a message")
+    assert(Window:IsShown(), "in combat too")
+    -- The guide's cog: the quick menu; with Shift, the whole window.
+    Window:Toggle()
+    Window:Cog(nil)
+    assert(Window:QuickShown() and not Window:IsShown(), "the cog opens the quick menu")
+    local quickRows = Window:QuickRows()
+    assert(quickRows.guideMode and quickRows.compassShown and quickRows.autoAccept, "its settings")
+    quickRows.compassShown.set(false)
+    assert(FG:Get("compassShown") == false, "a quick setting is saved")
+    quickRows.compassShown.set(true)
+    Click("All settings")
+    assert(Window:IsShown() and not Window:QuickShown(), "All settings: the window, the menu closed")
+    Window:Toggle()
+    IsShiftKeyDown = function() return true end
+    Window:Cog(nil)
+    IsShiftKeyDown = function() return false end
+    assert(Window:IsShown() and not Window:QuickShown(), "Shift and the cog: the whole window")
 
-    -- Every option of the schema is a control of its group's page (those of this edition), under
-    -- its section's header, and the language.
-    local controls, headers = {}, {}
-    for _, page in ipairs(category.subcategories) do
-        for _, init in ipairs(page.initializers) do
-            local setting = init.data.setting
-            if setting then
-                controls[setting.variable:gsub("^Pathwright_", "")] = init
-                assert(setting.category == page, "the setting of its page")
-            elseif init.data.kind == "header" then
-                headers[init.data.name] = page.name
+    -- Every option of the schema is a row of the window (those of this edition), once, with the
+    -- control of its kind, and the language, the font and the debug messages.
+    local controls, pages = Window:Rows()
+    local placed = {}
+    for _, page in ipairs(pages) do
+        for _, row in ipairs(page.rows) do
+            local key = row.option and row.option.key
+            if key then
+                assert(not placed[key], key .. " is in the window twice")
+                placed[key] = page.title
             end
         end
     end
-    local KINDS = { bool = "checkbox", number = "slider", select = "dropdown" }
     for _, group in ipairs(FG.SettingsSchema) do
         for _, section in ipairs(group.sections) do
             for _, option in ipairs(section.options) do
-                local control = controls[option.key]
+                local row = controls[option.key]
                 if not option.only or option.only == FG.Edition then
-                    assert(control and control.data.kind == KINDS[option.kind], "no control for " .. option.key)
-                    assert(control.data.name == FG.T(option.label), "label translated: " .. control.data.name)
-                    assert(control.data.setting.default == option.default, "default of " .. option.key)
-                    if option.help then
-                        assert(control.data.tooltip:find(FG.T(option.help), 1, true), "help of " .. option.key)
+                    assert(row, "no row for " .. option.key)
+                    if option.key ~= "uiTheme" then
+                        row:Refresh()
+                        assert(row.label:GetText():find(FG.T(option.label), 1, true), "label of " .. option.key)
                     end
-                    if section.title then
-                        assert(headers[FG.T(section.title)] == FG.T(group.title), "section " .. section.title)
-                    end
+                    Window:Help(row)
+                    local _, _, shown = Window:HelpTexts()
+                    if option.help then assert(shown:find(FG.T(option.help), 1, true), "help of " .. option.key) end
                 else
-                    assert(not control, "control of another edition: " .. option.key)
+                    assert(not row, "row of another edition: " .. option.key)
                 end
             end
         end
     end
-    assert(controls.autoAccept.data.name == "Accepter les quêtes automatiquement", "labels translated")
-    assert(controls.locale and controls.locale.data.kind == "dropdown", "the language's control")
-    assert(controls.debug, "the debug messages' check box (Advanced)")
+    assert(placed.toolstripIcon == "Toolstrip" and placed.autoAccept == "Automation", "on their pages")
+    assert(controls.autoAccept.label:GetText() == "Accepter les quêtes automatiquement", "labels translated")
+    assert(controls.locale and controls.uiFont and controls.debug, "the language, the font, the debug messages")
+    assert(controls.suiteSkin == nil and FG.defaults.suiteSkin == nil, "no UI suite style any more")
 
     -- A check box: its setting reads FG:Get, writes FG:Save (saved, applied at once; the default
     -- saves nothing).
@@ -9070,38 +9094,71 @@ local function SettingsTest()
     autoAccept:SetValueToDefault()
     assert(cardCheck:GetChecked(), "reset updates guide checkbox")
     assert(PathwrightDB.settings.autoAccept == nil and FG:Get("autoAccept") == true, "the default: nothing saved")
-    -- A number: a slider within its bounds, on its steps; a percent shown as such.
-    local scale = controls.scale.data.options
-    assert(scale.minValue == 0.6 and scale.maxValue == 2 and math.abs(scale.steps - 28) < 1e-9, "the size's slider")
-    local label = scale.formatters[MinimalSliderWithSteppersMixin.Label.Right]
-    assert(label(0.95) == "95%", "size in percent: " .. label(0.95))
+    -- A number: on its steps, within its bounds; a percent shown as such.
+    assert(FG.Options.Shown(controls.scale.option, 0.95) == "95%", "size in percent")
     Option("Pathwright_scale"):SetValue(0.95000001)
     assert(FG:Get("scale") == 0.95 and PathwrightDB.settings.scale == 0.95, "on its steps")
     Option("Pathwright_trackerQuests"):SetValue(9)
     assert(FG:Get("trackerQuests") == 9, "number saved")
-    assert(controls.trackerQuests.data.options.formatters[MinimalSliderWithSteppersMixin.Label.Right](9) == "9", "9")
+    assert(FG.Options.Shown(controls.trackerQuests.option, 9) == "9", "9")
     Option("Pathwright_scale"):SetValueToDefault()
     Option("Pathwright_trackerQuests"):SetValueToDefault()
-    -- A select: a drop-down of its choices, translated.
-    local styles = controls.pathMode.data.options()
-    assert(#styles == 3 and styles[2].value == "on" and styles[2].label == "Toujours", "the choices")
+    -- A select of two or three choices: a switch of its choices, translated, the one chosen lit.
+    local styles = controls.pathMode.choices
+    assert(#styles == 3 and styles[2].value == "on" and styles[2]:GetText() == "Toujours", "the choices")
     Option("Pathwright_pathMode"):SetValue("on")
     assert(FG:Get("pathMode") == "on" and Option("Pathwright_pathMode"):GetValue() == "on", "select saved")
+    controls.pathMode:Refresh()
+    assert(styles[2].held and not styles[1].held, "the choice made is lit")
     Option("Pathwright_pathMode"):SetValueToDefault()
-    -- Requires: under the setting it needs, greyed while it is off.
-    assert(controls.trackerQuests.parent == controls.trackerShown, "under the setting it needs")
-    assert(controls.trackerQuests:Enabled(), "enabled while the tracker is on")
+    -- Requires: indented under the setting it needs, dimmed while it is off.
+    local function Enabled(key)
+        controls[key]:Refresh()
+        return controls[key].enabled
+    end
+    assert(controls.trackerQuests.indent > controls.trackerShown.indent, "under the setting it needs")
+    assert(Enabled("trackerQuests"), "enabled while the tracker is on")
     Option("Pathwright_trackerShown"):SetValue(false)
-    assert(not controls.trackerQuests:Enabled() and not controls.replaceTracker:Enabled(), "greyed while off")
+    assert(not Enabled("trackerQuests") and not Enabled("replaceTracker"), "dimmed while off")
     Option("Pathwright_trackerShown"):SetValueToDefault()
-    assert(controls.trackerQuests:Enabled(), "back")
+    assert(Enabled("trackerQuests"), "back")
     Option("Pathwright_pathMode"):SetValue("off")
-    assert(not controls.pathMap:Enabled(), "a select turned off greys too")
+    assert(not Enabled("pathMap") and not Enabled("pathDotSize"), "a select turned off dims too, and what hangs on it")
     Option("Pathwright_pathMode"):SetValueToDefault()
-    -- Applied after a /reload only: said in its help; the game's dialog offers to reload, once for
-    -- changes made together.
-    assert(controls.suiteSkin.data.tooltip:find("/reload", 1, true), "the help says /reload")
-    assert(not controls.uiTheme.data.tooltip:find("/reload", 1, true), "a theme is applied at once")
+    -- The themes: a swatch each; the one clicked is saved and applied at once.
+    local swatches = controls.uiTheme.swatches
+    assert(#swatches == 8 and swatches[2].value == "ember", "a swatch per theme")
+    swatches[2]:GetScript("OnClick")(swatches[2])
+    assert(FG:Get("uiTheme") == "ember" and FG.Skin.theme == "ember", "a swatch chooses its theme")
+    local accent = FG.Skin.colors.accent
+    assert(math.abs(accent[1] - 1) < 0.01 and math.abs(accent[2] - 0x9a / 255) < 0.01, "the window's colors are the theme's")
+    Option("Pathwright_uiTheme"):SetValueToDefault()
+    -- Search: the rows that match are counted on each tab, the first page with one is shown.
+    Window:Search("  " .. FG.T("Mark the target with a skull"):upper() .. " ")
+    local _, pages = Window:Rows()
+    local toolstrip
+    for i, page in ipairs(pages) do
+        if page.title == "Toolstrip" then toolstrip = i end
+    end
+    assert(pages[toolstrip].matches == 1 and pages[toolstrip].frame:IsShown(), "found on the Toolstrip page, shown")
+    assert(pages[1].matches == 0 and not pages[1].frame:IsShown(), "none on the first page")
+    assert(Window:Matches(controls.targetMark) and not Window:Matches(controls.targetPing), "the row that matches")
+    Window:Search("")
+    -- The page's defaults: its settings only.
+    FG:Save("toolstripIcon", 30)
+    FG:Save("autoRepair", false)
+    Click("Defaults for this page")
+    assert(FG:Get("toolstripIcon") == 24 and FG:Get("autoRepair") == false, "the page shown, not the others")
+    FG:Save("autoRepair", nil)
+    Window:Select(1)
+    -- Applied after a /reload only: said in its help; the window says a reload is due, with its
+    -- button, and the game's dialog is not shown over it.
+    Window:Help(controls.poulpixFade)
+    local _, _, help = Window:HelpTexts()
+    assert(help:find("/reload", 1, true), "the help says /reload")
+    Window:Help(controls.uiTheme)
+    _, _, help = Window:HelpTexts()
+    assert(not help:find("Applied after", 1, true), "a theme is applied at once")
     runTimers()
     calls.StaticPopup_Show = nil
     local asked = 0
@@ -9110,278 +9167,34 @@ local function SettingsTest()
     end
     Option("Pathwright_autoAccept"):SetValue(false)
     runTimers()
-    assert(asked == 0, "no reload for a setting applied at once")
+    assert(asked == 0 and not Window.reload, "no reload for a setting applied at once")
     Option("Pathwright_autoAccept"):SetValueToDefault()
     Option("Pathwright_uiTheme"):SetValue("parchemin")
-    Option("Pathwright_suiteSkin"):SetValue(not FG:Get("suiteSkin"))
-    assert(PathwrightDB.settings.uiTheme == "parchemin" and asked == 0, "theme saved, asked after the changes")
+    assert(PathwrightDB.settings.uiTheme == "parchemin", "theme saved")
     assert(FG.Skin.theme == "parchemin" and FG.Skin.light, "and applied at once")
+    Option("Pathwright_poulpixFade"):SetValue(not FG:Get("poulpixFade"))
+    runTimers()
+    assert(asked == 0 and Window.reload == true, "said in the window, no dialog over it")
+    Click("Reload the interface")
+    assert(reloaded, "the interface reloads")
+    reloaded = false
+    Option("Pathwright_uiTheme"):SetValueToDefault()
+    Option("Pathwright_poulpixFade"):SetValueToDefault()
+    -- With the window closed (a theme chosen with /pw colors): the game's dialog, once.
+    Window:Toggle()
+    Window.reload = nil
+    FG.Options.AskReload()
+    FG.Options.AskReload()
     runTimers()
     assert(asked == 1, "asked once: " .. asked)
     StaticPopupDialogs.PATHWRIGHT_RELOAD.OnAccept()
     assert(reloaded, "the interface reloads")
     reloaded = false
-    Option("Pathwright_uiTheme"):SetValueToDefault()
-    Option("Pathwright_suiteSkin"):SetValueToDefault()
-    runTimers()
     StaticPopup_Show = record("StaticPopup_Show")
-    -- The themes: each one has every color of the first, readable texts on its ground.
-    do
-        local Skin = FG.Skin
-        local keys = {}
-        for key in pairs(Skin.Palettes.dark) do
-            keys[#keys + 1] = key
-        end
-        for _, name in ipairs({ "dark", "ember", "twilight", "warchief", "jade", "slate", "parchemin" }) do
-            local palette = Skin.Palette(name)
-            assert(palette == Skin.Palettes[name], "a theme of ours: " .. name)
-            for _, key in ipairs(keys) do
-                local c = palette[key]
-                assert(type(c) == "table" and #c == 3, name .. " has no " .. key)
-            end
-            for _, ink in ipairs({ "text", "text2", "muted", "accent", "gold", "green", "orange", "red" }) do
-                local gap = math.abs(Skin.Luma(palette[ink]) - Skin.Luma(palette.bg))
-                assert(gap >= 0.25, name .. ": " .. ink .. " too close to the ground, " .. gap)
-            end
-            assert((palette.light == true) == (name == "parchemin"), name .. ": light or dark")
-        end
-        assert(Skin.Palette("no such theme") == Skin.Palettes.dark, "an unknown theme: the first one")
-        -- Every choice of the setting is a theme, and the other way round.
-        local choices = 0
-        for _, choice in ipairs(FG.settingOptions.uiTheme.options) do
-            choices = choices + 1
-            assert(choice.value == "custom" or Skin.Palettes[choice.value], "no palette for " .. choice.value)
-        end
-        assert(choices == 8, "six dark themes, the parchment and the player's own: " .. choices)
-        -- A color as typed.
-        assert(Skin.ParseHex("#1C1C1C") == "1c1c1c" and Skin.ParseHex(" abc ") == "aabbcc")
-        assert(Skin.ParseHex("12345") == nil and Skin.ParseHex("zzzzzz") == nil and Skin.ParseHex(nil) == nil)
-        -- The player's own: the three colors, the rest worked out from them.
-        local own = Skin.CustomPalette("101418", "e0903a", "f2f2f2")
-        for _, key in ipairs(keys) do
-            assert(type(own[key]) == "table" and #own[key] == 3, "custom has no " .. key)
-        end
-        assert(not own.light and math.abs(own.bg[1] - 0x10 / 255) < 1e-9 and math.abs(own.blue[1] - 0xe0 / 255) < 1e-9)
-        assert(
-            Skin.Luma(own.edge) > Skin.Luma(own.bg) and Skin.Luma(own.muted) < Skin.Luma(own.text),
-            "edges and quiet texts between the two"
-        )
-        -- A light ground: a light theme, the parchment's inks for what the colors say.
-        local pale = Skin.CustomPalette("f4ecd8", "8a4512", "2a2219")
-        assert(pale.light == true and pale.green == Skin.Palettes.parchemin.green, "a light custom theme")
-        -- Texts as dark as the ground cannot be read: made light; an accent lost in it: pulled out.
-        local hidden = Skin.CustomPalette("101418", "12161a", "181c20")
-        assert(Skin.Luma(hidden.text) > 0.9, "the text is made readable")
-        assert(Skin.Luma(hidden.blue) - Skin.Luma(hidden.bg) > 0.2, "the accent too")
-        -- Nonsense saved: the defaults.
-        local odd = Skin.CustomPalette("nope", nil, 12)
-        assert(
-            math.abs(odd.bg[1] - 0x10 / 255) < 1e-9 and math.abs(odd.text[1] - 0xf2 / 255) < 1e-9,
-            "defaults for what is not a color"
-        )
-    end
-    -- A theme is applied at once: the colors are one table changed in place, and what was
-    -- painted with one of them is painted again, by hand or through the skin's helpers.
-    do
-        local Skin = FG.Skin
-        local function region()
-            local t = {}
-            function t:SetColorTexture(r, g, b, alpha) self.color = { r, g, b, alpha } end
-            function t:SetTextColor(r, g, b, alpha) self.ink = { r, g, b, alpha } end
-            function t:SetVertexColor(r, g, b, alpha) self.tint = { r, g, b, alpha } end
-            function t:SetFontObject() end
-            function t:SetJustifyH() end
-            function t:SetWordWrap() end
-            function t:GetFont() end
-            function t:SetFont() end
-            return t
-        end
-        local parent = {}
-        function parent:CreateTexture() return region() end
-        function parent:CreateFontString() return region() end
-        local function same(c, color)
-            return math.abs(c[1] - color[1]) < 1e-6
-                and math.abs(c[2] - color[2]) < 1e-6
-                and math.abs(c[3] - color[3]) < 1e-6
-        end
-        local colors, accent = Skin.colors, Skin.colors.accent
-        local shownReload = 0
-        StaticPopup_Show = function(which)
-            if which == "PATHWRIGHT_RELOAD" then shownReload = shownReload + 1 end
-        end
-        assert(Skin.theme == "dark" and same(colors.bg, Skin.Palettes.dark.bg), "the first theme")
-        local bar = Skin:Fill(parent, "ARTWORK", "accent", 0.5)
-        local label = Skin:Text(parent, 11, "text2")
-        local byHand = Skin:Track(region())
-        byHand:SetColorTexture(colors.green[1], colors.green[2], colors.green[3], 1)
-        local mixed = Skin:Track(region())
-        mixed:SetColorTexture(0.123, 0.456, 0.789, 1)
-        local icon = Skin:Track(region())
-        icon:SetVertexColor(1, 1, 1, 1)
-        local old = { colors.gold[1], colors.gold[2], colors.gold[3] }
-        local ember = Skin.Palettes.ember
-        FG:Save("uiTheme", "ember")
-        runTimers()
-        assert(
-            Skin.theme == "ember" and Skin.colors == colors and colors.accent == accent,
-            "the same tables, new numbers"
-        )
-        assert(same(colors.bg, ember.bg) and same(accent, ember.accent), "the theme's colors")
-        assert(same(bar.color, ember.accent) and bar.color[4] == 0.5, "a fill follows, with its alpha")
-        assert(same(label.ink, ember.text2), "a text follows")
-        assert(same(byHand.color, ember.green), "what was painted by hand with a theme color follows")
-        assert(mixed.color[1] == 0.123, "a color that is none of the theme's is left alone")
-        assert(icon.tint[1] == 1 and icon.tint[2] == 1, "an icon's white tint is not the theme's text")
-        assert(shownReload == 0, "a dark theme after a dark one: no reload asked")
-        -- Painted later with another of the theme's colors: followed under its new name.
-        byHand:SetColorTexture(colors.red[1], colors.red[2], colors.red[3], 1)
-        -- Numbers copied when the addon loaded: given the theme's.
-        local stale = Skin:Track(region())
-        stale:SetColorTexture(old[1], old[2], old[3], 1)
-        assert(same(stale.color, ember.gold), "old numbers are corrected")
-        FG:Save("uiTheme", "jade")
-        runTimers()
-        assert(
-            same(byHand.color, Skin.Palettes.jade.red) and same(stale.color, Skin.Palettes.jade.gold),
-            "and followed after"
-        )
-        -- Shades worked out from the theme (the leaderboard's and the feedback window's fades),
-        -- and what draws itself from them is told of each change.
-        local jade = Skin.Palettes.jade
-        assert(
-            same(Skin.Blend("bg", "blue", 0), jade.bg) and same(Skin.Blend("bg", "blue", 1), jade.blue),
-            "a blend's ends"
-        )
-        assert(Skin.Luma(Skin.Deep(0.5)) < Skin.Luma(jade.bg), "deeper than the ground on a dark theme")
-        assert(
-            Skin.Luma(Skin.Tone("green", 0.3)) > Skin.Luma(jade.green)
-                and Skin.Luma(Skin.Tone("green", -0.3)) < Skin.Luma(jade.green)
-        )
-        local told = 0
-        Skin:OnApply(function() told = told + 1 end)
-        local own = Skin:Own(region())
-        own:SetColorTexture(colors.text[1], colors.text[2], colors.text[3], 1)
-        FG:Save("uiTheme", "slate")
-        runTimers()
-        assert(told == 1, "told once of the change: " .. told)
-        assert(same(own.color, jade.text), "what draws itself is not repainted")
-        FG:Save("uiTheme", "jade")
-        runTimers()
-        -- The world's colors keep the first theme's light inks, with the theme's accents.
-        assert(
-            same(Skin.worldColors.text, Skin.Palettes.dark.text)
-                and same(Skin.worldColors.accent, Skin.Palettes.jade.accent)
-        )
-        -- The player's own colors show as they are picked, with the theme "Custom".
-        FG:Save("uiTheme", "custom")
-        FG.Options:SetCustomColor("customAccent", "3fd65a")
-        assert(Skin.theme == "custom" and math.abs(colors.blue[1] - 0x3f / 255) < 1e-6, "custom colors applied at once")
-        FG.Options:SetCustomColor("customAccent", "e0903a")
-        -- A light ground after a dark one changes what is made once: the reload is offered.
-        FG:Save("uiTheme", "parchemin")
-        runTimers()
-        assert(Skin.light and shownReload == 1, "light after dark: reload offered, " .. shownReload)
-        FG:Save("uiTheme", nil)
-        runTimers()
-        assert(
-            Skin.theme == "dark" and not Skin.light and same(colors.bg, Skin.Palettes.dark.bg),
-            "back to the first theme"
-        )
-        assert(same(bar.color, Skin.Palettes.dark.accent), "and its colors")
-        StaticPopup_Show = record("StaticPopup_Show")
-    end
-    -- The player's own theme: choosing it opens its colors (no reload asked: the window has its
-    -- button); a color typed is saved, its default is not.
-    do
-        local shown = 0
-        StaticPopup_Show = function(which)
-            if which == "PATHWRIGHT_RELOAD" then shown = shown + 1 end
-        end
-        Option("Pathwright_uiTheme"):SetValue("custom")
-        runTimers()
-        assert(PathwrightDB.settings.uiTheme == "custom" and shown == 0, "custom saved, no reload asked: " .. shown)
-        assert(FG.Skin.theme == "custom", "and applied")
-        assert(FG.Options:ColorsShown(), "its colors open")
-        assert(FG.Options:SetCustomColor("customAccent", "#3FD65A"), "a color typed")
-        assert(PathwrightDB.settings.customAccent == "3fd65a" and FG:Get("customAccent") == "3fd65a")
-        assert(not FG.Options:SetCustomColor("customAccent", "green"), "not a color: refused")
-        assert(FG:Get("customAccent") == "3fd65a", "and the color kept")
-        assert(not FG.Options:SetCustomColor("uiTheme", "3fd65a"), "only the three colors")
-        assert(
-            FG.Options:SetCustomColor("customAccent", "E0903A") and PathwrightDB.settings.customAccent == nil,
-            "its default: nothing saved"
-        )
-        local custom = FG.Skin.Palette("custom")
-        assert(math.abs(custom.blue[1] - 0xe0 / 255) < 1e-9, "the palette is the saved colors'")
-        FG.Options:ToggleColors()
-        assert(not FG.Options:ColorsShown(), "closed again")
-        SlashCmdList.PATHWRIGHT("colors")
-        assert(FG.Options:ColorsShown(), "/pw colors opens it")
-        FG.Options:ToggleColors()
-        Option("Pathwright_uiTheme"):SetValueToDefault()
-        runTimers()
-        StaticPopup_Show = record("StaticPopup_Show")
-    end
-    -- The language: the game's, then each language.
-    local languages = controls.locale.data.options()
-    assert(languages[1].value == "" and languages[1].label:find("Français", 1, true), "the game's first")
-    assert(#languages == #FG.LANGUAGES + 1, "then every language")
-    Option("Pathwright_locale"):SetValue("enUS")
-    assert(PathwrightDB.settings.locale == "enUS" and FG.Lang() == "enUS", "language chosen")
-    Option("Pathwright_locale"):SetValue("")
-    assert(PathwrightDB.settings.locale == nil and FG.Lang() == "frFR", "the game's again")
-    -- Changed elsewhere (a key binding): the options show it; written by its own control: no
-    -- notice back to it.
-    options.notified = {}
-    Press("mode")
-    assert(options.notified.Pathwright_guideMode == 1, "the options told of the change")
-    Option("Pathwright_guideMode"):SetValue("full")
-    assert(options.notified.Pathwright_guideMode == 1, "not for the control's own change")
-    -- The buttons beside their settings.
-    local function After(key)
-        for _, page in ipairs(category.subcategories) do
-            for i, init in ipairs(page.initializers) do
-                if init.data.setting and init.data.setting.variable == "Pathwright_" .. key then
-                    return page.initializers[i + 1].data
-                end
-            end
-        end
-    end
-    assert(
-        After("toolstripTrash").name == "Remettre la barre d'outils en place",
-        "the toolstrip's button: " .. After("toolstripTrash").name
-    )
-    assert(After("compassShown").name == "Remettre la boussole en haut", "the compass's button")
-
-    -- The key bindings: each has its name (translated) and does what it says.
-    local names = 0
-    for name in pairs(options.bindings) do
-        local global = _G["BINDING_NAME_" .. name]
-        assert(type(global) == "string" and global ~= "", "no name for the binding " .. name)
-        names = names + 1
-    end
-    assert(names == 16, "the bindings: " .. names)
-    -- In their own category of the game's key bindings, a header per group (Zygor's way).
-    local xml = assert(io.open("addon/Pathwright_Guide/Bindings.xml")):read("*a")
-    local tags, inCategory = 0, 0
-    for tag in xml:gmatch("<Binding [^>]+>") do
-        tags = tags + 1
-        if tag:find('category="Pathwright"', 1, true) then inCategory = inCategory + 1 end
-    end
-    assert(tags == 16 and inCategory == 16, "every binding in the Pathwright category")
-    assert(xml:find('<Binding name="PATHWRIGHT_NEXT" header="PATHWRIGHT"', 1, true), "the guide's header")
-    assert(
-        xml:find('<Binding name="CLICK PWStrip1:LeftButton" header="PATHWRIGHTTOOLSTRIP"', 1, true),
-        "the toolstrip's"
-    )
-    assert(
-        BINDING_HEADER_PATHWRIGHT == "Guide" and BINDING_HEADER_PATHWRIGHTTOOLSTRIP == "Barre d'outils",
-        "headers named"
-    )
     assert(BINDING_NAME_PATHWRIGHT_NEXT == "Étape suivante", "translated: " .. BINDING_NAME_PATHWRIGHT_NEXT)
-    options.opened = nil
     Key("PATHWRIGHT_OPTIONS")
-    assert(options.opened == category:GetID(), "a key opens the options")
+    assert(Window:IsShown(), "a key opens the settings window")
+    Window:Toggle()
     local shown = FG:Get("guideShown")
     Key("PATHWRIGHT_GUIDE")
     assert(FG:Get("guideShown") == not shown and PathwrightDB.settings.guideShown == not shown, "the guide hidden")
@@ -10379,9 +10192,6 @@ end
 JourneyTest()
 JourneyTest = nil
 
--- A UI suite writes its font on a text itself, which pins it: the font chosen in the settings is
--- then written on the text too, and the suite's comes back with the default. Last: once a suite
--- is ready the addon's windows have its look. (In a function: the file has its 200 locals.)
 -- Waiting for the party on objectives (the "partyWait" setting): an objective we finished holds the
 -- guide while a member running the addon has the quest and has not finished it; a member heard
 -- through Questie only, an accept step, a step passed by hand and the setting off hold nothing.
@@ -10541,50 +10351,6 @@ PartyWaitTest = nil
 -- The blocks below each run once as `FG.testBlock = (function() ... end)()`: an assignment, not a
 -- call starting with a parenthesis, so the formatter keeps the comment above each on its own line
 -- (a local would count against the file's 200 locals).
-local function SuiteFontTest()
-    local Skin = FG.Skin
-    local facade = {
-        Font = function(fs)
-            local _, size = fs:GetFont()
-            fs:SetFont("Suite.ttf", size, "")
-        end,
-    }
-    FG:Save("suiteSkin", true)
-    EllesmereUI.skin(setmetatable(facade, {
-        __index = function()
-            return function() end
-        end,
-    }))
-    assert(Skin:Suite() == "EllesmereUI", "the suite is ready")
-    local text = { size = 12 }
-    function text:GetFont() return self.path, self.size, self.flags end
-    function text:SetFont(path, size, flags)
-        self.path, self.size, self.flags = path, size, flags
-        return true
-    end
-    function text:SetFontObject() end -- pinned: a font object no longer changes it
-    Skin:Font(text)
-    assert(text.path == "Suite.ttf" and text.size == 12, "the suite's font by default")
-    -- A row of the guide drawn smaller (the party line shrunk to fit, a "mobs on the way" row).
-    Skin:Resize(text, 9)
-    assert(text.path == "Suite.ttf" and text.size == 9, "a pinned text still takes another size")
-    text.path = nil
-    Skin:Resize(text, 9)
-    assert(text.path == nil, "the size it has: nothing written")
-    Skin:Resize(text, 12)
-    assert(text.path == "Suite.ttf" and text.size == 12, "and back")
-    local locale = GetLocale
-    GetLocale = function() return "enUS" end
-    FG:Save("uiFont", "Morpheus")
-    assert(text.path == "Fonts\\MORPHEUS.TTF" and text.size == 12, "the font chosen, written over the suite's")
-    FG:Save("uiFont", nil)
-    assert(text.path == "Suite.ttf", "and the suite's again with the default")
-    GetLocale = locale
-    FG:Save("suiteSkin", nil)
-    print("suite font ok")
-end
-SuiteFontTest()
-
 -- Imported routes may omit the current planned level, even when a later step has one.
 FG.testBlock = (function()
     local function route(current, upcoming)

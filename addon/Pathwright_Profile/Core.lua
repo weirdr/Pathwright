@@ -459,5 +459,5 @@ SlashCmdList.PATHWRIGHT = function(msg)
     end
     -- "/pw feedback": tell us what went wrong (the guide part).
     if type(msg) == "string" and msg:lower():match("^%s*feedback") and FG.Feedback then return FG.Feedback:Toggle() end
-    FG.Options:Open()
+    FG:OpenSettings()
 end
