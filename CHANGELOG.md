@@ -9,6 +9,9 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Settings now have their own window, in your theme's colors (`/pw`, or Shift-click the guide's cog): tabs for Guide, Appearance, Quest tracker, Navigation, Toolstrip, Automation, Party and Sync and Advanced, the full help of the setting under the mouse at the bottom, a search box, the color themes as swatches with your own colors on the same page, and it opens in combat. The game's options keep the guide list and a button to the window.
+- The guide's cog opens a quick menu: guide mode, compass, arrow, quest tracker, toolstrip, lock the windows, accept and turn in quests automatically, and buttons to all settings and to the guides.
+- The "UI suite style" setting is removed: the addon always uses its own color themes, and no longer takes the look of ElvUI, EllesmereUI or SpartanUI.
 - Score sharing is much quieter: at most one message a second, and only friends who have answered as Pathwright users are whispered to (a friend who never answered gets one hello per session). This should end the server's "doing that too fast" warnings. No scores are lost: what was not sent yet is asked for again later.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Mourning's Rest is now one stay, with Elderwild's quests and the Wild Gods' quests done together; Moonglade comes before Everlook, so Nami's timed crate is taken last and flown straight to Kaylaena; and a tip from the first Deadwood camp says to keep the Deadwood Tribal Beads for Brerufa.
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.

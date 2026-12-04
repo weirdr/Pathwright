@@ -60,8 +60,8 @@ zones to do, the level to reach before moving on from each, and where the XP is.
 ## A guide that fits you
 
 - **Your character**: race, class and level range: start a guide at level 1, or from your
-  character as it is in game. The addon records it at each logout (or at once from its page of
-  the game's options: **Save the profile now**): pick it in the list of the new guide and the guide goes on from where it
+  character as it is in game. The addon records it at each logout (or at once from its
+  settings window, Advanced: **Save the profile now**): pick it in the list of the new guide and the guide goes on from where it
   stands: its quests done are left out, those in its log are taken again when they help (as if
   never taken) and abandoned as the first step otherwise, from its position, with its
   hearthstone, flight paths, rested XP, gear, spells and professions.
@@ -140,8 +140,7 @@ zones to do, the level to reach before moving on from each, and where the XP is.
      (`libwebkit2gtk-4.1-0` on Debian/Ubuntu, `webkit2gtk4.1` on Fedora, `webkit2gtk-4.1` on Arch).
 2. **Settings**: choose your WoW folder. Install the addon from
    [CurseForge](https://www.curseforge.com/wow/search?search=factoruide) (or your addon manager)
-   and set it up in game: `/fg` opens the addon's page in the game's options (AddOns →
-   Factoruide). The app warns when it is missing or too old.
+   and set it up in game: `/pw` opens the addon's settings window. The app warns when it is missing or too old.
 3. **New guide**: pick your character, professions, zones, dungeons and play style, then start
    the generation (about 2 minutes, 6 for a thorough one, depending on the processor). The best
    starting routes are picked first, then improved in rounds where the better half goes on: their
@@ -228,10 +227,11 @@ addon's tests follow each of them.
 The addon comes in two parts, installed from CurseForge: **Factoruide_Profile** records your
 character and what the game shows (profile, collector below; **Export my character** gives it to
 the web app), **Factoruide_Guide** shows the guide and everything around it. Each can go without
-the other: another addon can show your guides. `/fg` (or `/factoruide`) opens the addon's page in
-the game's options (AddOns → Factoruide): the character (**Export my character**, **Save the
-profile now**) and the guides (choose the one each character follows, start over, import, delete),
-then a page per group of settings and an Advanced page (the recordings). What you do while
+the other: another addon can show your guides. `/pw` (or `/pathwright`) opens the addon's settings
+window: a tab per group of settings, and an Advanced tab (**Export my character**, **Save the
+profile now**, the recordings); the guide's cog opens a quick menu of the settings changed while
+playing. The guides (choose the one each character follows, start over, import, delete) are in the
+Guides window and on the addon's page of the game's options. What you do while
 playing is on the guide's buttons and in the game's key bindings (Factoruide section): next and
 previous step, mark a step done, undo the last mark, next spot, full or minimal guide, show or
 hide the guide or all the addon's windows, time per level, quest item, the options.

@@ -456,7 +456,7 @@ local function Header()
     mode:SetScript("OnClick", function() FG.Guide:ToggleMode() end)
     local x = -(tonumber(mode:GetWidth()) or 70) - 4
     for _, t in ipairs({
-        { "Interface\\Buttons\\UI-OptionsButton", GL.settings, function() FG:OpenSettings() end },
+        { "Interface\\Buttons\\UI-OptionsButton", GL.settings, function(self) FG.SettingsWindow:Cog(self) end },
         { "Interface\\Buttons\\UI-RefreshButton", GL.resync, function() FG.Guide:AskReset() end },
         {
             "Interface\\Buttons\\UI-SpellbookIcon-NextPage-Up",

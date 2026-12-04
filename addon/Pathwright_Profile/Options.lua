@@ -114,7 +114,8 @@ local function MainPage()
     hint:SetPoint("RIGHT", panel, "RIGHT", -PAD, 0)
     hint:SetJustifyH("LEFT")
     hint:SetText(
-        T("/pw opens this page. The guide's actions are on its buttons and in the game's key bindings (Pathwright).")
+        Options.hintText
+            or T("/pw opens this page. The guide's actions are on its buttons and in the game's key bindings (Pathwright).")
     )
     content = CreateFrame("Frame", nil, panel)
     content:SetPoint("TOPLEFT", PAD, -64)
@@ -183,7 +184,8 @@ function Options:Build()
     for _, build in ipairs(self.pages) do
         FG:Try("options", build, category)
     end
-    FG:Try("options", AdvancedPage, category)
+    -- With the guide part, the recordings are in its settings window.
+    if not FG.SettingsWindow then FG:Try("options", AdvancedPage, category) end
     Settings.RegisterAddOnCategory(category)
     self:Refresh()
 end

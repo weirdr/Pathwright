@@ -265,7 +265,7 @@ local function CreateDrop()
             function() FG.Guide:NextGroup() end,
         },
         { "Interface\\Buttons\\UI-RefreshButton", GL.resync, function() FG.Guide:AskReset() end },
-        { "Interface\\Buttons\\UI-OptionsButton", GL.settings, function() FG:OpenSettings() end },
+        { "Interface\\Buttons\\UI-OptionsButton", GL.settings, function(self) FG.SettingsWindow:Cog(self) end },
     }) do
         local b = Tool(drop.tools, t[1], t[2], t[3])
         b:SetPoint("LEFT", x, 0)
