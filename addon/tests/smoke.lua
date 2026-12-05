@@ -1567,6 +1567,17 @@ do
             end
         end
         local undead = builtSteps("UndeadStarter113.lua")
+        -- The Vile Fin steps sit on the western shore, after the pumpkins, not at the north-east colony.
+        do
+            local scales, skins, pumpkin
+            for i, st in ipairs(undead) do
+                if st.k == "objective" and st.q == 368 then scales = i end
+                if st.k == "objective" and st.q == 97558 and st.o == 3 then skins = i end
+                if st.k == "objective" and st.q == 365 then pumpkin = pumpkin or i end
+            end
+            assert(scales and skins and pumpkin and scales > pumpkin and skins > pumpkin, "Vile Fin steps follow the pumpkins")
+            assert(undead[scales].x < 45 and undead[skins].x < 45, "the built Vile Fin steps lie on the western shore")
+        end
         local ashenvale = builtSteps("TheBarrensStonetalonMountainsAshenvale2428.lua")
         local cases = {
             { reportStep(undead, 99141, 3), "Gordo", 10666 },
