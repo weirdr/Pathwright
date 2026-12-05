@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- **Leaderboard:** a quest that drops its items with no known drop rate now shows "drop unknown" instead of no drop text.
 - **Leaderboard:** quests whose mobs drop several items to a kill now show "2.3 per kill" instead of "100.0% drop", and every row of a quest shows the same drop figure.
 - **Leaderboard:** a player's quests that drop their items now show the drop chance (such as "12.5% drop", or "drop unknown") next to the luck score.
 - **Class Quests:** eight more Horde class quest guides join the warlock's, one each for druids, hunters, mages, paladins, priests, rogues, shamans and warriors: every class quest in level order, from the first trainer quest to the level 50 chain and its dungeon, with the race's own quests where they differ (the totems, the druid forms, taming, Redemption and the paladin's charger, the rogue's poisons and Ravenholdt, the warrior's stances and Whirlwind weapon). Raid quests are left out.

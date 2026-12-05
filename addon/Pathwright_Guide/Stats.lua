@@ -1821,7 +1821,7 @@ function Stats:History(entry)
             -- the records held, not the average luck is measured against (which leaves the row's
             -- own record out), so every row of a quest shows the same figure; Stats.DropText says
             -- it as a chance up to 1 and as "per kill" above.
-            drop = out.drops and self:DropRate(questID) or nil,
+            drop = (out.drops or nil) and self:DropRate(questID),
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,
