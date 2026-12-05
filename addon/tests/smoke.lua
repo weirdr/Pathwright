@@ -817,8 +817,24 @@ print("recommended level ok")
 -- icon. Other objectives have none.
 do
     local function objective(q, ic, n, extra)
-        local step = { k = "objective", t = n, q = q, o = 1, ic = ic, n = n, e = "item", id = 1, c = 1, m = 1, x = 50, y = 50, lvl = 21 }
-        for k, v in pairs(extra or {}) do step[k] = v end
+        local step = {
+            k = "objective",
+            t = n,
+            q = q,
+            o = 1,
+            ic = ic,
+            n = n,
+            e = "item",
+            id = 1,
+            c = 1,
+            m = 1,
+            x = 50,
+            y = 50,
+            lvl = 21,
+        }
+        for k, v in pairs(extra or {}) do
+            step[k] = v
+        end
         return step
     end
     FG.Routes["use-test"] = {
@@ -851,18 +867,24 @@ do
         for _, task in ipairs(shown and shown.tasks or {}) do
             if task.step == FG.Routes["use-test"].steps[index] then
                 local list = {}
-                for _, c in ipairs(task.chips or {}) do list[#list + 1] = c.text end
+                for _, c in ipairs(task.chips or {}) do
+                    list[#list + 1] = c.text
+                end
                 return list
             end
         end
         error("no task shown for step " .. index)
     end
     local function has(list, text)
-        for _, c in ipairs(list) do if c == text then return true end end
+        for _, c in ipairs(list) do
+            if c == text then return true end
+        end
         return false
     end
     local function bang(list)
-        for _, c in ipairs(list) do if c:sub(1, 1) == "!" then return true end end
+        for _, c in ipairs(list) do
+            if c:sub(1, 1) == "!" then return true end
+        end
         return false
     end
     useRoute("use-test")
@@ -1142,9 +1164,7 @@ do
     for _, st in ipairs(def.steps) do
         if st.k == "turnin" and st.q == 93269 then
             for _, n in ipairs(st.nt or {}) do
-                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then
-                    slow = true
-                end
+                if n.t:find("Highfeather Maverick", 1, true) and n.t:find("slow fall", 1, true) then slow = true end
             end
         end
     end
@@ -1575,7 +1595,10 @@ do
                 if st.k == "objective" and st.q == 97558 and st.o == 3 then skins = i end
                 if st.k == "objective" and st.q == 365 then pumpkin = pumpkin or i end
             end
-            assert(scales and skins and pumpkin and scales > pumpkin and skins > pumpkin, "Vile Fin steps follow the pumpkins")
+            assert(
+                scales and skins and pumpkin and scales > pumpkin and skins > pumpkin,
+                "Vile Fin steps follow the pumpkins"
+            )
             assert(undead[scales].x < 45 and undead[skins].x < 45, "the built Vile Fin steps lie on the western shore")
         end
         local ashenvale = builtSteps("TheBarrensStonetalonMountainsAshenvale2428.lua")
@@ -2781,7 +2804,10 @@ do
                 -- A dungeon guide is where they belong; only it goes into a dungeon.
                 -- A class quest guide follows its chains into dungeons too.
                 local goesIn = def.dungeon or def.classQuests
-                assert(goesIn or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
+                assert(
+                    goesIn or not (s.q and inDungeon[s.q]),
+                    where .. ": quest " .. tostring(s.q) .. " is done in a dungeon"
+                )
                 assert(goesIn or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
                 if s.di then
                     local e = n
@@ -3243,6 +3269,35 @@ do
     )
     local history = S:History(ally)
     assert(#history == 1 and history[1].q == 900 and history[1].pts == 103 and history[1].t == 60, "a friend's quests")
+    assert(history[1].drop == nil and S.DropText(nil) == nil, "a quest without a drop objective: no drop chance")
+    -- The smoke test runs on a French client, so the board shows the translated wording.
+    assert(
+        S.DropText(0.1234) == "12.3% butin"
+            and S.DropText(1) == "100.0% butin"
+            and S.DropText(2.34) == "2.3 par kill"
+            and S.DropText(40) == "40.0 par kill"
+            and S.DropText(false) == "butin inconnu",
+        "drop chance text"
+    )
+    -- A quest whose items drop: no known rate gives false ("drop unknown"), the rate once the
+    -- shared records hold luckKills kills gives the same number on every row of the quest.
+    do
+        local function Held(quest, ki, dr)
+            local wire = S.Wire(quest, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = ki, ki = ki, dr = dr })
+            peer.q[quest], S.shared = wire .. "," .. S.Seal(wire, "Ally Wick"), nil
+        end
+        local function DropOf(quest)
+            for _, row in ipairs(S:History(ally)) do
+                if row.q == quest then return row.drop end
+            end
+            return "missing"
+        end
+        Held(951, 3, 0)
+        assert(DropOf(951) == false, "items drop and no rate is known: drop is false, not nil")
+        Held(952, 20, 10)
+        assert(DropOf(952) == 0.5, "a known rate shows on the row")
+        peer.q[951], peer.q[952], S.shared = nil, nil, nil
+    end
     assert(S:History(mine)[1].escort and S:History(mine)[1].pts == 70, "my quests: the escort")
     S:ToggleBoard()
     local board = S.board
@@ -3294,6 +3349,56 @@ do
     search:SetText("")
     search:GetScript("OnTextChanged")(search)
     assert(board.pane.empty._shown == false and board.pane.rows[1]:IsShown(), "a cleared search lists the quests again")
+    -- The drop chance of a drop quest: from the rate known for its quest (here the game data's,
+    -- 0.5 for quest 901, as item units per kill) when there are kills, "drop unknown" when no rate is known (quest 902),
+    -- and no text when there are no kills. The luck column is what it was.
+    do
+        local function Friend(quest, facts)
+            local wire = S.Wire(quest, facts)
+            peer.q[quest] = wire .. "," .. S.Seal(wire, "Ally")
+        end
+        Friend(921, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
+        Friend(922, { d = wallNow - 21, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
+        Friend(923, { d = wallNow - 22, t = 60, lv = 10, pl = 10, k = 3 })
+        -- Quest 921 is the game data's quest 901 (rate 0.5), quest 922 its quest 902 (unknown).
+        FG.StatsData.quests[921], FG.StatsData.quests[922] = "500;1;5", "0;1;"
+        S.dataCache, S.shared = {}, nil
+        local byQuest = {}
+        for _, h in ipairs(S:History(ally)) do
+            byQuest[h.q] = h
+        end
+        assert(byQuest[921].drop == 0.5, "kills and a known rate: the rate itself, not a percent")
+        assert(byQuest[922].drop == false and byQuest[922].luck == nil, "kills without a known rate: unknown")
+        assert(byQuest[923].drop == nil, "no kills: no drop chance")
+        local points = S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, {})
+        local out = {}
+        S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, out)
+        assert(
+            out.rated and byQuest[921].luck == math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)),
+            "luck unchanged"
+        )
+        assert(points == byQuest[921].pts, "points unchanged")
+        local titles = C_QuestLog.GetTitleForQuestID
+        C_QuestLog.GetTitleForQuestID = function(q)
+            return q == 921 and "Known Rate" or q == 922 and "Unknown Rate" or q == 923 and "No Kills" or titles(q)
+        end
+        S.selected = ally.full
+        local function Row(name)
+            search:SetText(name)
+            search:GetScript("OnTextChanged")(search)
+            return board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text or ""
+        end
+        assert(Row("Known Rate"):find("50.0% butin", 1, true), "the row shows the drop chance")
+        assert(Row("Unknown Rate"):find("butin inconnu", 1, true), "the row shows drop unknown")
+        assert(not Row("No Kills"):find("butin", 1, true), "no drop text without kills")
+        C_QuestLog.GetTitleForQuestID = titles
+        for _, q in ipairs({ 921, 922, 923 }) do
+            peer.q[q], FG.StatsData.quests[q] = nil, nil
+        end
+        S.dataCache, S.shared, S.selected = {}, nil, selected
+        search:SetText("")
+        search:GetScript("OnTextChanged")(search)
+    end
     PathwrightDB.stats.boardRows, PathwrightDB.stats.boardList, PathwrightDB.stats.boardPane = 5, 600, 100
     S:FillBoard()
     assert(not (board.rows[6] and board.rows[6]:IsShown()), "fewer rows when the window is made shorter")
@@ -5685,7 +5790,16 @@ FG.Routes["dungeon-empty"] = {
     toLevel = 60,
     time = 1,
     steps = {
-        { k = "dungeon", t = "Enter The Deadmines", n = "The Deadmines", ds = true, m = 1436, x = 42, y = 72, lvl = 18 },
+        {
+            k = "dungeon",
+            t = "Enter The Deadmines",
+            n = "The Deadmines",
+            ds = true,
+            m = 1436,
+            x = 42,
+            y = 72,
+            lvl = 18,
+        },
         { k = "grind", t = "Grind", lvl = 60 },
     },
 }
@@ -5910,7 +6024,8 @@ assert(not calls.ConfirmAcceptQuest, "out of a party, nothing is confirmed")
 FG:Save("routeQuestsOnly", nil)
 -- A party member started an escort: the game's question whether to join it is answered yes.
 do
-    local inGroup, inRaid, confirm, hide, titleOf = IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID
+    local inGroup, inRaid, confirm, hide, titleOf =
+        IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID
     local hidden
     ConfirmAcceptQuest = record("ConfirmAcceptQuest")
     StaticPopup_Hide = function(which) hidden = which end
@@ -5926,7 +6041,9 @@ do
     assert(hidden == "QUEST_ACCEPT", "the game's own window is put away")
     FG:Save("routeQuestsOnly", nil)
     -- With the guide's quests only: one the guide still takes, known by its title.
-    C_QuestLog.GetTitleForQuestID = function(q) return q == 9004 and "The Long Walk" or q == 9003 and "Skipped One" or nil end
+    C_QuestLog.GetTitleForQuestID = function(q)
+        return q == 9004 and "The Long Walk" or q == 9003 and "Skipped One" or nil
+    end
     assert(joined("The Long Walk"), "the guide's escort is joined")
     assert(not joined("Shared Escort"), "a quest out of the guide is not")
     assert(not joined("Skipped One"), "nor one marked done by hand")
@@ -5945,7 +6062,8 @@ do
     -- Never in a raid.
     IsInRaid = function() return true end
     assert(not joined("The Long Walk"), "never in a raid")
-    IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID = inGroup, inRaid, confirm, hide, titleOf
+    IsInGroup, IsInRaid, ConfirmAcceptQuest, StaticPopup_Hide, C_QuestLog.GetTitleForQuestID =
+        inGroup, inRaid, confirm, hide, titleOf
 end
 GetQuestID = questID
 print("guide quests only ok")
@@ -6744,7 +6862,8 @@ FG.Tracker:Refresh()
 assert(#FG.Tracker.shown == 6 and FG.Tracker.lines == 6, "a line a quest, got " .. FG.Tracker.lines)
 -- A quest item button shows the item's cooldown, and clears it once the item is ready.
 do
-    local realInfo, realLogIndex, realCooldown = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
+    local realInfo, realLogIndex, realCooldown =
+        GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown
     local realContainer = C_Container
     C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
     GetQuestLogSpecialItemInfo = function(i) return i == 1 and "item:123" or nil, 134 end
@@ -6763,7 +6882,8 @@ do
     cd = { 0, 0 }
     FG.Tracker:Cooldowns()
     assert(applied[1] == 0 and applied[2] == 0, "no spinner once the item is ready")
-    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown = realInfo, realLogIndex, realCooldown
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID, GetQuestLogSpecialItemCooldown =
+        realInfo, realLogIndex, realCooldown
     C_Container = realContainer
     FG.Tracker:Refresh()
 end
@@ -9162,7 +9282,10 @@ local function SettingsTest()
     swatches[2]:GetScript("OnClick")(swatches[2])
     assert(FG:Get("uiTheme") == "ember" and FG.Skin.theme == "ember", "a swatch chooses its theme")
     local accent = FG.Skin.colors.accent
-    assert(math.abs(accent[1] - 1) < 0.01 and math.abs(accent[2] - 0x9a / 255) < 0.01, "the window's colors are the theme's")
+    assert(
+        math.abs(accent[1] - 1) < 0.01 and math.abs(accent[2] - 0x9a / 255) < 0.01,
+        "the window's colors are the theme's"
+    )
     Option("Pathwright_uiTheme"):SetValueToDefault()
     -- Search: the rows that match are counted on each tab, the first page with one is shown.
     Window:Search("  " .. FG.T("Mark the target with a skull"):upper() .. " ")
@@ -9389,9 +9512,19 @@ local function GuideSelectionTest()
         },
     })
     assert(percent == 33 and done == 1 and total == 3, "one of the three quests handed in: " .. percent)
-    assert(select(4, FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {
-        { k = "turnin", q = 9101 }, { k = "turnin", q = 9102 }, { k = "turnin", q = 9103, lvl = 1 },
-    } } })) == 3, "the guide's own count, whoever plays it")
+    assert(select(
+        4,
+        FG.GuideBrowser.Completion({
+            name = "never opened",
+            route = {
+                steps = {
+                    { k = "turnin", q = 9101 },
+                    { k = "turnin", q = 9102 },
+                    { k = "turnin", q = 9103, lvl = 1 },
+                },
+            },
+        })
+    ) == 3, "the guide's own count, whoever plays it")
     percent, done, total = FG.GuideBrowser.Completion({ name = "never opened", route = { steps = {} } })
     assert(percent == 0 and total == 0, "a guide without quests, not started")
     -- Quests the guide passes for the character are not counted: planned well below its level,

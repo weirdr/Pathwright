@@ -905,6 +905,7 @@ function Stats.Points(f, rate, drops, out)
         if n <= 0 then
             if out then
                 out.base, out.speed, out.luck, out.lost, out.rated = 0, 0, 0, 0, false
+                out.rate, out.drops = nil, false
             end
             return 0
         end
@@ -922,6 +923,7 @@ function Stats.Points(f, rate, drops, out)
     if out then
         out.base, out.speed, out.luck = base * mult, speed * share * mult, luck * share * mult
         out.lost, out.rated = deaths * mult, rated
+        out.rate, out.drops = rate, (f.ki or 0) > 0
     end
     return math.max(0, math.floor((base + (speed + luck) * share - deaths) * mult + 0.5))
 end
@@ -966,6 +968,17 @@ function Stats:Score(f, questID, held, out)
         rate = p > 0 and p or nil
     end
     return Stats.Points(f, rate, s and s.farm, out)
+end
+
+--- The drop rate shown for a quest, the same on every row of it: item units per kill over all
+--- the records held (the one being shown included), the game data's chance before they hold
+--- enough kills; false when neither is known. It is not a chance: a quest whose mobs drop
+--- several units each has a rate above 1.
+function Stats:DropRate(questID)
+    local s = self:Shared()[questID]
+    if s and s.k >= RULES.luckKills and s.d > 0 then return s.d / s.k end
+    local p = Data(questID).p
+    return p > 0 and p or false
 end
 
 --- A record's score as shown: before these rules the one it got then, else worked out.
@@ -1609,7 +1622,20 @@ local B = {
     summary = T("%d quests  avg %d per quest"),
     range = T("%d-%d of %d"),
     before = T("before these rules"),
+    drop = T("%.1f%% drop"),
+    dropMany = T("%.1f per kill"),
+    dropUnknown = T("drop unknown"),
 }
+
+--- The text of a quest's drop rate (item units per kill, see Stats:DropRate): "12.5% drop" up to
+--- one unit per kill, where it is a chance, "2.3 per kill" above it, where it is not; nil for a
+--- quest without a drop objective.
+function Stats.DropText(drop)
+    if drop == nil then return nil end
+    if not drop then return B.dropUnknown end
+    if drop > 1 then return string.format(B.dropMany, drop) end
+    return string.format(B.drop, drop * 100)
+end
 
 local function Thousands(n)
     local s = tostring(math.floor(n + 0.5))
@@ -1781,6 +1807,9 @@ function Stats:History(entry)
     local list = {}
     local function Add(questID, f, held)
         local pts = self:Score(f, questID, held, out)
+        -- Not an `and`/`or` chain: it would turn the false of an unknown rate into nil.
+        local drop = nil
+        if out.drops then drop = self:DropRate(questID) end
         local s = self:Shared()[questID]
         local bought = (f.ob or 0) + (s and s.farm and (f.ou or 0) or 0)
         list[#list + 1] = {
@@ -1789,6 +1818,13 @@ function Stats:History(entry)
             pts = pts,
             t = (f.x or 0) == 0 and f.t or nil,
             luck = out.rated and math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)) or nil,
+            -- The drop rate of the quest's items, in item units per kill (not a percent, and above
+            -- 1 for mobs that drop several units): a number when known, false when the quest has a
+            -- drop objective but no rate is known, nil when it has none. It is the rate over all
+            -- the records held, not the average luck is measured against (which leaves the row's
+            -- own record out), so every row of a quest shows the same figure; Stats.DropText says
+            -- it as a chance up to 1 and as "per kill" above.
+            drop = drop,
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,
@@ -2074,6 +2110,8 @@ local function FillPane(board, entry, questRows, paneW)
                 or h.escort and B.escort
                 or h.bought and string.format(B.bought, h.bought, h.of or h.bought)
                 or nil
+            local dropText = Stats.DropText(h.drop)
+            if dropText then tag = (tag and (tag .. ", ") or "") .. dropText end
             r.name:SetText(QuestName(h.q) .. (tag and ("  |cff7e8ba3" .. tag .. "|r") or ""))
             r.time:SetText(h.t and Clock(h.t) or "-")
             r.luck:SetText(h.luck and (h.luck > 0 and "+" .. h.luck or tostring(h.luck)) or "-")
