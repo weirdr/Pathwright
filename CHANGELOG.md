@@ -93,7 +93,6 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Riverglades (40-43): Step One: Rock is now taken from Hamur after Jom-jom's Escape, when he offers it, instead of on the first visit to Bolder'ok, when he does not.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 - Guides window: a Full Zone Guide's quest count no longer drops for quests your character is still too low for. Every quest of the zone is counted at any level.
 - **Dungeon Guides:** a new tab in the Guides window for guides that do every quest of one dungeon: they take the quests at their givers, lead you to the entrance, list what to do inside as one group (with the quests given inside), and hand everything in. 24 Horde dungeons: Ragefire Chasm, Wailing Caverns, Shadowfang Keep, Blackfathom Deeps, Razorfen Kraul, Gnomeregan, Scarlet Monastery, Razorfen Downs, Uldaman, Zul'Farrak, Maraudon, The Temple of Atal'Hakkar, Blackrock Depths, Blackrock Spire, Dire Maul, Scholomance, Stratholme, and the custom dungeons Excavation Site: Wetlands, City of Dalaran, Ruins of Lordaeron, Drowned City, Krol'dok Stronghold, Alcaz Prison and Blackmaw Hold. A visit with nothing left for your character inside is passed by itself.
 - **Full Zone Guides:** 21 more Horde zones, which covers the rest of the Horde's questing zones: The Barrens, Durotar, Mulgore, Tirisfal Glades, Zephras Isle, Silverpine Forest, Stonetalon Mountains, Ashenvale, Hillsbrad Foothills, Thousand Needles, Alterac Mountains, Arathi Highlands, Desolace, Shen'dralas, Stranglethorn Vale, Dustwallow Marsh, Badlands, Swamp of Sorrows, Riverglades, Felwood and Duskwood.
@@ -150,7 +149,6 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Tauren Starter (1-13): the Palemane Tanner step now points its marker at the Palemane camp south of the Winterhoof well (51.5, 73.5).
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Players' shared quest stats whose seal has the top bit set (about half of them) are no longer dropped with "integer overflow attempting to store".
 
@@ -171,7 +169,6 @@ Kills count for every quest that wants them, trainers that teach the rank you ne
 - WoW Forever, Riverglades: notes on where the lost horse waits and its ambushes, on Ghostmaw's path down the river, and on the way into the caves under Sunnyglade.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - WoW Forever: a click on a quest in the quest panel makes the game track it, as from the game's own tracker, and a click on the step already shown sets the game's waypoint again.
 - WoW Forever: the items a quest needs are bought at the merchant, as on Classic and TBC, and the low health alert in combat and the items to keep at login no longer run into errors.
@@ -199,7 +196,6 @@ WoW Forever's new dungeons and reputation quests in the guides, class quests alw
 - Quests asking for a reputation are planned: the guide first kills the creatures whose kills give it ("Kill 50 Gelkis Mauler for reputation with Magram Clan Centaur"). A new setting picks Desolace's centaur clan: Auto, Magram or Gelkis.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Escort and event quests are never accepted automatically, nor joined when a party member starts them: in a group, everyone has time to turn in the quest before.
 
@@ -224,7 +220,6 @@ Quest notes in the guides, with tips and warnings on tricky quests, and fixes to
 - Quest notes: tips and warnings about a quest (good to know, watch out, must read), written in the guide's language; Jungle Secrets says how to get it from Private Thorsen.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Steps show how their quest is taken or their objective done, and a yellow, orange or red mark when a note tells more about the quest; the step's tooltip lists the notes.
 - A quest handed in far ahead of the guide no longer marks the merchants, trainers and flight masters before it as visited.
@@ -256,7 +251,6 @@ WoW Forever's guide map on one seamless map of Azeroth, and the latest WoW Forev
 - The quests inside a dungeon are finished before leaving for another forced dungeon.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - No more blocked-action errors from the quest panel during a fight; its layout catches up afterwards.
 - Guides pasted on Windows no longer fail to import on large numbers.
@@ -276,7 +270,6 @@ Objective guides: several dungeons, zones and quests at once, in the best order 
 - Objective guides replace the dungeon guide: pick several dungeons, zones and quests at once, and get every quest of them with what leads to them, in the best order, whatever their level; the guide tells the level its quests ask and lists those above yours.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - An objective guide done below the level its quests ask says so on the current step until you reach it.
 - World map pins and the walk's dots keep their size on a map enlarged by another addon.
@@ -319,7 +312,6 @@ A guide for one dungeon from your character, dungeons as zones with their steps 
 - "Buy at the auction house" option (advanced settings, off by default): the items a quest asks for that nothing else gives, made by a profession like Rough Dynamite, are bought at the nearest auction house instead of leaving the quest out (GitHub #97).
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - WoW Forever: the Sleeping Bag XP reminder starts after its reward quest is completed.
 
@@ -408,7 +400,6 @@ Forced dungeons run inside their levels, optional XP buffs and turn-in levels fo
 - A class unlock you lack is done soon, not late, even when its quests are gray (advanced setting "Coût d'un déblocage de classe tardif").
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Two flights in a row: taking the first no longer counts the next one as done; each is done by its own take-off.
 - Group guides: quest XP counts each player's own reward, including its Sleeping Bag bonus.
@@ -453,7 +444,6 @@ Factoruide in your browser, the addon from CurseForge and set up in the game's o
 - Web app: opening a guide, its replay and the editor at the same time no longer stops the app or says "database disk image is malformed".
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Two addons on CurseForge and Wago: Factoruide Profile (your character, for the app) and Factoruide Guide (which needs it).
 - Everything is set in the game's options (AddOns → Factoruide), opened with `/fg`: your character, the guides, every setting.
@@ -524,7 +514,6 @@ An assistant to set up the addon, help finding the game and fixing install probl
 - The map no longer shows far-off places for an objective: The Great Outdoors points to your starting area's campfire, not the other races'.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - The same parchment in game ("Addon colors" on the Addon page): the guide and the quest panel on a light page, the compass, the arrow and the marks in amber.
 - A library book's step is ticked as soon as the book is in your bags, and the librarian's quest is taken and turned in together.
@@ -561,7 +550,6 @@ Guides watched and edited on a big map, quests that need others planned whole, c
 - Starting from your character: the quests already in your log are kept when the guide goes their way, a complete one is turned in on the way instead of abandoned, and none has to be taken again from its giver.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - The compass shows the step to go to much more clearly, with its distance even when it is behind you.
 - The way the guide planned on foot, around cliffs and water, shows on the compass, the world map and the minimap.
@@ -607,7 +595,6 @@ A new look for the addon (one card, minimal mode, compass bar, quest panel, 10 l
 - Waiting for respawns counts each mob's own respawn time, and crowded servers bring mobs back faster: a lone mob like Meven Korgal no longer costs a quarter of an hour of waiting (GitHub #20).
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - New look in the app's colors: the guide is one card with the current tasks, progress bars, the next steps and the talent to learn.
 - Minimal mode: a strip at the top of the screen, the next steps on mouse-over (`/fg mode`, a key binding or the guide's button).
@@ -654,7 +641,6 @@ Polestar integration on WoW Forever, reputation goals, forced zones, and anonymo
 - Required class quests still in the log at the guide's end are now turned in (the druid's Body and Heart).
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - The addon is now two addons, Factoruide_Profile and Factoruide_Guide. Installing from the app replaces the old one and keeps your data; restart WoW once.
 - The arrow moves on to another place when a mob's place is empty (or at once with `/fg spot`).
@@ -701,7 +687,6 @@ Guides closer to the game: shorter walks, real drop rates, grinding at camps, an
 - WoW Forever: mobs below your level give the XP the game gives.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - Abandon steps show a red cross and the quest's name.
 
@@ -826,7 +811,6 @@ Better use of the hearthstone, mage teleports and Astral Recall, timed quests, a
 - Fixed: a grind step could land between a dungeon and its quests.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - No more "blocked action" popups.
 - The guide's buttons have their own bar, with tooltips.
@@ -873,7 +857,6 @@ Stop or cancel a generation, a new guide page, dungeon quests step by step.
 - Quests done in a dungeon are steps of their own.
 
 ### Addon
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - New "To pick up" box: the quests you can take now, with their distance.
 - Left-click a step to point the arrow at it.
@@ -982,7 +965,6 @@ Personalized leveling guides for WoW Forever, Classic Era / Hardcore and TBC Ann
 - The addon accepts only the guide's quests by default.
 
 ### Addon look
-- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 
 - The addon takes the game's look, or the style of ElvUI, EllesmereUI or SpartanUI.
 - New "Look" option: automatic, game style or dark.
