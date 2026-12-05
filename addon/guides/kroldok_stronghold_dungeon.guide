@@ -30,12 +30,13 @@
 #   Darkthorn in Rog'mar, who then gives Key Ingredients (94974): 4 Thick Leather and 12 Iron Bars,
 #   which end the chain.
 #
-# The lead-in left to the addon: A Token of Vengeance and It Is Time, Brother... both follow Bring
-# Me His Head (94768), the end of Da'grosh's story in the Twilight's Shroud (The Wayward Warrior
-# 94744, Carving a Path 94745, Break Their Chains 94748, then 94768, with level 46 elites, after a
-# longer chain of Rog'mar). That is the zone's own story: riverglades_full_zone.guide does it. The
-# addon passes the two accepts, and what follows them, for a character who has not done it; Krol'dok
-# Moulding needs none of it.
+# The lead-in, in: A Token of Vengeance and It Is Time, Brother... both follow Bring Me His Head
+# (94768), the end of Da'grosh's story in the Twilight's Shroud (The Wayward Warrior 94744, Carving
+# a Path 94745, Break Their Chains 94748, then 94768, with level 46 elites), itself after the chain
+# of Rog'mar, Sunnyglade and Bolder'ok (93786, 93787, 94483, 94672, 94680, 94727, 95417, 95601,
+# 95602, 95427, 95418, 95420, 95424, 95425, 95428). The guide does all of it before the dungeon,
+# with the steps of riverglades_full_zone.guide; it is passed for a character who already did it.
+# Krol'dok Moulding needs none of it.
 #
 # Left out:
 # - Krol'dok No More! (95056): removed.
@@ -60,9 +61,72 @@ dungeon
 
 # ---- The quests to bring ----
 
+# The story of Rog'mar that leads to Da'grosh: nineteen quests, as the Riverglades zone guide does them.
 map Riverglades
+accept 93786
+tip Krom'rosh is in Rog'mar. His quests open the chain that ends with Da'grosh's two quests for the dungeon.
+accept 93787 nopre
+do 93786 bg
+do 93787
+tip The satchels lie around the barns of the Alliance farm.
+do 93786
+turnin 93786 93787
+accept 94483
+do 94483
+tip The priests and scouts camp on both banks of the river around Farholde.
+turnin 94483
+accept 94672 94680
+do 94680 bg
+do 94672 at 46.8,49.5
+do 94680
+turnin 94672 94680
+accept 94727
+do 94727 at 49.6,46.8 icon talk "Talk to Clubtoe, the ogre digging in the cellar under Sunnyglade"
+tip Take the stairs down inside the building.
+turnin 94727
+accept 95417 95602
+turnin 95417
+accept 95601
+do 95601 bg
+do 95602 at 48.6,49.6 icon use "Destroy 5 Twilight Ritual Circles in the caves under Sunnyglade"
+tip The circles glow purple on the cave floor.
+do 95601
+turnin 95602 95601
+accept 95427
+do 95427
+tip Chogg'Zac is a level 41 elite two-headed ogre deep in the cave.
+turnin 95427
+accept 95418
+turnin 95418
+accept 95420
+turnin 95420
+tip Clugfist is indoors at the north end of Bolder'ok.
+accept 95424 95425
+do 95424 bg
+do 95425
+tip Klunk, a level 42 ogre, is inside the cave.
+do 95424
+turnin 95424 95425
+accept 95428
+turnin 95428
+tip Krom'rosh, in Rog'mar, takes Clugfist's Decree.
+accept 94744
+tip The Wayward Warrior is Da'grosh, far to the west, past Sunnyglade.
+turnin 94744
+tip Da'grosh camps far to the west, past Sunnyglade. The Twilight's Shroud he sends you into is the hardest part of the zone (levels 42-44, two level 46 elites).
+accept 94745 94748
+do 94745 bg
+do 94748 bg "Free 5 Rog'mar Scouts from the Twilight Cages"
+tip Twilight Champions drop Twilight Keys: each one opens a Twilight Cage and frees a scout.
+do 94748 "Free 5 Rog'mar Scouts from the Twilight Cages"
+do 94745
+turnin 94745 94748
+accept 94768
+do 94768
+tip Overlord Kilgar, a level 46 elite, waits inside the stronghold building: the hardest fight of the zone, for a group. Clear the room first.
+turnin 94768
 accept 95278
-tip Da'grosh camps far to the west, past Sunnyglade. He gives this and A Token of Vengeance only after Bring Me His Head, the end of his story in the Twilight's Shroud.
+tip Da'grosh now gives his two quests for the dungeon.
 accept 94975
 turnin 95278
 tip Krom'rosh is in Rog'mar.

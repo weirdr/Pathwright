@@ -33,10 +33,11 @@
 # - Paladins: The Reliquary of Tyr (99187), with The Knight of Mourning (93030) before it, in
 #   Tirisfal Glades.
 #
-# Left to the addon (an outside lead-in the guide does not do):
-# - Blackmaw Reclamation follows Blackmaw Counter-Offensive (86814), the end of the long Blackmaw
-#   chain of Ursolan, Felwood and the Legashi Stronghold. The Azshara zone guide does that chain. The
-#   addon passes Blackmaw Reclamation, with its steps, for a character who has not done it.
+# Lead-in, in:
+# - Blackmaw Reclamation follows Blackmaw Counter-Offensive (86814), the end of the Blackmaw chain of
+#   Ursolan, Felwood and the Legashi Stronghold (86777, 86797, 86798, 87346, 86814). The guide does
+#   that chain before the dungeon, with the steps of the Azshara zone guide; it is passed for a
+#   character who already did it.
 #
 # Left out:
 # - Alliance quests: Get to the Roots of It (92344) with Beneath Nordrassil (92345), Blackmaw Magic
@@ -75,6 +76,18 @@ tip Paladins only: the Reliquary of Tyr is inside Blackmaw Hold.
 map Azshara
 accept 92346
 tip Jediga is at Valormok. She sends you to Nara Wildmane in Thunder Bluff, who then gives a quest of the dungeon.
+# The Blackmaw quests of Azshara and Felwood (five quests): Gatekeeper Rageroar gives Blackmaw
+# Reclamation after them. As the Azshara zone guide does them.
+accept 86777
+tip Korsa opens the Blackmaw quests: five quests through Azshara and Felwood, after which Gatekeeper Rageroar gives Blackmaw Reclamation for the dungeon.
+do 86777
+tip Master Feardred holds the camp south of Korsa.
+turnin 86777
+accept 86797
+turnin 86797
+tip Gatekeeper Rageroar is at Ursolan.
+accept 86798
+tip Timbermaw Reinforcements goes to Gorn One Eye in Timbermaw Hold, in Felwood.
 
 map Thunder Bluff
 turnin 92346
@@ -85,13 +98,25 @@ map Mulgore
 accept 97198
 tip Muln Earthfury is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff. He has this from level 52.
 
+map Felwood
+turnin 86798
+tip Gorn One Eye stands inside Timbermaw Hold, along the furbolg tunnel at the north end of Felwood.
+accept 87346
+do 87346
+tip Chieftain Bloodmaw is in the Deadwood camp of Felpaw Village, just south of the hold.
+turnin 87346
+accept 86814
+
 map Azshara
+do 86814
+tip Prince Halanox is a level 55 elite in the Legashi Stronghold: bring help.
 accept 92069
 tip Ogtinc sits on a narrow ledge high on the cliffs of central Azshara: mind the drop on the way up.
 accept 97327
 tip Ekkal stands in the north of the Ruins of Eldarath. He has this from level 55.
+turnin 86814
 accept 92065
-tip Gatekeeper Rageroar, at Ursolan, gives it after Blackmaw Counter-Offensive, the end of the Blackmaw quests of Azshara and Felwood. Players report that he offers his quests only at Neutral standing with Timbermaw Hold.
+tip Gatekeeper Rageroar, at Ursolan, gives it after Blackmaw Counter-Offensive. Players report that he offers his quests only at Neutral standing with Timbermaw Hold.
 accept 92066
 tip Lorekeeper Nok is at Ursolan too.
 

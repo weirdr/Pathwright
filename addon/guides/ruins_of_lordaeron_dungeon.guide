@@ -25,10 +25,12 @@
 # - Unending Torment (97288-97292): the Abominable Head that the Baron drops starts it; the rest is
 #   talking, buying and picking in Undercity, followed to its end.
 #
-# Left out:
+# Lead-in, in:
 # - A Recipe For Death (447, 450, 451), the lead-in of The New Plague: a chain of Silverpine Forest
-#   with three rounds of collecting, done by the Silverpine Forest full zone guide. The addon passes
-#   The New Plague for a character who has not done it.
+#   with three rounds of collecting, done before the dungeon with the steps of the Silverpine Forest
+#   full zone guide. Passed for a character who already did it.
+#
+# Left out:
 # - Remember That I Love You (92415, 95161), Crest of Lordaeron (95189), Bloodied Insignia (95195)
 #   and Abominable Creatures (95250): Alliance only.
 #
@@ -50,6 +52,13 @@ dungeon
 map Silverpine Forest
 accept 92401
 tip Tabitha Heartweaver is at the Sepulcher. Her husband vanished in the Ruins of Lordaeron.
+# A Recipe For Death, three quests of Silverpine Forest: Theodore Griffs gives The New Plague after it.
+accept 447
+tip Apothecary Renferrel stands outside the crypt of the Sepulcher. His chain of three quests opens The New Plague, a quest of the dungeon.
+do 447.1
+tip About every other bear gives a heart. The Giant Grizzled Bears of the north-west hills count too.
+do 447.2
+tip The Skittering Dark is the mine north-west of the Dead Fields: the Moss Stalkers are around and inside it, the Mist Creepers further north.
 
 map Tirisfal Glades
 accept 356
@@ -67,8 +76,29 @@ tip Deathguard Kristof, at the same camp.
 map Undercity
 accept 92421
 tip Morbin Lightbane is in Undercity.
+turnin 447
+accept 450
+tip Master Apothecary Faranell is in the Apothecarium, in the south-west of the city.
+
+map Silverpine Forest
+do 450
+tip Berard's Bookshelf is in his study, in the village inn on the west side of Pyrewood.
+turnin 450
+accept 451
+do 451.3 bg mobs 1958 1957 1909 1908
+tip The Hardened Tumor drops from any Vile Fin murloc, about one in twenty.
+do 451.1
+tip Swim out to the islands east of Fenris Isle (Lake Frenzies bite in the water). The Lake Skulkers roam the southern island, west of the Elder Lake Skulkers.
+do 451.2
+tip The Lake Creepers walk the island north of it, among the Vile Fin Tidecallers and Shorecreepers; the Elder Lake Creepers the island further north.
+do 451.3 at 78.8,30.9 mobs 1958 1957
+tip No tumor yet? Keep killing the Tidecallers and Shorecreepers around the Lake Creepers' island. At one in twenty it can take a while.
+
+map Undercity
+turnin 451
+tip Master Apothecary Faranell is in the Apothecarium.
 accept 95216
-tip Theodore Griffs stands in the Apothecarium, near Master Apothecary Faranell. He gives this after A Recipe For Death, a chain of Silverpine Forest.
+tip Theodore Griffs stands in the Apothecarium, near Master Apothecary Faranell.
 
 # ---- Inside ----
 

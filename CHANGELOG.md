@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Dungeon guides now do the outdoor quest chains that open their quests before sending you inside, instead of passing those quests: Wailing Caverns (the oasis quests, Raptor Horns), Ruins of Lordaeron (A Recipe For Death), Scarlet Monastery (Dorn Plainstalker's tests), Uldaman (Tabetha's mage chain), Krol'dok Stronghold (the story of Rog'mar), Blackmaw Hold (the Blackmaw quests), Blackrock Spire (Tinkee Steamboil's chain, Emberstrife and the Tests of Skulls), Scholomance (the Bulwark's quests, Material Assistance) and Stratholme (Tirion Fordring's and Nathanos Blightcaller's chains).
 - The Maraudon dungeon guide now does the Shen'dralas chain that leads to Rot and Regret (seven quests, from Strange Pylons to Word of the Woods) before the dungeon, instead of passing Rot and Regret for a character who never did it.
 - A guide's report step (such as Deathguard Dillinger's in Undead Starter) is now done once its objective shows finished in your quest log, instead of stopping the guide.
 - Settings now have their own window, in your theme's colors (`/pw`, or Shift-click the guide's cog): tabs for Guide, Appearance, Quest tracker, Navigation, Toolstrip, Automation, Party and Sync and Advanced, the full help of the setting under the mouse at the bottom, a search box, the color themes as swatches with your own colors on the same page, and it opens in combat. The game's options keep the guide list and a button to the window.

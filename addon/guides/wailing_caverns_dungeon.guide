@@ -24,12 +24,11 @@
 # - The Glowing Shard (6981), from the shard that Mutanus the Devourer drops, and In Nightmares
 #   (3369), which carries it on to Thunder Bluff and ends the chain.
 #
-# Lead-ins left to the addon (it passes the accept, with its steps, for a character who never did
-# them):
+# Lead-ins, in (done before the dungeon, with the steps of the Barrens zone guide; passed for a
+# character who already did them):
 # - Altered Beings (880) before Hamuul Runetotem: the end of the oasis chain of the Crossroads (The
-#   Forgotten Pools 870, The Stagnant Oasis 877, Altered Beings 880), a story of the Barrens that the
-#   Barrens zone guide does.
-# - Raptor Horns (865) before Smart Drinks: raptors south of Ratchet, in the Barrens zone guide.
+#   Forgotten Pools 870, The Stagnant Oasis 877, Altered Beings 880).
+# - Raptor Horns (865) before Smart Drinks: raptors south of Ratchet.
 #
 # Left out:
 # - Trouble at the Docks (959): Mad Magglish hides only in the caves before the portal, never
@@ -54,11 +53,31 @@ dungeon
 
 # ---- The quests to bring ----
 
+# The two chains that open quests of the dungeon: Tonga Runetotem's three oasis quests, then Mebok
+# Mizzyrix's Raptor Horns, as The Barrens zone guide does them.
 map The Barrens
-accept 1491
-tip Mebok Mizzyrix is in the middle of Ratchet. He gives it to those who brought him the Raptor Horns.
+accept 870
+tip Tonga Runetotem is at the Crossroads. His three oasis quests end with the one that sends you to Hamuul Runetotem.
+do 870 at 45.1,22.5
+tip Swim in the pool next to the bubbling rock at the Forgotten Pools.
+turnin 870
+accept 877
+do 877
+tip Use the Dried Seeds at the Bubbling Fissure, under the water of the Stagnant Oasis.
+turnin 877
+accept 880
+do 880
+tip The Oasis Snapjaws are turtles: they crowd the Lushwater Oasis, north of the quilboars.
+turnin 880
 accept 1489
-tip Tonga Runetotem, at the Crossroads, sends you to Hamuul Runetotem in Thunder Bluff once Altered Beings, the last of his oasis quests, is done.
+tip Tonga Runetotem now sends you to Hamuul Runetotem in Thunder Bluff.
+accept 865
+tip Mebok Mizzyrix is in the middle of Ratchet. His Smart Drinks come after the Raptor Horns.
+do 865 at 57.4,52.3
+tip Only the Sunscale Scytheclaws (purple raptors, south and west of Northwatch) drop the horns.
+turnin 865
+accept 1491
+tip Mebok's Smart Drinks want Wailing Essence from the ectoplasms of the Wailing Caverns.
 
 map Thunder Bluff
 turnin 1489

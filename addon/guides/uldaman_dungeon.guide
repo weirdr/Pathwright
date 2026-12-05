@@ -26,11 +26,10 @@
 #   Uldum (2965, to Nara Wildmane), all talking.
 # - Power in Uldaman (1956, mages): the Obsidian Power Source of the Obsidian Sentinel.
 #
-# Lead-ins left to the addon (it passes the accept, with its steps, for a character who has not
-# done them):
+# Lead-in, in (mages only):
 # - Power in Uldaman follows The Exorcism (1955), the end of Tabetha's mage chain (Return to the
-#   Marsh 1953, The Infernal Orb 1954) through Desolace and Dustwallow Marsh: the Dustwallow Marsh
-#   full zone guide does that chain.
+#   Marsh 1953, The Infernal Orb 1954) through Desolace and Dustwallow Marsh: done before the
+#   dungeon, with the steps of the Dustwallow Marsh full zone guide.
 #
 # Where the chains stop:
 # - Portents of Uldum leads to Seeing What Happens (2966), at the Uldum Pedestal in Tanaris: the
@@ -79,6 +78,8 @@ dungeon
 map Orgrimmar
 accept 2283
 tip Dran Droffers, of Droffers and Son Salvage, wants a Shattered Necklace: the Shadowforge dwarves of the Badlands dig site carry it. It opens the chain that leads into Uldaman.
+accept 1953 only mage
+tip Mages only: Return to the Marsh, from a mage trainer, opens Tabetha's chain, which ends with Power in Uldaman.
 
 map Badlands
 do 2283 mobs 4844 4845 4846
@@ -89,9 +90,25 @@ turnin 2283
 accept 2284
 tip Dran now wants the gems that were in the necklace: the trail starts at the Remains of a Paladin, inside Uldaman.
 
+# Mages: Tabetha's chain (Return to the Marsh, The Infernal Orb, The Exorcism), as the Dustwallow Marsh
+# zone guide does it.
 map Dustwallow Marsh
+turnin 1953 only mage
+tip Tabetha lives in a hut in the swamp west of Theramore.
+accept 1954 only mage
+
+map Desolace
+do 1954 only mage at 80.3,77.6
+tip The Burning Blade Summoners stand in Shadowbreak Ravine and in Mannoroc Coven: about one in two drops the Infernal Orb.
+
+map Dustwallow Marsh
+turnin 1954 only mage
+accept 1955 only mage
+do 1955.1 only mage
+tip The Demon of the Orb, a level 40 elite, comes by the hut, and the quest gives you three minutes to kill it.
+turnin 1955 only mage
 accept 1956 only mage
-tip Tabetha gives it to mages after The Exorcism, the end of her chain that starts with Return to the Marsh at a mage trainer.
+tip Tabetha wants an Obsidian Power Source from the Obsidian Sentinel inside Uldaman.
 
 # ---- Inside, the first run: the Remains of a Paladin ----
 

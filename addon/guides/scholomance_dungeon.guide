@@ -28,15 +28,17 @@
 #
 # Lead-ins left to the addon (it passes the accept, and the quest's steps, for a character who has
 # not done them):
-# - Scholomance (838) follows All Along the Watchtowers (5098), the Bulwark's own story: the Western
-#   Plaguelands zone guide does it.
+# - Scholomance (838) follows All Along the Watchtowers (5098), after Scarlet Diversions (5096), the
+#   Bulwark's own story: in, done before the dungeon with the steps of the Western Plaguelands zone
+#   guide.
 # - Dawn's Gambit follows Betina Bigglezink (5531) and Leonid Barthalomew (5522), which follow Egg
 #   Collection (4735), a Blackrock Spire quest. The Eastern Plaguelands zone guide has 5522 and 5531.
 # - The Lich, Ras Frostwhisper follows Soulbound Keepsake (5465), after Menethil's Gift (5463, 5464)
 #   inside Stratholme: the Eastern Plaguelands zone guide does those. It is taken before the first
 #   visit, so that a character who already holds it needs one run only; a character who does the
 #   whole chain here comes back for it after Stratholme.
-# - The Darkreaver Menace follows Material Assistance (7667): two diamonds to buy or find.
+# - The Darkreaver Menace follows Material Assistance (7667): two diamonds to buy or find. In, for
+#   shamans.
 #
 # Left out:
 # - Healthy Dragon Scale (5582, from a scale the hatchlings drop), Leggings of Arcana (5067),
@@ -73,9 +75,30 @@ dungeon
 
 # ---- The key and the Bulwark ------------------------------------------------------------------------
 
+# The Bulwark's two quests before Scholomance (838), as the Western Plaguelands zone guide does them.
 map Tirisfal Glades
+accept 5096
+tip High Executor Derrington is at the Bulwark. Scarlet Diversions and All Along the Watchtowers come before his quest for the Skeleton Key of Scholomance.
+note "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent" npc 10837 have 12814 5096
+
+map Western Plaguelands
+do 5096 at 40.7,52.0 icon use "Burn the Scarlet command tent with the Flame in a Bottle and plant the Scourge Banner"
+tip The Scarlets around the tent come in linked groups: pull carefully and clear them before you burn the tent.
+
+map Tirisfal Glades
+turnin 5096
+accept 5098
+
+map Western Plaguelands
+do 5098.2 at 42.3,66.2 icon use "Stand in the doorway of Tower Two and use the Beacon Torch"
+do 5098.3 at 44.3,63.2 icon use "Stand in the doorway of Tower Three and use the Beacon Torch"
+do 5098.4 at 46.6,71.0 icon use "Stand in the doorway of Tower Four and use the Beacon Torch"
+do 5098.1 at 40.0,71.6 icon use "Stand in the doorway of Tower One and use the Beacon Torch"
+
+map Tirisfal Glades
+turnin 5098
 accept 838
-tip High Executor Derrington, at the Bulwark, gives it after All Along the Watchtowers. This chain makes the Skeleton Key that opens the door of Scholomance.
+tip High Executor Derrington, at the Bulwark. This chain makes the Skeleton Key that opens the door of Scholomance.
 accept 5341
 tip Alexi Barov is at the Bulwark. His four deeds lie inside Scholomance.
 turnin 838
@@ -91,8 +114,11 @@ accept 5514
 tip Krinkle Goodsteel, in Gadgetzan, asks 15 gold for the mold.
 
 map Orgrimmar
+accept 7667 only shaman
+tip Shamans only: Sagorne Creststrider, in the Valley of Wisdom, wants an Azerothian Diamond and a Pristine Black Diamond: buy them at the auction house if you have none.
+turnin 7667 only shaman
 accept 8258 only shaman
-tip Sagorne Creststrider, in the Valley of Wisdom, gives it after Material Assistance, for which he wants an Azerothian Diamond and a Pristine Black Diamond. He hands you the Divination Scryer.
+tip Sagorne Creststrider hands you the Divination Scryer.
 
 map Tanaris
 turnin 5514

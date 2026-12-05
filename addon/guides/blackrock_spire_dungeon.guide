@@ -54,12 +54,15 @@
 # not done the lead-in):
 # - The Final Tablets follows The Lost Tablets of Mosh'aru (5065), the end of Yeh'kinya's chain
 #   through the Sunken Temple. The Tanaris zone guide does it.
+#
+# Lead-ins, in:
 # - Egg Freezing follows Return to Tinkee (4810): Tinkee's own chain of the Burning Steppes, through
-#   Everlook. The Burning Steppes zone guide does it.
+#   Everlook (4726, 4808, 4809, 4810), done at the start with the steps of the Burning Steppes zone
+#   guide.
 # - Blood of the Black Dragon Champion follows Ascension... (6601): after Oculus Illusions come
 #   Emberstrife (6570) and the Tests of Skulls (6582 to 6585), four elite dragons of the outside
-#   world. The guide stops the chain at Oculus Illusions and takes Rexxar's last quest for who has
-#   done those.
+#   world. The guide does them after the second visit, then goes back in a third time for General
+#   Drakkisath.
 #
 # Left out:
 # - Alliance only: Put Her Down (4701), Doomrigger's Clasp (4764 to 4766), Bijou's Belongings and
@@ -107,6 +110,17 @@ faction horde
 levels 55 60
 dungeon
 
+# ---- Tinkee Steamboil's chain, which leads to Egg Freezing ---------------------------------------------
+
+map Burning Steppes
+accept 4726
+tip Tinkee Steamboil is at Flame Crest. Her chain, through Everlook, leads to Egg Freezing, a quest of the Spire.
+do 4726
+tip Use the Draco-Incarcinatrix 900 on a Black Broodling, kill it, then pick up the essence it leaves on the ground. The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock.
+turnin 4726
+accept 4808
+tip Felnok Steelspring is in Everlook.
+
 # ---- The quests to bring: Kalimdor ------------------------------------------------------------------
 
 map Azshara
@@ -114,6 +128,14 @@ accept 6804 6805
 tip Duke Hydraxis stands on an island in the east of Azshara. Both lead to Eye of the Emberseer, his task in the upper part of the Spire.
 
 map Winterspring
+turnin 4808
+tip Felnok Steelspring is upstairs in the inn of Everlook.
+accept 4809
+do 4809
+tip Every chimaera of Winterspring can drop an Uncracked Chillwind Horn.
+turnin 4809
+accept 4810
+tip Return to Tinkee goes back to Flame Crest, in the Burning Steppes.
 accept 5306 skill Blacksmithing 250
 tip Kilram is in Everlook. His is one of the three weaponsmith choices of blacksmiths, and only one of them can be done.
 accept 5126 skill Blacksmithing 270
@@ -156,8 +178,9 @@ map Burning Steppes
 accept 4729 4862
 accept 4866
 tip Flame Crest is the orc camp on the northern ridge, east of the Blackrock Stronghold.
+turnin 4810
 accept 4734
-tip Tinkee Steamboil gives it after Return to Tinkee, the end of her errand to Felnok Steelspring in Everlook. It is done in the upper part of the Spire, on the second visit.
+tip Tinkee Steamboil gives it after Return to Tinkee. It is done in the upper part of the Spire, on the second visit.
 
 # ---- Lower Blackrock Spire --------------------------------------------------------------------------
 
@@ -315,8 +338,6 @@ turnin 6567
 tip Rexxar walks the roads of Desolace, from the Stonetalon border in the north to the Feralas border in the south, and passes Ghost Walker Post on the way: the map shows his path.
 path
 accept 6568
-accept 6602
-tip Rexxar gives it after Ascension..., which ends the trials that follow Oculus Illusions: Emberstrife and the Tests of Skulls.
 
 map Western Plaguelands
 turnin 5162
@@ -335,8 +356,6 @@ tip The upper part, Upper Blackrock Spire, once more: for the quests that open o
 do 6569
 tip The Rage Talon dragonspawn of the upper part drop the eyes.
 do 4735 "Collect 8 Dragon Eggs in the Rookery with the Collectronic Module"
-do 6602
-tip General Drakkisath drops the blood.
 exit
 
 # ---- Handing in -------------------------------------------------------------------------------------
@@ -350,6 +369,48 @@ turnin 5522
 
 map Western Plaguelands
 turnin 6569
+accept 6570
+tip Myranda the Hag sends you to Emberstrife, disguised by the Amulet of Draconic Subversion.
+
+# ---- Emberstrife and the Tests of Skulls, then General Drakkisath --------------------------------------
+
+map Dustwallow Marsh
+turnin 6570
+tip Emberstrife is in his den in the Wyrmbog, in the south of the marsh. Wear the Amulet of Draconic Subversion to speak with him.
+accept 6582 6583 6584 6585
+tip Four elite dragons of level 60 and more, each in another zone: bring a group for each.
+
+map Winterspring
+do 6582
+tip Scryer is the blue dragon of the caves of Mazthoril.
+
+map Tanaris
+do 6584
+tip Chronalis guards the entrance of the Caverns of Time.
+
+map Swamp of Sorrows
+do 6583
+tip Somnus, the green drake, roams the east of the swamp.
+
+map Wetlands
+do 6585
+tip Axtroz stands in the Dragonmaw Gates, on the road to Grim Batol.
+
+map Dustwallow Marsh
+turnin 6582 6583 6584 6585
+accept 6601
+
+map Desolace
+turnin 6601
+tip Rexxar walks the roads of Desolace.
+accept 6602
+tip Rexxar wants the blood of General Drakkisath, the last boss of the upper part of the Spire.
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip A third visit to the upper part, for General Drakkisath.
+do 6602
+tip General Drakkisath drops the blood.
+exit
 
 map Desolace
 turnin 6602
