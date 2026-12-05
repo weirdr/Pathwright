@@ -3270,7 +3270,8 @@ do
     local history = S:History(ally)
     assert(#history == 1 and history[1].q == 900 and history[1].pts == 103 and history[1].t == 60, "a friend's quests")
     assert(history[1].drop == nil and S.DropText(nil) == nil, "a quest without a drop objective: no drop chance")
-    assert(S.DropText(12.34) == "12.3% drop" and S.DropText(false) == "drop unknown", "drop chance text")
+    -- The smoke test runs on a French client, so the board shows the translated wording.
+    assert(S.DropText(12.34) == "12.3% butin" and S.DropText(false) == "butin inconnu", "drop chance text")
     assert(S:History(mine)[1].escort and S:History(mine)[1].pts == 70, "my quests: the escort")
     S:ToggleBoard()
     local board = S.board
