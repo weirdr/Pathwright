@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 - **Leaderboard:** a quest that drops its items with no known drop rate now shows "drop unknown" instead of no drop text.
 - **Leaderboard:** quests whose mobs drop several items to a kill now show "2.3 per kill" instead of "100.0% drop", and every row of a quest shows the same drop figure.
 - **Leaderboard:** a player's quests that drop their items now show the drop chance (such as "12.5% drop", or "drop unknown") next to the luck score.
