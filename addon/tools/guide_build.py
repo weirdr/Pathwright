@@ -32,7 +32,9 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
                                   Guides"; the rules of a zone guide apply to it)
     classquests                   a class quest guide: every class quest of one class, in level
                                   order (the addon lists it under "Class Quests"; the rules
-                                  of a zone guide apply to it, and it may go into dungeons)
+                                  of a zone guide apply to it, and it may go into dungeons).
+                                  A class quest is shown to every race of the class: the script
+                                  gives the races of a branch itself, with `only`
     enter <dungeon> [at x,y in M] go into the dungeon: one step at its entrance (the data's, or the
                                   one given), done on entering. The steps up to `exit` are done
                                   inside: placed at the entrance, shown as one group, in the
@@ -499,6 +501,10 @@ def quest_who(q):
         if q["classes"]:
             if not q["classes"] & CLASS_BITS.get(v["class"], 0):
                 return False
+            # In a class quest guide the script says which race does which branch (`only`): the
+            # data's race masks leave out races the game does offer the quests to (Troll warlocks).
+            if guide.get("classquests"):
+                return True
             # A race-only class quest (Shadowguard for Troll priests): its classic race mask holds,
             # unless it names a whole faction. Skyborne characters go by the class alone.
             if mask and v["race"] < 32 and mask < (1 << 32) and mask & 178 != 178 and mask & 77 != 77:
