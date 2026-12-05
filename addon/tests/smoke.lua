@@ -1567,6 +1567,17 @@ do
             end
         end
         local undead = builtSteps("UndeadStarter113.lua")
+        -- The Vile Fin steps sit on the western shore, after the pumpkins, not at the north-east colony.
+        do
+            local scales, skins, pumpkin
+            for i, st in ipairs(undead) do
+                if st.k == "objective" and st.q == 368 then scales = i end
+                if st.k == "objective" and st.q == 97558 and st.o == 3 then skins = i end
+                if st.k == "objective" and st.q == 365 then pumpkin = pumpkin or i end
+            end
+            assert(scales and skins and pumpkin and scales > pumpkin and skins > pumpkin, "Vile Fin steps follow the pumpkins")
+            assert(undead[scales].x < 45 and undead[skins].x < 45, "the built Vile Fin steps lie on the western shore")
+        end
         local ashenvale = builtSteps("TheBarrensStonetalonMountainsAshenvale2428.lua")
         local cases = {
             { reportStep(undead, 99141, 3), "Gordo", 10666 },
@@ -2320,6 +2331,24 @@ do
     completed[6395] = true
     assert(FG.Guide:IsDone(step, 1), "loot note: done once the quest is turned in")
     completed[6395] = nil
+    -- A report objective whose log text does not hold the NPC's name: done by its index.
+    do
+        local step2 = { k = "objective", q = 99141, o = 1, n = "Deathguard Dillinger", e = "npc", id = 1496 }
+        FG.Routes["loot-note-test"].steps[3] = step2
+        C_QuestLog.GetQuestObjectives = function(q)
+            if q ~= 99141 then return objectives(q) end
+            return {
+                { text = "Report from the guard", numFulfilled = 1, numRequired = 1, finished = true },
+                { text = "Report from the second", numFulfilled = 0, numRequired = 1, finished = false },
+            }
+        end
+        onQuest[99141] = true
+        assert(FG.Guide:IsDone(step2, 3), "report objective: done by its index when the names differ")
+        step2.o = 2
+        assert(not FG.Guide:IsDone(step2, 3), "report objective: still pending when its own is unfinished")
+        onQuest[99141] = nil
+        C_QuestLog.GetQuestObjectives = objectives
+    end
 end
 
 -- The kill-and-loot notes of the built-in guides, as the builder wrote them: done once the item is

@@ -71,7 +71,7 @@
 #
 # The route: first the quests to bring (Tanaris, Silverpine Forest); Deathknell; the road east to
 # Brill, with Gordo's weeds; Brill's first loop (east to the Undercity road, then west to the pumpkins
-# and the Scarlet Warriors); the north (the Rot Hide gnolls, Maggot Eye, the murloc coast and the
+# and the Scarlet Warriors); the north (the Rot Hide gnolls, Maggot Eye and the
 # Agamand Mills); Undercity, then the Scarlet camp south of the road; Venomweb Vale's first part (the
 # Cult of the Damned, the Bleeding Horrors, the Balnir farm) from Deathguard Linnea's camp; the east
 # (Gunther's books, Riptear, the Vicious Night Web Spiders, Captain Vachon); Undercity again;
@@ -249,7 +249,7 @@ tip Skinners: Rand Rhobart is the skinner by the same camp.
 do 367 bg mobs 1547 1548 at 64.2,56.0
 do 97558.1 bg mobs 1553 1554 at 62.3,57.4
 do 97558.2 bg mobs 1547 1548 at 64.2,56.0
-tip The darkhounds and Greater Duskbats roam the hills between Brill and the camp: kill them for blood, hides and wing membranes. Keep the membranes for later; the murloc skins come in the north.
+tip The darkhounds and Greater Duskbats roam the hills between Brill and the camp: kill them for blood, hides and wing membranes. Keep the membranes for later; the murloc skins come from the western shore, after the pumpkins.
 do 86784
 tip The Dry Branches lie flat in the grass under the trees west and south of Brill: sweep the cursor over the ground until it shows the gear. They come back quickly.
 turnin 99134
@@ -284,6 +284,9 @@ accept 99144
 tip Paladins: this quest may not be offered to you (the sources disagree on who can take it): if Bareth doesn't offer it, right-click the step to skip it. Bareth Dawnstone is held at the top of the tower, past Scarlets that come back quickly. If he isn't there, someone is escorting him: he is back within ten minutes.
 do 99144 at 32.0,46.4 icon talk "Escort Bareth Dawnstone out of Crusader's Outpost"
 tip Keep the Scarlets off him until he is clear of the outpost.
+do 368 mobs 1543 1544 1545 at 36.0,42.0
+do 97558.3 mobs 1544 1545 at 36.0,42.0
+tip The Vile Fin murlocs live on the western shore, just north of Crusader's Outpost and the pumpkin farm: most stand around 34-37, 39-45. The scales drop from all three kinds. The skins drop only from the Minor Oracles (level 8-9) and the Muckdwellers (level 9-10): go for the Oracles first.
 
 # Brill ----------------------------------------------------------------------------------------------
 
@@ -298,6 +301,8 @@ tip Take the Laced Pumpkin down to the Captured Scarlet Zealot, in the cellar of
 turnin 427
 accept 370
 accept 374
+turnin 368
+accept 369
 turnin 99141
 turnin 99144
 accept 91282 late
@@ -306,7 +311,7 @@ do 5650 icon use "Heal Deathguard Kel, then give him Power Word: Fortitude"
 tip Priests: Deathguard Kel waits north of Brill, by the road. Heal him with Lesser Heal (Rank 2): no other rank counts. Then give him Power Word: Fortitude.
 turnin 5650
 
-# The north: the Rot Hide gnolls, Maggot Eye and the murloc coast -----------------------------------
+# The north: the Rot Hide gnolls and Maggot Eye ---------------------------------------------------
 
 do 358.1
 tip The Rot Hide Graverobbers dig in the old graveyard north-west of Brill.
@@ -317,9 +322,6 @@ do 358.2
 tip The Rot Hide Mongrels hold the houses further north, around Maggot Eye's cottage.
 do 398
 tip Maggot Eye, a gnoll, waits inside the cottage.
-do 368 mobs 1543 1544 1545 at 60.5,28.0
-do 97558.3
-tip The Vile Fin murlocs live on the shore north and north-east of Maggot Eye's cottage. The skins drop from the Minor Oracles and the Muckdwellers only.
 
 # The Agamand Mills ---------------------------------------------------------------------------------
 
@@ -342,8 +344,6 @@ tip Thurman Agamand, a zombie, walks the western mill.
 turnin 5482
 accept 99142
 turnin 426
-turnin 368
-accept 369
 turnin 398
 turnin 358
 accept 359 405

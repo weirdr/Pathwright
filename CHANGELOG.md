@@ -10,6 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Addon
 - The Maraudon dungeon guide now does the Shen'dralas chain that leads to Rot and Regret (seven quests, from Strange Pylons to Word of the Woods) before the dungeon, instead of passing Rot and Regret for a character who never did it.
+- A guide's report step (such as Deathguard Dillinger's in Undead Starter) is now done once its objective shows finished in your quest log, instead of stopping the guide.
 - Settings now have their own window, in your theme's colors (`/pw`, or Shift-click the guide's cog): tabs for Guide, Appearance, Quest tracker, Navigation, Toolstrip, Automation, Party and Sync and Advanced, the full help of the setting under the mouse at the bottom, a search box, the color themes as swatches with your own colors on the same page, and it opens in combat. The game's options keep the guide list and a button to the window.
 - The guide's cog opens a quick menu: guide mode, compass, arrow, quest tracker, toolstrip, lock the windows, accept and turn in quests automatically, and buttons to all settings and to the guides.
 - The "UI suite style" setting is removed: the addon always uses its own color themes, and no longer takes the look of ElvUI, EllesmereUI or SpartanUI.
@@ -18,6 +19,8 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 
 ### Guides
+- Undead Starter (1-13) and the Tirisfal Glades zone guide: the Vile Fin tip now says the murlocs are on the western shore just north of Crusader's Outpost and the pumpkin farm.
+- Undead Starter (1-13) and the Tirisfal Glades zone guide: the Vile Fin scales and murloc skins are now taken on the western shore, right after the pumpkins and the Scarlet Warriors, and A New Plague is handed in at the following Brill stop.
 - Western & Eastern Plaguelands (56-58) and the Western Plaguelands zone guide: the guide now waits for you to take the Flame in a Bottle from the Box of Incendiaries before moving on to Mickey Levine.
 - The Hinterlands steps that finish Wildkin Muisek and Skylord Plume now show their tips.
 - Felwood & Winterspring (54-56): the guide no longer has Crate Expectations, whose timer and debuff got in the way of the steps in between.
