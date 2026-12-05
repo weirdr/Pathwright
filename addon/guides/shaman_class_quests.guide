@@ -1,0 +1,352 @@
+# Shaman class quests (class quest guide): every class quest of a Horde shaman, in level order,
+# from the Call of Earth at level 4 to The Darkreaver Menace at level 58. Not a leveling guide: it
+# follows no guide and leads to none, and its steps come back as the character reaches each quest's
+# level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/shaman_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the shaman quests of the game data (notes/class_quests/shaman.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Shaman sort, with their chains, givers,
+# objectives and drops). The steps and tips of quests that our leveling, zone and dungeon guides
+# already do are those guides'. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Call of Earth: Orcs and Trolls in the Valley of Trials (1516, 1517, 1518), Tauren at Camp Narache
+#   (1519, 1520, 1521), Windshapers on Zephras Isle (92466, 92467, 92468).
+# - Call of Fire: Orcs, Trolls and Tauren do the chain of the Barrens and Durotar (1524 to 1527),
+#   each with the errand of their own trainer (2983 at Razor Hill, 2984 at Bloodhoof Village);
+#   Windshapers do the chain of Zephras Isle (97243, 97244, 97245, 97257), which excludes the other.
+# - From level 20 on every race does the same quests.
+#
+# What is in, by level:
+# -  4: Call of Earth (the Stoneskin Totem).
+# - 10: Call of Fire (the Searing Totem).
+# - 20: Call of Water (1528, 1530, 1535, 1536, 1534, 220, 63, 100, 96: the Healing Stream Totem),
+#       with its waterskins filled in the Barrens, at Tarren Mill and in Ashenvale, and the shrine of
+#       Silverpine Forest.
+# - 30: Call of Air (1531), then this client's chain of Thousand Needles: Elemental Aid (79360, the
+#       Tattered Note of Razorfen Kraul), Eyes on the Sky (79364), Storm, Earth, and Fire (79361,
+#       twisted totems of four zones, a level 38 quest), Heed My Call (79366, level 40), The
+#       Tempest's Weapons (79442) and With Wind Beneath Your Wings (79365).
+# - 45: Challenge of the Desert Wolf (95753), in Tanaris, for a shaman who did Odd Totems.
+# - 50: Elemental Mastery (8410), Spirit Totem (8412) and Da Voodoo (8413, inside the Temple of
+#       Atal'Hakkar).
+# - 58: Material Assistance (7667) and The Darkreaver Menace (8258, inside Scholomance).
+#
+# The breadcrumbs: the same errand is given by several trainers (Call of Fire 1522, 1523, 2983,
+# 2984; Call of Water 1528, 1529, 2985, 2986; Call of Air 1531, 1532, 96136). The guide takes one,
+# and the others' accept steps are passed by the data's exclusive links. Mastering the Elements
+# (8411) is Elemental Mastery without the errand, from Bath'rah himself.
+#
+# Left out:
+# - The Rune-Inscribed Tablet, Parchment and Note (3084, 3089, 3093) and Embracing the Elements
+#   (92484): each follows the first quest of the starting area, and the starter guides do them.
+# - Vile Familiars (792) and Stalk With The Earthmother (76160, 76240): quests of every class of
+#   the Valley of Trials and of the Tauren, which the zone guides do.
+# - The repeatable saptas (1462, 1463, 1464, 972), Call of Water (1103, a repeatable for a lost
+#   sapta), Again Into the Great Ossuary (7669, repeatable) and A More Fitting Reward (8259, the
+#   helm for a shaman who did the old Darkreaver quest).
+# - Odd Totems (95751): incomplete in the data. Lorax's Tale (5126): a blacksmith's quest shared
+#   with warriors and paladins. Frost Shock and You (7505): a book that drops rarely inside Dire
+#   Maul.
+# - Raid quests: Zul'Gurub (Vision of Voodress 8116 to 8119, Paragons of Power 8056, 8074, 8075,
+#   8188), Ahn'Qiraj (8380, 8602, 8621 to 8624, 8690, 8698, 8706) and Naxxramas (9068 to 9075, 9244
+#   to 9246).
+# - The dungeon set chain that every class shares (8918, 8942, 8957, 9011, 8965, 8969, 8986, 8989).
+# - Alliance quests.
+
+guide Shaman Class Quests
+faction horde
+classes shaman
+levels 4 60
+classquests
+
+# ---- Level 4: Call of Earth ----
+
+map Durotar
+accept 1516 only orc troll
+tip Canaga Earthcaller, outside the Den in the Valley of Trials, has your first totem quest at level 4.
+do 1516 only orc troll
+tip The Felstalkers roam around the mouth of the Burning Blade Coven's cave, in the north of the valley.
+turnin 1516 only orc troll
+accept 1517 only orc troll
+do 1517 only orc troll at 44.0,76.2 icon use "Drink the Earth Sapta at Spirit Rock"
+tip Spirit Rock stands on the hill south of the valley's mouth. Drink the sapta beside it and speak with the spirit that appears.
+turnin 1517 only orc troll
+accept 1518 only orc troll
+turnin 1518 only orc troll
+tip Bring the Rough Quartz back to Canaga Earthcaller, who gives you the Earth Totem.
+
+map Mulgore
+accept 1519 only tauren
+tip Seer Ravenfeather, at Camp Narache, has your first totem quest at level 4.
+do 1519 only tauren
+tip The Ritual Salve drops from the Bristleback Shamans only, in Brambleblade Ravine.
+turnin 1519 only tauren
+accept 1520 only tauren
+do 1520 only tauren at 52.0,80.4 icon use "Drink the Earth Sapta at Kodo Rock"
+tip Go to Kodo Rock, east of the camp, and drink the Earth Sapta there: the Minor Manifestation of Earth appears.
+turnin 1520 only tauren
+accept 1521 only tauren
+turnin 1521 only tauren
+tip Bring the Rough Quartz back to Seer Ravenfeather, who gives you the Earth Totem.
+
+map Zephras Isle
+accept 92466 only windshaper
+tip Windshaper Boro has your first totem quest at level 3.
+do 92466 only windshaper mobs 251145 251448
+tip The Signet of Akir drops from the Al'Aketh.
+turnin 92466 only windshaper
+accept 92467 after 92466 only windshaper
+do 92467 only windshaper at 49.7,23.8 icon use "Drink the Earth Sapta at the Rise of Spirits"
+turnin 92467 only windshaper
+accept 92468 only windshaper
+turnin 92468 only windshaper
+
+# ---- Level 10: Call of Fire ----
+
+map Zephras Isle
+accept 97243 npc 252382 only windshaper
+tip Sessaria Skystride, in Valanaar, has it at level 10. A Windshaper who has left the isle is sent back by Beram Skychaser in Thunder Bluff: the skycutter leaves from Skywatcher Plateau, north-west of Thunder Bluff.
+turnin 97243 only windshaper
+accept 97244 only windshaper
+do 97244 only windshaper
+turnin 97244 only windshaper
+accept 97245 only windshaper
+do 97245 only windshaper
+turnin 97245 only windshaper
+accept 97257 only windshaper
+do 97257.1 only windshaper icon use "Wait for Olariaan's ritual at the Brazier of Offering"
+do 97257.2 only windshaper icon use "Carry the Eternal Flame to the brazier in Valanaar before the timer ends"
+tip You have six minutes.
+turnin 97257 only windshaper
+
+map Durotar
+accept 2983 only orc troll
+tip Swart, the shaman trainer of Razor Hill, sends you to Kranal Fiss in the Barrens at level 10.
+
+map Mulgore
+accept 2984 only tauren
+tip Narm Skychaser, the shaman trainer of Bloodhoof Village, sends you to Kranal Fiss in the Barrens at level 10.
+
+map The Barrens
+turnin 2983 only orc troll
+tip Kranal Fiss stands on the plain west of Far Watch Post.
+turnin 2984 only tauren
+tip Kranal Fiss stands on the plain west of Far Watch Post, north-east of the Crossroads.
+accept 1524 only orc tauren troll
+
+map Durotar
+turnin 1524 only orc tauren troll
+tip Telf Joolam is on top of the hill south of the road, just over the bridge into Durotar.
+accept 1525 only orc tauren troll
+do 1525.2 only orc tauren troll
+tip The Burning Blade Cultists of Dustwind Cave, beside the ravine north of Razor Hill, drop the Reagent Pouch, about one in four.
+
+map The Barrens
+do 1525.1 only orc tauren troll mobs 3267 3268 at 54.8,26.2
+tip The Razormane Water Seekers and Thornweavers of the quilboar camps south-west of Far Watch Post drop the Fire Tar, about one in four.
+
+map Durotar
+turnin 1525 only orc tauren troll
+tip Back to Telf Joolam on his hill.
+accept 1526 only orc tauren troll
+do 1526 only orc tauren troll
+tip Drink the Fire Sapta to see the Minor Manifestation of Fire at the top of the hill, kill it for the Glowing Ember, then put the ember in the brazier of the shrine.
+turnin 1526 only orc tauren troll
+accept 1527 only orc tauren troll
+
+map The Barrens
+turnin 1527 only orc tauren troll
+tip Bring the Torch of Eternal Flame to Kranal Fiss, west of Far Watch Post: he gives you the Fire Totem.
+
+# ---- Level 20: Call of Water ----
+
+map Orgrimmar
+accept 1528
+tip Searn Firewarder is with the shaman trainers in the Valley of Wisdom. The trainers of Thunder Bluff, Razor Hill and Bloodhoof Village give the same errand: with theirs, hand that one in.
+
+map The Barrens
+turnin 1528
+tip Islen Waterseer stands on the coast south of Ratchet.
+accept 1530
+turnin 1530
+tip Brine's hut is on a hilltop just west of the road, south of Camp Taurajo.
+accept 1535
+do 1535
+tip Fill the Empty Brown Waterskin at the quilboar watering hole below Brine's hill.
+turnin 1535
+accept 1536
+tip The red waterskin is filled at the well of Tarren Mill, in Hillsbrad Foothills.
+
+map Hillsbrad Foothills
+do 1536
+tip Use the Empty Red Waterskin at the Spring Well in the middle of Tarren Mill.
+
+map The Barrens
+turnin 1536
+tip Back to Brine, on the hilltop south of Camp Taurajo.
+accept 1534
+
+map Ashenvale
+do 1534 icon use
+tip The Ruins of Stardust lie south of Astranaar, against the mountains. Use the Empty Blue Waterskin at the small fountain in the middle of their lake, under the gazebo.
+
+map The Barrens
+turnin 1534
+accept 220
+tip Keep the Vial of Purest Water for Islen Waterseer.
+turnin 220
+tip Islen Waterseer, on the coast south of Ratchet, gives you a Water Sapta.
+accept 63
+tip She sends you to the Brazier of Everfount, in Silverpine Forest.
+
+map Silverpine Forest
+do 63
+tip The shrine of Everfount is on the coast west of the Sepulcher: jump up the rocks behind the inn, head west over the ridge and drop down to the coast. Stand next to the standing stone by the ring-shaped pool and drink the Water Sapta: water elementals appear around the pool. Only one can be attacked, the corrupt one near the middle (level 22): kill it for the bracers.
+turnin 63
+tip Put the bracers and the Remaining Drops of Purest Water on the Brazier of Everfount.
+accept 100
+turnin 100
+tip The Minor Manifestation of Water appears on the islet in the middle of the pool a few seconds later. It wanders off if you wait too long, and comes back after a few minutes.
+accept 96
+
+map The Barrens
+turnin 96
+tip Islen Waterseer, on the coast south of Ratchet, gives you the Water Totem.
+
+# ---- Level 30: Call of Air and the Tempest ----
+
+map Orgrimmar
+accept 1531
+tip Searn Firewarder, in the Valley of Wisdom, sends shamans of level 30 to Prate Cloudseer in Thousand Needles. The trainers of Thunder Bluff give the same errand, and Alaana Stormwalker gives it to Windshapers.
+
+map Thousand Needles
+turnin 1531
+tip Prate Cloudseer stands with Dorn Plainstalker, north-east of Freewind Post. He gives you the Air Totem.
+accept 79360 npc 4722
+tip Rau Cliffrunner, in the inn of Freewind Post, has it for shamans who answered the Call of Air.
+
+enter Razorfen Kraul
+tip A dungeon for five players, in the far south of the Barrens.
+do 79360
+tip Charlga Razorflank, the last boss, carries the Tattered Note.
+exit
+
+map Thousand Needles
+turnin 79360 npc 4722
+tip Rau Cliffrunner, in the inn of Freewind Post.
+accept 79364
+turnin 79364 npc 5905
+tip Prate Cloudseer, north-east of Freewind Post.
+accept 79361
+tip Five twisted totems of each element, from four zones. A level 38 quest: its mobs run from level 35 to 40.
+
+map Dustwallow Marsh
+do 79361.1
+tip The Mirefin murlocs crowd the shore north and north-east of Swamplight Manor, in the north of the marsh.
+
+map Desolace
+do 79361.4
+tip The Maraudine centaurs hold the Valley of Spears, in the south-west of Desolace.
+
+map Badlands
+do 79361.3
+tip The Dustbelcher ogres and the Stonevault troggs drop the Twisted Fire Totems.
+
+map Swamp of Sorrows
+do 79361.2
+tip The Lost Ones of the Fallow Sanctuary, in the north of the swamp, drop the Twisted Earth Totems.
+
+map Thousand Needles
+turnin 79361 npc 5905
+tip Prate Cloudseer, north-east of Freewind Post.
+accept 79366
+do 79366
+tip The Ravaging Tempest is an elite of level 38-40 that roams the canyon floor between the Boiling Pool and Freewind Post, with elementals at its side: bring help.
+turnin 79366
+tip Rau Cliffrunner, in the inn of Freewind Post.
+accept 79442
+tip The Eye of the Tempest goes to Bath'rah the Windwatcher in the Alterac Mountains.
+
+map Alterac Mountains
+turnin 79442
+tip Bath'rah the Windwatcher camps by the ruins on the east bank of the river, north-east of Tarren Mill.
+accept 79365
+tip His potion goes back to Rau Cliffrunner.
+
+map Thousand Needles
+turnin 79365
+tip Rau Cliffrunner, in the inn of Freewind Post.
+
+# ---- Level 45: the Odd Totem of Tanaris ----
+
+map Tanaris
+accept 95753
+tip An Odd Totem by the giant skeleton west of Gadgetzan, for shamans who did Odd Totems. You have a minute and a half to reach the other totem at the far end of the skeleton.
+do 95753 at 45.7,37.8 "Run to the other Odd Totem before the time runs out"
+turnin 95753
+
+# ---- Level 50: Elemental Mastery ----
+
+map Orgrimmar
+accept 8410 alt 8411
+tip Sagorne Creststrider, in the Valley of Wisdom, sends shamans of level 50 to Bath'rah the Windwatcher with one each of Elemental Air, Fire, Earth and Water. The elemental exiles of the Arathi Highlands drop all four, and players trade them. Bath'rah gives the same task himself, as Mastering the Elements.
+
+map Arathi Highlands
+do 8410.2 at 25.6,30.5 mobs 2760
+tip The Burning Exiles around the Circle of West Binding, in the far north-west, drop Elemental Fire, about one in nine.
+do 8410.3 at 35.7,58.1 mobs 2592
+tip The Rumbling Exiles of the Circle of Inner Binding, east of Stromgarde, drop Elemental Earth, about one in ten.
+do 8410.1 at 52.3,50.3 mobs 2762
+tip The Thundering Exiles around the Circle of Outer Binding, in the middle of the highlands, drop Elemental Air, about one in eight.
+do 8410.4 at 66.7,30.6 mobs 2761
+tip The Cresting Exiles around the Circle of East Binding, west of Hammerfall, drop Elemental Water, about one in eight.
+
+map Alterac Mountains
+turnin 8410
+tip Bath'rah the Windwatcher camps by the ruins on the east bank of the river, north-east of Tarren Mill.
+accept 8412
+tip 8 Bloodshot Spider Eyes and 8 Thick Black Claws, from the beasts of the Western Plaguelands.
+
+map Western Plaguelands
+do 8412.1 bg mobs 1822 1809
+do 8412.2 mobs 1815 1809
+tip The Diseased Black Bears and Carrion Vultures of the west of the Plaguelands drop the claws, the Venom Mist Lurkers and Carrion Vultures the eyes, each fewer than one in ten.
+do 8412.1 mobs 1822 1809
+
+map Alterac Mountains
+turnin 8412
+accept 8413
+tip The voodoo feathers are on the six troll guardians inside the Temple of Atal'Hakkar.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8413
+tip Six trolls carry the feathers, on the balconies above the Pit of Sacrifice. Gasher and Zul'Lor have the amber ones, Hukku and Mijan the blue ones, Zolo and Loro the green ones.
+exit
+
+map Alterac Mountains
+turnin 8413
+
+# ---- Level 58: the Darkreaver Menace ----
+
+map Orgrimmar
+accept 7667
+tip Sagorne Creststrider, in the Valley of Wisdom, wants an Azerothian Diamond and a Pristine Black Diamond.
+do 7667
+tip One Azerothian Diamond and one Pristine Black Diamond. Miners find them; the auction house is the quick way.
+turnin 7667
+accept 8258
+tip Sagorne Creststrider hands you the Divination Scryer.
+
+enter Scholomance
+tip A dungeon for five players, on Caer Darrow in the Western Plaguelands.
+do 8258
+tip Use the Divination Scryer in the basement of the Great Ossuary and defeat the spirits it calls: Death Knight Darkreaver then comes, and drops his head.
+exit
+
+map Orgrimmar
+turnin 8258
+tip Sagorne Creststrider gives you the Skyfury Helm.
