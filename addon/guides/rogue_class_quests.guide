@@ -173,7 +173,7 @@ tip He teaches you Poisons. Use Hinott's Oil from the reward to clear the Touch 
 map Silverpine Forest
 accept 78261
 tip The Dead Drop is near Pyrewood Village, in the south of Silverpine. A level 23 job, done alone.
-do 78261
+do 78261 at 44.8,67.8
 tip Go into Shadowfang Keep alone. The two halves of the Twin Key are picked from pockets in the courtyard; the key opens the way to the Horn of Xelthos.
 turnin 78261
 tip Back at the Dead Drop.
@@ -237,7 +237,7 @@ accept 78676
 tip The Dead Drop near Pyrewood Village has a second job at level 30, for those who brought the Horn of Xelthos. A level 35 job, done alone.
 
 map Tirisfal Glades
-do 78676
+do 78676 at 82.6,33.8
 tip Go into the Scarlet Monastery alone. A uniform lies in the stables, and the Scryer's Key is in the Graveyard; the key opens the way to the Eye of Bhossca.
 
 map Silverpine Forest

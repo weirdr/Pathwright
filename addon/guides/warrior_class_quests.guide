@@ -97,7 +97,7 @@ turnin 1503 only orc troll tauren undead
 tip Thun'grim lets you choose an axe, a dagger, a mace or a sword.
 
 map Tirisfal Glades
-accept 1821 only orc troll tauren undead
+accept 1821 only orc troll tauren undead late
 tip Coleman Farthing, in Brill, has it once you have Defensive Stance.
 do 1821.4 only orc troll tauren undead
 do 1821.1 only orc troll tauren undead
@@ -230,10 +230,12 @@ do 1712.1 at 32.4,33.5 icon text "Have 8 Liferoot"
 tip Liferoot is a herb that grows by the water, here along the rivers and in the Wetlands and the Arathi Highlands: herbalists pick it, and the auction house has it.
 
 map Alterac Mountains
+route off
 turnin 1714 at 79.3,66.8
 tip Put the three sets of charms in Bath'rah's cauldron for the Essence of the Exile.
 turnin 1712
 accept 1713
+route on
 do 1713 at 80.3,62.1
 tip Follow Bath'rah up the hill. Cyclonian is a level 40 elite: bring help if you are near his level.
 turnin 1713
