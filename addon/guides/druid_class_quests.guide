@@ -28,7 +28,9 @@
 # - 14: Cure Poison: Lessons Anew, The Principal Source, Gathering the Cure, Curing the Sick, Power
 #       over Poison (6126 to 6130).
 # - 16: the aquatic form: A Lesson to Learn, Trial of the Lake, Trial of the Sea Lion, Aquatic Form
-#       (27, 28, 30, 31).
+#       (27, 28, 30, 31). The data's objectives for the two trials are incomplete: the Shrine Bauble
+#       of the lake (item 15877, Bauble Containers) and the two half pendants (15883 in a Strange
+#       Lockbox off the Barrens, 15882 in one off Silverpine Forest) are notes placed by hand.
 # - 20: the cat form (this client's chain, in Moonglade).
 # - 40: Wisdom of the Guardians (81924): three avatars, in Feralas, the Hinterlands and Azshara. A
 #       level 50 quest.
@@ -150,14 +152,27 @@ map Moonglade
 turnin 27
 tip Dendrite Starblaze, in Nighthaven.
 accept 28
-tip A timed quest: you have half an hour.
+tip A timed quest: you have half an hour to find a Shrine Bauble in the lake and bring it to the shrine.
+note "Loot a Shrine Bauble from a Bauble Container on the bed of Lake Elune'ara" at 54.0,52.0 have 15877 28 after 28
+tip The Bauble Containers lie on the bottom of the lake, south-west of Nighthaven. Swim down for one.
 do 28
-tip The Shrine of Remulos stands on the west shore of Lake Elune'ara.
+tip Use the Shrine Bauble at the Shrine of Remulos, on the west shore of Lake Elune'ara.
 turnin 28
 tip Tajarri stands by the shrine.
 accept 30
-do 30
-tip The Pendant of the Sea Lion is at the Shrine of Remulos.
+tip Tajarri wants the two halves of the Pendant of the Sea Lion. Each is in a Strange Lockbox under water: one off the coast of the Barrens, one off the coast of Silverpine Forest.
+
+map The Barrens
+note "Open the Strange Lockbox for the Half Pendant of Aquatic Agility" at 56.7,8.3 have 15883 30 after 30
+tip The lockbox lies under water off the north coast of the Barrens, by the Sludge Fen. A test of speed: swim through the bubbly fissures to keep your breath.
+
+map Silverpine Forest
+note "Open the Strange Lockbox for the Half Pendant of Aquatic Endurance" at 29.6,29.2 have 15882 30 after 30
+tip The lockbox lies under water off the west coast of Silverpine Forest, north-west of the Sepulcher. A long swim: watch your breath.
+
+map Moonglade
+do 30 at 36.0,41.4 icon use "Join the two halves into the Pendant of the Sea Lion by the Shrine of Remulos"
+tip Cast Teleport: Moonglade. The halves can only be joined close to the shrine.
 turnin 30
 tip Dendrite Starblaze, in Nighthaven.
 accept 31
@@ -174,7 +189,7 @@ tip Turak Runetotem, on Elder Rise, has it at level 20.
 map Moonglade
 turnin 98340
 tip Dendrite Starblaze, in Nighthaven.
-accept 98405 only tauren
+accept 98405 only tauren after 98340
 turnin 98405 only tauren
 tip The Great Cat Spirit is in the south of Moonglade, south of the lake.
 accept 98342 only tauren
