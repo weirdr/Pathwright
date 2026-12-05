@@ -1,0 +1,1356 @@
+# Class quest inventory
+
+Every quest of `data/forever.sqlite` with status `available` whose `classes_mask` names a class, one file per class. Made by `make_inventory.py` (run it again after the data changes):
+
+    python3 -I notes/class_quests/make_inventory.py data/forever.sqlite
+
+For planning the class quest guides; nothing here is read by the app, the addon or the builder (this folder holds no `.toml` note).
+
+## Counts
+
+| Class | Quests | Horde | Alliance | Both or mixed | Shared with another class | Repeatable | Chains | Standalone |
+|---|---|---|---|---|---|---|---|---|
+| [warrior](warrior.md) | 127 | 35 | 39 | 53 | 16 | 15 | 11 | 52 |
+| [paladin](paladin.md) | 172 | 43 | 102 | 27 | 14 | 23 | 21 | 58 |
+| [hunter](hunter.md) | 99 | 22 | 31 | 46 | 10 | 14 | 11 | 44 |
+| [rogue](rogue.md) | 113 | 28 | 29 | 56 | 9 | 15 | 17 | 49 |
+| [priest](priest.md) | 122 | 27 | 52 | 43 | 10 | 14 | 12 | 88 |
+| [shaman](shaman.md) | 132 | 81 | 30 | 21 | 12 | 23 | 15 | 39 |
+| [mage](mage.md) | 99 | 19 | 21 | 59 | 11 | 14 | 17 | 45 |
+| [warlock](warlock.md) | 147 | 43 | 29 | 75 | 10 | 15 | 19 | 44 |
+| [druid](druid.md) | 109 | 31 | 30 | 48 | 14 | 14 | 14 | 45 |
+
+1056 different quests in all (a quest shared by several classes is in each of their files).
+
+## How to read a quest
+
+- **faction**: from the quest's race mask. `both` is no mask; `Horde: Orc, Troll` is a mask of only those races. High Order (race 95, Alliance) and Windshaper (race 96, Horde) are this game's two added races.
+- **REPEATABLE**: `special_flags` bit 1.
+- **shared with**: the quest's class mask names several classes; it is listed in each class's file. Quests with no class mask are left out, even when only one class can use their reward.
+- **Start / End**: giver and taker with the zone holding most of their spawns: up to three places, or the middle of them and their number. Coordinates are the zone's map percent. `INSTANCE:` names the dungeon or raid the entity is recorded in; `[INSTANCE]` after a zone marks a zone that is one. A start of kind item gives where the item comes from.
+- **Needs all of / Needs any of**: `pre_all` / `pre_any` links (before the fixes of `overrides/database/*/quests.toml`, which the builder applies on top). **Opens**: the quests that name this one as a prerequisite. **Next in chain** is the data's own field. A quest named `(any class)` is not a class quest; `removed` or `incomplete` is its status.
+- **Objectives**: `m_quest_objective` rows in order. An item objective lists its three best droppers (npc or object, with the drop chance when known), vendors and containers. **Quest log lines** are the client's own lines when the data has them; their order is the log's.
+- **Reward**: the reward spell, the class ability the data ties to the quest (`m_class_requirement`: a stance, a form, a totem, a mount...), then items. `none in data` is common: many class quest rewards are cast by the NPC and not recorded.
+- **In the guide scripts**: the scripts of `addon/guides` that already have an accept, do or turnin line for the quest.
+
+## Chains
+
+A chain is a group of a class's quests tied by prerequisites or `next_in_chain`, in an order that respects them; ties are broken by min level, then id. Race variants of the same step (one quest per race, each leading to the same next quest) fall into one chain marked `branches`; the "Starter quests by race" list of each file sorts those out. Prerequisites that are not class quests do not join chains; they are named on the quest.
+
+## Class quests already in the guide scripts
+
+Quests of this inventory that a script of `addon/guides` accepts, does or hands in, whether the line says `only <class>` or the builder filters it from the quest's class mask.
+
+### Warrior: 43 of 127
+
+- 2383 Simple Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3065 Simple Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3091 Simple Note (min 1, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 3095 Simple Scroll (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92532 The Warrior's Path (min 2, High Order, Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 76160 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 76240 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 1498 Path of Defense (min 10, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1502 Thun'grim Firegaze (min 10, Horde): durotar_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1503 Forged Steel (min 10, Horde): durotar_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1505 Veteran Uzzek (min 10, Horde): durotar_full_zone.guide (accept/turnin), mulgore_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1818 Speak with Dillinger (min 10, Horde): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 1819 Ulag the Cleaver (min 10, Horde): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1820 Speak with Coleman (min 10, Horde): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 1821 Agamand Heirlooms (min 10, Horde): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1822 Heirloom Weapon (min 10, Horde): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 94003 The Skybreaker Bulwark (min 10, High Order, Windshaper): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 1823 Speak with Ruga (min 20, Horde): razorfen_kraul_dungeon.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountains_ashenvale_24_28.guide (accept/turnin)
+- 1824 Trial at the Field of Giants (min 20, Horde): razorfen_kraul_dungeon.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountains_ashenvale_24_28.guide (accept/do/turnin)
+- 1825 Speak with Thun'grim (min 20, Horde): razorfen_kraul_dungeon.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1838 Brutal Armor (min 20, Horde): hillsbrad_foothills_full_zone.guide (accept/do), razorfen_kraul_dungeon.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do)
+- 1839 Ula'elek and the Brutal Gauntlets (min 20, Horde): durotar_full_zone.guide (accept/turnin)
+- 1842 Satyr Hooves (min 20, Horde): ashenvale_full_zone.guide (accept/do/turnin), durotar_full_zone.guide (accept/do/turnin)
+- 1843 Brutal Gauntlets (min 20, Horde): ashenvale_full_zone.guide (accept/turnin), durotar_full_zone.guide (accept/turnin)
+- 1844 Chimaeric Horn (min 20, Horde): stonetalon_mountains_full_zone.guide (accept/do/turnin)
+- 1845 Brutal Helm (min 20, Horde): stonetalon_mountains_full_zone.guide (accept/turnin)
+- 1848 Brutal Hauberk (min 20, Horde): razorfen_kraul_dungeon.guide (accept/turnin)
+- 1712 Cyclonian (min 30, both): alterac_mountains_full_zone.guide (accept/do/turnin), arathi_highlands_alterac_mountains_badlands_38_40.guide (turnin), hillsbrad_foothills_arathi_highlands_30_33.guide (accept), stranglethorn_vale_37_38.guide (do), stranglethorn_vale_full_zone.guide (accept/do)
+- 1713 The Summoning (min 30, both): alterac_mountains_full_zone.guide (accept/do/turnin), arathi_highlands_alterac_mountains_badlands_38_40.guide (accept/do/turnin)
+- 1714 Essence of the Exile (min 30, both): alterac_mountains_full_zone.guide (accept/do/turnin), arathi_highlands_alterac_mountains_badlands_38_40.guide (do/turnin), hillsbrad_foothills_arathi_highlands_30_33.guide (accept)
+- 1718 The Islander (min 30, both): the_barrens_full_zone.guide (accept/turnin), thousand_needles_28_30.guide (accept/turnin)
+- 1719 The Affray (min 30, both): the_barrens_full_zone.guide (accept/do/turnin), thousand_needles_28_30.guide (accept/do/turnin)
+- 1791 The Windwatcher (min 30, both): alterac_mountains_full_zone.guide (accept/turnin), hillsbrad_foothills_arathi_highlands_30_33.guide (turnin), the_barrens_full_zone.guide (accept/turnin), thousand_needles_28_30.guide (accept)
+- 1792 Whirlwind Weapon (min 30, both): alterac_mountains_full_zone.guide (accept/turnin), arathi_highlands_alterac_mountains_badlands_38_40.guide (accept/turnin)
+- 8417 A Troubled Spirit (min 50, both): blasted_lands_full_zone.guide (accept/turnin), stranglethorn_vale_swamp_of_sorrows_blasted_lands_50_51.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8423 Warrior Kinship (min 50, both): blasted_lands_full_zone.guide (accept/do/turnin), stranglethorn_vale_swamp_of_sorrows_blasted_lands_50_51.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8424 War on the Shadowsworn (min 50, both): blasted_lands_full_zone.guide (accept/do/turnin), stranglethorn_vale_swamp_of_sorrows_blasted_lands_50_51.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8425 Voodoo Feathers (min 50, both): temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 5126 Lorax's Tale (min 55, both): blackrock_spire_dungeon.guide (accept/do/turnin), winterspring_full_zone.guide (accept/do/turnin)
+- 84135 Beach Bot (min 55, both): tanaris_full_zone.guide (accept/turnin)
+- 84211 Poacher's Den (min 58, both): burning_steppes_full_zone.guide (accept/do/turnin), winterspring_full_zone.guide (accept/do/turnin)
+- 84213 Rift Away (min 58, both): burning_steppes_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+
+### Paladin: 40 of 172
+
+- 98601 A Difficult Path (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 90902 Rediscovering the Light (min 2, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91208 Coming to Terms (min 4, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91209 Continue Your Training (min 4, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 99144 Seeking Refuge (min 5, Horde): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91285 Murlocs at the Gates (min 7, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91282 A Second Home (min 8, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 91294 Touring the Grounds (min 8, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91316 Making Repairs (min 8, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 91317 The Tarnished (min 9, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 95803 A Token of Good Faith (min 9, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 94427 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 94434 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 94435 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin)
+- 94436 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin)
+- 94438 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 94440 A Lesson in Divinity (min 12, Horde: Undead, Windshaper): tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 94441 A Lesson in Divinity (min 12, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin)
+- 91858 Diplomatic Incident (min 18, Horde: Undead): silverpine_forest_full_zone.guide (accept/turnin), tirisfal_glades_full_zone.guide (accept/turnin)
+- 91859 A Curious Pair (min 18, Horde: Undead, Windshaper): silverpine_forest_full_zone.guide (accept/turnin), tirisfal_glades_full_zone.guide (accept/turnin)
+- 91860 A Grim Fate (min 18, Horde: Undead, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 91861 Into Fenris Keep (min 18, Horde: Undead): silverpine_forest_full_zone.guide (accept/turnin), tirisfal_glades_full_zone.guide (accept/turnin)
+- 91862 Lumina Windsinger (min 18, Horde: Undead, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 95034 The Debt (min 18, Horde: Undead): silverpine_forest_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 96204 The Windshaper's Wrath (min 18, Horde: Undead, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 95036 A Moon-Kissed Blade (min 20, Horde: Undead): silverpine_forest_full_zone.guide (accept), tirisfal_glades_full_zone.guide (accept)
+- 95111 An Underrated Talent (min 20, Horde: Undead, Windshaper): hillsbrad_foothills_full_zone.guide (accept/turnin)
+- 95125 Ott's Masterwork (min 20, Horde: Undead, Windshaper): hillsbrad_foothills_full_zone.guide (accept/do/turnin)
+- 95126 The Moonsilver Blade (min 20, Horde: Undead, Windshaper): hillsbrad_foothills_full_zone.guide (accept/turnin)
+- 95140 Old Fire-Eye (min 20, Horde: Undead): hillsbrad_foothills_full_zone.guide (accept/do/turnin)
+- 94971 A Paladin's Steed (min 40, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin)
+- 97022 Report to Danitha (min 40, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin)
+- 99187 The Reliquary of Tyr (min 50, Horde): blackmaw_hold_dungeon.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept)
+- 5126 Lorax's Tale (min 55, both): blackrock_spire_dungeon.guide (accept/do/turnin), winterspring_full_zone.guide (accept/do/turnin)
+- 97174 A Worthy Endeavor (min 60, Horde): tirisfal_glades_full_zone.guide (accept/turnin)
+- 97175 Due Sacrifice (min 60, Horde): tirisfal_glades_full_zone.guide (accept/turnin)
+- 97176 Exorcising Terrordale (min 60, Horde): eastern_plaguelands_full_zone.guide (accept/do/turnin), tirisfal_glades_full_zone.guide (accept/do/turnin)
+- 97177 Acts of Mercy (min 60, Horde): tirisfal_glades_full_zone.guide (accept/turnin)
+- 97178 Ott of Tarren Mill (min 60, both): tirisfal_glades_full_zone.guide (accept/turnin)
+
+### Hunter: 25 of 99
+
+- 3082 Etched Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3087 Etched Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3092 Etched Note (min 1, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92482 The Way of the Hunter (min 2, High Order, Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 6061 Taming the Beast (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin)
+- 6062 Taming the Beast (min 10, Horde: Orc, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 6067 The Hunter's Path (min 10, Horde: Tauren): durotar_full_zone.guide (accept/turnin)
+- 6069 The Hunter's Path (min 10, Horde: Orc, Troll): durotar_full_zone.guide (accept/turnin)
+- 6081 Training the Beast (min 10, Horde: Orc, Undead, Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 6082 Taming the Beast (min 10, Horde: Orc, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 6083 Taming the Beast (min 10, Horde: Orc, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 6087 Taming the Beast (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin)
+- 6088 Taming the Beast (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin)
+- 6089 Training the Beast (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 94013 Taming the Beast (min 10, Alliance: High Order): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 94050 Training the Beast (min 10, Alliance: High Order): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 94978 Taming the Beast (min 10, Alliance: High Order): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 94979 Taming the Beast (min 10, Alliance: High Order): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 78830 Terror of the Desert Skies (min 26, both): badlands_full_zone.guide (accept/do/turnin), stranglethorn_vale_full_zone.guide (accept/do/turnin)
+- 81919 Brought to Heel (min 45, both): blasted_lands_full_zone.guide (accept/do/turnin)
+- 8151 The Hunter's Charm (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/turnin), azshara_full_zone.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8153 Courser Antlers (min 50, both): azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8231 Wavethrashing (min 50, both): azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8232 The Green Drake (min 50, both): azshara_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+
+### Rogue: 43 of 113
+
+- 3083 Encrypted Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3088 Encrypted Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3096 Encrypted Scroll (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 78261 The Horn of Xelthos (min 1, both): scarlet_monastery_dungeon.guide (accept/do/turnin), shadowfang_keep_dungeon.guide (accept/do/turnin), silverpine_forest_full_zone.guide (accept)
+- 78307 The Horn of Xelthos (min 1, both): scarlet_monastery_dungeon.guide (accept/turnin), shadowfang_keep_dungeon.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92483 At Home in the Shadows (min 2, High Order, Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 1858 The Shattered Hand (min 10, Horde: Orc, Troll): the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/do/turnin)
+- 1859 Therzok (min 10, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 1885 Mennet Carkad (min 10, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 1886 The Deathstalkers (min 10, Horde: Undead): silverpine_forest_13_15.guide (accept/do/turnin), silverpine_forest_full_zone.guide (accept/do/turnin)
+- 1898 The Deathstalkers (min 10, Horde: Undead): silverpine_forest_13_15.guide (accept/turnin), silverpine_forest_full_zone.guide (accept/turnin)
+- 1899 The Deathstalkers (min 10, Horde: Undead): silverpine_forest_13_15.guide (accept/do/turnin), silverpine_forest_full_zone.guide (accept/do/turnin)
+- 1963 The Shattered Hand (min 10, Horde: Orc, Troll): the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/do/turnin)
+- 1978 The Deathstalkers (min 10, Horde: Undead): silverpine_forest_13_15.guide (accept/turnin), silverpine_forest_full_zone.guide (accept/turnin)
+- 1998 Fenwick Thatros (min 16, Horde: Undead): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 1999 Tools of the Trade (min 16, Horde: Undead): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 2379 Zando'zan (min 16, Horde): the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 2380 To Orgrimmar! (min 16, Horde): durotar_full_zone.guide (accept/turnin)
+- 2381 Plundering the Plunderers (min 16, Horde): the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/do/turnin)
+- 2382 Wrenix of Ratchet (min 16, Horde): the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 2458 Deep Cover (min 20, Horde: Orc, Undead, Troll, Windshaper): ashenvale_21_22.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 2460 The Shattered Salute (min 20, Horde: Orc, Undead, Troll, Windshaper): ashenvale_21_22.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 2478 Mission: Possible But Not Probable (min 20, Horde: Orc, Undead, Troll, Windshaper): ashenvale_21_22.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 2479 Hinott's Assistance (min 20, Horde: Orc, Undead, Troll, Windshaper): hillsbrad_foothills_22_24.guide (accept/turnin), hillsbrad_foothills_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 2480 Hinott's Assistance (min 20, Horde: Orc, Undead, Troll, Windshaper): hillsbrad_foothills_22_24.guide (accept/do/turnin), hillsbrad_foothills_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 6681 The Manor, Ravenholdt (min 24, both): alterac_mountains_full_zone.guide (accept/do/turnin), hillsbrad_foothills_full_zone.guide (accept/do/turnin)
+- 96779 Syndicate Sabotage (min 24, both): alterac_mountains_full_zone.guide (accept/do/turnin), hillsbrad_foothills_full_zone.guide (accept/do/turnin)
+- 96781 What's the Big Idea? (min 24, both): alterac_mountains_full_zone.guide (accept/do/turnin)
+- 96783 A Way In (min 24, both): alterac_mountains_full_zone.guide (accept/turnin), arathi_highlands_full_zone.guide (accept/turnin)
+- 96784 Master of Disguise (min 24, both): alterac_mountains_full_zone.guide (accept/turnin), arathi_highlands_full_zone.guide (accept/turnin)
+- 96785 Ain't No Telling (min 24, both): alterac_mountains_full_zone.guide (accept/do/turnin), arathi_highlands_full_zone.guide (accept/do/turnin)
+- 96786 The Syndicate Sting (min 24, both): alterac_mountains_full_zone.guide (accept/do/turnin), arathi_highlands_full_zone.guide (accept/do/turnin)
+- 78676 The Eye of Bhossca (min 30, both): scarlet_monastery_dungeon.guide (accept/do/turnin)
+- 80411 The Talisman of Kazdor (min 45, both): alterac_mountains_full_zone.guide (accept/do/turnin), zulfarrak_dungeon.guide (accept/do/turnin)
+- 80453 Best Laid Plans (min 45, both): alterac_mountains_full_zone.guide (accept/turnin), zulfarrak_dungeon.guide (accept/turnin)
+- 80454 One Last Drop (min 45, both): alterac_mountains_full_zone.guide (accept/turnin), silverpine_forest_full_zone.guide (accept/turnin), zulfarrak_dungeon.guide (accept/turnin)
+- 80455 Biding Our Time (min 45, both): alterac_mountains_full_zone.guide (accept/turnin), silverpine_forest_full_zone.guide (accept/turnin), zulfarrak_dungeon.guide (accept/turnin)
+- 80526 Fool Me Twice (min 45, both): alterac_mountains_full_zone.guide (accept/turnin), zulfarrak_dungeon.guide (accept/turnin)
+- 8233 A Simple Request (min 50, both): alterac_mountains_full_zone.guide (accept/turnin), azshara_full_zone.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8234 Sealed Azure Bag (min 50, both): alterac_mountains_full_zone.guide (accept/do/turnin), azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8235 Encoded Fragments (min 50, both): alterac_mountains_full_zone.guide (accept/do/turnin), azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8236 The Azure Key (min 50, both): alterac_mountains_full_zone.guide (accept), azshara_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+
+### Priest: 21 of 122
+
+- 3085 Hallowed Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3097 Hallowed Scroll (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 5648 Garments of Spirituality (min 5, Horde: Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 5649 In Favor of Spirituality (min 5, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 5650 Garments of Darkness (min 5, Horde: Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 5651 In Favor of Darkness (min 5, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 5654 Hex of Weakness (min 10, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 5655 Hex of Weakness (min 10, Horde: Troll): mulgore_full_zone.guide (accept/turnin)
+- 5658 Touch of Weakness (min 10, Horde: Undead): undead_starter_1_13.guide (accept/turnin)
+- 5660 Touch of Weakness (min 10, Horde: Undead): durotar_full_zone.guide (accept/turnin)
+- 5661 Touch of Weakness (min 10, Horde: Undead): mulgore_full_zone.guide (accept/turnin)
+- 5642 Shadowguard (min 20, Horde: Troll): ashenvale_21_22.guide (accept/turnin)
+- 5644 Dark Sacrifice (min 20, Horde: Undead): ashenvale_21_22.guide (accept), hillsbrad_foothills_22_24.guide (turnin)
+- 5679 Dark Sacrifice (min 20, Horde: Undead): hillsbrad_foothills_22_24.guide (accept/turnin)
+- 8254 Cenarion Aid (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/turnin), azshara_full_zone.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8255 Of Coursers We Know (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/do/turnin), azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8256 The Ichor of Undeath (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/turnin), azshara_full_zone.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8257 Blood of Morphaz (min 50, both): azshara_full_zone.guide (accept), felwood_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 7621 A Warning (min 60, both): eastern_plaguelands_full_zone.guide (accept/turnin)
+- 7622 The Balance of Light and Shadow (min 60, both): eastern_plaguelands_full_zone.guide (accept/do/turnin)
+
+### Shaman: 53 of 132
+
+- 3084 Rune-Inscribed Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3089 Rune-Inscribed Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3093 Rune-Inscribed Note (min 1, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92484 Embracing the Elements (min 2, Horde: Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 92466 Call of Earth (min 3, Horde: Windshaper): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 92467 Call of Earth (min 3, Horde: Windshaper): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 92468 Call of Earth (min 3, Horde: Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 1516 Call of Earth (min 4, Horde: Orc, Tauren, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 1517 Call of Earth (min 4, Horde: Orc, Tauren, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 1518 Call of Earth (min 4, Horde: Orc, Tauren, Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 1519 Call of Earth (min 4, Horde: Orc, Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin)
+- 1520 Call of Earth (min 4, Horde: Orc, Tauren, Troll): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 1521 Call of Earth (min 4, Horde: Orc, Tauren, Troll): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 76160 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 76240 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 1522 Call of Fire (min 10, Horde): the_barrens_full_zone.guide (accept/turnin)
+- 1524 Call of Fire (min 10, Horde: Orc, Tauren, Troll, Windshaper): durotar_full_zone.guide (accept/turnin), mulgore_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1525 Call of Fire (min 10, Horde: Orc, Tauren, Troll, Windshaper): durotar_full_zone.guide (accept/do/turnin), mulgore_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1526 Call of Fire (min 10, Horde: Orc, Tauren, Troll, Windshaper): durotar_full_zone.guide (accept/do/turnin), mulgore_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1527 Call of Fire (min 10, Horde: Orc, Tauren, Troll, Windshaper): durotar_full_zone.guide (accept/turnin), mulgore_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 2983 Call of Fire (min 10, Horde): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 2984 Call of Fire (min 10, Horde): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 97243 Call of Fire (min 10, Horde: Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 97244 Call of Fire (min 10, Horde): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 97245 Call of Fire (min 10, Horde): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 97257 Call of Fire (min 10, Horde): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 63 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): hillsbrad_foothills_arathi_highlands_30_33.guide (do/turnin), silverpine_forest_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin), thousand_needles_28_30.guide (accept)
+- 96 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): hillsbrad_foothills_arathi_highlands_30_33.guide (accept), silverpine_forest_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), thousand_needles_33_34.guide (turnin)
+- 100 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): hillsbrad_foothills_arathi_highlands_30_33.guide (accept/turnin), silverpine_forest_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 220 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): the_barrens_full_zone.guide (accept/turnin), thousand_needles_28_30.guide (accept/turnin)
+- 1528 Call of Water (min 20, Horde): the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1530 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1534 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): ashenvale_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountains_ashenvale_24_28.guide (accept/do), thousand_needles_28_30.guide (turnin)
+- 1535 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/do/turnin)
+- 1536 Call of Water (min 20, Horde: Orc, Tauren, Troll, Windshaper): hillsbrad_foothills_22_24.guide (do), hillsbrad_foothills_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept), the_barrens_stonetalon_mountains_ashenvale_24_28.guide (turnin)
+- 2985 Call of Water (min 20, Horde): durotar_full_zone.guide (accept/turnin)
+- 2986 Call of Water (min 20, Horde): mulgore_full_zone.guide (accept/turnin)
+- 1531 Call of Air (min 30, Horde): razorfen_kraul_dungeon.guide (accept/turnin), thousand_needles_33_34.guide (accept/turnin), thousand_needles_full_zone.guide (accept/turnin)
+- 79360 Elemental Aid (min 30, Horde): razorfen_kraul_dungeon.guide (accept/do/turnin), thousand_needles_full_zone.guide (accept/do/turnin)
+- 79361 Storm, Earth, and Fire (min 30, Horde: Orc, Tauren, Troll, Windshaper): badlands_full_zone.guide (accept/do), dustwallow_marsh_full_zone.guide (accept/do), thousand_needles_full_zone.guide (accept/do/turnin)
+- 79364 Eyes on the Sky (min 30, Horde): razorfen_kraul_dungeon.guide (accept/turnin), thousand_needles_full_zone.guide (accept/turnin)
+- 79365 With Wind Beneath Your Wings (min 30, Horde): alterac_mountains_full_zone.guide (accept/turnin)
+- 79366 Heed My Call (min 30, Horde): thousand_needles_full_zone.guide (accept/do/turnin)
+- 79442 The Tempest's Weapons (min 30, Horde): alterac_mountains_full_zone.guide (accept/turnin), thousand_needles_full_zone.guide (accept/turnin)
+- 96136 Call of Air (min 30, Horde: Windshaper): mulgore_full_zone.guide (accept/turnin)
+- 95753 Challenge of the Desert Wolf (min 37, both): tanaris_full_zone.guide (accept/do/turnin)
+- 8411 Mastering the Elements (min 50, Horde): alterac_mountains_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8412 Spirit Totem (min 50, Horde): alterac_mountains_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8413 Da Voodoo (min 50, Horde): alterac_mountains_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 5126 Lorax's Tale (min 55, both): blackrock_spire_dungeon.guide (accept/do/turnin), winterspring_full_zone.guide (accept/do/turnin)
+- 7667 Material Assistance (min 58, Horde): scholomance_dungeon.guide (accept/do/turnin)
+- 8258 The Darkreaver Menace (min 58, Horde): scholomance_dungeon.guide (accept/do/turnin)
+
+### Mage: 35 of 99
+
+- 3086 Glyphic Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3098 Glyphic Scroll (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 98576 Glyphic Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92481 A Student of the Arcane (min 2, Alliance: High Order): skyborne_starter.guide (accept/turnin)
+- 1881 Speak with Anastasia (min 10, Horde: Undead, Troll): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 1882 The Balnir Farmstead (min 10, Horde: Undead, Troll): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1883 Speak with Un'thuwa (min 10, both): durotar_full_zone.guide (accept/turnin)
+- 1884 Ju-Ju Heaps (min 10, Horde: Orc, Undead, Troll): durotar_full_zone.guide (accept/do/turnin)
+- 93791 Speak with Belann (min 10, Alliance): skyborne_starter.guide (accept/turnin)
+- 93797 Boughs in the Wind (min 10, Alliance): skyborne_starter.guide (accept/do/turnin)
+- 1959 Report to Anastasia (min 15, Horde: Orc, Undead, Troll): durotar_full_zone.guide (accept/turnin), tirisfal_glades_full_zone.guide (accept/turnin)
+- 1944 Waters of Xavian (min 26, Horde: Orc, Undead, Troll): ashenvale_full_zone.guide (accept/do/turnin)
+- 1945 Laughing Sisters (min 26, Horde: Orc, Undead, Troll): ashenvale_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1946 Nether-lace Garment (min 26, Horde: Orc, Undead, Troll): ashenvale_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1947 Journey to the Marsh (min 30, both): dustwallow_marsh_full_zone.guide (accept/turnin), scarlet_monastery_dungeon.guide (accept/turnin)
+- 1948 Items of Power (min 30, both): dustwallow_marsh_full_zone.guide (accept/do/turnin)
+- 1949 Hidden Secrets (min 30, both): dustwallow_marsh_full_zone.guide (accept/turnin), scarlet_monastery_dungeon.guide (accept/turnin), thousand_needles_full_zone.guide (accept/turnin)
+- 1950 Get the Scoop (min 30, both): dustwallow_marsh_full_zone.guide (accept/do/turnin), scarlet_monastery_dungeon.guide (accept/do/turnin), thousand_needles_full_zone.guide (accept/do/turnin)
+- 1951 Rituals of Power (min 30, both): dustwallow_marsh_full_zone.guide (accept/do/turnin), scarlet_monastery_dungeon.guide (accept/do/turnin), thousand_needles_full_zone.guide (accept)
+- 1952 Mage's Wand (min 30, both): dustwallow_marsh_full_zone.guide (accept/turnin)
+- 1953 Return to the Marsh (min 35, both): desolace_full_zone.guide (accept/turnin), dustwallow_marsh_full_zone.guide (accept/turnin), uldaman_dungeon.guide (accept/turnin)
+- 1954 The Infernal Orb (min 35, both): desolace_full_zone.guide (accept/do/turnin), dustwallow_marsh_full_zone.guide (accept/do/turnin), uldaman_dungeon.guide (accept/do/turnin)
+- 1955 The Exorcism (min 35, both): dustwallow_marsh_full_zone.guide (accept/do/turnin), uldaman_dungeon.guide (accept/do/turnin)
+- 1956 Power in Uldaman (min 35, both): dustwallow_marsh_full_zone.guide (accept/do/turnin), uldaman_dungeon.guide (accept/do/turnin)
+- 1957 Mana Surges (min 35, both): dustwallow_marsh_full_zone.guide (accept/do/turnin)
+- 1958 Celestial Power (min 35, both): dustwallow_marsh_full_zone.guide (accept/turnin)
+- 82084 A Lesson in Literacy (min 42, both): zulfarrak_dungeon.guide (accept/do/turnin)
+- 8250 Magecraft (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/turnin), azshara_full_zone.guide (accept/turnin), temple_of_atalhakkar_dungeon.guide (accept/turnin)
+- 8251 Magic Dust (min 50, both): azshara_felwood_winterspring_52_53.guide (accept/do/turnin), azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8252 The Siren's Coral (min 50, both): azshara_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8253 Destroy Morphaz (min 50, both): azshara_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 7463 Arcane Refreshment (min 60, both): dire_maul_dungeon.guide (accept/do/turnin)
+- 9364 Fragmented Magic (min 60, both): azshara_full_zone.guide (accept/do/turnin)
+- 90789 Scalebeard (min 60, both): azshara_full_zone.guide (accept/do/turnin)
+
+### Warlock: 67 of 147
+
+- 1470 Piercing the Veil (min 1, Horde: Orc, Undead, Windshaper): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1485 Vile Familiars (min 1, Horde: Orc, Undead, Troll, Windshaper): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 1499 Vile Familiars (min 1, Horde): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3090 Tainted Parchment (min 1, Horde: Orc): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 3099 Tainted Scroll (min 1, Horde: Undead): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 98575 Tainted Tablet (min 1, Horde: Troll): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 1471 The Binding (min 10, Horde: Orc, Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1473 Creature of the Void (min 10, Horde: Orc, Undead): tirisfal_glades_full_zone.guide (accept/do/turnin), undead_starter_1_13.guide (accept/do/turnin)
+- 1478 Halgar's Summons (min 10, Horde): tirisfal_glades_full_zone.guide (accept/turnin), undead_starter_1_13.guide (accept/turnin)
+- 1501 Creature of the Void (min 10, Horde: Orc, Undead, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 1504 The Binding (min 10, Horde: Orc, Undead, Troll): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 1506 Gan'rul's Summons (min 10, Horde): durotar_full_zone.guide (accept/turnin), orc_troll_starter_1_13.guide (accept/turnin)
+- 1472 Devourer of Souls (min 20, Horde: Orc, Undead, Troll, Windshaper): silverpine_forest_full_zone.guide (accept/turnin)
+- 1474 The Binding (min 20, Horde: Orc, Undead, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 1476 Hearts of the Pure (min 20, Horde: Orc, Undead, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 1507 Devourer of Souls (min 20, Horde: Orc, Undead, Troll, Windshaper): stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1508 Blind Cazul (min 20, Horde: Orc, Undead, Troll, Windshaper): stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1509 News of Dogran (min 20, Horde: Orc, Undead, Troll, Windshaper): stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1510 News of Dogran (min 20, Horde: Orc, Undead, Troll, Windshaper): stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept/turnin)
+- 1511 Ken'zigla's Draught (min 20, Horde: Orc, Undead, Windshaper): ashenvale_21_22.guide (turnin), stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin), the_barrens_stonetalon_mountain_15_21.guide (accept)
+- 1512 Love's Gift (min 20, Horde: Orc, Undead, Windshaper): ashenvale_21_22.guide (accept/turnin), stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1513 The Binding (min 20, Horde: Orc, Undead, Windshaper): ashenvale_21_22.guide (accept/do/turnin), stonetalon_mountains_full_zone.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 1515 Dogran's Captivity (min 20, Horde: Orc, Undead, Windshaper): ashenvale_21_22.guide (accept/turnin), stonetalon_mountains_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 1740 The Orb of Soran'ruk (min 20, both): blackfathom_deeps_dungeon.guide (accept/do/turnin), shadowfang_keep_dungeon.guide (accept/do/turnin), the_barrens_full_zone.guide (accept)
+- 65593 Hearts of the Lovers (min 20, Horde: Orc, Undead, Troll, Windshaper): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 65597 The Binding (min 20, Horde): silverpine_forest_full_zone.guide (accept/do/turnin)
+- 65604 The Binding (min 20, Horde: Orc, Undead, Windshaper): ashenvale_full_zone.guide (accept/do/turnin)
+- 65610 Wish You Were Here (min 20, Horde: Orc, Undead, Troll, Windshaper): ashenvale_full_zone.guide (accept/do/turnin)
+- 1795 The Binding (min 30, both): the_barrens_full_zone.guide (accept/do/turnin), thousand_needles_full_zone.guide (accept/do/turnin)
+- 1801 Tome of the Cabal (min 30, Horde: Orc, Undead, Windshaper): the_barrens_full_zone.guide (accept/turnin), thousand_needles_full_zone.guide (accept/turnin)
+- 1803 Tome of the Cabal (min 30, Horde: Orc, Undead, Windshaper): hillsbrad_foothills_full_zone.guide (accept/do), thousand_needles_full_zone.guide (accept/do/turnin)
+- 1805 Tome of the Cabal (min 30, Horde: Orc, Undead, Windshaper): the_barrens_full_zone.guide (accept/do/turnin), thousand_needles_full_zone.guide (accept/do/turnin)
+- 2996 Seeking Strahad (min 30, Horde): the_barrens_full_zone.guide (accept/turnin)
+- 1796 Components for the Enchanted Gold Bloodrobe (min 31, both): the_barrens_full_zone.guide (accept/do/turnin)
+- 4737 In Search of Menara Voidrender (min 31, Horde): the_barrens_full_zone.guide (accept/turnin)
+- 4781 Components for the Enchanted Gold Bloodrobe (min 31, both): stranglethorn_vale_full_zone.guide (accept/do/turnin)
+- 4782 Components for the Enchanted Gold Bloodrobe (min 31, both): stranglethorn_vale_full_zone.guide (accept/turnin)
+- 4783 Components for the Enchanted Gold Bloodrobe (min 31, both): desolace_full_zone.guide (accept/do/turnin)
+- 4784 Components for the Enchanted Gold Bloodrobe (min 31, both): arathi_highlands_full_zone.guide (accept/do)
+- 1799 Fragments of the Orb of Orahil (min 35, both): desolace_full_zone.guide (accept/do/turnin), dustwallow_marsh_full_zone.guide (accept/do/turnin)
+- 4961 Cleansing of the Orb of Orahil (min 35, both): dustwallow_marsh_full_zone.guide (accept/do/turnin)
+- 4962 Shard of a Felhound (min 35, both): dustwallow_marsh_full_zone.guide (accept/do/turnin)
+- 4967 Knowledge of the Orb of Orahil (min 35, Horde): desolace_full_zone.guide (accept/turnin), dustwallow_marsh_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 4976 Returning the Cleansed Orb (min 35, both): dustwallow_marsh_full_zone.guide (accept/turnin)
+- 3631 Summon Felsteed (min 40, Horde: Orc, Undead, Windshaper): the_barrens_full_zone.guide (accept/turnin)
+- 4490 Summon Felsteed (min 40, both): the_barrens_full_zone.guide (accept/turnin)
+- 7601 What Niby Commands (min 50, both): felwood_full_zone.guide (accept/turnin)
+- 7602 Flawless Fel Essence (min 50, both): felwood_full_zone.guide (accept/do/turnin)
+- 7603 Kroshius' Infernal Core (min 50, both): felwood_full_zone.guide (accept/do/turnin)
+- 8419 An Imp's Request (min 50, both): felwood_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8421 The Wrong Stuff (min 50, both): felwood_full_zone.guide (accept/do/turnin), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 8422 Trolls of a Feather (min 50, both): felwood_full_zone.guide (accept), temple_of_atalhakkar_dungeon.guide (accept/do/turnin)
+- 7562 Mor'zul Bloodbringer (min 60, both): burning_steppes_full_zone.guide (accept/turnin), swamp_of_sorrows_full_zone.guide (accept/turnin)
+- 7563 Rage of Blood (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7564 Wildeyes (min 60, both): burning_steppes_full_zone.guide (accept/turnin)
+- 7581 The Prison's Bindings (min 60, both): blasted_lands_full_zone.guide (accept/do/turnin)
+- 7582 The Prison's Casing (min 60, both): blasted_lands_full_zone.guide (accept/do/turnin)
+- 7583 Suppression (min 60, both): blasted_lands_full_zone.guide (accept/do/turnin)
+- 7623 Lord Banehollow (min 60, both): burning_steppes_full_zone.guide (accept/turnin), felwood_full_zone.guide (accept/turnin)
+- 7624 Ulathek the Traitor (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin), felwood_full_zone.guide (accept/do/turnin)
+- 7625 Xorothian Stardust (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin), felwood_full_zone.guide (accept/do/turnin)
+- 7626 Bell of Dethmoora (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7627 Wheel of the Black March (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7628 Doomsday Candle (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7629 Imp Delivery (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7630 Arcanite (min 60, both): burning_steppes_full_zone.guide (accept/do/turnin)
+- 7631 Dreadsteed of Xoroth (min 60, both): burning_steppes_full_zone.guide (accept)
+
+### Druid: 25 of 109
+
+- 3094 Verdant Note (min 1, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 792 Vile Familiars (min 2, Horde): durotar_full_zone.guide (accept/do/turnin), orc_troll_starter_1_13.guide (accept/do/turnin)
+- 92485 A Student of Nature (min 2, High Order, Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 76160 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 76240 Stalk With The Earthmother (min 4, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin)
+- 5922 Moonglade (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 5928 Heeding the Call (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 5930 Great Bear Spirit (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin)
+- 5932 Back to Thunder Bluff (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/turnin), tauren_starter_1_13.guide (accept/turnin)
+- 6002 Body and Heart (min 10, Horde: Tauren): mulgore_full_zone.guide (accept/do/turnin), tauren_starter_1_13.guide (accept/do/turnin), the_barrens_full_zone.guide (accept/do/turnin)
+- 94006 The Great Ursera Spirit (min 10, High Order, Windshaper): skyborne_starter.guide (accept/turnin), zephras_isle_full_zone.guide (accept/turnin)
+- 94638 Strength and Mercy (min 10, High Order, Windshaper): skyborne_starter.guide (accept/do/turnin), zephras_isle_full_zone.guide (accept/do/turnin)
+- 94911 Child of Nature (min 10, Horde: Windshaper): mulgore_full_zone.guide (accept/turnin)
+- 94913 Moonglade (min 10, Horde: Windshaper): silverpine_forest_13_15.guide (turnin), skyborne_starter.guide (accept)
+- 6126 Lessons Anew (min 14, Horde): mulgore_full_zone.guide (accept/turnin), the_barrens_full_zone.guide (accept/turnin)
+- 6127 The Principal Source (min 14, Horde): the_barrens_full_zone.guide (accept/do/turnin)
+- 6128 Gathering the Cure (min 14, Horde): the_barrens_full_zone.guide (accept/do/turnin)
+- 6129 Curing the Sick (min 14, Horde): the_barrens_full_zone.guide (accept/do/turnin)
+- 6130 Power over Poison (min 14, Horde): the_barrens_full_zone.guide (accept/turnin)
+- 81924 Wisdom of the Guardians (min 40, Night Elf, Tauren): azshara_full_zone.guide (accept/do), feralas_full_zone.guide (accept/do/turnin), the_hinterlands_full_zone.guide (accept/do)
+- 81919 Brought to Heel (min 45, both): blasted_lands_full_zone.guide (accept/do/turnin)
+- 9051 Toxic Test (min 50, both): temple_of_atalhakkar_dungeon.guide (accept/do/turnin), ungoro_crater_full_zone.guide (accept/do/turnin)
+- 9052 Bloodpetal Poison (min 50, both): temple_of_atalhakkar_dungeon.guide (accept/do/turnin), ungoro_crater_full_zone.guide (accept/do/turnin)
+- 9053 A Better Ingredient (min 50, both): temple_of_atalhakkar_dungeon.guide (accept/do/turnin), ungoro_crater_full_zone.guide (accept)
+- 9063 Torwa Pathfinder (min 50, both): temple_of_atalhakkar_dungeon.guide (accept/turnin), ungoro_crater_full_zone.guide (accept/turnin)
+
+### Lines written `only <class>`
+
+Every accept, do or turnin line of the scripts with `only` and a class, for their steps and tips (the tip lines follow them in the script).
+
+#### Warrior: 96 lines
+
+- `alterac_mountains_full_zone.guide:119` `accept 1791 only warrior`
+- `alterac_mountains_full_zone.guide:199` `turnin 1791 only warrior`
+- `alterac_mountains_full_zone.guide:201` `accept 1712 only warrior`
+- `alterac_mountains_full_zone.guide:202` `accept 1714 only warrior`
+- `alterac_mountains_full_zone.guide:351` `do 1714.2 bg at 25.6,30.5 mobs 2760 only warrior`
+- `alterac_mountains_full_zone.guide:355` `do 1714.2 at 25.6,30.5 mobs 2760 only warrior`
+- `alterac_mountains_full_zone.guide:367` `do 1714.1 bg at 52.3,50.3 mobs 2762 only warrior`
+- `alterac_mountains_full_zone.guide:371` `do 1714.1 at 52.3,50.3 mobs 2762 only warrior`
+- `alterac_mountains_full_zone.guide:372` `do 1714.3 bg at 66.7,30.6 mobs 2761 only warrior`
+- `alterac_mountains_full_zone.guide:376` `do 1714.3 at 66.7,30.6 mobs 2761 only warrior`
+- `alterac_mountains_full_zone.guide:381` `do 1712.2 only warrior`
+- `alterac_mountains_full_zone.guide:422` `turnin 1714 only warrior at 79.3,66.8`
+- `alterac_mountains_full_zone.guide:424` `turnin 1712 only warrior`
+- `alterac_mountains_full_zone.guide:425` `accept 1713 only warrior`
+- `alterac_mountains_full_zone.guide:426` `do 1713 only warrior at 80.3,62.1`
+- `alterac_mountains_full_zone.guide:428` `turnin 1713 only warrior`
+- `alterac_mountains_full_zone.guide:429` `accept 1792 only warrior`
+- `alterac_mountains_full_zone.guide:430` `turnin 1792 only warrior`
+- `ashenvale_full_zone.guide:85` `accept 1842 only warrior`
+- `ashenvale_full_zone.guide:229` `do 1842 bg only warrior`
+- `ashenvale_full_zone.guide:236` `do 1842 at 67.2,55.0 mobs 3758 3759 3762 3763 only warrior`
+- `ashenvale_full_zone.guide:333` `turnin 1842 only warrior`
+- `ashenvale_full_zone.guide:334` `accept 1843 only warrior`
+- `ashenvale_full_zone.guide:335` `turnin 1843 only warrior`
+- `blackrock_spire_dungeon.guide:148` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:338` `do 5127.1 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:340` `do 5127.2 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:381` `turnin 5127 only warrior paladin shaman`
+- `blasted_lands_full_zone.guide:67` `accept 8417 only warrior`
+- `blasted_lands_full_zone.guide:92` `turnin 8417 only warrior`
+- `blasted_lands_full_zone.guide:93` `accept 8423 only warrior`
+- `blasted_lands_full_zone.guide:160` `do 8423 at 46.4,36.0 only warrior`
+- `blasted_lands_full_zone.guide:203` `turnin 8423 only warrior`
+- `blasted_lands_full_zone.guide:204` `accept 8424 only warrior`
+- `blasted_lands_full_zone.guide:210` `do 8424 at 63.6,39.2 only warrior`
+- `blasted_lands_full_zone.guide:222` `turnin 8424 only warrior`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:118` `turnin 1791 only warrior`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:120` `accept 1712 only warrior`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:121` `accept 1714 only warrior`
+- `hillsbrad_foothills_full_zone.guide:102` `accept 1838 only warrior`
+- `hillsbrad_foothills_full_zone.guide:383` `do 1838.2 only warrior`
+- `razorfen_kraul_dungeon.guide:64` `accept 1823 only warrior`
+- `razorfen_kraul_dungeon.guide:70` `turnin 1823 only warrior`
+- `razorfen_kraul_dungeon.guide:72` `accept 1824 only warrior`
+- `razorfen_kraul_dungeon.guide:74` `do 1824 only warrior`
+- `razorfen_kraul_dungeon.guide:76` `turnin 1824 only warrior`
+- `razorfen_kraul_dungeon.guide:77` `accept 1825 only warrior`
+- `razorfen_kraul_dungeon.guide:78` `turnin 1825 only warrior`
+- `razorfen_kraul_dungeon.guide:80` `accept 1838 only warrior`
+- `razorfen_kraul_dungeon.guide:83` `do 1838.1 only warrior`
+- `razorfen_kraul_dungeon.guide:105` `do 1838.2 only warrior`
+- `razorfen_kraul_dungeon.guide:114` `do 1838.4 only warrior`
+- `razorfen_kraul_dungeon.guide:144` `turnin 1838 only warrior`
+- `razorfen_kraul_dungeon.guide:145` `accept 1848 only warrior`
+- `razorfen_kraul_dungeon.guide:146` `turnin 1848 only warrior`
+- `stonetalon_mountains_full_zone.guide:112` `accept 1844 only warrior`
+- `stonetalon_mountains_full_zone.guide:253` `do 1844 only warrior`
+- `stonetalon_mountains_full_zone.guide:321` `turnin 1844 only warrior`
+- `stonetalon_mountains_full_zone.guide:322` `accept 1845 only warrior`
+- `stonetalon_mountains_full_zone.guide:323` `turnin 1845 only warrior`
+- `stranglethorn_vale_37_38.guide:283` `do 1712.2 bg only warrior`
+- `stranglethorn_vale_37_38.guide:288` `do 1712.2 only warrior`
+- `stranglethorn_vale_full_zone.guide:109` `accept 1712 only warrior`
+- `stranglethorn_vale_full_zone.guide:617` `do 1712.2 bg only warrior`
+- `stranglethorn_vale_full_zone.guide:622` `do 1712.2 only warrior`
+- `tanaris_full_zone.guide:400` `accept 84135 only warrior`
+- `tanaris_full_zone.guide:402` `turnin 84135 only warrior`
+- `tanaris_full_zone.guide:403` `accept 84137 only warrior`
+- `tanaris_full_zone.guide:404` `turnin 84137 only warrior`
+- `tanaris_full_zone.guide:406` `accept 84138 only warrior`
+- `tanaris_full_zone.guide:507` `turnin 84138 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:89` `accept 8417 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:281` `turnin 8417 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:283` `accept 8423 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:292` `do 8423 at 46.4,36.0 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:296` `turnin 8423 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:297` `accept 8424 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:301` `do 8424 at 63.6,39.2 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:305` `turnin 8424 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:306` `accept 8425 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:373` `do 8425 only warrior`
+- `temple_of_atalhakkar_dungeon.guide:397` `turnin 8425 only warrior`
+- `thousand_needles_28_30.guide:260` `accept 1718 only warrior`
+- `thousand_needles_28_30.guide:277` `turnin 1718 only warrior`
+- `thousand_needles_28_30.guide:279` `accept 1719 only warrior`
+- `thousand_needles_28_30.guide:280` `do 1719 at 68.6,48.7 only warrior`
+- `thousand_needles_28_30.guide:282` `turnin 1719 only warrior`
+- `thousand_needles_28_30.guide:283` `accept 1791 only warrior`
+- `winterspring_full_zone.guide:209` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+- `winterspring_full_zone.guide:376` `accept 84212 only warrior`
+- `winterspring_full_zone.guide:389` `turnin 84212 only warrior`
+- `zephras_isle_full_zone.guide:85` `accept 92532 only windshaper warrior`
+- `zephras_isle_full_zone.guide:89` `turnin 92532 only windshaper warrior`
+- `zephras_isle_full_zone.guide:271` `accept 94003 only windshaper warrior`
+- `zephras_isle_full_zone.guide:376` `do 94003 only windshaper warrior`
+- `zephras_isle_full_zone.guide:386` `turnin 94003 only windshaper warrior`
+
+#### Paladin: 47 lines
+
+- `blackmaw_hold_dungeon.guide:69` `accept 93030 only paladin`
+- `blackmaw_hold_dungeon.guide:71` `do 93030 only paladin icon talk npc 276110 "Listen to the Knight of Mourning's tale"`
+- `blackmaw_hold_dungeon.guide:72` `turnin 93030 only paladin`
+- `blackmaw_hold_dungeon.guide:73` `accept 99187 only paladin`
+- `blackmaw_hold_dungeon.guide:143` `do 99187 only paladin`
+- `blackmaw_hold_dungeon.guide:166` `turnin 99187 only paladin`
+- `blackrock_spire_dungeon.guide:148` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:338` `do 5127.1 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:340` `do 5127.2 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:381` `turnin 5127 only warrior paladin shaman`
+- `eastern_plaguelands_full_zone.guide:121` `accept 97176 only paladin`
+- `eastern_plaguelands_full_zone.guide:166` `accept 84319 only paladin`
+- `eastern_plaguelands_full_zone.guide:232` `do 84319 bg mobs 8543 at 30.3,25.2 only paladin`
+- `eastern_plaguelands_full_zone.guide:251` `do 84319 mobs 8543 at 30.3,25.2 only paladin`
+- `eastern_plaguelands_full_zone.guide:254` `do 97176 at 11.6,21.1 only paladin`
+- `eastern_plaguelands_full_zone.guide:286` `turnin 84319 only paladin`
+- `eastern_plaguelands_full_zone.guide:435` `turnin 97176 only paladin`
+- `hillsbrad_foothills_full_zone.guide:125` `accept 95111 only paladin`
+- `hillsbrad_foothills_full_zone.guide:181` `turnin 95111 only paladin`
+- `hillsbrad_foothills_full_zone.guide:183` `accept 95125 only paladin`
+- `hillsbrad_foothills_full_zone.guide:184` `do 95125 at 60.4,26.2 only paladin`
+- `hillsbrad_foothills_full_zone.guide:186` `turnin 95125 only paladin`
+- `hillsbrad_foothills_full_zone.guide:187` `accept 95126 only paladin`
+- `hillsbrad_foothills_full_zone.guide:537` `turnin 95126 only paladin`
+- `hillsbrad_foothills_full_zone.guide:539` `accept 95140 only paladin`
+- `hillsbrad_foothills_full_zone.guide:541` `do 95140.1 only paladin`
+- `hillsbrad_foothills_full_zone.guide:543` `turnin 95140 only paladin`
+- `silverpine_forest_full_zone.guide:114` `accept 91858 only paladin`
+- `silverpine_forest_full_zone.guide:166` `turnin 91858 npc 248840 only paladin`
+- `silverpine_forest_full_zone.guide:167` `accept 91859 only paladin`
+- `silverpine_forest_full_zone.guide:168` `turnin 91859 only paladin`
+- `silverpine_forest_full_zone.guide:169` `accept 91860 only paladin`
+- `silverpine_forest_full_zone.guide:245` `do 91860 only paladin`
+- `silverpine_forest_full_zone.guide:247` `turnin 91860 only paladin`
+- `silverpine_forest_full_zone.guide:248` `accept 91861 only paladin`
+- `silverpine_forest_full_zone.guide:251` `turnin 91861 only paladin`
+- `silverpine_forest_full_zone.guide:253` `accept 91862 only paladin`
+- `silverpine_forest_full_zone.guide:254` `do 91862 only paladin`
+- `silverpine_forest_full_zone.guide:256` `turnin 91862 only paladin`
+- `silverpine_forest_full_zone.guide:257` `accept 96204 only paladin`
+- `silverpine_forest_full_zone.guide:258` `do 96204 at 65.5,23.3 only paladin "Escort Lumina Windsinger out of Fenris Keep"`
+- `silverpine_forest_full_zone.guide:288` `turnin 96204 only paladin`
+- `silverpine_forest_full_zone.guide:290` `accept 95034 only paladin`
+- `silverpine_forest_full_zone.guide:291` `do 95034 icon talk npc 259620 only paladin`
+- `silverpine_forest_full_zone.guide:292` `turnin 95034 only paladin`
+- `silverpine_forest_full_zone.guide:293` `accept 95036 only paladin`
+- `winterspring_full_zone.guide:209` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+
+#### Hunter: 37 lines
+
+- `badlands_full_zone.guide:203` `accept 78823 only hunter at 12.6,75.5`
+- `badlands_full_zone.guide:205` `do 78823 only hunter at 12.6,75.5`
+- `badlands_full_zone.guide:301` `turnin 78823 only hunter`
+- `badlands_full_zone.guide:303` `accept 78830 only hunter`
+- `badlands_full_zone.guide:328` `do 78830 only hunter`
+- `badlands_full_zone.guide:334` `turnin 78830 only hunter`
+- `blasted_lands_full_zone.guide:119` `accept 81919 only hunter druid`
+- `blasted_lands_full_zone.guide:162` `do 81919 at 48.5,40.9 mobs 221740 useitem 220216 only hunter druid`
+- `blasted_lands_full_zone.guide:190` `turnin 81919 only hunter druid`
+- `stranglethorn_vale_full_zone.guide:125` `accept 78823 only hunter at 12.6,75.5`
+- `stranglethorn_vale_full_zone.guide:126` `do 78823 only hunter at 12.6,75.5`
+- `stranglethorn_vale_full_zone.guide:421` `turnin 78823 only hunter`
+- `stranglethorn_vale_full_zone.guide:422` `accept 78830 only hunter`
+- `stranglethorn_vale_full_zone.guide:819` `do 78830 only hunter`
+- `stranglethorn_vale_full_zone.guide:919` `turnin 78830 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:79` `accept 8151 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:115` `turnin 8151 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:117` `accept 8153 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:131` `turnin 8153 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:132` `accept 8231 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:155` `turnin 8231 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:156` `accept 8232 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:379` `do 8232 only hunter`
+- `temple_of_atalhakkar_dungeon.guide:415` `turnin 8232 only hunter`
+- `zephras_isle_full_zone.guide:81` `accept 92482 only windshaper hunter`
+- `zephras_isle_full_zone.guide:86` `turnin 92482 only windshaper hunter`
+- `zephras_isle_full_zone.guide:259` `accept 94978 nopre only windshaper hunter`
+- `zephras_isle_full_zone.guide:261` `do 94978 mobs 254588 at 53.7,73.2 "Tame a Windsong Crawler with the Taming Rod" only windshaper hunter`
+- `zephras_isle_full_zone.guide:262` `turnin 94978 only windshaper hunter`
+- `zephras_isle_full_zone.guide:263` `accept 94979 only windshaper hunter`
+- `zephras_isle_full_zone.guide:264` `do 94979 mobs 251707 at 56.0,71.2 "Tame an Ornery Galestrider with the Taming Rod" only windshaper hunter`
+- `zephras_isle_full_zone.guide:265` `turnin 94979 only windshaper hunter`
+- `zephras_isle_full_zone.guide:266` `accept 94013 only windshaper hunter`
+- `zephras_isle_full_zone.guide:267` `do 94013 mobs 250874 at 56.0,70.7 "Tame a Vuldren Alpha with the Taming Rod" only windshaper hunter`
+- `zephras_isle_full_zone.guide:268` `turnin 94013 only windshaper hunter`
+- `zephras_isle_full_zone.guide:269` `accept 94050 only windshaper hunter`
+- `zephras_isle_full_zone.guide:270` `turnin 94050 only windshaper hunter`
+
+#### Rogue: 98 lines
+
+- `alterac_mountains_full_zone.guide:113` `accept 6681 only rogue at 43.9,54.6 icon text "Read the Elegant Letter: it starts The Manor, Ravenholdt"`
+- `alterac_mountains_full_zone.guide:115` `accept 8233 only rogue`
+- `alterac_mountains_full_zone.guide:160` `do 6681 only rogue icon text "Pass the Rite of Cunning on the way up to Ravenholdt Manor"`
+- `alterac_mountains_full_zone.guide:162` `turnin 6681 only rogue`
+- `alterac_mountains_full_zone.guide:163` `accept 96779 only rogue`
+- `alterac_mountains_full_zone.guide:165` `accept 96781 only rogue`
+- `alterac_mountains_full_zone.guide:166` `accept 96783 only rogue`
+- `alterac_mountains_full_zone.guide:167` `turnin 8233 only rogue`
+- `alterac_mountains_full_zone.guide:168` `accept 8234 only rogue`
+- `alterac_mountains_full_zone.guide:170` `accept 80526 only rogue`
+- `alterac_mountains_full_zone.guide:172` `turnin 80526 only rogue`
+- `alterac_mountains_full_zone.guide:173` `accept 80411 only rogue`
+- `alterac_mountains_full_zone.guide:178` `do 96779 only rogue`
+- `alterac_mountains_full_zone.guide:262` `do 96781 only rogue`
+- `alterac_mountains_full_zone.guide:348` `turnin 96783 only rogue`
+- `alterac_mountains_full_zone.guide:350` `accept 96784 only rogue`
+- `alterac_mountains_full_zone.guide:356` `turnin 96784 only rogue`
+- `alterac_mountains_full_zone.guide:358` `accept 96785 only rogue`
+- `alterac_mountains_full_zone.guide:359` `do 96785 only rogue`
+- `alterac_mountains_full_zone.guide:361` `turnin 96785 only rogue`
+- `alterac_mountains_full_zone.guide:362` `accept 96786 only rogue`
+- `alterac_mountains_full_zone.guide:363` `do 96786 only rogue`
+- `alterac_mountains_full_zone.guide:403` `do 80411 only rogue at 38.7,20.0 "Take the Talisman of Kazdor from the Spellbound War Chest inside Zul'Farrak"`
+- `alterac_mountains_full_zone.guide:409` `turnin 8234 only rogue at 28,50`
+- `alterac_mountains_full_zone.guide:410` `accept 8235 only rogue at 28,50`
+- `alterac_mountains_full_zone.guide:412` `do 8235 only rogue`
+- `alterac_mountains_full_zone.guide:414` `turnin 8235 only rogue at 28,50`
+- `alterac_mountains_full_zone.guide:415` `accept 8236 only rogue at 28,50`
+- `alterac_mountains_full_zone.guide:435` `turnin 96779 only rogue`
+- `alterac_mountains_full_zone.guide:436` `turnin 96781 only rogue`
+- `alterac_mountains_full_zone.guide:437` `turnin 96786 only rogue`
+- `alterac_mountains_full_zone.guide:438` `turnin 80411 only rogue`
+- `alterac_mountains_full_zone.guide:439` `accept 80453 only rogue after 80411`
+- `alterac_mountains_full_zone.guide:440` `turnin 80453 only rogue`
+- `alterac_mountains_full_zone.guide:442` `accept 80454 only rogue after 80453`
+- `alterac_mountains_full_zone.guide:454` `turnin 80454 only rogue`
+- `alterac_mountains_full_zone.guide:456` `accept 80455 only rogue after 80454`
+- `alterac_mountains_full_zone.guide:467` `turnin 80455 only rogue`
+- `azshara_full_zone.guide:80` `accept 8233 only rogue`
+- `azshara_full_zone.guide:85` `turnin 8233 only rogue`
+- `azshara_full_zone.guide:87` `accept 8234 only rogue`
+- `azshara_full_zone.guide:325` `turnin 8234 only rogue at 28,50`
+- `azshara_full_zone.guide:326` `accept 8235 only rogue at 28,50`
+- `azshara_full_zone.guide:362` `do 8235 only rogue`
+- `azshara_full_zone.guide:389` `turnin 8235 only rogue at 28,50`
+- `azshara_full_zone.guide:390` `accept 8236 only rogue at 28,50`
+- `hillsbrad_foothills_full_zone.guide:96` `accept 2479 only rogue`
+- `hillsbrad_foothills_full_zone.guide:98` `accept 6681 only rogue at 43.0,53.7 icon use "Get an Elegant Letter from a rogue trainer and read it: it starts a quest"`
+- `hillsbrad_foothills_full_zone.guide:155` `turnin 2479 only rogue`
+- `hillsbrad_foothills_full_zone.guide:156` `accept 2480 only rogue`
+- `hillsbrad_foothills_full_zone.guide:157` `do 2480 at 61.6,19.2 only rogue`
+- `hillsbrad_foothills_full_zone.guide:159` `turnin 2480 only rogue`
+- `hillsbrad_foothills_full_zone.guide:197` `do 6681 only rogue icon text "Pass the Rite of Cunning on the path up to Ravenholdt Manor"`
+- `hillsbrad_foothills_full_zone.guide:200` `turnin 6681 only rogue`
+- `hillsbrad_foothills_full_zone.guide:202` `accept 96779 only rogue`
+- `hillsbrad_foothills_full_zone.guide:208` `do 96779 only rogue`
+- `hillsbrad_foothills_full_zone.guide:337` `turnin 96779 only rogue`
+- `scarlet_monastery_dungeon.guide:138` `accept 78261 only rogue`
+- `scarlet_monastery_dungeon.guide:140` `do 78261 only rogue at 44.8,67.8`
+- `scarlet_monastery_dungeon.guide:142` `turnin 78261 only rogue`
+- `scarlet_monastery_dungeon.guide:150` `accept 78307 only rogue at 68.2,38.3`
+- `scarlet_monastery_dungeon.guide:157` `turnin 78307 only rogue`
+- `scarlet_monastery_dungeon.guide:159` `accept 78676 only rogue`
+- `scarlet_monastery_dungeon.guide:169` `do 78676 only rogue`
+- `scarlet_monastery_dungeon.guide:219` `turnin 78676 only rogue`
+- `shadowfang_keep_dungeon.guide:68` `accept 78261 only rogue`
+- `shadowfang_keep_dungeon.guide:87` `do 78261 only rogue at 44.8,67.8`
+- `shadowfang_keep_dungeon.guide:89` `turnin 78261 only rogue`
+- `shadowfang_keep_dungeon.guide:92` `accept 78307 only rogue at 68.2,38.3 in Undercity`
+- `shadowfang_keep_dungeon.guide:94` `turnin 78307 only rogue`
+- `silverpine_forest_full_zone.guide:104` `accept 80454 only rogue after 80453`
+- `silverpine_forest_full_zone.guide:352` `turnin 80454 only rogue`
+- `silverpine_forest_full_zone.guide:354` `accept 80455 only rogue`
+- `silverpine_forest_full_zone.guide:355` `accept 78261 only rogue`
+- `silverpine_forest_full_zone.guide:467` `turnin 80455 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:91` `accept 8233 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:101` `turnin 8233 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:103` `accept 8234 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:144` `turnin 8234 only rogue at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:146` `accept 8235 only rogue at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:151` `do 8235 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:162` `turnin 8235 only rogue at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:163` `accept 8236 only rogue at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:381` `do 8236 only rogue`
+- `temple_of_atalhakkar_dungeon.guide:410` `turnin 8236 only rogue`
+- `zephras_isle_full_zone.guide:82` `accept 92483 only windshaper rogue`
+- `zephras_isle_full_zone.guide:90` `turnin 92483 only windshaper rogue`
+- `zulfarrak_dungeon.guide:90` `accept 80526 only rogue`
+- `zulfarrak_dungeon.guide:92` `turnin 80526 only rogue`
+- `zulfarrak_dungeon.guide:93` `accept 80411 only rogue`
+- `zulfarrak_dungeon.guide:174` `do 80411 only rogue`
+- `zulfarrak_dungeon.guide:206` `turnin 80411 only rogue`
+- `zulfarrak_dungeon.guide:207` `accept 80453 only rogue after 80411`
+- `zulfarrak_dungeon.guide:208` `turnin 80453 only rogue`
+- `zulfarrak_dungeon.guide:210` `accept 80454 only rogue after 80453`
+- `zulfarrak_dungeon.guide:214` `turnin 80454 only rogue`
+- `zulfarrak_dungeon.guide:216` `accept 80455 only rogue after 80454`
+- `zulfarrak_dungeon.guide:219` `turnin 80455 only rogue`
+
+#### Priest: 15 lines
+
+- `eastern_plaguelands_full_zone.guide:242` `accept 7621 only priest`
+- `eastern_plaguelands_full_zone.guide:244` `turnin 7621 only priest`
+- `eastern_plaguelands_full_zone.guide:245` `accept 7622 only priest`
+- `eastern_plaguelands_full_zone.guide:246` `do 7622 at 17.4,12.2 only priest "Save 50 Peasants before 15 are slain"`
+- `eastern_plaguelands_full_zone.guide:248` `turnin 7622 only priest`
+- `temple_of_atalhakkar_dungeon.guide:83` `accept 8254 only priest`
+- `temple_of_atalhakkar_dungeon.guide:119` `turnin 8254 only priest`
+- `temple_of_atalhakkar_dungeon.guide:121` `accept 8255 only priest`
+- `temple_of_atalhakkar_dungeon.guide:125` `do 8255 only priest at 50.0,27.0`
+- `temple_of_atalhakkar_dungeon.guide:134` `turnin 8255 only priest`
+- `temple_of_atalhakkar_dungeon.guide:135` `accept 8256 only priest`
+- `temple_of_atalhakkar_dungeon.guide:136` `turnin 8256 only priest`
+- `temple_of_atalhakkar_dungeon.guide:138` `accept 8257 only priest`
+- `temple_of_atalhakkar_dungeon.guide:385` `do 8257 only priest`
+- `temple_of_atalhakkar_dungeon.guide:420` `turnin 8257 only priest`
+
+#### Shaman: 111 lines
+
+- `alterac_mountains_full_zone.guide:123` `accept 79442 only shaman`
+- `alterac_mountains_full_zone.guide:204` `turnin 79442 only shaman`
+- `alterac_mountains_full_zone.guide:205` `accept 79365 only shaman`
+- `alterac_mountains_full_zone.guide:353` `do 8411.3 at 25.6,30.5 mobs 2760 only shaman`
+- `alterac_mountains_full_zone.guide:365` `do 8411.2 at 35.7,58.1 mobs 2592 only shaman`
+- `alterac_mountains_full_zone.guide:369` `do 8411.1 at 52.3,50.3 mobs 2762 only shaman`
+- `alterac_mountains_full_zone.guide:374` `do 8411.4 at 66.7,30.6 mobs 2761 only shaman`
+- `alterac_mountains_full_zone.guide:399` `turnin 79365 only shaman`
+- `alterac_mountains_full_zone.guide:432` `turnin 8411 only shaman`
+- `alterac_mountains_full_zone.guide:433` `accept 8412 only shaman`
+- `alterac_mountains_full_zone.guide:468` `turnin 8412 only shaman`
+- `alterac_mountains_full_zone.guide:469` `accept 8413 only shaman`
+- `ashenvale_full_zone.guide:91` `accept 1534 only shaman`
+- `ashenvale_full_zone.guide:265` `do 1534 only shaman icon use`
+- `ashenvale_full_zone.guide:310` `turnin 1534 only shaman`
+- `badlands_full_zone.guide:100` `accept 79361 only shaman`
+- `badlands_full_zone.guide:155` `do 79361.3 bg only shaman`
+- `blackrock_spire_dungeon.guide:148` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:338` `do 5127.1 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:340` `do 5127.2 only warrior paladin shaman`
+- `blackrock_spire_dungeon.guide:381` `turnin 5127 only warrior paladin shaman`
+- `dustwallow_marsh_full_zone.guide:113` `accept 79361 only shaman`
+- `dustwallow_marsh_full_zone.guide:188` `do 79361.1 bg only shaman`
+- `dustwallow_marsh_full_zone.guide:191` `do 79361.1 only shaman`
+- `hillsbrad_foothills_22_24.guide:150` `do 1536 only shaman`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:206` `do 63 only shaman`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:208` `turnin 63 only shaman`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:210` `accept 100 only shaman`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:211` `turnin 100 only shaman`
+- `hillsbrad_foothills_arathi_highlands_30_33.guide:213` `accept 96 only shaman`
+- `hillsbrad_foothills_full_zone.guide:104` `accept 1536 only shaman`
+- `hillsbrad_foothills_full_zone.guide:179` `do 1536 only shaman`
+- `hillsbrad_foothills_full_zone.guide:561` `turnin 1536 only shaman`
+- `razorfen_kraul_dungeon.guide:66` `accept 1531 only shaman`
+- `razorfen_kraul_dungeon.guide:99` `turnin 1531 only shaman`
+- `razorfen_kraul_dungeon.guide:101` `accept 79360 npc 4722 only shaman`
+- `razorfen_kraul_dungeon.guide:122` `do 79360 only shaman`
+- `razorfen_kraul_dungeon.guide:134` `turnin 79360 npc 4722 only shaman`
+- `razorfen_kraul_dungeon.guide:135` `accept 79364 only shaman`
+- `razorfen_kraul_dungeon.guide:137` `turnin 79364 npc 5905 only shaman`
+- `scholomance_dungeon.guide:118` `accept 7667 only shaman`
+- `scholomance_dungeon.guide:120` `do 7667 only shaman`
+- `scholomance_dungeon.guide:122` `turnin 7667 only shaman`
+- `scholomance_dungeon.guide:123` `accept 8258 only shaman`
+- `scholomance_dungeon.guide:220` `do 8258 only shaman`
+- `scholomance_dungeon.guide:312` `turnin 8258 only shaman`
+- `silverpine_forest_full_zone.guide:98` `accept 63 only shaman`
+- `silverpine_forest_full_zone.guide:178` `do 63 only shaman`
+- `silverpine_forest_full_zone.guide:180` `turnin 63 only shaman`
+- `silverpine_forest_full_zone.guide:182` `accept 100 only shaman`
+- `silverpine_forest_full_zone.guide:183` `turnin 100 only shaman`
+- `silverpine_forest_full_zone.guide:185` `accept 96 only shaman`
+- `silverpine_forest_full_zone.guide:477` `turnin 96 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:316` `do 8411.3 at 25.6,30.5 mobs 2760 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:318` `do 8411.2 at 35.7,58.1 mobs 2592 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:320` `do 8411.1 at 52.3,50.3 mobs 2762 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:322` `do 8411.4 at 66.7,30.6 mobs 2761 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:326` `turnin 8411 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:327` `accept 8412 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:337` `turnin 8412 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:338` `accept 8413 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:369` `do 8413 only shaman`
+- `temple_of_atalhakkar_dungeon.guide:409` `turnin 8413 only shaman`
+- `the_barrens_stonetalon_mountains_ashenvale_24_28.guide:178` `turnin 1536 only shaman`
+- `the_barrens_stonetalon_mountains_ashenvale_24_28.guide:180` `accept 1534 only shaman`
+- `the_barrens_stonetalon_mountains_ashenvale_24_28.guide:433` `do 1534 only shaman icon use`
+- `thousand_needles_28_30.guide:100` `turnin 1534 only shaman`
+- `thousand_needles_28_30.guide:102` `accept 220 only shaman`
+- `thousand_needles_28_30.guide:274` `turnin 220 only shaman`
+- `thousand_needles_28_30.guide:275` `accept 63 only shaman`
+- `thousand_needles_full_zone.guide:96` `accept 1531 only shaman`
+- `thousand_needles_full_zone.guide:177` `turnin 1531 only shaman`
+- `thousand_needles_full_zone.guide:193` `accept 79360 only shaman`
+- `thousand_needles_full_zone.guide:340` `do 79360 at 42.9,90.2 only shaman "Loot the Tattered Note from Charlga Razorflank inside Razorfen Kraul"`
+- `thousand_needles_full_zone.guide:365` `turnin 79360 npc 4722 only shaman`
+- `thousand_needles_full_zone.guide:366` `accept 79364 only shaman`
+- `thousand_needles_full_zone.guide:371` `turnin 79364 npc 5905 only shaman`
+- `thousand_needles_full_zone.guide:372` `accept 79361 only shaman`
+- `thousand_needles_full_zone.guide:400` `do 79361.4 only shaman`
+- `thousand_needles_full_zone.guide:420` `do 79361.2 only shaman`
+- `thousand_needles_full_zone.guide:427` `do 79361.3 only shaman`
+- `thousand_needles_full_zone.guide:514` `do 79361.1 only shaman`
+- `thousand_needles_full_zone.guide:544` `turnin 79361 npc 5905 only shaman`
+- `thousand_needles_full_zone.guide:545` `accept 79366 only shaman`
+- `thousand_needles_full_zone.guide:546` `do 79366 only shaman`
+- `thousand_needles_full_zone.guide:548` `turnin 79366 only shaman`
+- `thousand_needles_full_zone.guide:549` `accept 79442 only shaman`
+- `thousand_needles_full_zone.guide:561` `turnin 79442 only shaman`
+- `winterspring_full_zone.guide:209` `accept 5127 skill Blacksmithing 270 only warrior paladin shaman`
+- `zephras_isle_full_zone.guide:83` `accept 92484 only windshaper shaman`
+- `zephras_isle_full_zone.guide:88` `turnin 92484 only windshaper shaman`
+- `zephras_isle_full_zone.guide:116` `accept 92466 only windshaper shaman`
+- `zephras_isle_full_zone.guide:121` `do 92466 bg mobs 251145 251448 only windshaper shaman`
+- `zephras_isle_full_zone.guide:128` `turnin 92466 only windshaper shaman`
+- `zephras_isle_full_zone.guide:129` `accept 92467 after 92466 only windshaper shaman`
+- `zephras_isle_full_zone.guide:130` `do 92467 at 49.7,23.8 icon use "Drink the Earth Sapta at the Rise of Spirits" only windshaper shaman`
+- `zephras_isle_full_zone.guide:131` `turnin 92467 only windshaper shaman`
+- `zephras_isle_full_zone.guide:132` `accept 92468 only windshaper shaman`
+- `zephras_isle_full_zone.guide:133` `turnin 92468 only windshaper shaman`
+- `zephras_isle_full_zone.guide:275` `accept 97243 npc 252382 only windshaper shaman`
+- `zephras_isle_full_zone.guide:277` `turnin 97243 only windshaper shaman`
+- `zephras_isle_full_zone.guide:278` `accept 97244 only windshaper shaman`
+- `zephras_isle_full_zone.guide:279` `do 97244 only windshaper shaman`
+- `zephras_isle_full_zone.guide:280` `turnin 97244 only windshaper shaman`
+- `zephras_isle_full_zone.guide:281` `accept 97245 only windshaper shaman`
+- `zephras_isle_full_zone.guide:282` `do 97245 only windshaper shaman`
+- `zephras_isle_full_zone.guide:283` `turnin 97245 only windshaper shaman`
+- `zephras_isle_full_zone.guide:284` `accept 97257 only windshaper shaman`
+- `zephras_isle_full_zone.guide:285` `do 97257.1 icon use "Wait for Olariaan's ritual at the Brazier of Offering" only windshaper shaman`
+- `zephras_isle_full_zone.guide:286` `do 97257.2 icon use "Carry the Eternal Flame to the brazier in Valanaar before the timer ends" only windshaper shaman`
+- `zephras_isle_full_zone.guide:287` `turnin 97257 only windshaper shaman`
+
+#### Mage: 88 lines
+
+- `ashenvale_full_zone.guide:79` `accept 1944 only mage`
+- `ashenvale_full_zone.guide:233` `do 1944 only mage`
+- `ashenvale_full_zone.guide:322` `turnin 1944 only mage`
+- `ashenvale_full_zone.guide:323` `accept 1945 only mage`
+- `ashenvale_full_zone.guide:350` `do 1945 only mage`
+- `ashenvale_full_zone.guide:358` `turnin 1945 only mage`
+- `ashenvale_full_zone.guide:360` `accept 1946 only mage`
+- `ashenvale_full_zone.guide:361` `turnin 1946 only mage`
+- `desolace_full_zone.guide:125` `accept 1953 only mage`
+- `desolace_full_zone.guide:139` `turnin 1953 only mage`
+- `desolace_full_zone.guide:141` `accept 1954 only mage`
+- `desolace_full_zone.guide:343` `do 1954 bg only mage`
+- `desolace_full_zone.guide:367` `do 1954 only mage at 80.3,77.6`
+- `desolace_full_zone.guide:406` `turnin 1954 only mage`
+- `dire_maul_dungeon.guide:163` `accept 7463 only mage`
+- `dire_maul_dungeon.guide:189` `do 7463 only mage`
+- `dire_maul_dungeon.guide:195` `turnin 7463 only mage`
+- `dustwallow_marsh_full_zone.guide:81` `accept 1947 1953 only mage`
+- `dustwallow_marsh_full_zone.guide:235` `turnin 1947 1953 only mage`
+- `dustwallow_marsh_full_zone.guide:236` `accept 1948 1949 only mage`
+- `dustwallow_marsh_full_zone.guide:237` `accept 1954 only mage`
+- `dustwallow_marsh_full_zone.guide:325` `do 1954 only mage`
+- `dustwallow_marsh_full_zone.guide:342` `turnin 1949 only mage`
+- `dustwallow_marsh_full_zone.guide:344` `accept 1950 only mage`
+- `dustwallow_marsh_full_zone.guide:345` `do 1950 only mage`
+- `dustwallow_marsh_full_zone.guide:347` `turnin 1950 only mage`
+- `dustwallow_marsh_full_zone.guide:348` `accept 1951 only mage`
+- `dustwallow_marsh_full_zone.guide:369` `do 1951 only mage at 82.6,33.8 "Take the book Rituals of Power inside the Scarlet Monastery"`
+- `dustwallow_marsh_full_zone.guide:373` `do 1948.2 only mage`
+- `dustwallow_marsh_full_zone.guide:375` `do 1948.1 only mage`
+- `dustwallow_marsh_full_zone.guide:390` `turnin 1948 1951 only mage`
+- `dustwallow_marsh_full_zone.guide:391` `accept 1952 only mage`
+- `dustwallow_marsh_full_zone.guide:392` `turnin 1952 only mage`
+- `dustwallow_marsh_full_zone.guide:393` `turnin 1954 only mage`
+- `dustwallow_marsh_full_zone.guide:394` `accept 1955 only mage`
+- `dustwallow_marsh_full_zone.guide:395` `do 1955.1 only mage`
+- `dustwallow_marsh_full_zone.guide:397` `turnin 1955 only mage`
+- `dustwallow_marsh_full_zone.guide:398` `accept 1956 only mage`
+- `dustwallow_marsh_full_zone.guide:413` `do 1956 only mage at 44.6,12.1 "Take an Obsidian Power Source from the Obsidian Sentinel inside Uldaman"`
+- `dustwallow_marsh_full_zone.guide:417` `turnin 1956 only mage`
+- `dustwallow_marsh_full_zone.guide:418` `accept 1957 only mage`
+- `dustwallow_marsh_full_zone.guide:419` `do 1957 only mage`
+- `dustwallow_marsh_full_zone.guide:421` `turnin 1957 only mage`
+- `dustwallow_marsh_full_zone.guide:422` `accept 1958 only mage`
+- `dustwallow_marsh_full_zone.guide:423` `turnin 1958 only mage`
+- `scarlet_monastery_dungeon.guide:78` `accept 1947 only mage`
+- `scarlet_monastery_dungeon.guide:86` `turnin 1947 only mage`
+- `scarlet_monastery_dungeon.guide:88` `accept 1949 only mage`
+- `scarlet_monastery_dungeon.guide:91` `turnin 1949 only mage`
+- `scarlet_monastery_dungeon.guide:93` `accept 1950 only mage`
+- `scarlet_monastery_dungeon.guide:94` `do 1950 only mage`
+- `scarlet_monastery_dungeon.guide:96` `turnin 1950 only mage`
+- `scarlet_monastery_dungeon.guide:97` `accept 1951 only mage`
+- `scarlet_monastery_dungeon.guide:185` `do 1951 only mage`
+- `scarlet_monastery_dungeon.guide:238` `turnin 1951 only mage`
+- `temple_of_atalhakkar_dungeon.guide:81` `accept 8250 only mage`
+- `temple_of_atalhakkar_dungeon.guide:110` `turnin 8250 only mage`
+- `temple_of_atalhakkar_dungeon.guide:112` `accept 8251 only mage at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:129` `do 8251 only mage at 56.5,28.0`
+- `temple_of_atalhakkar_dungeon.guide:141` `turnin 8251 only mage at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:142` `accept 8252 only mage at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:153` `do 8252 only mage`
+- `temple_of_atalhakkar_dungeon.guide:159` `turnin 8252 only mage at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:160` `accept 8253 only mage at 28,50`
+- `temple_of_atalhakkar_dungeon.guide:383` `do 8253 only mage`
+- `temple_of_atalhakkar_dungeon.guide:416` `turnin 8253 only mage at 28,50`
+- `thousand_needles_full_zone.guide:114` `accept 1949 only mage`
+- `thousand_needles_full_zone.guide:277` `turnin 1949 only mage`
+- `thousand_needles_full_zone.guide:279` `accept 1950 only mage`
+- `thousand_needles_full_zone.guide:280` `do 1950 only mage`
+- `thousand_needles_full_zone.guide:282` `turnin 1950 only mage`
+- `thousand_needles_full_zone.guide:283` `accept 1951 only mage`
+- `uldaman_dungeon.guide:81` `accept 1953 only mage`
+- `uldaman_dungeon.guide:96` `turnin 1953 only mage`
+- `uldaman_dungeon.guide:98` `accept 1954 only mage`
+- `uldaman_dungeon.guide:101` `do 1954 only mage at 80.3,77.6`
+- `uldaman_dungeon.guide:105` `turnin 1954 only mage`
+- `uldaman_dungeon.guide:106` `accept 1955 only mage`
+- `uldaman_dungeon.guide:107` `do 1955.1 only mage`
+- `uldaman_dungeon.guide:109` `turnin 1955 only mage`
+- `uldaman_dungeon.guide:110` `accept 1956 only mage`
+- `uldaman_dungeon.guide:138` `do 1956 only mage`
+- `uldaman_dungeon.guide:174` `turnin 1956 only mage`
+- `zulfarrak_dungeon.guide:86` `accept 82084 only mage`
+- `zulfarrak_dungeon.guide:108` `do 82084.1 only mage`
+- `zulfarrak_dungeon.guide:138` `do 82084.2 only mage`
+- `zulfarrak_dungeon.guide:158` `do 82084.3 only mage`
+- `zulfarrak_dungeon.guide:203` `turnin 82084 only mage`
+
+#### Warlock: 128 lines
+
+- `ashenvale_full_zone.guide:81` `accept 65610 only warlock`
+- `ashenvale_full_zone.guide:201` `do 65610 bg mobs 3782 3784 only warlock`
+- `ashenvale_full_zone.guide:213` `do 65610 mobs 3782 3784 only warlock`
+- `ashenvale_full_zone.guide:325` `turnin 65610 only warlock`
+- `ashenvale_full_zone.guide:327` `accept 65604 only warlock`
+- `ashenvale_full_zone.guide:328` `do 65604 at 49.4,50.0 only warlock`
+- `ashenvale_full_zone.guide:330` `turnin 65604 only warlock`
+- `blackfathom_deeps_dungeon.guide:51` `accept 1740 only warlock`
+- `blackfathom_deeps_dungeon.guide:80` `do 1740.1 only warlock`
+- `blackfathom_deeps_dungeon.guide:101` `do 1740.2 only warlock at 44.8,67.8 in Silverpine_Forest`
+- `blackfathom_deeps_dungeon.guide:105` `turnin 1740 only warlock`
+- `blasted_lands_full_zone.guide:142` `accept 7581 7582 only warlock`
+- `blasted_lands_full_zone.guide:262` `do 7582 only warlock`
+- `blasted_lands_full_zone.guide:266` `do 7581 at 64.8,30.2 only warlock "Loot 15 Satyr Blood from the Wildspawn satyrs of the Warpwood Quarter, inside Dire Maul"`
+- `blasted_lands_full_zone.guide:295` `turnin 7581 7582 only warlock`
+- `blasted_lands_full_zone.guide:296` `accept 7583 only warlock`
+- `blasted_lands_full_zone.guide:297` `do 7583 at 41.2,70.2 mobs 12396 useitem 18601 only warlock "Use the Glowing Crystal Prison on a Doomguard Commander in the Tainted Scar, then bring...`
+- `blasted_lands_full_zone.guide:299` `turnin 7583 only warlock`
+- `burning_steppes_full_zone.guide:88` `accept 7562 only warlock`
+- `burning_steppes_full_zone.guide:112` `turnin 7562 only warlock`
+- `burning_steppes_full_zone.guide:114` `accept 7563 only warlock`
+- `burning_steppes_full_zone.guide:209` `do 7563 only warlock`
+- `burning_steppes_full_zone.guide:230` `turnin 7563 only warlock`
+- `burning_steppes_full_zone.guide:231` `accept 7564 only warlock`
+- `burning_steppes_full_zone.guide:232` `turnin 7564 only warlock`
+- `burning_steppes_full_zone.guide:233` `accept 7623 only warlock after 7564`
+- `burning_steppes_full_zone.guide:235` `accept 7626 7627 7628 only warlock`
+- `burning_steppes_full_zone.guide:236` `do 7626 only warlock at 12.4,31.6`
+- `burning_steppes_full_zone.guide:238` `do 7627.1 only warlock at 12.4,31.6`
+- `burning_steppes_full_zone.guide:239` `do 7627.2 only warlock`
+- `burning_steppes_full_zone.guide:241` `do 7628 only warlock`
+- `burning_steppes_full_zone.guide:243` `turnin 7626 7627 7628 only warlock`
+- `burning_steppes_full_zone.guide:246` `turnin 7623 only warlock`
+- `burning_steppes_full_zone.guide:248` `accept 7624 only warlock`
+- `burning_steppes_full_zone.guide:249` `do 7624 only warlock`
+- `burning_steppes_full_zone.guide:250` `turnin 7624 only warlock`
+- `burning_steppes_full_zone.guide:251` `accept 7625 only warlock`
+- `burning_steppes_full_zone.guide:252` `do 7625 only warlock at 40.8,48.4`
+- `burning_steppes_full_zone.guide:256` `turnin 7625 only warlock`
+- `burning_steppes_full_zone.guide:257` `accept 7629 7630 only warlock`
+- `burning_steppes_full_zone.guide:258` `do 7630 only warlock at 12.4,31.6`
+- `burning_steppes_full_zone.guide:259` `do 7629 only warlock at 69.0,73.0 in Western_Plaguelands "Use the Imp in a Jar at the alchemy lab inside Scholomance"`
+- `burning_steppes_full_zone.guide:261` `turnin 7629 7630 only warlock`
+- `burning_steppes_full_zone.guide:262` `accept 7631 only warlock`
+- `desolace_full_zone.guide:115` `accept 4967 only warlock`
+- `desolace_full_zone.guide:131` `turnin 4967 only warlock`
+- `desolace_full_zone.guide:133` `accept 1799 only warlock`
+- `desolace_full_zone.guide:135` `accept 4783 only warlock`
+- `desolace_full_zone.guide:243` `do 4783.1 bg only warlock`
+- `desolace_full_zone.guide:249` `do 4783.1 only warlock`
+- `desolace_full_zone.guide:341` `do 4783.2 bg only warlock`
+- `desolace_full_zone.guide:342` `do 1799 bg only warlock`
+- `desolace_full_zone.guide:348` `do 4783.2 only warlock`
+- `desolace_full_zone.guide:365` `do 1799 only warlock at 80.3,77.6`
+- `desolace_full_zone.guide:402` `turnin 4783 only warlock`
+- `desolace_full_zone.guide:405` `turnin 1799 only warlock`
+- `dustwallow_marsh_full_zone.guide:84` `accept 4967 only warlock`
+- `dustwallow_marsh_full_zone.guide:95` `turnin 4967 only warlock`
+- `dustwallow_marsh_full_zone.guide:97` `accept 1799 only warlock`
+- `dustwallow_marsh_full_zone.guide:102` `do 1799 only warlock`
+- `dustwallow_marsh_full_zone.guide:104` `do 4962 only warlock`
+- `dustwallow_marsh_full_zone.guide:108` `turnin 4962 only warlock`
+- `dustwallow_marsh_full_zone.guide:239` `turnin 1799 only warlock`
+- `dustwallow_marsh_full_zone.guide:240` `accept 4961 only warlock`
+- `dustwallow_marsh_full_zone.guide:241` `do 4961 only warlock`
+- `dustwallow_marsh_full_zone.guide:243` `turnin 4961 only warlock`
+- `dustwallow_marsh_full_zone.guide:244` `accept 4976 only warlock`
+- `dustwallow_marsh_full_zone.guide:316` `turnin 4976 only warlock`
+- `hillsbrad_foothills_full_zone.guide:117` `accept 1803 only warlock`
+- `hillsbrad_foothills_full_zone.guide:387` `do 1803.1 only warlock`
+- `shadowfang_keep_dungeon.guide:56` `accept 1740 only warlock`
+- `shadowfang_keep_dungeon.guide:77` `do 1740.2 only warlock`
+- `shadowfang_keep_dungeon.guide:97` `do 1740.1 only warlock at 14.5,14.2 in Ashenvale`
+- `shadowfang_keep_dungeon.guide:99` `turnin 1740 only warlock`
+- `silverpine_forest_full_zone.guide:122` `accept 1472 only warlock`
+- `silverpine_forest_full_zone.guide:370` `do 65593.1 only warlock`
+- `silverpine_forest_full_zone.guide:409` `do 1476.1 only warlock`
+- `silverpine_forest_full_zone.guide:471` `do 1476.2 only warlock`
+- `silverpine_forest_full_zone.guide:478` `do 65593.2 only warlock`
+- `silverpine_forest_full_zone.guide:484` `turnin 1476 only warlock`
+- `silverpine_forest_full_zone.guide:485` `accept 1474 only warlock`
+- `silverpine_forest_full_zone.guide:488` `turnin 1474 only warlock`
+- `silverpine_forest_full_zone.guide:489` `turnin 65593 only warlock`
+- `silverpine_forest_full_zone.guide:490` `accept 65597 only warlock`
+- `silverpine_forest_full_zone.guide:492` `turnin 65597 only warlock`
+- `stonetalon_mountains_full_zone.guide:82` `accept 1507 only warlock`
+- `stonetalon_mountains_full_zone.guide:84` `turnin 1507 only warlock`
+- `stonetalon_mountains_full_zone.guide:85` `accept 1508 only warlock`
+- `stonetalon_mountains_full_zone.guide:86` `turnin 1508 only warlock`
+- `stonetalon_mountains_full_zone.guide:87` `accept 1509 only warlock`
+- `stonetalon_mountains_full_zone.guide:97` `turnin 1509 only warlock`
+- `stonetalon_mountains_full_zone.guide:98` `accept 1510 only warlock`
+- `stonetalon_mountains_full_zone.guide:150` `turnin 1510 only warlock`
+- `stonetalon_mountains_full_zone.guide:151` `accept 1511 only warlock`
+- `stonetalon_mountains_full_zone.guide:292` `turnin 1511 only warlock`
+- `stonetalon_mountains_full_zone.guide:294` `accept 1515 only warlock`
+- `stonetalon_mountains_full_zone.guide:295` `turnin 1515 only warlock`
+- `stonetalon_mountains_full_zone.guide:296` `accept 1512 only warlock`
+- `stonetalon_mountains_full_zone.guide:304` `turnin 1512 only warlock`
+- `stonetalon_mountains_full_zone.guide:305` `accept 1513 only warlock`
+- `stonetalon_mountains_full_zone.guide:307` `do 1513 at 49.4,50.0 mobs 5677 icon kill only warlock "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"`
+- `stonetalon_mountains_full_zone.guide:309` `turnin 1513 only warlock`
+- `stranglethorn_vale_full_zone.guide:209` `accept 4781 only warlock`
+- `stranglethorn_vale_full_zone.guide:210` `do 4781 only warlock at 62.5,35.5 icon text "Have a Gold Bar in your bags"`
+- `stranglethorn_vale_full_zone.guide:771` `accept 4782 late only warlock`
+- `stranglethorn_vale_full_zone.guide:847` `turnin 4782 only warlock`
+- `swamp_of_sorrows_full_zone.guide:167` `accept 7562 only warlock`
+- `swamp_of_sorrows_full_zone.guide:310` `turnin 7562 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:172` `turnin 8419 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:174` `accept 8421 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:176` `do 8421.1 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:178` `do 8421.2 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:180` `turnin 8421 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:181` `accept 8422 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:371` `do 8422 only warlock`
+- `temple_of_atalhakkar_dungeon.guide:422` `turnin 8422 only warlock`
+- `thousand_needles_full_zone.guide:89` `accept 1801 only warlock`
+- `thousand_needles_full_zone.guide:102` `turnin 1801 only warlock`
+- `thousand_needles_full_zone.guide:103` `accept 1803 only warlock`
+- `thousand_needles_full_zone.guide:167` `do 1803.2 only warlock`
+- `thousand_needles_full_zone.guide:432` `do 1803.1 only warlock`
+- `thousand_needles_full_zone.guide:440` `turnin 1803 only warlock`
+- `thousand_needles_full_zone.guide:441` `accept 1805 only warlock`
+- `thousand_needles_full_zone.guide:459` `do 1805 only warlock`
+- `thousand_needles_full_zone.guide:479` `turnin 1805 only warlock`
+- `thousand_needles_full_zone.guide:480` `accept 1795 only warlock`
+- `thousand_needles_full_zone.guide:481` `do 1795 only warlock`
+- `thousand_needles_full_zone.guide:482` `turnin 1795 only warlock`
+
+#### Druid: 45 lines
+
+- `azshara_full_zone.guide:113` `accept 81924 only druid`
+- `azshara_full_zone.guide:158` `do 81924.3 only druid`
+- `blasted_lands_full_zone.guide:119` `accept 81919 only hunter druid`
+- `blasted_lands_full_zone.guide:162` `do 81919 at 48.5,40.9 mobs 221740 useitem 220216 only hunter druid`
+- `blasted_lands_full_zone.guide:190` `turnin 81919 only hunter druid`
+- `feralas_full_zone.guide:214` `accept 81924 only druid`
+- `feralas_full_zone.guide:223` `do 81924.1 only druid`
+- `feralas_full_zone.guide:276` `do 81924.2 only druid`
+- `feralas_full_zone.guide:280` `do 81924.3 only druid`
+- `feralas_full_zone.guide:304` `turnin 81924 only druid`
+- `skyborne_starter.guide:401` `accept 94913 only horde druid`
+- `temple_of_atalhakkar_dungeon.guide:95` `accept 9063 only druid`
+- `temple_of_atalhakkar_dungeon.guide:233` `turnin 9063 only druid`
+- `temple_of_atalhakkar_dungeon.guide:235` `accept 9052 only druid`
+- `temple_of_atalhakkar_dungeon.guide:237` `do 9052.2 bg only druid`
+- `temple_of_atalhakkar_dungeon.guide:244` `do 9052.1 only druid`
+- `temple_of_atalhakkar_dungeon.guide:249` `do 9052.2 only druid at 51.1,47.0`
+- `temple_of_atalhakkar_dungeon.guide:250` `turnin 9052 only druid`
+- `temple_of_atalhakkar_dungeon.guide:251` `accept 9051 only druid`
+- `temple_of_atalhakkar_dungeon.guide:252` `do 9051 only druid icon use "Stab a Devilsaur with the Devilsaur Barb"`
+- `temple_of_atalhakkar_dungeon.guide:254` `turnin 9051 only druid`
+- `temple_of_atalhakkar_dungeon.guide:255` `accept 9053 only druid`
+- `temple_of_atalhakkar_dungeon.guide:367` `do 9053 only druid`
+- `temple_of_atalhakkar_dungeon.guide:434` `turnin 9053 only druid`
+- `the_hinterlands_full_zone.guide:78` `accept 81924 only druid`
+- `the_hinterlands_full_zone.guide:180` `do 81924.2 only druid`
+- `ungoro_crater_full_zone.guide:100` `accept 9063 only druid`
+- `ungoro_crater_full_zone.guide:119` `turnin 9063 only druid`
+- `ungoro_crater_full_zone.guide:120` `accept 9052 only druid`
+- `ungoro_crater_full_zone.guide:125` `do 9052.2 bg only druid`
+- `ungoro_crater_full_zone.guide:217` `do 9052.1 bg only druid`
+- `ungoro_crater_full_zone.guide:222` `do 9052.1 only druid`
+- `ungoro_crater_full_zone.guide:251` `do 9052.2 only druid at 51.1,47.0`
+- `ungoro_crater_full_zone.guide:292` `turnin 9052 only druid`
+- `ungoro_crater_full_zone.guide:293` `accept 9051 only druid`
+- `ungoro_crater_full_zone.guide:294` `do 9051 only druid icon use "Stab a Devilsaur with the Devilsaur Barb"`
+- `ungoro_crater_full_zone.guide:296` `turnin 9051 only druid`
+- `ungoro_crater_full_zone.guide:297` `accept 9053 only druid`
+- `zephras_isle_full_zone.guide:84` `accept 92485 only windshaper druid`
+- `zephras_isle_full_zone.guide:87` `turnin 92485 only windshaper druid`
+- `zephras_isle_full_zone.guide:273` `accept 94006 only windshaper druid`
+- `zephras_isle_full_zone.guide:344` `turnin 94006 only windshaper druid`
+- `zephras_isle_full_zone.guide:345` `accept 94638 only windshaper druid`
+- `zephras_isle_full_zone.guide:360` `do 94638 only windshaper druid`
+- `zephras_isle_full_zone.guide:387` `turnin 94638 only windshaper druid`
+
+### `only <class>` lines on quests with no class mask
+
+Quests a script keeps to a class although the data gives them no class mask (often a quest only one class can take for another reason):
+
+- 23 Ursangous's Paw (min 20): ashenvale_full_zone.guide, the_barrens_stonetalon_mountains_ashenvale_24_28.guide
+- 25 Stonetalon Standstill (min 23): ashenvale_full_zone.guide, the_barrens_stonetalon_mountains_ashenvale_24_28.guide
+- 2760 The Mithril Order (min 40): stranglethorn_vale_full_zone.guide
+- 2761 Smelt On, Smelt Off (min 40): stranglethorn_vale_full_zone.guide
+- 2762 The Great Silver Deceiver (min 40): stranglethorn_vale_full_zone.guide
+- 3762 Assisting Arch Druid Runetotem (min 47): ungoro_crater_53_54.guide, ungoro_crater_full_zone.guide
+- 3782 Morrowgrain Research (min 47): ungoro_crater_53_54.guide, ungoro_crater_full_zone.guide
+- 5127 The Demon Forge (min 55): blackrock_spire_dungeon.guide, winterspring_full_zone.guide
+- 78823 Terror of the Desert Skies (min 26): badlands_full_zone.guide, stranglethorn_vale_full_zone.guide
+- 84137 Mechanical Romance (min 55): tanaris_full_zone.guide
+- 84138 Frosty Favors (min 55): tanaris_full_zone.guide, winterspring_full_zone.guide
+- 84212 Bookin' it Back (min 58): burning_steppes_full_zone.guide, winterspring_full_zone.guide
+- 84319 Oh No Ye Don't! (min 54): eastern_plaguelands_full_zone.guide
+- 93030 The Knight of Mourning (min 50): blackmaw_hold_dungeon.guide, tirisfal_glades_full_zone.guide
+
+## What looks wrong or cannot be placed
+
+From the data alone; nothing was checked in game.
+
+### Class masks that look wrong
+
+A mask naming five classes or more is probably not a class quest:
+
+- 792 Vile Familiars (min 2, Horde): warrior, paladin, hunter, rogue, priest, shaman, mage, druid
+
+### Race masks that fit no race of the class
+
+By the client's race and class table (which does not know the two added races):
+
+- none
+
+### Not in the client's data
+
+149 of the 1056 quests are marked `in_client = 0` (each file says so on the quest): known from other sources only, so they may not exist in this game.
+
+### Givers, takers and objectives without a place
+
+#### giver without a spawn: 3
+
+- 7632 The Ancient Leaf (hunter; both): giver npc 12018 has no spawn
+- 79963 By The Light's Grace (paladin; Alliance): giver npc 217996 has no spawn
+- 79970 Aeonas the Vindicated (paladin; Alliance): giver npc 217996 has no spawn
+
+#### item objective without a source: 169
+
+- 1712 Cyclonian (warrior; both): objective 3: item 6851 Essence of the Exile has no source
+- 1796 Components for the Enchanted Gold Bloodrobe (warlock; both): objective 1: item 5770 Robes of Arcana has no source
+- 5301 The Art of the Armorsmith (warrior, paladin; Horde): objective 1: item 7937 Ornate Mithril Helm has no source
+- 5301 The Art of the Armorsmith (warrior, paladin; Horde): objective 2: item 7936 Ornate Mithril Boots has no source
+- 5301 The Art of the Armorsmith (warrior, paladin; Horde): objective 3: item 7935 Ornate Mithril Breastplate has no source
+- 7509 The Forging of Quel'Serrar (warrior, paladin; both): objective 1: item 18492 Treated Ancient Blade has no source
+- 7627 Wheel of the Black March (warlock; both): objective 1: item 14344 Large Brilliant Shard has no source
+- 7630 Arcanite (warlock; both): objective 1: item 12360 Arcanite Bar has no source
+- 7642 Collection of Goods (paladin; Alliance: Human, Dwarf): objective 4: item 12360 Arcanite Bar has no source
+- 7643 Ancient Equine Spirit (paladin; Alliance: Human, Dwarf): objective 1: item 18775 Manna-Enriched Horse Feed has no source
+- 7647 Judgment and Redemption (paladin; Alliance: Human, Dwarf): objective 1: item 18799 Charger's Redeemed Soul has no source
+- 8042 Strength of Mount Mugamba (warrior; both): objective 1: item 19574 Strength of Mugamba has no source
+- 8043 Strength of Mount Mugamba (warrior; both): objective 1: item 19575 Strength of Mugamba has no source
+- 8044 The Rage of Mugamba (warrior; both): objective 1: item 19576 Strength of Mugamba has no source
+- 8046 The Heathen's Brand (paladin; Alliance): objective 1: item 19579 Heathen's Brand has no source
+- 8047 The Heathen's Brand (paladin; Alliance): objective 1: item 19585 Heathen's Brand has no source
+- 8048 The Hero's Brand (paladin; Alliance): objective 1: item 19586 Heathen's Brand has no source
+- 8050 The Eye of Zuldazar (priest; both): objective 1: item 19591 The Eye of Zuldazar has no source
+- 8051 The Eye of Zuldazar (priest; both): objective 1: item 19592 The Eye of Zuldazar has no source
+- 8052 The All-Seeing Eye of Zuldazar (priest; both): objective 1: item 19593 The Eye of Zuldazar has no source
+- 8102 The Pebble of Kajaro (mage; both): objective 1: item 19598 Pebble of Kajaro has no source
+- 8103 The Pebble of Kajaro (mage; both): objective 1: item 19599 Pebble of Kajaro has no source
+- 8104 The Jewel of Kajaro (mage; both): objective 1: item 19600 Pebble of Kajaro has no source
+- 8107 Kezan's Taint (warlock; both): objective 1: item 19602 Kezan's Taint has no source
+- 8108 Kezan's Taint (warlock; both): objective 1: item 19603 Kezan's Taint has no source
+- 8109 Kezan's Unstoppable Taint (warlock; both): objective 1: item 19604 Kezan's Taint has no source
+- 8111 Enchanted South Seas Kelp (druid; both): objective 1: item 19610 Enchanted South Seas Kelp has no source
+- 8112 Enchanted South Seas Kelp (druid; both): objective 1: item 19611 Enchanted South Seas Kelp has no source
+- 8113 Pristine Enchanted South Seas Kelp (druid; both): objective 1: item 19612 Enchanted South Seas Kelp has no source
+- 8117 Vision of Voodress (shaman; Horde): objective 1: item 19606 Vision of Voodress has no source
+- 8118 Vision of Voodress (shaman; Horde): objective 1: item 19607 Vision of Voodress has no source
+- 8119 The Unmarred Vision of Voodress (shaman; Horde): objective 1: item 19608 Vision of Voodress has no source
+- 8142 Zandalarian Shadow Talisman (rogue; both): objective 1: item 19614 Zandalarian Shadow Talisman has no source
+- 8143 Zandalarian Shadow Talisman (rogue; both): objective 1: item 19615 Zandalarian Shadow Talisman has no source
+- 8144 Zandalarian Shadow Mastery Talisman (rogue; both): objective 1: item 19616 Zandalarian Shadow Talisman has no source
+- 8146 The Maelstrom's Tendril (hunter; both): objective 1: item 19618 Maelstrom's Tendril has no source
+- 8147 The Maelstrom's Tendril (hunter; both): objective 1: item 19619 Maelstrom's Tendril has no source
+- 8148 Maelstrom's Wrath (hunter; both): objective 1: item 19620 Maelstrom's Tendril has no source
+- 8989 The Right Piece of Lord Valthalak's Amulet (paladin, shaman, druid; both): objective 2: item 22048 Lord Valthalak's Amulet has no source
+- 8990 The Right Piece of Lord Valthalak's Amulet (warrior, rogue; both): objective 2: item 22048 Lord Valthalak's Amulet has no source
+- 8991 The Right Piece of Lord Valthalak's Amulet (priest, mage; both): objective 3: item 22048 Lord Valthalak's Amulet has no source
+- 8992 The Right Piece of Lord Valthalak's Amulet (hunter, warlock; both): objective 2: item 22048 Lord Valthalak's Amulet has no source
+- 9034 Dreadnaught Breastplate (warrior; both): objective 1: item 22349 Desecrated Breastplate has no source
+- 9034 Dreadnaught Breastplate (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9036 Dreadnaught Legplates (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9036 Dreadnaught Legplates (warrior; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9037 Dreadnaught Helmet (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9038 Dreadnaught Pauldrons (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9038 Dreadnaught Pauldrons (warrior; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9039 Dreadnaught Sabatons (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9039 Dreadnaught Sabatons (warrior; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9040 Dreadnaught Gauntlets (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9040 Dreadnaught Gauntlets (warrior; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9041 Dreadnaught Waistguard (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9041 Dreadnaught Waistguard (warrior; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9042 Dreadnaught Bracers (warrior; both): objective 3: item 12360 Arcanite Bar has no source
+- 9043 Redemption Tunic (paladin; both): objective 1: item 22350 Desecrated Tunic has no source
+- 9043 Redemption Tunic (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9043 Redemption Tunic (paladin; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9044 Redemption Legguards (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9045 Redemption Headpiece (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9045 Redemption Headpiece (paladin; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9046 Redemption Spaulders (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9047 Redemption Boots (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9047 Redemption Boots (paladin; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9048 Redemption Handguards (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9048 Redemption Handguards (paladin; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9049 Redemption Girdle (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9050 Redemption Wristguards (paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9050 Redemption Wristguards (paladin; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9054 Cryptstalker Tunic (hunter; both): objective 1: item 22350 Desecrated Tunic has no source
+- 9054 Cryptstalker Tunic (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9054 Cryptstalker Tunic (hunter; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9055 Cryptstalker Legguards (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9055 Cryptstalker Legguards (hunter; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9056 Cryptstalker Headpiece (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9057 Cryptstalker Spaulders (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9057 Cryptstalker Spaulders (hunter; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9058 Cryptstalker Boots (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9059 Cryptstalker Handguards (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9059 Cryptstalker Handguards (hunter; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9060 Cryptstalker Girdle (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9061 Cryptstalker Wristguards (hunter; both): objective 3: item 12360 Arcanite Bar has no source
+- 9061 Cryptstalker Wristguards (hunter; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9068 Earthshatter Tunic (shaman; both): objective 1: item 22350 Desecrated Tunic has no source
+- 9068 Earthshatter Tunic (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9068 Earthshatter Tunic (shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9069 Earthshatter Legguards (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9069 Earthshatter Legguards (shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9070 Earthshatter Headpiece (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9071 Earthshatter Spaulders (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9071 Earthshatter Spaulders (shaman; both): objective 4: item 14342 Mooncloth has no source
+- 9072 Earthshatter Boots (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9073 Earthshatter Handguards (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9073 Earthshatter Handguards (shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9074 Earthshatter Girdle (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9075 Earthshatter Wristguards (shaman; both): objective 3: item 12360 Arcanite Bar has no source
+- 9075 Earthshatter Wristguards (shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9077 Bonescythe Breastplate (rogue; both): objective 1: item 22349 Desecrated Breastplate has no source
+- 9077 Bonescythe Breastplate (rogue; both): objective 3: item 12360 Arcanite Bar has no source
+- 9077 Bonescythe Breastplate (rogue; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9078 Bonescythe Legplates (rogue; both): objective 3: item 12360 Arcanite Bar has no source
+- 9078 Bonescythe Legplates (rogue; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9079 Bonescythe Helmet (rogue; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9080 Bonescythe Pauldrons (rogue; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9081 Bonescythe Sabatons (rogue; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9082 Bonescythe Gauntlets (rogue; both): objective 3: item 12360 Arcanite Bar has no source
+- 9082 Bonescythe Gauntlets (rogue; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9083 Bonescythe Waistguard (rogue; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9084 Bonescythe Bracers (rogue; both): objective 3: item 12360 Arcanite Bar has no source
+- 9084 Bonescythe Bracers (rogue; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9086 Dreamwalker Tunic (druid; both): objective 1: item 22350 Desecrated Tunic has no source
+- 9086 Dreamwalker Tunic (druid; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9087 Dreamwalker Legguards (druid; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9088 Dreamwalker Headpiece (druid; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9089 Dreamwalker Spaulders (druid; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9090 Dreamwalker Boots (druid; both): objective 3: item 14342 Mooncloth has no source
+- 9090 Dreamwalker Boots (druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9091 Dreamwalker Handguards (druid; both): objective 3: item 15407 Cured Rugged Hide has no source
+- 9092 Dreamwalker Girdle (druid; both): objective 3: item 14342 Mooncloth has no source
+- 9092 Dreamwalker Girdle (druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9093 Dreamwalker Wristguards (druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9095 Frostfire Robe (mage; both): objective 1: item 22351 Desecrated Robe has no source
+- 9095 Frostfire Robe (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9096 Frostfire Leggings (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9097 Frostfire Circlet (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9098 Frostfire Shoulderpads (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9098 Frostfire Shoulderpads (mage; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9099 Frostfire Sandals (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9099 Frostfire Sandals (mage; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9100 Frostfire Gloves (mage; both): objective 3: item 14342 Mooncloth has no source
+- 9101 Frostfire Belt (mage; both): objective 4: item 14342 Mooncloth has no source
+- 9103 Plagueheart Robe (warlock; both): objective 1: item 22351 Desecrated Robe has no source
+- 9103 Plagueheart Robe (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9104 Plagueheart Leggings (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9105 Plagueheart Circlet (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9106 Plagueheart Shoulderpads (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9106 Plagueheart Shoulderpads (warlock; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9107 Plagueheart Sandals (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9107 Plagueheart Sandals (warlock; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9108 Plagueheart Gloves (warlock; both): objective 3: item 14342 Mooncloth has no source
+- 9109 Plagueheart Belt (warlock; both): objective 4: item 14342 Mooncloth has no source
+- 9111 Robe of Faith (priest; both): objective 1: item 22351 Desecrated Robe has no source
+- 9111 Robe of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9112 Leggings of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9113 Circlet of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9114 Shoulderpads of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9114 Shoulderpads of Faith (priest; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9115 Sandals of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9115 Sandals of Faith (priest; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9116 Gloves of Faith (priest; both): objective 3: item 14342 Mooncloth has no source
+- 9117 Belt of Faith (priest; both): objective 4: item 14342 Mooncloth has no source
+- 9234 Icebane Gauntlets (warrior, paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9235 Icebane Bracers (warrior, paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9236 Icebane Breastplate (warrior, paladin; both): objective 3: item 12360 Arcanite Bar has no source
+- 9241 Polar Bracers (rogue, druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9242 Polar Gloves (rogue, druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9243 Polar Tunic (rogue, druid; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9244 Icy Scale Bracers (hunter, shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9245 Icy Scale Gauntlets (hunter, shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 9246 Icy Scale Breastplate (hunter, shaman; both): objective 4: item 15407 Cured Rugged Hide has no source
+- 76160 Stalk With The Earthmother (warrior, shaman, druid; Horde: Tauren): objective 1: item 206175 Pine Salve has no source
+- 76240 Stalk With The Earthmother (warrior, shaman, druid; Horde: Tauren): objective 1: item 206345 Fish Chunks has no source
+- 81790 Materials of Significance (paladin; Alliance): objective 4: item 220169 Symbol of Faith has no source
+- 95036 A Moon-Kissed Blade (paladin; Horde: Undead): objective 2: item 267454 Trevan's Weapon Notes has no source
+- 95036 A Moon-Kissed Blade (paladin; Horde: Undead): objective 5: item 272448 Purified Kor Gem has no source
+- 95140 Old Fire-Eye (paladin; Horde: Undead): objective 2: item 268484 Moonsilver Blade has no source
+- 97179 Collection of Goods (paladin; Horde): objective 4: item 12360 Arcanite Bar has no source
+- 97185 Justice and Retribution (paladin; both): objective 1: item 276783 Spirit of Retribution has no source
+
+#### objective npc or object without a spawn: 4
+
+- 9257 Atiesh, Greatstaff of the Guardian (priest; both): objective 1: npc 16387 has no spawn
+- 9269 Atiesh, Greatstaff of the Guardian (druid; both): objective 1: npc 16387 has no spawn
+- 9270 Atiesh, Greatstaff of the Guardian (mage; both): objective 1: npc 16387 has no spawn
+- 9271 Atiesh, Greatstaff of the Guardian (warlock; both): objective 1: npc 16387 has no spawn
+
+#### taker without a spawn: 2
+
+- 79946 A Brother In Need (paladin; Alliance): taker npc 217996 has no spawn
+- 79963 By The Light's Grace (paladin; Alliance): taker npc 217996 has no spawn
+
+#### trigger objective without a place: 2
+
+- 1699 The Rethban Gauntlet (warrior; Alliance): objective 1: trigger without a place
+- 1719 The Affray (warrior; both): objective 2: trigger without a place
+
+An item objective without a source is often an item another quest of the chain gives, or one made by using a quest item; read the quest's text.
+
