@@ -11,6 +11,10 @@
 -- It is the guide named Dynamic.NAME, listed with the others (Guides window) and followed like
 -- them. Its steps are only kept current while it is the guide followed.
 --
+-- One quest can also have a guide of its own (Dynamic:Quest, the "Guide this quest" button of the
+-- quest log): the same planning for that quest alone, in a guide that lasts as long as the quest
+-- is in the log and is never kept.
+--
 -- What it leaves out: an objective the data has no place for (the quest's hand-in then waits
 -- until the log says the quest is complete), and a quest the data does not know. Objectives
 -- inside a dungeon and quests well above the character's level are planned last.
@@ -33,15 +37,32 @@ local WAIT = 0.5 -- seconds after the log changes before planning again
 local MAX_MOBS = 4
 
 local route = { steps = {}, levelsIgnored = true, live = true, locale = "enUS", format = 2, created = 0, time = 0 }
-local signature -- what the last plan was made from
-local current -- the id of the task the last plan started with
+-- A guide planned here: { name, route, quest (its only quest; nil: the whole log), signature (what
+-- the last plan was made from), current (the id of the task the last plan started with), back (a
+-- quest's own guide: the guide followed before it) }.
+local whole = { name = Dynamic.NAME, route = route }
+local single -- the quest's own guide, while there is one
 local waiting = false
 
 --- The guide's table (its steps change as it is planned again).
 function Dynamic.Route() return route end
 
---- Whether the dynamic guide is the one followed.
-function Dynamic.Followed() return FG.Guide ~= nil and FG.Guide:RouteName() == Dynamic.NAME end
+--- The guides planned here, for the list of guides (Import.lua): name -> route.
+function Dynamic.Routes()
+    local out = { [Dynamic.NAME] = route }
+    if single then out[single.name] = single.route end
+    return out
+end
+
+-- The guide planned here that is followed: the whole log's, a quest's own, or nil.
+local function Active()
+    local name = FG.Guide ~= nil and FG.Guide:RouteName()
+    if name == Dynamic.NAME then return whole end
+    if single and name == single.name then return single end
+end
+
+--- Whether a guide planned here is the one followed.
+function Dynamic.Followed() return Active() ~= nil end
 
 local function Faction()
     local group = UnitFactionGroup and FG.Readable(UnitFactionGroup("player"))
@@ -291,35 +312,62 @@ end
 
 local known = {} -- the journeys' times between areas, for the session
 
---- Plan the quest log again from where the character stands, and hand the steps to the guide.
---- `force`: even when nothing of the log changed. Returns the number of steps, nil when nothing
---- was planned.
-function Dynamic:Plan(force)
+-- Plan one of the guides again and hand its steps to the guide when it is the one followed.
+local function PlanFor(guide, force)
     if not (FG.Quests and FG.Quests.Ready() and FG.Planner) then return nil end
     local log = Log()
+    if guide.quest then
+        for i = #log, 1, -1 do
+            if log[i].id ~= guide.quest then table.remove(log, i) end
+        end
+    end
     local sig = Signature(log)
-    if not force and sig == signature then return nil end
+    if not force and sig == guide.signature then return nil end
     local here = Here()
     if not here then return nil end -- no position (a loading screen, inside a dungeon): at the next change
     local who = FG.Journey and FG.TravelData and FG.Journey.Who() or { speed = 7 }
     local level = UnitLevel and tonumber(FG.Readable(UnitLevel("player")))
     local tasks = Dynamic.Tasks(log, Faction(), level)
-    local order = FG.Planner.Plan(tasks, here, Dynamic.Costs(who, known), current)
-    signature = sig
-    current = order[1] and order[1].task.id or nil
-    route.steps = Dynamic.Steps(order)
-    route.time = (route.time or 0) + 1 -- its steps moved: the guide starts it again
-    route.created = time and time() or 0
-    if Dynamic.Followed() then FG.Guide:Choose(Dynamic.NAME) end
-    return #route.steps
+    local order = FG.Planner.Plan(tasks, here, Dynamic.Costs(who, known), guide.current)
+    guide.signature = sig
+    guide.current = order[1] and order[1].task.id or nil
+    guide.route.steps = Dynamic.Steps(order)
+    guide.route.time = (guide.route.time or 0) + 1 -- its steps moved: the guide starts it again
+    guide.route.created = time and time() or 0
+    if Active() == guide then FG.Guide:Choose(guide.name) end
+    return #guide.route.steps
 end
 
+-- The quest's own guide is over (its quest handed in or abandoned, or another quest given one):
+-- gone from the list, the guide followed before it followed again when it was the one followed.
+local function Discard()
+    local old = single
+    if not old then return end
+    local followed = Active() == old
+    single = nil
+    local state = FG.Guide:State()
+    if state and state.saved then state.saved[old.name] = nil end
+    FG.Import:Apply()
+    if followed then
+        FG.Guide:Choose(old.back and FG.Routes[old.back] and old.back or nil)
+    else
+        FG.Guide:Refresh()
+    end
+end
+
+--- Plan the guide followed again from where the character stands (the whole log's when none of
+--- the guides planned here is followed). `force`: even when nothing of the log changed. Returns
+--- the number of steps, nil when nothing was planned.
+function Dynamic:Plan(force) return PlanFor(Active() or whole, force) end
+
 local function Soon()
-    if waiting or not Dynamic.Followed() then return end
+    if waiting or not (Dynamic.Followed() or single) then return end
     waiting = true
     local function Run()
         waiting = false
-        FG:Try("dynamic guide", Dynamic.Plan, Dynamic)
+        -- A quest's own guide ends with its quest.
+        if single and not QuestLog.IsOnQuest(single.quest) then FG:Try("dynamic guide", Discard) end
+        if Dynamic.Followed() then FG:Try("dynamic guide", Dynamic.Plan, Dynamic) end
     end
     if C_Timer and C_Timer.After then
         C_Timer.After(WAIT, Run)
@@ -328,21 +376,68 @@ local function Soon()
     end
 end
 
+--- What follows a change of the quest log, at once (the tests; the game waits a moment).
+function Dynamic:Changed()
+    if single and not QuestLog.IsOnQuest(single.quest) then Discard() end
+    if Dynamic.Followed() then return self:Plan() end
+end
+
 --- Follow the dynamic guide, planned now.
 function Dynamic:Follow()
     FG.Guide:Choose(Dynamic.NAME)
-    signature = nil
-    return self:Plan(true)
+    return PlanFor(whole, true)
 end
+
+local function Say(text, ...) print("|cff33ccffPathwright|r: " .. string.format(text, ...)) end
 
 --- "/pw dynamic": follow the dynamic guide, or plan it again when it is the one followed.
 function Dynamic:Say()
     local n = self:Follow()
     if n then
-        print(string.format("|cff33ccffPathwright|r: " .. T("quest log planned: %d steps"), n))
+        Say(T("quest log planned: %d steps"), n)
     else
-        print("|cff33ccffPathwright|r: " .. T("the quest log cannot be planned here"))
+        Say(T("the quest log cannot be planned here"))
     end
+end
+
+--- The name of the quest's own guide, nil when there is none.
+function Dynamic.QuestGuide() return single and single.name, single and single.quest end
+
+--- Open a guide for one quest of the log by itself, and follow it: its objectives still to do,
+--- then its hand-in. It replaces the one opened before, lasts until the quest leaves the log, and
+--- is not kept over a reload. Returns its number of steps; nil (with a word in the chat) when the
+--- quest is not in the log or the data has nothing to lead to.
+function Dynamic:Quest(quest)
+    if not (FG.Quests and FG.Quests.Ready() and FG.Planner and FG.Guide:State()) then return nil end
+    if not (quest and QuestLog.IsOnQuest(quest)) then
+        Say(T("this quest is not in your quest log"))
+        return nil
+    end
+    local title = QuestLog.GetTitleForQuestID(quest) or ("#" .. quest)
+    for _, entry in ipairs(Log()) do
+        if entry.id == quest then title = entry.title end
+    end
+    local back = FG.Guide:RouteName()
+    if single then
+        -- From one quest's guide to another's: back to the guide followed before the first.
+        if back == single.name then back = single.back end
+        Discard()
+    end
+    local guide = {
+        name = string.format(T("Quest: %s"), title),
+        quest = quest,
+        back = back,
+        route = { steps = {}, levelsIgnored = true, live = true, single = true, locale = "enUS", format = 2 },
+    }
+    guide.route.created, guide.route.time = 0, 0
+    if not PlanFor(guide, true) or #guide.route.steps == 0 then
+        Say(T("nothing is known of where %s is done"), title)
+        return nil
+    end
+    single = guide
+    FG.Import:Apply()
+    FG.Guide:Choose(guide.name)
+    return #guide.route.steps
 end
 
 for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "QUEST_LOG_UPDATE", "PLAYER_LEVEL_UP" }) do
@@ -350,6 +445,55 @@ for _, event in ipairs({ "QUEST_ACCEPTED", "QUEST_REMOVED", "QUEST_TURNED_IN", "
 end
 -- Listed from the login on; planned once the world is there when it is the guide followed.
 FG:On("PLAYER_ENTERING_WORLD", function()
-    signature = nil
+    whole.signature = nil
     Soon()
 end)
+
+-- The quest log's button ------------------------------------------------------------------------
+
+-- The quest whose details the quest log shows.
+local function Selected()
+    local index = GetQuestLogSelection and tonumber(FG.Readable(GetQuestLogSelection()))
+    if not index or index < 1 then return nil end
+    local info = QuestLog.GetInfo(index)
+    return info and not info.isHeader and info.questID or nil
+end
+
+local button
+
+--- The "Guide this quest" button over the details of the quest log (the game's own window): made
+--- once the window is there. Returns it.
+function Dynamic.Button()
+    local details = QuestLogDetailScrollFrame
+    if button or not (details and CreateFrame) then return button end
+    button = CreateFrame("Button", "PathwrightQuestGuideButton", details, "UIPanelButtonTemplate")
+    button:SetSize(118, 20)
+    button:SetText(T("Guide this quest"))
+    button:SetPoint("TOPRIGHT", details, "TOPRIGHT", -4, -4)
+    if button.SetFrameLevel and details.GetFrameLevel then button:SetFrameLevel(details:GetFrameLevel() + 10) end
+    button:SetScript("OnClick", function()
+        local quest = Selected()
+        if quest then FG:Try("quest guide", Dynamic.Quest, Dynamic, quest) end
+    end)
+    button:SetScript("OnEnter", function(self)
+        if not GameTooltip then return end
+        GameTooltip:SetOwner(self, "ANCHOR_RIGHT")
+        GameTooltip:AddLine(T("Guide this quest"))
+        GameTooltip:AddLine(
+            T(
+                "Pathwright opens a guide for this quest alone: what is left to do, then where to hand it in. It closes itself when the quest is done."
+            ),
+            1,
+            1,
+            1,
+            true
+        )
+        GameTooltip:Show()
+    end)
+    button:SetScript("OnLeave", function()
+        if GameTooltip then GameTooltip:Hide() end
+    end)
+    return button
+end
+
+FG:On("PLAYER_LOGIN", function() FG:Try("quest guide button", Dynamic.Button) end)

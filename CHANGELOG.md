@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- **Guide this quest:** the quest log has a new button over a quest's details. It opens a guide for that quest alone: what is left to do, then where to hand it in, planned from where you stand. The guide closes itself when the quest is handed in or abandoned and gives you back the guide you were following; it is never kept.
 - **Dynamic guide:** a new guide, "Quest Log (dynamic)", plans a route through whatever is in your quest log, from where you stand: the objectives still to do, then each hand-in, ordered by travel time with the flight paths you know, boats, zeppelins and your hearthstone. It plans again when you take, finish, hand in or abandon a quest. Follow it from the Guides window (Imported tab) or type `/pw dynamic`. Objectives inside dungeons and quests well above your level come last; an objective the game data has no place for is left to you.
 - The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
 - **Leaderboard:** a quest that drops its items with no known drop rate now shows "drop unknown" instead of no drop text.

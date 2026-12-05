@@ -11417,3 +11417,86 @@ end)()
     FG.Guide:Choose(nil)
     print("dynamic guide ok")
 end)()
+
+-- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
+-- the selected quest alone, which ends with the quest and gives the guide followed before back.
+;(function()
+    local D = FG.Dynamic
+    local real = {
+        count = C_QuestLog.GetNumQuestLogEntries,
+        info = C_QuestLog.GetInfo,
+        objectives = C_QuestLog.GetQuestObjectives,
+        complete = C_QuestLog.IsComplete,
+        level = UnitLevel,
+        faction = UnitFactionGroup,
+        selection = GetQuestLogSelection,
+    }
+    local log = { 1963, 1498 }
+    local done = {}
+    local texts = { [1963] = { "Tazan's Satchel: 0/1" }, [1498] = { "Singed Scale: 0/5" } }
+    C_QuestLog.GetNumQuestLogEntries = function() return #log end
+    C_QuestLog.GetInfo = function(i) return log[i] and { questID = log[i], title = "Quest " .. log[i], level = 20 } end
+    C_QuestLog.IsComplete = function() return false end
+    C_QuestLog.GetQuestObjectives = function(q)
+        local out = {}
+        for i, text in ipairs(texts[q] or {}) do
+            out[i] = { text = text, finished = done[q .. "." .. i] or false }
+        end
+        return out
+    end
+    UnitLevel = function() return 60 end
+    UnitFactionGroup = function() return "Horde" end
+    onQuest[1963], onQuest[1498] = true, true
+
+    -- The whole log's guide is followed; the button is made over the quest log's details.
+    D:Follow()
+    assert(D.Button() == nil, "no quest log window, no button")
+    QuestLogDetailScrollFrame = CreateFrame("Frame")
+    local button = assert(D.Button(), "the button over the quest log's details")
+    assert(D.Button() == button, "made once")
+    -- Nothing selected: the click does nothing. The second quest selected: its own guide.
+    GetQuestLogSelection = function() return 0 end
+    button:GetScript("OnClick")(button)
+    assert(D.QuestGuide() == nil, "no quest selected, no guide")
+    GetQuestLogSelection = function() return 2 end
+    button:GetScript("OnClick")(button)
+    local name, quest = D.QuestGuide()
+    assert(name == "Quest: Quest 1498" and quest == 1498, tostring(name))
+    assert(FG.Guide:RouteName() == name and FG.Routes[name], "opened and followed")
+    local steps = FG.Routes[name].steps
+    assert(#steps == 2 and steps[1].k == "objective" and steps[2].k == "turnin", "its objective, then its hand-in")
+    assert(steps[1].q == 1498 and steps[2].q == 1498, "this quest only")
+    -- Another quest given one: it replaces the first, and still leads back to the log's guide.
+    GetQuestLogSelection = function() return 1 end
+    button:GetScript("OnClick")(button)
+    local other = D.QuestGuide()
+    assert(other == "Quest: Quest 1963" and not FG.Routes[name], "one quest's guide at a time")
+    assert(FG.Guide:RouteName() == other)
+    -- Its objective done: planned again, the hand-in left.
+    done["1963.1"] = true
+    assert(D:Changed() == 1 and FG.Routes[other].steps[1].k == "turnin", "the hand-in is left")
+    -- Handed in: the guide is gone and the guide followed before is back.
+    table.remove(log, 1)
+    onQuest[1963], completed[1963] = nil, true
+    D:Changed()
+    assert(D.QuestGuide() == nil and not FG.Routes[other], "gone with its quest")
+    assert(FG.Guide:RouteName() == D.NAME, "back to the guide followed before: " .. tostring(FG.Guide:RouteName()))
+    -- A quest that is not in the log, or one the data knows nothing of: no guide, a word instead.
+    local said = {}
+    local realPrint = print
+    print = function(text) said[#said + 1] = text end
+    assert(D:Quest(4242) == nil, "not in the log")
+    log[#log + 1] = 999999
+    onQuest[999999] = true
+    assert(D:Quest(999999) == nil and D.QuestGuide() == nil, "nothing known of it")
+    print = realPrint
+    assert(#said == 2 and said[2]:find("nothing is known", 1, true), "said in the chat")
+
+    C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = real.count, real.info
+    C_QuestLog.GetQuestObjectives, C_QuestLog.IsComplete = real.objectives, real.complete
+    UnitLevel, UnitFactionGroup, GetQuestLogSelection = real.level, real.faction, real.selection
+    QuestLogDetailScrollFrame = nil
+    onQuest[1498], onQuest[999999], completed[1963] = nil, nil, nil
+    FG.Guide:Choose(nil)
+    print("quest guide button ok")
+end)()
