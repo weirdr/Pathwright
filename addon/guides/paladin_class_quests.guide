@@ -1,0 +1,323 @@
+# Paladin class quests (class quest guide): every class quest of a Horde paladin, in level order,
+# from Rediscovering the Light at level 2 to the charger's barding at level 60. Not a leveling
+# guide: it follows no guide and leads to none, and its steps come back as the character reaches
+# each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/paladin_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the paladin quests of the game data (notes/class_quests/paladin.md,
+# made from data/forever.sqlite: m_quest by class mask and by the Paladin sort, with their chains,
+# givers, objectives and drops). The Horde's paladin quests are this client's own, around Bandarion
+# Keep in the west of Tirisfal Glades. The steps and tips of quests that our leveling, zone and
+# dungeon guides already do are those guides'. Wowhead (forever) was read for A Moon-Kissed Blade
+# (95036). Not played in the game.
+#
+# Races: the chains of Tirisfal Glades and Silverpine Forest open with quests the data and Wowhead
+# give to the Undead only (90902, 91285, 94427, 91858, 97022), so the script keeps them, with all
+# that follows them, to the Undead. The quests the data gives to the whole Horde are shown to
+# every paladin race: Seeking Refuge (99144), The Reliquary of Tyr (99187), the chest of the
+# Eastern Plaguelands (84414, 84332) and the level 60 chain.
+#
+# What is in, by level:
+# -  2: Rediscovering the Light, Coming to Terms, Continue Your Training (90902, 91208, 91209).
+# -  5: Seeking Refuge (99144), an escort at Crusader's Outpost.
+# -  8: Bandarion Keep: A Second Home (91282), Murlocs at the Gates (91285), Touring the Grounds
+#       (91294), Making Repairs (91316), The Tarnished (91317), A Token of Good Faith (95803).
+# - 12: A Lesson in Divinity, seven quests (94427 to 94441): Redemption.
+# - 18: Lumina Windsinger's rescue from Fenris Keep (91858 to 96204, The Debt 95034), then, at 20,
+#       the Moonsilver Blade: A Moon-Kissed Blade (95036, with the Whitestone Oak Lumber of the
+#       Deadmines and the Kor Gem of Seeking the Kor Gem, 95042), An Underrated Talent, Ott's
+#       Masterwork, The Moonsilver Blade (95111, 95125, 95126) and Old Fire-Eye (95140).
+# - 40: Report to Danitha and A Paladin's Steed (97022, 94971).
+# - 50: The Reliquary of Tyr (99187), inside Blackmaw Hold, after The Knight of Mourning (93030).
+# - 54: Send Me On Me Way and A Thane's Gratitude (84414, 84332), a corpse and a chest in the
+#       Eastern Plaguelands.
+# - 60: the charger: A Worthy Endeavor, Due Sacrifice, Acts of Mercy, Exorcising Terrordale (97174
+#       to 97176), then Ott of Tarren Mill, Collection of Goods (with the holy water of Stratholme)
+#       and Ott's Finest Work (97178, 97179, 97180).
+#
+# Where the charger chain stops: the quests after Ott's Finest Work (An Offering of Vengeance
+# 97182, Blessed Arcanite Barding 97183) are incomplete in the data, and The Divination Scryer and
+# Justice and Retribution (97184, 97185) follow them. The guide ends at Ott's Finest Work with a
+# tip.
+#
+# Not known from the data: where the Enchanted Silver Ingot of A Moon-Kissed Blade comes from (an
+# object with no place in the data). The step says to read Trevan's Weapon Notes.
+#
+# Left out:
+# - A Difficult Path (98601): it follows the first quest of Deathknell, and the starter guide does
+#   it. Vile Familiars (792): a quest of every class of the Valley of Trials.
+# - The Art of the Armorsmith (5301) and Lorax's Tale (5126): blacksmiths' quests shared with
+#   warriors. The Light and How To Swing It (7501) and Foror's Compendium (7507): books that drop
+#   rarely inside Dire Maul.
+# - Raid quests (Zul'Gurub, Ahn'Qiraj, Naxxramas) and the dungeon set chain every class shares.
+# - Alliance quests.
+
+guide Paladin Class Quests
+faction horde
+classes paladin
+levels 2 60
+classquests
+
+# ---- Level 2: Deathknell ----
+
+map Tirisfal Glades
+accept 90902 only undead
+tip Aramis Hammerhand stands in the chapel of Deathknell. He has it once you have done The Mindless Ones.
+do 90902 only undead icon use "Heal five Injured Deathguards with Holy Light"
+tip The Injured Deathguards kneel around the houses north of the chapel. Cast Holy Light on them.
+turnin 90902 only undead
+accept 91208 only undead
+do 91208 only undead
+tip The Frightened Paladin hides west of Deathknell. Talk to him.
+turnin 91208 only undead
+accept 91209 only undead
+turnin 91209 only undead
+tip Shari Stilwell stands in the middle of Brill.
+
+# ---- Level 5: Seeking Refuge ----
+
+accept 99144
+tip The sources disagree on who can take this quest: if Bareth doesn't offer it, right-click the step to skip it. Bareth Dawnstone is held at the top of the tower of Crusader's Outpost, past Scarlets that come back quickly. If he isn't there, someone is escorting him: he is back within ten minutes.
+do 99144 at 32.0,46.4 icon talk "Escort Bareth Dawnstone out of Crusader's Outpost"
+tip Keep the Scarlets off him until he is clear of the outpost.
+turnin 99144
+tip Shari Stilwell, in the middle of Brill.
+
+# ---- Level 8: Bandarion Keep ----
+
+accept 91282 only undead
+tip Shari Stilwell sends you to Bandarion Keep, in the far west of Tirisfal Glades.
+turnin 91282 only undead
+tip Breton Samuels stands inside the keep.
+accept 91285 only undead
+do 91285 only undead
+tip The Vile Fin Attackers and Seers come up the shore south-west of the keep.
+turnin 91285 only undead
+accept 91294 only undead
+do 91294 only undead icon talk
+tip Talk to Hilda the Breaker, Jorin Croge, Ander Solliden (outside, south of the keep) and Danitha Morr.
+turnin 91294 only undead
+accept 91317 91316 only undead
+do 91316 only undead
+tip The Sturdy Lumber lies on the floors of the crypt, south-west of the keep.
+do 91317 only undead
+tip The Tarnished undead walk the burned ruins outside the crypt; Rudolph Gelhardt is upstairs in the house beside it.
+turnin 91316 only undead
+turnin 91317 only undead
+accept 95803 only undead
+
+map Undercity
+turnin 95803 only undead
+tip Lady Sylvanas stands in the Royal Quarter, at the end of the long hall.
+
+# ---- Level 12: A Lesson in Divinity ----
+
+map Tirisfal Glades
+accept 94427 only undead
+tip Danitha Morr, at Bandarion Keep, has it at level 12.
+
+map Undercity
+turnin 94427 only undead
+tip Tanis Alderwood is in the Magic Quarter.
+accept 94434 only undead
+do 94434 only undead at 65.5,37.5
+tip Tanis Alderwood wants ten Linen Cloth: the Scarlets drop plenty, and the auction house is in the Trade Quarter.
+turnin 94434 only undead
+accept 94435 only undead
+
+map Tirisfal Glades
+turnin 94435 only undead
+tip Danitha Morr, at Bandarion Keep, gives you the Symbol of Life. She has another if you lose it.
+accept 94436 only undead
+turnin 94436 only undead
+tip Deathguard Billmuth stands in the keep.
+accept 94438 only undead
+do 94438 only undead icon use useitem 6866 "Use the Symbol of Life on Deathguard Falgan"
+tip Deathguard Falgan lies dead in Venomweb Vale, in the far east of Tirisfal.
+turnin 94438 only undead
+accept 94440 only undead
+do 94440 only undead mobs 1538
+tip The Scarlet Friars around Captain Vachon's house, west of Falgan, carry the attack plans.
+turnin 94440 only undead
+tip Deathguard Billmuth, at Bandarion Keep.
+accept 94441 only undead
+turnin 94441 only undead
+tip Danitha Morr teaches you Redemption.
+
+# ---- Level 18: Lumina Windsinger; level 20: the Moonsilver Blade ----
+
+accept 91858 only undead
+tip Danitha Morr, at Bandarion Keep, has it at level 18. The quests that follow are level 22 to 26.
+
+map Silverpine Forest
+turnin 91858 npc 248840 only undead
+tip Trevan Rol is at the Sepulcher.
+accept 91859 only undead
+turnin 91859 only undead
+tip Deathguard Baldren stands at the Sepulcher too.
+accept 91860 only undead
+do 91860 only undead
+tip The Charred Remains lie on the south shore of Fenris Isle, in Lake Lordamere: swim across.
+turnin 91860 only undead
+accept 91861 only undead
+turnin 91861 only undead
+tip Lumina Windsinger is held inside Fenris Keep.
+accept 91862 only undead
+do 91862 only undead
+tip The Fenris Isle Key drops rarely, from the Rot Hide Savages and Raging Rot Hides around the keep (and from the Bruiser and Snarlmane, two rares that hit hard).
+turnin 91862 only undead
+accept 96204 only undead
+do 96204 only undead at 65.5,23.3 "Escort Lumina Windsinger out of Fenris Keep"
+tip Stay with Lumina until she is out of the keep and down at the shore.
+turnin 96204 only undead
+tip Lumina Windsinger now stands at the Sepulcher.
+accept 95034 only undead
+do 95034 only undead icon talk npc 259620
+turnin 95034 only undead
+accept 95036 only undead
+tip From level 20. To kill Old Fire-Eye, Lumina wants a blade made of four things: Trevan's Weapon Notes, Whitestone Oak Lumber, an Enchanted Silver Ingot and a Purified Kor Gem.
+do 95036.1 only undead
+tip Speak with Trevan Rol, beside her: he gives you his weapon notes, which say where each material is.
+do 95036.4 only undead at 43.4,41.1 icon text "Find the Enchanted Silver Ingot: Trevan's Weapon Notes say where"
+tip The game data does not say where the ingot is: read Trevan's Weapon Notes in your bags.
+
+map Ashenvale
+accept 95042 only undead
+tip Ulric Frostveil is at Zoram'gar Outpost, on the coast in the north-west of Ashenvale. He purifies a Corrupted Kor Gem for you.
+do 95042 only undead
+tip The Blackfathom naga and satyrs outside Blackfathom Deeps, north of the outpost, drop the Corrupted Kor Gem, about one in four.
+turnin 95042 only undead
+do 95036.5 only undead at 11.8,34.5
+tip The Purified Kor Gem is Ulric Frostveil's reward.
+
+enter The Deadmines at 42.6,71.8 in Westfall
+tip A dungeon for five players, under Moonbrook in Westfall, deep in Alliance land: the way there is by Booty Bay and north through Stranglethorn Vale and Duskwood.
+do 95036.3 only undead
+tip The Goblin Woodcarvers of the lumber room, a little way in, drop the Whitestone Oak Lumber.
+exit
+
+map Silverpine Forest
+turnin 95036 only undead
+tip Trevan Rol, at the Sepulcher.
+accept 95111 only undead
+
+map Hillsbrad Foothills
+turnin 95111 only undead
+tip Ott is the blacksmith of Tarren Mill, at the south end of the village.
+accept 95125 only undead
+do 95125 only undead at 60.4,26.2
+tip Stay by Ott while he forges the blade.
+turnin 95125 only undead
+accept 95126 only undead
+
+map Silverpine Forest
+turnin 95126 only undead
+tip Trevan Rol, at the Sepulcher, gives you the Moonsilver Blade.
+accept 95140 only undead
+tip Lumina Windsinger stands beside him.
+do 95140.1 only undead
+tip Old Fire-Eye is a level 25 elite worgen in the south of Silverpine Forest: use the Moonsilver Blade on him.
+turnin 95140 only undead
+
+# ---- Level 40: A Paladin's Steed ----
+
+map Undercity
+accept 97022 only undead
+tip Garen Largo, the paladin trainer in the War Quarter, sends you to Danitha Morr at level 40.
+
+map Tirisfal Glades
+turnin 97022 only undead
+tip Danitha Morr, at Bandarion Keep.
+accept 94971 only undead
+turnin 94971 only undead
+tip Danitha teaches you to summon your warhorse.
+
+# ---- Level 50: The Reliquary of Tyr ----
+
+accept 93030
+tip The Knight of Mourning stands east of the Shadowvale crypt, south-west of Bandarion Keep. He speaks to characters of level 50 and more.
+do 93030 icon talk npc 276110 "Listen to the Knight of Mourning's tale"
+turnin 93030
+accept 99187
+tip The Reliquary of Tyr is inside Blackmaw Hold, in Azshara. A level 58 quest.
+
+enter Blackmaw Hold at 34.9,23.6 in Azshara
+tip A dungeon for a group, in the north-west of Azshara. The way up to it, from the south-east, is held by elite Blackmaw furbolgs and Legashi satyrs of level 55 to 57.
+do 99187
+tip Elder Shaman Bloodmane drops the Reliquary of Tyr.
+exit
+
+map Tirisfal Glades
+turnin 99187
+tip The Knight of Mourning, east of the crypt.
+
+# ---- Level 54: the dwarf of the Eastern Plaguelands ----
+
+map Eastern Plaguelands
+accept 84414
+tip A Rotting Dwarf Corpse lies by a Mysterious Chest in the south-west of the Eastern Plaguelands, west of Darrowshire.
+
+map Stranglethorn Vale
+do 84414.2
+tip Rix Xizzix, in Booty Bay, sells Orthas' Favorite Gold Tooth.
+
+map Eastern Plaguelands
+turnin 84414
+tip The Mysterious Chest, beside the corpse.
+accept 84332
+turnin 84332
+
+# ---- Level 60: the charger ----
+
+map Tirisfal Glades
+accept 97174
+tip Breton Samuels, in Bandarion Keep, sends level 60 paladins to Danitha Morr for their charger. The paladin trainers of Undercity and Thunder Bluff give the same errand.
+turnin 97174
+accept 97175
+tip High Priest Zayus, in Orgrimmar, asks a donation of 150 gold for his Exorcism Censer.
+accept 97178
+tip Ott of Tarren Mill makes the barding: the guide goes to him after Terrordale.
+
+map Orgrimmar
+turnin 97175
+tip High Priest Zayus is in the Valley of Spirits. Have 150 gold with you.
+accept 97177
+
+map Tirisfal Glades
+turnin 97177
+tip Danitha Morr, at Bandarion Keep.
+accept 97176
+
+map Eastern Plaguelands
+do 97176 at 11.6,21.1
+tip Use the Exorcism Censer in Terrordale, in the north-west, to drive out the Terrordale Spirits, and destroy 25 of them.
+
+map Tirisfal Glades
+turnin 97176
+
+map Hillsbrad Foothills
+turnin 97178
+tip Ott is the blacksmith of Tarren Mill.
+accept 97179
+tip Ott wants 5 Stratholme Holy Water, 10 Arthas' Tears, 40 Runecloth and 6 Arcanite Bars.
+do 97179.2 at 60.4,26.2
+tip Arthas' Tears is a herb of the Plaguelands and Felwood: herbalists pick it, and the auction house has it.
+do 97179.3 at 60.4,26.2
+tip Runecloth drops from the humanoids of level 50 and more.
+do 97179.4 at 60.4,26.2
+tip Arcanite Bars: alchemists transmute them.
+
+enter Stratholme
+tip A dungeon for five players, in the north of the Eastern Plaguelands.
+do 97179.1
+tip The Stratholme Holy Water is in the Supply Crates that stand all through the city. Some hold insects instead.
+exit
+
+map Hillsbrad Foothills
+turnin 97179
+tip Ott, in Tarren Mill.
+accept 97180
+turnin 97180
+tip Ott gives you the Arcanite Barding. The quests that follow, with Danitha Morr, are not in the game data: the guide stops here.
