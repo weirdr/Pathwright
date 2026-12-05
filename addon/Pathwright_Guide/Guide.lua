@@ -32,6 +32,7 @@ local L = {
     level = T("Lvl"),
     planned = T("planned"),
     noRoute = T("No guide chosen for this character.\nType /pw and click Follow beside a guide."),
+    nothingPlanned = T("Nothing in your quest log to plan.\nTake a quest: the guide plans it at once."),
     noGuides = T("No guide yet.\nMake one in the Pathwright web app, then type /pw and click Import a guide…"),
     done = T("Route finished!"),
     nextGuide = T("guide finished: on to %s"),
@@ -193,6 +194,14 @@ local route
 local acceptIndex = {} -- quest -> index of its accept step
 local turninIndex = {} -- quest -> index of its turn-in step
 local plannedBefore = {} -- quest -> true: taken by a built-in guide that leads to this one
+
+-- Whether there is a guide to follow besides the dynamic one (Dynamic.lua), which is always there.
+local function AnyGuide()
+    for _, r in pairs(FG.Routes or {}) do
+        if not r.live then return true end
+    end
+    return false
+end
 
 --- An objective guide (a dungeon's, a zone's, quests chosen): no level to reach. Those made before
 --- `levelsIgnored` was exported end at the level they start at, unlike a leveling guide.
@@ -1616,7 +1625,8 @@ function Guide:Refresh()
         if FG.Arrow then FG.Arrow:SetTarget(nil) end
         ui:Render({
             hidden = not shown,
-            message = route and L.done or (next(FG.Routes or {}) and L.noRoute or L.noGuides),
+            message = route and (route.live and L.nothingPlanned or L.done)
+                or (AnyGuide() and L.noRoute or L.noGuides),
         })
         if FG.Tabs then FG.Tabs:Render(ui) end
         if FG.Toolstrip then FG.Toolstrip:SetSteps({}) end

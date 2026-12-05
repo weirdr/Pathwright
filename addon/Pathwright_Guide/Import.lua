@@ -227,6 +227,8 @@ function Import:Apply()
     for name, r in pairs(self.file.routes) do
         Offer(name, r, "app", type(r) == "table" and r.created)
     end
+    -- The dynamic guide (Dynamic.lua): planned from the quest log while the game runs.
+    if FG.Dynamic then Offer(FG.Dynamic.NAME, FG.Dynamic.Route(), "live", 0) end
     if data and type(data.ns.Routes) == "table" then
         for name, r in pairs(data.ns.Routes) do
             Offer(name, r, "app", type(r) == "table" and r.created or data.time)
@@ -389,7 +391,8 @@ function Import:List()
             source = info.source or "app",
             created = info.created,
             version = info.version or tonumber(r.version),
-            fits = Import.Fits(r),
+            -- The dynamic guide is anyone's: it is planned from the character's own quest log.
+            fits = r.live == true or Import.Fits(r),
         }
     end
     table.sort(out, function(a, b)
