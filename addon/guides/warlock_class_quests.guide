@@ -24,8 +24,8 @@
 # has no Windshaper warlock, so there are three variants: Orc, Undead, Troll.
 #
 # The Completed Orb quests (4964, 4975) carry a negative prerequisite in the data (-4962, -4963:
-# "not the other shard"), which the addon cannot test: both are given `after 4976`, and the data's
-# exclusive links pass the one that does not fit the shard chosen.
+# "not the other shard"), which the addon cannot test: both are given `after 4976`, and an `alt`
+# passes the one that does not fit the shard chosen.
 #
 # What is in, by level:
 # -  1: the imp.
@@ -321,7 +321,7 @@ turnin 4967
 tip Menara Voidrender, north of Ratchet.
 accept 1799
 tip The Infernal Orb is carried by the Burning Blade Summoners of Desolace.
-accept 4962
+accept 4962 alt 4963
 tip Menara's acolytes offer two quests that exclude each other: Shard of a Felhound, from Acolyte Wytula, ends with the Orb or Staff of Dar'Orahil; Shard of an Infernal, from Acolyte Magaz, with the Orb or Staff of Noh'Orahil. The guide follows the felhound; with the infernal, catch a Lesser Infernal's spirit in Mannoroc Coven instead.
 accept 4783
 tip Menara wants the blood of the Hatefury satyrs and a Lesser Infernal Stone, both from Desolace.
@@ -359,11 +359,11 @@ tip The Burning Exiles around the Circle of West Binding drop the Smoldering Coa
 map The Barrens
 turnin 4976
 tip Menara Voidrender, north of Ratchet.
-accept 4964 after 4976
+accept 4964 after 4976 alt 4963
 tip After Shard of a Felhound. With Shard of an Infernal she gives The Completed Orb of Noh'Orahil instead, the next steps.
 do 4964
 turnin 4964
-accept 4975 after 4976
+accept 4975 after 4976 alt 4962
 do 4975
 turnin 4975
 do 4784.1 at 62.5,35.5
