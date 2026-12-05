@@ -1,0 +1,282 @@
+# Warrior class quests (class quest guide): every class quest of a Horde warrior, in level order,
+# from Defensive Stance at level 10 to Voodoo Feathers at level 50. Not a leveling guide: it
+# follows no guide and leads to none, and its steps come back as the character reaches each
+# quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/warrior_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the warrior quests of the game data (notes/class_quests/warrior.md,
+# made from data/forever.sqlite: m_quest by class mask and by the Warrior sort, with their chains,
+# givers, objectives and drops). The steps and tips of quests that our leveling, zone and dungeon
+# guides already do are those guides'. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Level 10, Defensive Stance: Orcs, Trolls and Tauren do Path of Defense for Uzzek in the
+#   Barrens (1498); the Undead do Ulag the Cleaver for Deathguard Dillinger in Brill (1819); the
+#   two exclude each other. Windshapers do The Skybreaker Bulwark on Zephras Isle (94003).
+# - The weapons that follow (Thun'grim Firegaze 1502, Forged Steel 1503, Agamand Heirlooms 1821,
+#   Heirloom Weapon 1822) open after either 1498 or 1819, so the guide gives them to those four
+#   races and not to Windshapers.
+# - Everything else is the same for every race.
+#
+# What is in, by level:
+# - 10: Defensive Stance, then Thun'grim's weapon and the Agamand heirloom.
+# - 20: Trial at the Field of Giants (1824), then the Brutal armor: Speak with Thun'grim, Brutal
+#       Armor (with the Vial of Phlogiston of Razorfen Kraul), Brutal Hauberk (1825, 1838, 1848),
+#       and the three pieces: gauntlets (1839, 1842, 1843), helm (1840, 1844, 1845) and legguards
+#       (1841, 1846, 1847). Level 28 to 30 quests.
+# - 30: Berserker Stance and the Whirlwind weapon: The Islander, The Affray, The Windwatcher,
+#       Cyclonian with Essence of the Exile, The Summoning, Whirlwind Weapon (1718, 1719, 1791,
+#       1712, 1714, 1713, 1792). Up to level 40.
+# - 50: the Fallen Hero of the Horde: A Troubled Spirit, Warrior Kinship, War on the Shadowsworn
+#       (8417, 8423, 8424) and Voodoo Feathers (8425), inside the Temple of Atal'Hakkar.
+#
+# Left out:
+# - The Simple Parchment, Tablet, Note and Scroll (2383, 3065, 3091, 3095) and The Warrior's Path
+#   (92532): each follows the first quest of the starting area, and the starter guides do them.
+#   Vile Familiars (792): a quest of every class of the Valley of Trials.
+# - The errands that only lead to a quest giver the guide goes to anyway: Veteran Uzzek (1505),
+#   Speak with Dillinger (1818), Speak with Coleman (1820), Speak with Ruga (1823).
+# - Stalk With The Earthmother (76160, 76240): Tauren quests of Mulgore that follow a quest of
+#   every class, and their items have no source in the data.
+# - Beach Bot, Poacher's Den and Rift Away (84135, 84211, 84213): steps of chains every class does.
+# - The Art of the Armorsmith (5301) and Lorax's Tale (5126): blacksmiths' quests. Codex of
+#   Defense (7499) and Foror's Compendium with The Forging of Quel'Serrar (7507 to 7509): books
+#   that drop rarely inside Dire Maul, and Onyxia's fire.
+# - Raid quests: Zul'Gurub (8041 to 8044, 8058, 8078, 8079, 8184), Ahn'Qiraj and Naxxramas.
+# - The dungeon set chain that every class shares (8920, 8944, 9013, 9022, 8962, 8966, 8985, 8990).
+# - Alliance quests.
+
+guide Warrior Class Quests
+faction horde
+classes warrior
+levels 10 60
+classquests
+
+# ---- Level 10: Defensive Stance ----
+
+map The Barrens
+accept 1498 only orc troll tauren
+tip Uzzek stands at Far Watch Post, on the Barrens side of the bridge from Durotar. He has it at level 10.
+
+map Durotar
+do 1498 only orc troll tauren
+tip The Thunder Lizards and Lightning Hides of Thunder Ridge, in the north-west of Durotar, drop the Singed Scales, about one in six.
+
+map The Barrens
+turnin 1498 only orc troll tauren
+tip Uzzek teaches you Defensive Stance.
+
+map Tirisfal Glades
+accept 1819 only undead
+tip Deathguard Dillinger stands on the west side of Brill. He has it at level 10.
+do 1819 only undead
+tip Ulag the Cleaver rises from the mausoleum north-east of Brill when you open its door. He is level 11.
+turnin 1819 only undead
+tip Dillinger teaches you Defensive Stance.
+
+map Zephras Isle
+accept 94003 only windshaper
+tip Seena Skybreaker, in Valanaar, has it at level 10.
+do 94003 only windshaper at 56.6,50.4 icon talk "Take the Skybreaker Bulwark to Zaal Stormshield"
+turnin 94003 only windshaper
+tip Seena teaches you Defensive Stance.
+
+# ---- Level 10: the first weapons ----
+
+map The Barrens
+accept 1502 only orc troll tauren undead
+tip Uzzek, at Far Watch Post, sends you to Thun'grim Firegaze once you have Defensive Stance.
+turnin 1502 only orc troll tauren undead
+tip Thun'grim Firegaze sits on the hill east of the Crossroads.
+accept 1503 only orc troll tauren undead
+do 1503 only orc troll tauren undead
+tip The Forged Steel Bars are in the Stolen Iron Chest, in the quilboar camp north-west of Thun'grim.
+turnin 1503 only orc troll tauren undead
+tip Thun'grim lets you choose an axe, a dagger, a mace or a sword.
+
+map Tirisfal Glades
+accept 1821 only orc troll tauren undead
+tip Coleman Farthing, in Brill, has it once you have Defensive Stance.
+do 1821.4 only orc troll tauren undead
+do 1821.1 only orc troll tauren undead
+do 1821.2 only orc troll tauren undead
+do 1821.3 only orc troll tauren undead
+tip The four weapon racks stand in the crypts of the Agamand Mills, in the north of Tirisfal, among undead of level 8 to 11.
+turnin 1821 only orc troll tauren undead
+accept 1822 only orc troll tauren undead
+turnin 1822 only orc troll tauren undead
+tip Coleman lets you choose an axe, a dagger, a hammer or a sword.
+
+# ---- Level 20: the Trial and the Brutal armor ----
+
+map The Barrens
+accept 1824
+tip Ruga Ragetotem stands south of Camp Taurajo. He has it at level 20.
+do 1824
+tip Every silithid of the Field of Giants, south of Camp Taurajo, carries a Twitching Antenna.
+turnin 1824
+tip Ruga gives you a shield.
+accept 1825
+turnin 1825
+tip Thun'grim Firegaze, on the hill east of the Crossroads.
+accept 1838
+tip Thun'grim's Instructions list what the Brutal armor needs: 15 Smoky Iron Ingots, 10 Powdered Azurite, 10 Iron Bars and a Vial of Phlogiston. A level 30 quest.
+
+map Stonetalon Mountains
+do 1838.1
+tip The Windshear kobolds of Windshear Mine, in Windshear Crag, drop the Smoky Iron Ingots most of the time.
+
+enter Razorfen Kraul
+tip A dungeon for five players, in the south of the Barrens.
+do 1838.4
+tip Roogug, a quilboar geomancer early in the kraul, drops the Vial of Phlogiston, two times in three.
+exit
+
+map Hillsbrad Foothills
+do 1838.2
+tip The Hillsbrad Miners of the Azurelode Mine, on the south coast, drop the Powdered Azurite, about one in ten.
+
+map The Barrens
+do 1838.3 at 57.2,30.3 icon text "Have 10 Iron Bars for Thun'grim"
+tip Iron Bars: miners smelt them, and the auction house sells them.
+turnin 1838
+accept 1848
+turnin 1848
+tip Thun'grim gives you the Brutal Hauberk, and three errands for the other pieces: gauntlets, helm and legguards.
+accept 1839 1840 1841
+
+map Durotar
+turnin 1839
+tip Ula'elek is in Sen'jin Village.
+accept 1842
+
+map Ashenvale
+do 1842 at 67.2,55.0 mobs 3758 3759 3762 3763
+tip The Xavian, Felmusk and Bleakheart satyrs of Ashenvale drop the hooves, most of the time. The Felmusk satyrs of Night Run are the nearest to Splintertree Post.
+
+map Durotar
+turnin 1842
+accept 1843
+turnin 1843
+tip Ula'elek gives you the Brutal Gauntlets.
+
+map Thunder Bluff
+turnin 1840
+tip Orm Stonehoof works on the middle rise, near the forge.
+accept 1844
+
+map Stonetalon Mountains
+do 1844
+tip The Chimaera Matriarchs fly over the Charred Vale, in the south-west of Stonetalon. Most carry a Galvanized Horn.
+
+map Thunder Bluff
+turnin 1844
+accept 1845
+turnin 1845
+tip Orm gives you the Brutal Helm.
+
+map Undercity
+turnin 1841
+tip Velora Nitely is in the Trade Quarter's outer ring, by the Magic Quarter.
+accept 1846
+
+map Wetlands
+do 1846
+tip The Dragonmaw orcs of the Wetlands, at Dun Algaz and around the Dragonmaw Gates, carry the shinbones. Alliance land: the way is on foot, south from the Arathi Highlands over the Thandol Span.
+
+map Undercity
+turnin 1846
+accept 1847
+turnin 1847
+tip Velora gives you the Brutal Legguards.
+
+# ---- Level 30: Berserker Stance and the Whirlwind weapon ----
+
+map Orgrimmar
+accept 1718
+tip Sorek, the warrior trainer in the Valley of Honor, sends warriors of level 30 to Klannoc Macleod. The trainers of Thunder Bluff and Undercity give it too.
+
+map The Barrens
+turnin 1718
+tip Klannoc Macleod lives on Fray Island, off the coast south-east of Ratchet: swim across.
+accept 1719
+do 1719.1 at 68.6,48.7 "Step on the grate, then defeat the challengers and Big Will"
+tip Stepping on the grate in the middle of the island starts the Affray: a few challengers come one after the other, then Big Will. Stay on the island.
+turnin 1719
+tip Klannoc teaches you Berserker Stance.
+accept 1791
+
+map Alterac Mountains
+turnin 1791
+tip Bath'rah the Windwatcher camps by the ruins on the east bank of the river, north-east of Tarren Mill.
+accept 1712
+accept 1714
+tip Bath'rah's parchment asks for 8 Liferoot, 30 Bloodscalp Tusks from the Bloodscalp trolls of Stranglethorn Vale, and the Essence of the Exile, which his cauldron makes from the charms of the elemental exiles of the Arathi Highlands. Level 35 to 40 quests.
+
+map Arathi Highlands
+do 1714.2 at 25.6,30.5 mobs 2760
+tip The Burning Exiles around the Circle of West Binding, in the far north-west, drop the Burning Charms, about one in three.
+do 1714.1 at 52.3,50.3 mobs 2762
+tip The Thundering Exiles around the Circle of Outer Binding, in the middle of the highlands, drop the Thundering Charms.
+do 1714.3 at 66.7,30.6 mobs 2761
+tip The Cresting Exiles around the Circle of East Binding, west of Hammerfall, drop the Cresting Charms.
+
+map Stranglethorn Vale
+do 1712.2
+tip Every Bloodscalp troll of the north-west of Stranglethorn can drop a tusk, about one in five.
+do 1712.1 at 32.4,33.5 icon text "Have 8 Liferoot"
+tip Liferoot is a herb that grows by the water, here along the rivers and in the Wetlands and the Arathi Highlands: herbalists pick it, and the auction house has it.
+
+map Alterac Mountains
+turnin 1714 at 79.3,66.8
+tip Put the three sets of charms in Bath'rah's cauldron for the Essence of the Exile.
+turnin 1712
+accept 1713
+do 1713 at 80.3,62.1
+tip Follow Bath'rah up the hill. Cyclonian is a level 40 elite: bring help if you are near his level.
+turnin 1713
+accept 1792
+turnin 1792
+tip Bath'rah lets you choose the Whirlwind Axe, Warhammer or Sword.
+
+# ---- Level 50: the Fallen Hero of the Horde ----
+
+map Orgrimmar
+accept 8417
+tip Sorek, the warrior trainer in the Valley of Honor, sends warriors of level 50 to the Fallen Hero of the Horde. If he doesn't offer it, right-click to skip it: the Fallen Hero gives his quest without it.
+
+map Swamp of Sorrows
+turnin 8417
+tip The Fallen Hero of the Horde stands at the pass to the Blasted Lands, in the south of the Swamp of Sorrows.
+accept 8423
+
+map Blasted Lands
+do 8423 at 46.4,36.0
+tip Seven Helboars: they roam all over the Blasted Lands.
+
+map Swamp of Sorrows
+turnin 8423
+accept 8424
+
+map Blasted Lands
+do 8424 at 63.6,39.2
+tip Twenty Adepts, ten Cultists and twenty Thugs of the Shadowsworn, at Serpent's Coil in the east. Pull a few at a time.
+
+map Swamp of Sorrows
+turnin 8424
+accept 8425
+tip Two Amber, two Blue and two Green Voodoo Feathers, from the six troll bosses on the balconies inside the Temple of Atal'Hakkar.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8425.1
+do 8425.2
+do 8425.3
+tip Gasher and Zul'Lor drop the amber feathers, Mijan and Hukku the blue, Zolo and Loro the green: the six stand on the balconies around the central pit. Each drops one about one time in four, so it can take several runs.
+exit
+
+map Swamp of Sorrows
+turnin 8425
+tip The Fallen Hero of the Horde, at the pass to the Blasted Lands.
