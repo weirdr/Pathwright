@@ -1,0 +1,316 @@
+# Rogue class quests (class quest guide): every class quest of a Horde rogue, in level order, from
+# the Blade of Cunning at level 10 to The Azure Key at level 50. Not a leveling guide: it follows
+# no guide and leads to none, and its steps come back as the character reaches each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/rogue_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the rogue quests of the game data (notes/class_quests/rogue.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Rogue sort, with their chains, givers,
+# objectives and drops). The steps and tips of quests that our leveling, zone and dungeon guides
+# already do are those guides'. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Level 10: Orcs and Trolls do The Shattered Hand for Therzok in Orgrimmar (1963, 1858); the
+#   Undead do The Deathstalkers for Mennet Carkad in Undercity (1886, 1898, 1899, 1978). The data
+#   gives Windshapers neither.
+# - Level 16: the Undead also have Fenwick Thatros and Tools of the Trade (1998, 1999).
+# - Everything else is the same for every race.
+#
+# What is in, by level:
+# - 10: the Blade of Cunning.
+# - 16: Zando'zan, Wrenix of Ratchet, Plundering the Plunderers (2379, 2382, 2381): Thistle Tea.
+# - 20: the poison quest: The Shattered Salute, Deep Cover, Mission: Possible But Not Probable,
+#       Hinott's Assistance (2460, 2458, 2478, 2479, 2480).
+# - 23: The Horn of Xelthos (78261, 78307), alone in Shadowfang Keep, from the Dead Drop of
+#       Silverpine Forest; and at 30 The Eye of Bhossca (78676, 78699), alone in the Scarlet
+#       Monastery.
+# - 24: Ravenholdt: The Manor, Ravenholdt (6681), then Myrokos Silentform's jobs: Syndicate
+#       Sabotage (96779), What's the Big Idea? (96781), and A Way In, Master of Disguise, Ain't No
+#       Telling, The Syndicate Sting (96783 to 96786). Level 24 to 36 quests.
+# - 45: Fahrad's talisman: Fool Me Twice, The Talisman of Kazdor (inside Zul'Farrak), Best Laid
+#       Plans, One Last Drop, Biding Our Time (80526, 80411, 80453, 80454, 80455).
+# - 50: A Simple Request, Sealed Azure Bag, Encoded Fragments (8233, 8234, 8235) and The Azure Key
+#       (8236), inside the Temple of Atal'Hakkar.
+#
+# Left out:
+# - The Encrypted Tablet, Parchment and Scroll (3083, 3088, 3096) and At Home in the Shadows
+#   (92483): each follows the first quest of the starting area, and the starter guides do them.
+#   Vile Familiars (792): a quest of every class of the Valley of Trials.
+# - The errands that only lead to a quest giver the guide goes to anyway: Therzok (1859), Mennet
+#   Carkad (1885), Find the Shattered Hand (2378), To Orgrimmar! (2380).
+# - Goblin Lockpicks (78270): not in the client's data. Covert Extraction (96782): the data gives
+#   it to the Alliance. Syndicate Emblems (6701): a repeatable reputation hand-in.
+# - Garona: A Study on Stealth and Treachery (7498): a book that drops rarely inside Dire Maul.
+# - Raid quests: Zul'Gurub (8141 to 8144, 8063, 8072, 8073, 8186), Ahn'Qiraj and Naxxramas.
+# - The dungeon set chain that every class shares (8917, 8941, 9010, 9020, 8964, 8968, 8985, 8990).
+# - Alliance quests.
+
+guide Rogue Class Quests
+faction horde
+classes rogue
+levels 10 60
+classquests
+
+# ---- Level 10: the Blade of Cunning ----
+
+map Orgrimmar
+accept 1963 only orc troll
+tip Therzok is in a tent in the Cleft of Shadow. He has it at level 10.
+
+map The Barrens
+do 1963 only orc troll
+tip Tazan, a troll, is with the pirates on the hill south of Ratchet. He carries the satchel.
+
+map Orgrimmar
+turnin 1963 only orc troll
+accept 1858 only orc troll
+do 1858 only orc troll at 54.0,68.0 icon use "Pick Gamon's pocket for Tazan's key, then open Tazan's Satchel"
+tip Gamon, a drunk, sits in the inn of the Valley of Strength. Pick his pocket for the key, then open the satchel.
+turnin 1858 only orc troll
+tip Therzok gives you the Blade of Cunning.
+
+map Undercity
+accept 1886 only undead
+tip Mennet Carkad is in the Rogues' Quarter. He has it at level 10.
+
+map Silverpine Forest
+do 1886 only undead
+tip Astor Hadren walks the road between the Sepulcher and the north of Silverpine. Kill him for his letter.
+
+map Undercity
+turnin 1886 only undead
+accept 1898 only undead
+turnin 1898 only undead
+tip Andron Gant keeps a shop in the Apothecarium.
+accept 1899 only undead
+do 1899 only undead
+tip Andron's Bookshelf is behind him: sneak to it in stealth and take the ledger.
+turnin 1899 only undead
+tip Mennet Carkad, in the Rogues' Quarter.
+accept 1978 only undead
+turnin 1978 only undead
+tip Varimathras stands in the Royal Quarter. He gives you the Blade of Cunning.
+
+# ---- Level 16: the Undead's tools, and Thistle Tea ----
+
+accept 1998 only undead
+tip Mennet Carkad, in the Rogues' Quarter, has it at level 16.
+
+map Silverpine Forest
+do 1998 only undead
+tip Fenwick Thatros fishes on the dock of Lordamere Lake, east of the road.
+
+map Undercity
+turnin 1998 only undead
+accept 1999 only undead
+tip Mennet gives you thieves' tools, and you learn Pick Lock.
+
+map Silverpine Forest
+do 1999 only undead
+tip The Ambermill Strongbox is in the town hall of Ambermill: pick its lock.
+
+map Undercity
+turnin 1999 only undead
+
+map Orgrimmar
+accept 2379
+tip Shenthul, the rogue trainer in the Cleft of Shadow, has it at level 16.
+turnin 2379
+tip Zando'zan stands a few steps away.
+accept 2382
+
+map The Barrens
+turnin 2382
+tip Wrenix the Wretched is in Ratchet. Take the E.C.A.C. and the Thieves' Tools from Wrenix's Gizmotronic Apparatus next to him.
+accept 2381
+do 2381 at 65.0,45.4
+tip Pick the lock of the chests by the pirate ship south of Ratchet. Polly, a level 50 parrot, flies in after the first: use the E.C.A.C. on her at once, then take the Southsea Treasure.
+turnin 2381
+tip Wrenix gives you Thistle Tea.
+
+# ---- Level 20: poisons ----
+
+map Orgrimmar
+accept 2460
+tip Shenthul, in the Cleft of Shadow, has it at level 20.
+do 2460 icon talk "Target Shenthul and type /salute"
+turnin 2460
+accept 2458
+tip Keep the Flare Gun: you need it at the Venture Co. tower in the north of the Barrens.
+
+map The Barrens
+turnin 2458
+tip The Venture Co. tower stands east of the road, north of the Sludge Fen. In sight of it, fire the Flare Gun twice, then walk up to Taskmaster Fizzule and /salute him.
+accept 2478
+do 2478.5 "Pick Foreman Silixiz's pocket for Silixiz's Tower Key"
+tip Foreman Silixiz is at the foot of the tower: pick his pocket in stealth for the key, without fighting him.
+do 2478.1
+do 2478.3
+do 2478.2
+tip Inside the tower: the Mutated Drones are on the ground floor, the Patrollers and Lookouts higher up. The poison has weakened them all: open each fight from stealth.
+do 2478.4
+tip Grand Foreman Puzik Gallywix, an elite, waits at the top of the tower: rest first.
+do 2478.6 at 54.8,5.6 icon get "Pick the lock of Gallywix's Lockbox and take the Cache of Zanzil's Altered Mixture"
+tip The lockbox sits by Gallywix at the top of the tower: use Pick Lock on it. Opening it poisons you with the Touch of Zanzil.
+
+map Orgrimmar
+turnin 2478
+accept 2479
+tip Keep the sample for Serge Hinott in Tarren Mill, who cures the Touch of Zanzil.
+
+map Hillsbrad Foothills
+turnin 2479
+tip Serge Hinott is in Tarren Mill.
+accept 2480
+do 2480 at 61.6,19.2
+tip Serge Hinott needs a few moments to brew the cure. Wait by him.
+turnin 2480
+tip He teaches you Poisons. Use Hinott's Oil from the reward to clear the Touch of Zanzil.
+
+# ---- Level 23: The Horn of Xelthos ----
+
+map Silverpine Forest
+accept 78261
+tip The Dead Drop is near Pyrewood Village, in the south of Silverpine. A level 23 job, done alone.
+do 78261
+tip Go into Shadowfang Keep alone. The two halves of the Twin Key are picked from pockets in the courtyard; the key opens the way to the Horn of Xelthos.
+turnin 78261
+tip Back at the Dead Drop.
+
+map Undercity
+accept 78307
+tip Your payment comes by mail: the letter in the mailbox starts this quest.
+
+map Silverpine Forest
+turnin 78307
+tip The Dead Drop, near Pyrewood Village.
+
+# ---- Level 24: Ravenholdt ----
+
+map Orgrimmar
+accept 6681 at 43.0,53.7 icon use "Get an Elegant Letter from a rogue trainer and read it: it starts a quest"
+tip From level 24. The game data names the rogue trainers of the capitals as the letter's source (Shenthul, Gest and Ormok here): try Pick Pocket on one. No letter? Right-click to skip the Ravenholdt quests.
+
+map Hillsbrad Foothills
+do 6681 icon text "Pass the Rite of Cunning on the path up to Ravenholdt Manor"
+tip The path to Ravenholdt Manor climbs into the hills east of Tarren Mill, north of Durnholde Keep. The quest warns that your cunning is tested on the way up.
+
+map Alterac Mountains
+turnin 6681
+tip Fahrad stands at Ravenholdt Manor.
+accept 96779 96781 96783
+tip Myrokos Silentform, beside him, has three jobs: one in Durnholde Keep, one in Strahnbrad and one in the Arathi Highlands. They are level 24, 36 and 34.
+
+map Hillsbrad Foothills
+do 96779
+tip Lord Tomas, level 24, walks about Durnholde Keep.
+
+map Alterac Mountains
+turnin 96779
+do 96781
+tip Barton, level 36, walks the streets of Strahnbrad. The report is picked from his pocket.
+turnin 96781
+
+map Arathi Highlands
+turnin 96783
+tip The Syndicate Footlocker, with the uniform, stands in Northfold Manor, in the north-west of the highlands. Syndicate Pathstalkers hide in stealth around the ruins.
+accept 96784
+turnin 96784
+tip Go into Stromgarde Keep disguised in the Syndicate uniform. Anastasia Miller is inside the city.
+accept 96785
+do 96785
+tip Anastasia's Stash is a little east of her.
+turnin 96785
+accept 96786
+do 96786
+tip The Secret Shipment is north-west of Stromgarde, near the western edge of the highlands. Keep the Syndicate Uniform: Myrokos wants it back with the shipment.
+
+map Alterac Mountains
+turnin 96786
+tip Myrokos Silentform, at Ravenholdt Manor.
+
+# ---- Level 30: The Eye of Bhossca ----
+
+map Silverpine Forest
+accept 78676
+tip The Dead Drop near Pyrewood Village has a second job at level 30, for those who brought the Horn of Xelthos. A level 35 job, done alone.
+
+map Tirisfal Glades
+do 78676
+tip Go into the Scarlet Monastery alone. A uniform lies in the stables, and the Scryer's Key is in the Graveyard; the key opens the way to the Eye of Bhossca.
+
+map Silverpine Forest
+turnin 78676
+
+map Undercity
+accept 78699
+tip The payment comes by mail again: the letter in the mailbox starts this quest.
+
+map Silverpine Forest
+turnin 78699
+tip The Dead Drop, near Pyrewood Village.
+
+# ---- Level 45: the Talisman of Kazdor ----
+
+map Alterac Mountains
+accept 80526
+tip Fahrad, at Ravenholdt Manor, has it at level 45.
+turnin 80526
+accept 80411
+tip The Talisman of Kazdor is inside Zul'Farrak, a dungeon in Tanaris, and the quest says the job must be done alone.
+
+map Tanaris
+do 80411 at 38.7,20.0 "Take the Talisman of Kazdor from the Spellbound War Chest inside Zul'Farrak"
+tip The Spellbound War Chest that holds the talisman is inside Zul'Farrak. The quest says to do the job alone.
+
+map Alterac Mountains
+turnin 80411
+accept 80453 after 80411
+turnin 80453
+tip Zan Shivsproket works in the basement of the manor.
+accept 80454 after 80453
+tip The Modified Talisman goes to the Dead Drop near Pyrewood Village, in Silverpine Forest.
+
+map Silverpine Forest
+turnin 80454
+accept 80455 after 80454
+
+map Alterac Mountains
+turnin 80455
+tip Fahrad, at Ravenholdt Manor.
+
+# ---- Level 50: The Azure Key ----
+
+map Orgrimmar
+accept 8233
+tip Ormok, in the Cleft of Shadow, sends rogues of level 50 to Lord Jorach Ravenholdt. Miles Dexter in Undercity gives it too. If neither offers it, right-click to skip it: Lord Jorach gives his quest without it.
+
+map Alterac Mountains
+turnin 8233
+tip Lord Jorach Ravenholdt is inside Ravenholdt Manor.
+accept 8234
+tip The Sealed Azure Bag is picked from the pockets of furbolg shamans in Azshara, and goes to Archmage Xylem there.
+
+map Azshara
+do 8234 mobs 6188 237736 at 44.1,24.2 icon use "Pick the pockets of the furbolg shamans for a Sealed Azure Bag"
+tip The Timbermaw Shamans and Blackmaw Shamans around Ursolan carry it; few do.
+turnin 8234 at 28,50
+tip Sanath Lim-yo, at the foot of Xylem's mountain north-east of Valormok, teleports you up to the archmage's tower.
+accept 8235 at 28,50
+tip Ten Encoded Fragments from the Forest Oozes, in the east of Azshara.
+do 8235
+tip The Forest Oozes are north-west of the Temple of Arkkoran (around 68,33). Most carry a fragment.
+turnin 8235 at 28,50
+accept 8236 at 28,50
+tip The Azure Key is on Morphaz, inside the Temple of Atal'Hakkar, and goes to Lord Jorach Ravenholdt.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8236
+tip Morphaz carries the key, but rarely: it can take several runs. He stands with Hazzas, another green drake.
+exit
+
+map Alterac Mountains
+turnin 8236
+tip Lord Jorach Ravenholdt, inside Ravenholdt Manor.
