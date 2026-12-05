@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- A guide's report step (such as Deathguard Dillinger's in Undead Starter) is now done once its objective shows finished in your quest log, instead of stopping the guide.
 - Settings now have their own window, in your theme's colors (`/pw`, or Shift-click the guide's cog): tabs for Guide, Appearance, Quest tracker, Navigation, Toolstrip, Automation, Party and Sync and Advanced, the full help of the setting under the mouse at the bottom, a search box, the color themes as swatches with your own colors on the same page, and it opens in combat. The game's options keep the guide list and a button to the window.
 - The guide's cog opens a quick menu: guide mode, compass, arrow, quest tracker, toolstrip, lock the windows, accept and turn in quests automatically, and buttons to all settings and to the guides.
 - The "UI suite style" setting is removed: the addon always uses its own color themes, and no longer takes the look of ElvUI, EllesmereUI or SpartanUI.
