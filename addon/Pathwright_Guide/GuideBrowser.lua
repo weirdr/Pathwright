@@ -34,7 +34,7 @@ local L = {
     shown = T("%d-%d of %d"),
 }
 
-local WIDTH, HEIGHT = 700, 492
+local WIDTH, HEIGHT = 730, 492
 local LIST_W = 385
 local ROW_H, ROWS = 26, 13
 local DETAIL_ROWS = 6

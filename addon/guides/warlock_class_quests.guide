@@ -1,0 +1,532 @@
+# Warlock class quests (class quest guide): every class quest of a Horde warlock, in level order,
+# from the imp at level 1 to the Dreadsteed and the Ritual of Doom at level 60. Not a leveling
+# guide: it follows no guide and leads to none, and its steps come back as the character reaches
+# each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/warlock_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the warlock quests of the game data (notes/class_quests/warlock.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Warlock sort, with their chains,
+# givers, objectives and drops). The steps and tips of quests that our leveling, zone and dungeon
+# guides already do are those guides'. Not played in the game.
+#
+# Races: the data's race lists leave Trolls out of several of these quests (Ken'zigla's Draught,
+# Tome of the Cabal...), but the game offers them to Troll warlocks (checked on Wowhead for 1511
+# and 1801). So in a class quest guide the builder shows a class quest to every race of the class,
+# and the script says which race does which branch:
+# - Undead do the Tirisfal Glades and Undercity quests for the imp, the voidwalker, the succubus and
+#   the incubus (1470; 1478, 1473, 1471; 1472, 1476, 1474; 65593, 65597).
+# - Orcs and Trolls do the Durotar and Orgrimmar ones (1485, 1499; 1506, 1501, 1504;
+#   1507 to 1513; 65601, 65610, 65604).
+# The two sets exclude each other in the data, so a character who did the other one has these steps
+# passed. From level 30 on every race does the same quests. The client's table of races and classes
+# has no Windshaper warlock, so there are three variants: Orc, Undead, Troll.
+#
+# The Completed Orb quests (4964, 4975) carry a negative prerequisite in the data (-4962, -4963:
+# "not the other shard"), which the addon cannot test: both are given `after 4976`, and an `alt`
+# passes the one that does not fit the shard chosen.
+#
+# What is in, by level:
+# -  1: the imp.
+# - 10: the voidwalker.
+# - 20: the succubus and the incubus; The Orb of Soran'ruk (1740), with its fragments inside
+#       Blackfathom Deeps and Shadowfang Keep.
+# - 30: the felhunter: Seeking Strahad (2996), Tome of the Cabal (1801, 1803, 1805), The Binding
+#       (1795).
+# - 31: the Enchanted Gold Bloodrobe: 4737, 1796, 4781, 4782, then 4783, 4784 and The Completed
+#       Robe (4786) with the level 35 quests, which share its trip to Desolace.
+# - 35: the Orb of Orahil: 4967, 1799, Shard of a Felhound (4962), 4961, 4976 and The Completed Orb
+#       of Dar'Orahil (4964). A warlock who chose Shard of an Infernal (4963) instead ends with The
+#       Completed Orb of Noh'Orahil (4975), which the guide takes in its place.
+# - 40: Summon Felsteed (3631, 4490).
+# - 50: Niby the Almighty's infernal (7601, 7602, 7603) and Impsy's requests (8419, 8421, and
+#       Trolls of a Feather, 8422, inside the Temple of Atal'Hakkar).
+# - 60: the Dreadsteed (7562 to 7631, through Scholomance and Dire Maul) and the Ritual of Doom
+#       (7581, 7582, 7583, with the Satyr Blood of Dire Maul).
+#
+# The breadcrumbs: the same errand is given in Orgrimmar and in Undercity (Seeking Strahad 2996 and
+# 3001; In Search of Menara Voidrender 4737 and 4739; Knowledge of the Orb of Orahil 4967 and 4969;
+# Summon Felsteed 3631 and 4489). The guide takes the Orgrimmar ones for every race: Orgrimmar is
+# on the way to Ratchet, where they all lead.
+#
+# Left out:
+# - The Tainted Parchment, Scroll and Tablet (3090, 3099, 98575): each follows the first quest of
+#   the starting valley, and the starter guides do them.
+# - Vile Familiars (1499) for the Undead: a second hand-in in the Valley of Trials, half a world
+#   away from Deathknell, for a level 4 weapon.
+# - Hot and Itchy (8420): the same request as An Imp's Request (8419), for a warlock who comes to
+#   Impsy without it. Fine Gold Thread (4785): a repeatable for a lost thread.
+# - Harnessing Shadows (7502): a book that drops rarely inside Dire Maul; a tip names it.
+# - Raid quests: Zul'Gurub (Kezan's Taint 8106 to 8109, Paragons of Power 8059, 8076, 8077, Hoodoo
+#   Hex 8190), Ahn'Qiraj (8381, 8660 to 8664, 8694, 8702, 8710), Naxxramas (9103 to 9110, 9238 to
+#   9240) and Atiesh (9250, 9251, 9271).
+# - The dungeon set chain that every class shares (An Earnest Proposition 8919, Just Compensation
+#   8943, Components of Importance 8963, 8967, 8988, 8992, Saving the Best for Last 9012, Anthion's
+#   Parting Words 9021): some thirty quests of which only a few hand-ins are the warlock's own.
+# - Alliance quests.
+#
+# The route, level by level: each race's own valley and city up to level 20; from there Orgrimmar,
+# Ratchet (Strahad Farsan, Menara Voidrender and her acolytes) and wherever each chain sends the
+# warlock. Trips are shared where two chains go the same way: the Orb of Soran'ruk is handed in on
+# the way to Strahad at level 30; the robe's satyr blood is gathered with the orb's quests in
+# Desolace; Impsy's Temple run comes with the Felguard essence of the Blasted Lands next door; the
+# two level 60 chains share their trips to Winterspring, Dire Maul and the Blasted Lands.
+
+guide Warlock Class Quests
+faction horde
+classes warlock
+levels 1 60
+classquests
+
+# ---- Level 1: the imp ----
+
+map Tirisfal Glades
+accept 1470 only undead
+tip Venya Marthand stands in the chapel of Deathknell. Orcs and Trolls get their imp from Ruzan in the Valley of Trials instead.
+do 1470 only undead
+tip The Rattlecage Skeletons stand in the field north of the houses.
+turnin 1470 only undead
+tip Venya teaches you to summon your imp.
+
+map Durotar
+accept 1485 only orc troll
+tip Ruzan stands at the back of the Valley of Trials, by the Den. If you already have your imp, right-click the step to skip it.
+do 1485 only orc troll
+tip The Vile Familiars are in the north of the valley, below the Burning Blade Coven's cave.
+turnin 1485 only orc troll
+tip Ruzan teaches you to summon your imp.
+accept 1499 only orc troll late
+turnin 1499 only orc troll
+
+# ---- Level 10: the voidwalker ----
+
+map Tirisfal Glades
+accept 1478 only undead
+tip Ageron Kargal, the warlock trainer of Brill, has it at level 10.
+
+map Undercity
+turnin 1478 only undead
+tip Carendin Halgar is in the Temple of the Damned, in the Magic Quarter.
+accept 1473 only undead
+
+map Tirisfal Glades
+do 1473 only undead
+tip Egalin's Grimoire is in Perrine's Chest, in Captain Perrine's house at the Scarlet camp south-west of Undercity.
+
+map Undercity
+turnin 1473 only undead
+accept 1471 only undead
+do 1471 only undead at 86.6,27.1 icon use "Use the Runes of Summoning and subdue the voidwalker"
+tip Use the runes on the pink circle beside Carendin Halgar, and beat the voidwalker that comes.
+turnin 1471 only undead
+
+map Durotar
+accept 1506 only orc troll
+tip Ophek, in Razor Hill, sends level 10 warlocks to Gan'rul Bloodeye in Orgrimmar.
+
+map Orgrimmar
+turnin 1506 only orc troll
+tip Gan'rul Bloodeye is in the Cleft of Shadow.
+accept 1501 only orc troll
+
+map Durotar
+do 1501 only orc troll
+tip The Tablet of Verga is in the Burning Blade Stash, at the back of Skull Rock, the cave in the cliff east of Orgrimmar.
+
+map Orgrimmar
+turnin 1501 only orc troll
+accept 1504 only orc troll
+do 1504 only orc troll mobs 5676 at 49.4,50.0 icon kill "Use the Glyphs of Summoning in the Cleft of Shadow and defeat the Voidwalker"
+tip Summon it on the summoning circle near Gan'rul and beat it down.
+turnin 1504 only orc troll
+
+# ---- Level 20: the succubus, the incubus and the Orb of Soran'ruk ----
+
+# The Undead: Carendin Halgar's hearts, two in Silverpine Forest, one in the Wetlands, one at Ratchet.
+map Undercity
+accept 1472 only undead
+tip Carendin Halgar, in the Temple of the Damned, has it at level 20.
+turnin 1472 only undead
+accept 1476 65593 only undead
+tip Godrick Farsan wants the hearts of four people: two for the succubus, two for the incubus.
+
+map Silverpine Forest
+do 65593.1 only undead
+tip Avelina Lilly (level 22) is in Ambermill, among the Dalaran wizards.
+do 1476.1 only undead
+tip Dalin Forgewright (level 20) stands among the refugees camped against the Greymane Wall, at the south end of the road.
+
+map Wetlands
+do 1476.2 only undead
+tip Corma Villard (level 22) is in the north of the Wetlands (around 50,13).
+
+# Orcs and Trolls: Gan'rul Bloodeye's chain for Dogran, and Cazul's errand for the incubus.
+map Orgrimmar
+accept 1507 only orc troll
+tip Gan'rul Bloodeye, in the Cleft of Shadow, has it at level 20.
+turnin 1507 only orc troll
+accept 1508 65601 only orc troll
+tip Cazul stands a few steps from Gan'rul. Blind Cazul leads to the succubus, Love Hurts to the incubus.
+turnin 1508 only orc troll
+tip Zankaja is in the Valley of Spirits.
+accept 1509 only orc troll
+turnin 65601 only orc troll
+tip Magar is in the Drag.
+accept 65610 only orc troll
+tip The Withered Scarf he wants is in Ashenvale: the guide comes to it.
+
+map The Barrens
+turnin 1509 only orc troll
+tip Gazrog stands in the middle of the Crossroads.
+accept 1510 only orc troll
+
+map Stonetalon Mountains
+turnin 1510 only orc troll
+tip Ken'zigla is in Malaka'jin, the troll camp in the south-east of Stonetalon.
+accept 1511 only orc troll
+
+map The Barrens
+turnin 1511 only orc troll
+tip Grunt Logmar is at Camp Taurajo, by the flight master.
+accept 1515 only orc troll
+turnin 1515 only orc troll
+tip Dogran is held in one of a pair of huts in a Bristleback quilboar camp, north of Camp Taurajo. Its hunters and geomancers are level 17-20, and Swinegart Spearhide, a level 22 rare elite, can walk there: clear it one group at a time.
+accept 1512 only orc troll
+do 65593.2 only undead
+tip Isaac Pearson (level 22) is at Ratchet.
+accept 1740
+tip Doan Karhan stands on the hill east of Camp Taurajo. The three small fragments of his orb are inside Blackfathom Deeps, the large one inside Shadowfang Keep.
+
+map Ashenvale
+do 65610 only orc troll mobs 3782 3784
+tip The Withered Scarf is on one of the Shadethicket Stone Movers and Bark Rippers, the treants of the woods south and east of Splintertree Post (level 25-27).
+
+enter Blackfathom Deeps
+tip A dungeon for five players, on the coast in the north-west of Ashenvale.
+do 1740.1
+tip Every Twilight Acolyte drops a Soran'ruk Fragment. They are in the last part of the dungeon, among the other Twilight cultists.
+exit
+
+map Orgrimmar
+turnin 1512 only orc troll
+tip Gan'rul Bloodeye, in the Cleft of Shadow.
+accept 1513 only orc troll
+do 1513 only orc troll at 49.4,50.0 mobs 5677 icon kill "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"
+tip The circle is in Neeru Fireblade's tent, a few steps from Gan'rul. Heal up and have your pet out before you call her.
+turnin 1513 only orc troll
+turnin 65610 only orc troll
+accept 65604 only orc troll
+do 65604 only orc troll at 49.4,50.0
+tip The Summoned Incubus is called on the same circle. Heal up and have your pet out first.
+turnin 65604 only orc troll
+
+enter Shadowfang Keep
+tip A dungeon for five players, in the south of Silverpine Forest.
+do 1740.2
+tip The Large Soran'ruk Fragment drops from the Shadowfang Darksouls, on the same floor as the courtyard: about one in four carries it.
+exit
+
+map Undercity
+turnin 1476 only undead
+tip Godrick Farsan, in the Temple of the Damned.
+accept 1474 only undead
+do 1474 only undead at 86.6,27.1 mobs 5677 icon use "Use the Pure Hearts on the summoning circle and subdue the Summoned Succubus"
+tip The circle is beside Carendin Halgar.
+turnin 1474 only undead
+turnin 65593 only undead
+accept 65597 only undead
+do 65597 only undead at 86.6,27.1 mobs 185335 icon use "Use the Lovers' Hearts on the summoning circle and subdue the Summoned Incubus"
+turnin 65597 only undead
+
+# ---- Level 30: the felhunter ----
+
+map Orgrimmar
+accept 2996
+tip Gan'rul Bloodeye, in the Cleft of Shadow, sends level 30 warlocks to Strahad Farsan at Ratchet. Carendin Halgar in Undercity gives the same errand: with his, hand that one in.
+
+map The Barrens
+turnin 1740
+tip Doan Karhan, on the hill east of Camp Taurajo, makes the Orb or the Staff of Soran'ruk.
+turnin 2996
+tip Strahad Farsan stands by the tower on the hill just north of Ratchet.
+accept 1801
+tip His Tome of the Cabal goes to Jorah Annison in Undercity.
+
+map Undercity
+turnin 1801
+tip Jorah Annison is in the Magic Quarter.
+accept 1803
+tip He needs two old texts: one in Hillsbrad, one in Thousand Needles.
+
+map Hillsbrad Foothills
+do 1803.1
+tip The Moldy Tome lies on the shore south of Azurelode Mine, by the Torn Fin murlocs.
+
+map Thousand Needles
+do 1803.2
+tip The Tattered Manuscript is in a Damaged Chest in Splithoof Hold, the centaur hold in the east of the canyon, close to its brazier (43.4,32.7).
+
+map Undercity
+turnin 1803
+accept 1805
+tip Jorah Annison now wants three Rods of Channeling.
+
+map Wetlands
+do 1805
+tip The Dragonmaw Shadowwarders and Bonewarders, in the orc camps of the Wetlands, drop the Rods of Channeling.
+
+map The Barrens
+turnin 1805
+tip Strahad Farsan, north of Ratchet.
+accept 1795
+do 1795
+tip Use the Tome of the Cabal in the summoning circle beside Strahad and beat the felhunter that comes.
+turnin 1795
+
+# ---- Level 31: the Enchanted Gold Bloodrobe ----
+
+map Orgrimmar
+accept 4737
+tip Zevrost, beside Gan'rul Bloodeye in the Cleft of Shadow, sends level 31 warlocks to Menara Voidrender. Kaal Soulreaper in Undercity gives the same errand.
+
+map The Barrens
+turnin 4737
+tip Menara Voidrender stands by the tower north of Ratchet, with Strahad Farsan.
+accept 1796
+do 1796 at 62.5,35.5 icon get "Bring Menara Voidrender Robes of Arcana"
+tip Tailors make the Robes of Arcana: have one made, or buy it at the auction house.
+turnin 1796
+accept 4781
+do 4781 at 62.5,35.5 icon text "Have a Gold Bar in your bags"
+tip Menara sends you to Xizk Goodstitch in Booty Bay with a Gold Bar: miners smelt them. Bring one.
+
+map Stranglethorn Vale
+turnin 4781
+tip Xizk Goodstitch is a tailor in Booty Bay.
+accept 4782
+
+map The Barrens
+turnin 4782
+tip Menara Voidrender, north of Ratchet. Her next quest asks for level 31 too, but its satyrs are level 32 and more: the guide does it with the level 35 quests, which go to Desolace as well.
+
+# ---- Level 35: the Orb of Orahil, and the rest of the robe ----
+
+map Orgrimmar
+accept 4967
+tip Zevrost, in the Cleft of Shadow, has it at level 35. Kaal Soulreaper in Undercity gives the same errand.
+
+map The Barrens
+turnin 4967
+tip Menara Voidrender, north of Ratchet.
+accept 1799
+tip The Infernal Orb is carried by the Burning Blade Summoners of Desolace.
+accept 4962 alt 4963
+tip Menara's acolytes offer two quests that exclude each other: Shard of a Felhound, from Acolyte Wytula, ends with the Orb or Staff of Dar'Orahil; Shard of an Infernal, from Acolyte Magaz, with the Orb or Staff of Noh'Orahil. The guide follows the felhound; with the infernal, catch a Lesser Infernal's spirit in Mannoroc Coven instead.
+accept 4783
+tip Menara wants the blood of the Hatefury satyrs and a Lesser Infernal Stone, both from Desolace.
+
+map Desolace
+do 4783.1
+tip The Hatefury satyrs hold Sargeron, in the north-east of Desolace. Every one can carry a vial of blood; the Shadowstalkers are stealthed.
+do 4962
+tip Use the Felhas Ruby on a Mana Eater, a felhound of southern Desolace, to catch its spirit.
+do 4783.2
+tip The Lesser Infernals and the Demon Portal Guardians of Mannoroc Coven carry the stone.
+do 1799 at 80.3,77.6
+tip The Burning Blade Summoners stand in Shadowbreak Ravine and in Mannoroc Coven: about one in two drops the Infernal Orb.
+
+map The Barrens
+turnin 4962
+tip Menara Voidrender, north of Ratchet.
+turnin 4783
+accept 4784
+tip The last parts of the robe: the Fine Gold Thread that Xizk Goodstitch gave you, two Smoldering Coals from the Arathi Highlands and a Soul Shard.
+
+map Dustwallow Marsh
+turnin 1799
+tip Tabetha lives in a hut in the swamp west of Theramore.
+accept 4961 after 1799
+do 4961
+tip The Demon of the Orb, a level 40 elite, comes by the hut, and the quest gives you three minutes to kill it.
+turnin 4961
+accept 4976
+
+map Arathi Highlands
+do 4784.2
+tip The Burning Exiles around the Circle of West Binding drop the Smoldering Coals, four times in five.
+
+map The Barrens
+turnin 4976
+tip Menara Voidrender, north of Ratchet.
+accept 4964 after 4976 alt 4963
+tip After Shard of a Felhound. With Shard of an Infernal she gives The Completed Orb of Noh'Orahil instead, the next steps.
+do 4964
+turnin 4964
+accept 4975 after 4976 alt 4962
+do 4975
+turnin 4975
+do 4784.1 at 62.5,35.5
+tip The Fine Gold Thread came from Xizk Goodstitch. If you lost it, he gives another in Booty Bay (Fine Gold Thread).
+do 4784.3 at 62.5,35.5
+tip A Soul Shard: Drain Soul on anything that gives experience.
+turnin 4784
+accept 4786
+do 4786
+tip Stay by Menara while she finishes the robe.
+turnin 4786
+
+# ---- Level 40: the felsteed ----
+
+map Orgrimmar
+accept 3631
+tip Zevrost, in the Cleft of Shadow, sends level 40 warlocks to Strahad Farsan. Kaal Soulreaper in Undercity gives the same errand.
+
+map The Barrens
+turnin 3631
+tip Strahad Farsan, north of Ratchet.
+accept 4490
+turnin 4490
+tip Strahad teaches you to summon a Felsteed.
+
+# ---- Level 50: Niby's infernal and Impsy's requests ----
+
+map Orgrimmar
+accept 8419
+tip Zevrost, in the Cleft of Shadow, sends you to Impsy in Felwood with a Felcloth. Without this quest, Impsy asks for the same cloth himself (Hot and Itchy).
+
+map Felwood
+do 8419 mobs 7110 7106 9454 at 35.7,67.6
+tip The Jadefire satyrs of the Ruins of Constellas drop a Felcloth about once in twelve kills, and so does Xavathras, who stands by the moonwell. One bought or brought along does as well.
+accept 7601
+tip Niby the Almighty and his imp Impsy stand at the south edge of Shatter Scar Vale, just north of the statue.
+turnin 7601
+accept 7602
+tip Three essences, from three kinds of demon: the Jaedenar Legionnaires of Shadow Hold, the Legashi satyrs of Azshara and the Felguard Sentries of the Blasted Lands.
+turnin 8419
+accept 8421
+do 8421.1
+tip The Withered Protectors, Irontree Stompers and Irontree Wanderers of the Irontree Woods, north of Niby, drop the Rotting Wood, about one in twelve.
+do 8421.2 bg
+tip The Tainted Oozes, in and around Jaedenar, drop the Bloodvenom Essence rarely.
+do 7602.2
+tip The Jaedenar Legionnaires stand inside the caves of Jaedenar.
+do 8421.2
+turnin 8421
+tip Impsy, by Niby.
+accept 8422
+tip Trolls of a Feather wants voodoo feathers from the six troll guardians inside the Temple of Atal'Hakkar.
+
+map Azshara
+do 7602.1
+tip Any Legashi satyr around the Legashi Stronghold, in the north of Azshara, can carry the essence.
+
+map Blasted Lands
+do 7602.3
+tip The Felguard Sentries stand guard around the Dark Portal.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows, next to the Blasted Lands.
+do 8422
+tip Six trolls carry the feathers, on the balconies above the Pit of Sacrifice. Gasher and Zul'Lor have the amber ones, Hukku and Mijan the blue ones, Zolo and Loro the green ones.
+exit
+
+map Felwood
+turnin 7602
+tip Niby the Almighty, at the south edge of Shatter Scar Vale.
+accept 7603
+do 7603.1 icon use "Use the Fel Fire by the remains of Kroshius"
+tip Kroshius, a level 55 elite infernal, lies in Shatter Scar Vale, north-east of Niby. The Fel Fire Impsy gave you wakes him.
+do 7603.2
+turnin 7603
+tip Niby teaches you to summon an Infernal.
+turnin 8422
+
+# ---- Level 60: the Dreadsteed and the Ritual of Doom ----
+
+map Orgrimmar
+accept 7562
+tip Kurgul, the demon trainer in the Cleft of Shadow, sends level 60 warlocks to Mor'zul Bloodbringer. Greshka, in Stonard, gives the same errand.
+
+map Blasted Lands
+accept 7581 7582
+tip Daio the Decrepit stands at the mouth of the Tainted Scar, in the south-west. His two tasks are in Dire Maul and in Winterspring, where the Dreadsteed chain goes too.
+
+map Burning Steppes
+turnin 7562
+tip Mor'zul Bloodbringer and Gorzeeki Wildeyes stand at the Altar of Storms, in the hills west of Blackrock Mountain.
+accept 7563
+tip The Raging Beast's Blood comes from the owlbeasts of Winterspring.
+
+map Winterspring
+do 7563
+tip Every owlbeast of Winterspring can drop the blood, about one in three.
+do 7582
+tip The Hederine demons of Darkwhisper Gorge, at the south end of Winterspring, drop the Tears of the Hederine, about one in three. They are level 59-60 elites: bring a group.
+
+enter Dire Maul East at 64.8,30.2 in Feralas
+tip A dungeon for five players: the Warpwood Quarter, the east wing of Dire Maul. A Dusty Tome anywhere in Dire Maul can hold Harnessing Shadows, a warlock's book: rare, and Lorekeeper Mykos in the Athenaeum of the west wing takes it.
+do 7581
+tip The Wildspawn satyrs drop the Satyr Blood, about one time in three.
+exit
+
+map Burning Steppes
+turnin 7563
+accept 7564
+turnin 7564
+tip Gorzeeki Wildeyes stands beside Mor'zul.
+accept 7623 after 7564
+tip Buy Shadowy Potions from Gorzeeki for the walk through Jaedenar.
+accept 7626 7627 7628
+do 7626 at 12.4,31.6
+tip Ten Elixirs of Shadow Power: alchemists make them.
+do 7627.1 at 12.4,31.6
+do 7627.2
+tip Six Large Brilliant Shards come from disenchanting; the 25 Dark Iron Ore are mined from the Dark Iron Deposits of the Burning Steppes and the Searing Gorge.
+do 7628
+tip The dragonkin of the Burning Steppes give the 35 Black Dragonscales.
+turnin 7626 7627 7628
+
+map Blasted Lands
+turnin 7581 7582
+accept 7583
+do 7583 at 41.2,70.2 mobs 12396 useitem 18601 "Use the Glowing Crystal Prison on a Doomguard Commander in the Tainted Scar, then bring back the Imprisoned Doomguard"
+tip The Doomguard Commanders are level 61 elites, deep in the Tainted Scar among other elite demons, and the one you imprison fights to break free: bring a group.
+turnin 7583
+tip Daio teaches the Ritual of Doom.
+
+map Felwood
+turnin 7623
+tip Lord Banehollow is at the north end of Jaedenar, past its demons: Gorzeeki's Shadowy Potions are for this walk.
+accept 7624
+do 7624
+tip Ulathek stands in Jaedenar, not far from Lord Banehollow. Speak to him, then kill him for his heart.
+turnin 7624
+accept 7625
+do 7625 at 36.2,44.5
+tip Ur'dan, beside Lord Banehollow, sells the Xorothian Stardust. It is costly.
+
+map Burning Steppes
+turnin 7625
+accept 7629 7630
+do 7630 at 12.4,31.6
+tip Three Arcanite Bars: alchemists transmute them.
+
+enter Scholomance
+tip A dungeon for five players, on Caer Darrow in the Western Plaguelands.
+do 7629
+tip Use the Imp in a Jar at the alchemy lab inside, and wait while the imp writes the parchment.
+exit
+
+map Burning Steppes
+turnin 7629 7630
+accept 7631
+tip Read Mor'zul's Instructions. The ritual is done inside Dire Maul, with the bell, the wheel and the candle Gorzeeki made.
+
+enter Dire Maul West at 60.3,30.2 in Feralas
+tip A dungeon for five players: the west wing of Dire Maul. Bring a group that knows the ritual, and plenty of Soul Shards.
+do 7631
+tip Kill Immol'thar, then hold the ritual in his prison: keep the bell, the wheel and the candle up until the Xorothian Dreadsteed comes through, and defeat it.
+turnin 7631
+tip The Dreadsteed Spirit, left where the steed fell, teaches you to summon your Dreadsteed.
+exit

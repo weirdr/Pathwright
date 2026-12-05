@@ -2779,8 +2779,10 @@ do
                 local where = def.name .. " variant " .. v .. " step " .. n
                 assert(kinds[s.k], where .. ": kind " .. tostring(s.k))
                 -- A dungeon guide is where they belong; only it goes into a dungeon.
-                assert(def.dungeon or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
-                assert(def.dungeon or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
+                -- A class quest guide follows its chains into dungeons too.
+                local goesIn = def.dungeon or def.classQuests
+                assert(goesIn or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
+                assert(goesIn or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
                 if s.di then
                     local e = n
                     while r.steps[e].di do
@@ -9310,7 +9312,7 @@ local function GuideSelectionTest()
         assert(#bar:Results() == 1 and bar:Results()[1].name == "Pack / Route 8")
         switch(bar, FG.T("Imported"))
         assert(#bar:Results() == 2 and bar.level:GetText() == "", "imported and desktop guides share a section")
-        switch(bar, FG.T("Default"))
+        switch(bar, FG.T("Leveling Guides"))
         local defaults = bar:Results()
         assert(#defaults == 4 and defaults[1].name == "Short route" and defaults[2].name == "Another route")
         assert(defaults[3].name == "Arathi" and defaults[4].name == "Unknown levels")
@@ -9333,13 +9335,13 @@ local function GuideSelectionTest()
             return all
         end
         typeIn(bar.level, "")
-        switch(bar, FG.T("Default"))
+        switch(bar, FG.T("Leveling Guides"))
         local leveling = #bar:Results()
         switch(bar, FG.T("Full Zone Guides"))
         typeIn(bar.level, "")
         local zones = bar:Results()
         assert(#zones == 1 and zones[1].name == "The Hinterlands", "the zone guide in its own section: " .. #zones)
-        switch(bar, FG.T("Default"))
+        switch(bar, FG.T("Leveling Guides"))
         assert(#bar:Results() == leveling, "and not among the leveling guides")
         assert(FG.Options.GuideSectionName(zones[1]) == FG.T("Full Zone Guides"))
         FG.Import.List = before
@@ -9362,7 +9364,7 @@ local function GuideSelectionTest()
         assert(#dungeons == 1 and dungeons[1].name == "Zul'Farrak", "the dungeon guide in its own section")
         switch(bar, FG.T("Full Zone Guides"))
         assert(#bar:Results() == 0, "and not among the zone guides")
-        switch(bar, FG.T("Default"))
+        switch(bar, FG.T("Leveling Guides"))
         assert(#bar:Results() == leveling, "nor the leveling guides")
         assert(FG.Options.GuideSectionName(dungeons[1]) == FG.T("Dungeon Guides"))
         FG.Import.List = before

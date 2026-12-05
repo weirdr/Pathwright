@@ -20,6 +20,7 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
                                   and objects are looked for first
     races <race id> ...           the races it is for: one variant per race and class
     faction horde|alliance        or every race of a faction (a zone guide)
+    classes <class> ...           only these classes of those races (a class quest guide)
     levels <from> <to>
     zone                          a full zone guide: every quest of a zone, whatever the character's
                                   level (the addon lists it under "Full Zone Guides", passes no step
@@ -29,6 +30,11 @@ Script lines (one step each, "#" starts a comment, blank lines are ignored):
     dungeon                       a dungeon guide: every quest of one dungeon, taken at its givers,
                                   done inside and handed in (the addon lists it under "Dungeon
                                   Guides"; the rules of a zone guide apply to it)
+    classquests                   a class quest guide: every class quest of one class, in level
+                                  order (the addon lists it under "Class Quests"; the rules
+                                  of a zone guide apply to it, and it may go into dungeons).
+                                  A class quest is shown to every race of the class: the script
+                                  gives the races of a branch itself, with `only`
     enter <dungeon> [at x,y in M] go into the dungeon: one step at its entrance (the data's, or the
                                   one given), done on entering. The steps up to `exit` are done
                                   inside: placed at the entrance, shown as one group, in the
@@ -308,6 +314,8 @@ def variants_all():
     out = []
     for r in guide["races"]:
         for c in race_classes.get(r, []):
+            if guide.get("classes") and c not in guide["classes"]:
+                continue
             out.append({"race": r, "class": c, "faction": race_faction[r]})
     return out
 
@@ -493,6 +501,10 @@ def quest_who(q):
         if q["classes"]:
             if not q["classes"] & CLASS_BITS.get(v["class"], 0):
                 return False
+            # In a class quest guide the script says which race does which branch (`only`): the
+            # data's race masks leave out races the game does offer the quests to (Troll warlocks).
+            if guide.get("classquests"):
+                return True
             # A race-only class quest (Shadowguard for Troll priests): its classic race mask holds,
             # unless it names a whole faction. Skyborne characters go by the class alone.
             if mask and v["race"] < 32 and mask < (1 << 32) and mask & 178 != 178 and mask & 77 != 77:
@@ -600,6 +612,11 @@ for n, text in lines:
         guide["zone"] = True; continue
     if word == "dungeon" and not rest.strip():
         guide["zone"] = guide["dungeon"] = True; continue
+    if word == "classquests" and not rest.strip():
+        guide["zone"] = guide["classquests"] = True; continue
+    if word == "classes":
+        guide["classes"] = [CLASS_IDS.get(w.lower()) or fail(n, "unknown class " + w) for w in rest.split()]
+        continue
     if word == "enter":
         if INSIDE:
             fail(n, "enter inside a dungeon: exit first")
@@ -1499,6 +1516,8 @@ with open(path, "w", encoding="utf-8") as out:
         out.write("    zone = true,\n    levelsIgnored = true,\n")
     if guide.get("dungeon"):
         out.write("    dungeon = true,\n")
+    if guide.get("classquests"):
+        out.write("    classQuests = true,\n")
     if guide["next"]:
         out.write(f"    next = {lua(guide['next'])},\n")
     if carried:
