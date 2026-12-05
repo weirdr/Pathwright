@@ -3369,9 +3369,9 @@ do
             search:GetScript("OnTextChanged")(search)
             return board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text or ""
         end
-        assert(Row("Known Rate"):find("50.0% drop", 1, true), "the row shows the drop chance")
-        assert(Row("Unknown Rate"):find("drop unknown", 1, true), "the row shows drop unknown")
-        assert(not Row("No Kills"):find("drop", 1, true), "no drop text without kills")
+        assert(Row("Known Rate"):find("50.0% butin", 1, true), "the row shows the drop chance")
+        assert(Row("Unknown Rate"):find("butin inconnu", 1, true), "the row shows drop unknown")
+        assert(not Row("No Kills"):find("butin", 1, true), "no drop text without kills")
         C_QuestLog.GetTitleForQuestID = titles
         for _, q in ipairs({ 921, 922, 923 }) do
             peer.q[q], FG.StatsData.quests[q] = nil, nil
