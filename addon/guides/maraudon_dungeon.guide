@@ -30,10 +30,10 @@
 #   then it is used on Woodwyrd. Passing the Blame (93601), which follows, is a talk with Kog'thug
 #   the Brave: it is in.
 #
-# Lead-in left out: Rot and Regret follows Word of the Woods (93594), the end of the story of
+# Lead-in, in: Rot and Regret follows Word of the Woods (93594), the end of the story of
 # Shen'dralas (Mithera's chain: 92914, 96010, 96018, 93016, 93394, Forlorn Gardens 93341, 93594:
-# seven quests). The Shen'dralas zone guide does that chain. The addon passes Rot and Regret, with
-# its steps and Passing the Blame, for a character who never did it.
+# seven quests). The guide does that chain before the dungeon, with the steps of the Shen'dralas
+# zone guide: a character who already did it has those steps passed.
 #
 # Where it stops: Agamaggan's Blood (93604), after Passing the Blame, is done inside Razorfen Downs.
 #
@@ -52,8 +52,9 @@
 # have no place in the data (custom quests); their steps say only that they are inside, and are put
 # before Princess Theradras without knowing where a group meets them.
 #
-# Route: Skywatcher Plateau in Mulgore; Woodwyrd in Shen'dralas; Desolace (Willow, the Centaur
-# Pariah, Selendra, Vark Battlescar); the caverns in front of the instance (Cavindra, the orange
+# Route: Skywatcher Plateau in Mulgore; Shen'dralas (the pylons, Mordent Evenshade); Desolace (the
+# pylon pieces, the Centaur Pariah); Shen'dralas again (the end of the chain, Woodwyrd); Desolace
+# (Willow, Selendra, Vark Battlescar); the caverns in front of the instance (Cavindra, the orange
 # crystal pool, the three khans outside, the Nameless Prophet); one run inside (the dungeon is one
 # instance: Veng, the vines and Noxxion, Maraudos and Lord Vyletongue, Celebras, then Princess
 # Theradras); the hand-ins in Desolace, Shen'dralas, Mulgore and Moonglade.
@@ -73,15 +74,47 @@ map Mulgore
 accept 96776
 tip Olana Brighthoof is at Skywatcher Plateau. She wants the crystal called An'she's Radiance from Maraudon.
 
+# The chain that leads to Rot and Regret: the story of Shen'dralas, as the Shen'dralas zone guide does it.
 map Shen'dralas
+accept 92914
+tip The pylon stands on the hill west of the road. This chain of seven quests ends with Woodwyrd, who then gives Rot and Regret for Maraudon.
+do 92914 at 72.7,23.1
+turnin 92914
+accept 96010
+
+map Desolace
+do 96010.1
+tip The fragment sits among the Magram tents, guarded.
+accept 7067
+tip The Centaur Pariah walks south-east of the Gelkis Village. He wants the Amulet of Union: the Amulet of Spirits and three gems from the caverns in front of Maraudon, two more gems inside it.
+do 96010.2
+tip The shard is in the Gelkis Village, guarded.
+
+map Shen'dralas
+turnin 96010
+accept 96018
+do 96018.1 at 46.1,78.1
+tip Climb to the top floor of the temple; the sieve rests there.
+do 96018.2 at 43.5,34.2
+tip Catch the floating mana sparks with the sieve on the way north; many drift around 45,55.
+do 96018.3 at 73.0,23.3
+turnin 96018
+accept 93016
+turnin 93016
+accept 93394
+turnin 93394
+accept 93341
+do 93341 at 70.2,79.7
+turnin 93341
+accept 93594
+turnin 93594
+tip Woodwyrd stands in the Forlorn Gardens.
 accept 93404
-tip Woodwyrd, in the Forlorn Gardens, gives it after Word of the Woods, the end of the story of Shen'dralas. If you never did that chain, this quest and its steps are passed.
+tip Woodwyrd wants a Vial of Earth Song Water from inside Maraudon.
 
 map Desolace
 accept 7028
 tip Willow wants 25 Theradric Crystal Carvings from the creatures of Maraudon.
-accept 7067
-tip The Centaur Pariah walks south-east of the Gelkis Village. He wants the Amulet of Union: the Amulet of Spirits and three gems from the caverns in front of Maraudon, two more gems inside it.
 accept 7064
 tip Selendra stands south-east of Shadowprey Village. She wants Princess Theradras, the last boss of Maraudon, dead.
 accept 7029
