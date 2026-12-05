@@ -251,7 +251,8 @@ end
 
 local function FindObjective(step)
     local objectives = QuestLog.GetQuestObjectives(step.q)
-    if not objectives or not step.n then return nil end
+    if not objectives then return nil end
+    if not step.n then return step.o and objectives[step.o] or nil end
     local name = step.n:lower()
     local best, bestRest
     for i, o in ipairs(objectives) do
@@ -264,6 +265,9 @@ local function FindObjective(step)
             end
         end
     end
+    -- No name matched (the log words the objective differently from the step): the step's own
+    -- index in the quest, as FindObjectiveIndex does, so a finished objective still counts.
+    if not best and step.o and objectives[step.o] then return objectives[step.o] end
     return best
 end
 
