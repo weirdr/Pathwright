@@ -3270,12 +3270,13 @@ do
     local history = S:History(ally)
     assert(#history == 1 and history[1].q == 900 and history[1].pts == 103 and history[1].t == 60, "a friend's quests")
     assert(history[1].drop == nil and S.DropText(nil) == nil, "a quest without a drop objective: no drop chance")
+    -- The smoke test runs on a French client, so the board shows the translated wording.
     assert(
-        S.DropText(0.1234) == "12.3% drop"
-            and S.DropText(1) == "100.0% drop"
-            and S.DropText(2.34) == "2.3 per kill"
-            and S.DropText(40) == "40.0 per kill"
-            and S.DropText(false) == "drop unknown",
+        S.DropText(0.1234) == "12.3% butin"
+            and S.DropText(1) == "100.0% butin"
+            and S.DropText(2.34) == "2.3 par kill"
+            and S.DropText(40) == "40.0 par kill"
+            and S.DropText(false) == "butin inconnu",
         "drop chance text"
     )
     -- A quest whose items drop: no known rate gives false ("drop unknown"), the rate once the
@@ -3387,9 +3388,9 @@ do
             search:GetScript("OnTextChanged")(search)
             return board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text or ""
         end
-        assert(Row("Known Rate"):find("50.0% drop", 1, true), "the row shows the drop chance")
-        assert(Row("Unknown Rate"):find("drop unknown", 1, true), "the row shows drop unknown")
-        assert(not Row("No Kills"):find("drop", 1, true), "no drop text without kills")
+        assert(Row("Known Rate"):find("50.0% butin", 1, true), "the row shows the drop chance")
+        assert(Row("Unknown Rate"):find("butin inconnu", 1, true), "the row shows drop unknown")
+        assert(not Row("No Kills"):find("butin", 1, true), "no drop text without kills")
         C_QuestLog.GetTitleForQuestID = titles
         for _, q in ipairs({ 921, 922, 923 }) do
             peer.q[q], FG.StatsData.quests[q] = nil, nil
