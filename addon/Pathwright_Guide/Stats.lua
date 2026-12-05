@@ -1786,6 +1786,15 @@ function Stats:PeerTotal(peer)
     return 0, 0
 end
 
+--- A record's drop chance as the board shows it (`out`: what Stats.Points filled): a number
+--- (0-100) when its quest's rate is known, false when it has kills but no known rate, nil
+--- when it has no kills. Not one `and`/`or` chain: it would turn false into nil.
+local function DropChance(out)
+    if not out.drops then return nil end
+    if out.rate and out.rate > 0 then return out.rate * 100 end
+    return false
+end
+
 --- A player's quests, latest first: { q, d (when), pts, t (seconds), luck (points, nil: none),
 --- color, escort, bought, of (units bought of the items asked), old (before these rules) }.
 function Stats:History(entry)
@@ -1802,7 +1811,7 @@ function Stats:History(entry)
             luck = out.rated and math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)) or nil,
             -- The drop chance of the quest's items: a number (0-100) when known, false when the
             -- quest has a drop objective but no rate is known, nil when it has none.
-            drop = out.drops and ((out.rate and out.rate > 0) and out.rate * 100 or false) or nil,
+            drop = DropChance(out),
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,
