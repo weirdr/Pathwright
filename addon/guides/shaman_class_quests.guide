@@ -267,7 +267,7 @@ do 79366
 tip The Ravaging Tempest is an elite of level 38-40 that roams the canyon floor between the Boiling Pool and Freewind Post, with elementals at its side: bring help.
 turnin 79366
 tip Rau Cliffrunner, in the inn of Freewind Post.
-accept 79442
+accept 79442 after 79366
 tip The Eye of the Tempest goes to Bath'rah the Windwatcher in the Alterac Mountains.
 
 map Alterac Mountains
