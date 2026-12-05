@@ -3371,7 +3371,8 @@ do
             local wire = S.Wire(quest, facts)
             peer.q[quest] = wire .. "," .. S.Seal(wire, "Ally")
         end
-        Friend(921, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
+        -- Quest 921: 3 kills for 2 units at the rate 0.5 (1.5 units expected), so a bit of luck.
+        Friend(921, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = 3, ki = 3, dr = 2 })
         Friend(922, { d = wallNow - 21, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
         Friend(923, { d = wallNow - 22, t = 60, lv = 10, pl = 10, k = 3 })
         -- Quest 921 is the game data's quest 901 (rate 0.5), quest 922 its quest 902 (unknown).
@@ -3384,14 +3385,14 @@ do
         assert(byQuest[921].drop == 0.5, "kills and a known rate: the rate itself, not a percent")
         assert(byQuest[922].drop == false and byQuest[922].luck == nil, "kills without a known rate: unknown")
         assert(byQuest[923].drop == nil, "no kills: no drop chance")
-        local points = S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, {})
-        local out = {}
-        S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, out)
-        assert(
-            out.rated and byQuest[921].luck == math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)),
-            "luck unchanged"
-        )
+        local points = S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 3, dr = 2 }, 921, false, {})
+        -- By hand: luck = 80 * (1 - 3 kills * 0.5 / 2 units) = 20 (between -40 and 60); an even
+        -- level gives the multiplier 1.
+        assert(byQuest[921].luck == 20, "luck: 80 * (1 - 3 * 0.5 / 2) = 20")
+        -- Points: base (40 + 3 objectives) = 43, speed 60 * (20 * 6 par) / 60 s = 120, luck 20.
+        assert(byQuest[921].pts == 183, "points: 43 + 120 + 20 = 183")
         assert(points == byQuest[921].pts, "points unchanged")
+        assert(byQuest[923].luck == nil, "no kills: no luck")
         local titles = C_QuestLog.GetTitleForQuestID
         C_QuestLog.GetTitleForQuestID = function(q)
             return q == 921 and "Known Rate" or q == 922 and "Unknown Rate" or q == 923 and "No Kills" or titles(q)
@@ -3402,9 +3403,14 @@ do
             search:GetScript("OnTextChanged")(search)
             return board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text or ""
         end
-        assert(Row("Known Rate"):find("50.0% butin", 1, true), "the row shows the drop chance")
-        assert(Row("Unknown Rate"):find("butin inconnu", 1, true), "the row shows drop unknown")
-        assert(not Row("No Kills"):find("butin", 1, true), "no drop text without kills")
+        local known, unknown = Row("Known Rate"), Row("Unknown Rate")
+        local kn, kd = known:find("Known Rate", 1, true), known:find("50.0% butin", 1, true)
+        assert(kn and kd and kn < kd, "the row shows the drop chance after the quest's name")
+        local un, ud = unknown:find("Unknown Rate", 1, true), unknown:find("butin inconnu", 1, true)
+        assert(un and ud and un < ud, "the row shows drop unknown after the quest's name")
+        local none = Row("No Kills")
+        assert(board.pane.rows[1]:IsShown() and none:find("No Kills", 1, true), "the row without kills is shown")
+        assert(not none:find("butin", 1, true), "no drop text without kills")
         C_QuestLog.GetTitleForQuestID = titles
         for _, q in ipairs({ 921, 922, 923 }) do
             peer.q[q], FG.StatsData.quests[q] = nil, nil
