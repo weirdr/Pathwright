@@ -38,10 +38,10 @@
 #   Shadowsworn, Voodoo Feathers (8417, 8423-8425); druids: Torwa Pathfinder, Bloodpetal Poison,
 #   Toxic Test, A Better Ingredient (9063, 9052, 9051, 9053).
 #
-# The lead-in left to the addon: The God Hakkar follows Yeh'kinya's chain (Screecher Spirits 3520,
-# The Prophecy of Mosh'aru 3527, The Ancient Egg 4787), whose second quest is inside Zul'Farrak. The
-# Tanaris full zone guide does that chain. The addon passes The God Hakkar, and its steps, for a
-# character who never did The Ancient Egg.
+# The lead-in, in: The God Hakkar follows Yeh'kinya's chain (Screecher Spirits 3520, The Prophecy of
+# Mosh'aru 3527, The Ancient Egg 4787), whose second quest is inside Zul'Farrak. The guide does that
+# chain before the temple, with a run of Zul'Farrak for the tablets; it is passed for a character
+# who already did it.
 #
 # Left out:
 # - What follows The God Hakkar (The Lost Tablets of Mosh'aru 5065 and the rest): it goes on to
@@ -181,6 +181,40 @@ turnin 8421 only warlock
 accept 8422 only warlock
 tip Warlocks only: the voodoo feathers are on the six troll guardians inside the temple.
 
+# ---- Yeh'kinya's chain, through Zul'Farrak, which leads to The God Hakkar ----
+
+map Tanaris
+accept 3520
+tip Yeh'kinya stands at Steamwheedle Port. His chain leads through Feralas, Zul'Farrak and the Hinterlands to The God Hakkar.
+
+map Feralas
+do 3520 mobs 5308 at 46.9,48.3
+tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears. More screechers fly north of the dock on the Forgotten Coast, around 45,40.
+
+map Tanaris
+turnin 3520
+accept 3527
+tip Both Mosh'aru Tablets are inside Zul'Farrak, another dungeon: this part needs a group.
+
+enter Zul'Farrak
+tip A run of Zul'Farrak for the two tablets of Yeh'kinya.
+do 3527.1
+tip Theka the Martyr carries the First Mosh'aru Tablet.
+do 3527.2
+tip Hydromancer Velratha carries the Second Mosh'aru Tablet.
+exit
+
+map Tanaris
+turnin 3527
+accept 4787
+
+map The Hinterlands
+do 4787
+tip The Ancient Egg lies in the cave behind the altar at the top of Jintha'Alor, the troll city of elites in the south: bring a group. Hitah'ya the Keeper, who walks there, also carries one.
+
+map Tanaris
+turnin 4787
+accept 3528
 # ---- Camp Mojache and Marvon Rivetseeker ----
 
 map Feralas
@@ -192,8 +226,6 @@ turnin 3380
 tip Marvon Rivetseeker camps in the desert south of Gadgetzan.
 accept 3444
 tip The Stone Circle is in his chest in Ratchet.
-accept 3528
-tip Yeh'kinya, at Steamwheedle Port, gives it after The Ancient Egg, the third quest of his chain; the second is inside Zul'Farrak. The guide passes it if you never did that chain.
 
 # ---- Un'Goro Crater: Larion, and Torwa Pathfinder for druids ----
 

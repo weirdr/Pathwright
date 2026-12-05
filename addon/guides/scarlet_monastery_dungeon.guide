@@ -23,22 +23,21 @@
 #   Mograine and Whitemane in the Cathedral.
 # - Hearts of Zeal (1113, Master Apothecary Faranell): 20 hearts from the Scarlets of all four
 #   wings. It follows Going, Going, Guano! (1109), which is done inside Razorfen Kraul, another
-#   dungeon: the lead-in is not written here, and the addon passes Hearts of Zeal for a character
-#   who never did it.
+#   dungeon: the guide does it before the monastery, with a run of Razorfen Kraul.
 # - Compendium of the Fallen (1049, Sage Truthseeker in Thunder Bluff): a book in the Library. The
 #   data gives it to orcs, tauren and trolls only (not to the Undead).
 # - Test of Lore (1160, Parqual Fintallas): a book in the Library. It is the eighth quest of the
 #   Test chain of Dorn Plainstalker (Test of Faith 1149, Endurance 1150, Strength 1151, Lore 1152,
-#   1154, 6627, 1159), a story of Thousand Needles that the Thousand Needles full zone guide does:
-#   only the accept is written here, and the addon passes it for a character who has not come that
-#   far. Its end is in: Parqual's question (6628) and Final Passage (1394) back to Dorn.
+#   1154, 6627, 1159), a story of Thousand Needles: the guide does those seven quests before the
+#   dungeon, with the steps of the Thousand Needles full zone guide (passed for a character who
+#   already did them). Its end is in: Parqual's question (6628) and Final Passage (1394) back to Dorn.
 # - Vorrel's Revenge (1051): given inside the Graveyard by Vorrel Sengutz; the ring is carried by
 #   Nancy Vishas in the Alterac Mountains, outside; handed in at Tarren Mill.
 # - Mages: Rituals of Power (1951), a book in the Library, with its lead-in from the start: Journey
 #   to the Marsh (1947), Hidden Secrets (1949), Get the Scoop (1950).
 # - Rogues: The Eye of Bhossca (78676), taken alone from inside the monastery. It follows The Horn
 #   of Xelthos (78261, done alone inside Shadowfang Keep, another dungeon, and 78307, which comes
-#   by mail): the lead-in is not written, the addon passes the quest without it.
+#   by mail): the guide does both before the monastery.
 #
 # Left out:
 # - Mage's Wand (1952), which follows Rituals of Power: it also asks for Items of Power (1948), a
@@ -60,6 +59,18 @@ guide Scarlet Monastery
 faction horde
 levels 26 42
 dungeon
+
+# ---- Going, Going, Guano!, inside Razorfen Kraul, which leads to Hearts of Zeal ----
+
+map Undercity
+accept 1109
+tip Master Apothecary Faranell is in the Apothecarium. His guano is inside Razorfen Kraul, another dungeon; Hearts of Zeal, for the monastery, comes after it.
+
+enter Razorfen Kraul
+tip A run of Razorfen Kraul for Faranell's guano: this part needs a group.
+do 1109
+tip The Kraul Bats and Greater Kraul Bats fill the west side of the Kraul; the Blind Hunter, at its north end, can drop the guano too. About one bat in nine has it.
+exit
 
 # ---- The quests to bring: Kalimdor ----
 
@@ -85,19 +96,68 @@ tip The quest sends you to "Plucky" Johnson, a few steps from Tirth.
 turnin 1950 only mage
 accept 1951 only mage
 
+# ---- The Test chain of Dorn Plainstalker, which leads to Parqual Fintallas's Test of Lore ----
+
+map Thousand Needles
+accept 1149
+tip Dorn Plainstalker waits in a small cave in the cliffs north-east of Freewind Post. His tests lead to the Test of Lore whose book is in the Scarlet Monastery.
+do 1149 at 53.9,41.5 icon talk "Talk to Dorn again to be taken to the planks above the canyon, then walk off their end"
+tip Up there, wait until the speech is over, then step off the end of the planks. You never hit the ground: you are brought back to Dorn.
+turnin 1149
+accept 1150
+do 1150
+tip Climb to the cave at the top and go to its deepest room. Click the Harpy Foodstuffs there to spoil them: the harpies rush you, then Grenka Bloodscreech comes. Clear the room first.
+turnin 1150
+accept 1151
+do 1151
+tip Rok'Alim the Pounder is a rock elemental, an elite of level 30, who walks a long loop through the west of the canyon below Highperch. He hits hard but slowly.
+turnin 1151
+accept 1152
+tip Dorn sends you to Braug Dimspirit in the Stonetalon Mountains.
+
+map Stonetalon Mountains
+turnin 1152
+tip Braug Dimspirit stands near the entrance of the Talondeep Path, in the north-east of the crag.
+accept 1154
+
+map Ashenvale
+do 1154
+tip The Legacy of the Aspects is a book in the Dor'danil Barrow Den, in southern Ashenvale.
+
+map Stonetalon Mountains
+turnin 1154
+accept 6627
+do 6627 icon talk npc 4489 "Answer Braug Dimspirit's question"
+turnin 6627
+accept 1159
+tip Parqual Fintallas is in Undercity.
+
 # ---- The quests to bring: Silverpine Forest and Undercity ----
 
 map Silverpine Forest
-accept 78676 only rogue
-tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. It gives this job after The Horn of Xelthos, the one inside Shadowfang Keep.
+accept 78261 only rogue
+tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. The Horn of Xelthos comes before its job in the monastery.
+do 78261 only rogue at 44.8,67.8
+tip Rogues: go into Shadowfang Keep alone and take the Horn of Xelthos. The halves of the Twin Key are pick-pocketed in the courtyard.
+turnin 78261 only rogue
 
 map Undercity
 accept 1048
 tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+turnin 1109
 accept 1113
-tip Master Apothecary Faranell is in the Apothecarium. He gives Hearts of Zeal after Going, Going, Guano!, his quest inside Razorfen Kraul.
+tip Master Apothecary Faranell is in the Apothecarium. He wants 20 Hearts of Zeal from the Scarlets of the monastery.
+accept 78307 only rogue at 68.2,38.3
+tip Rogues: the second part of The Horn of Xelthos comes by mail after the first. Take it from the letter at a mailbox.
+turnin 1159
 accept 1160
-tip Parqual Fintallas is in the Apothecarium. This Test of Lore follows the Test quests of Dorn Plainstalker in Thousand Needles.
+tip Parqual Fintallas is in the Apothecarium. His book is in the Library of the Scarlet Monastery.
+
+map Silverpine Forest
+turnin 78307 only rogue
+tip Rogues: back at the Dead Drop north of Pyrewood Village.
+accept 78676 only rogue
+tip Rogues: the Dead Drop now gives The Eye of Bhossca, taken alone from inside the monastery.
 
 # ---- The Graveyard ----
 
