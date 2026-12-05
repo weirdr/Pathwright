@@ -3329,6 +3329,56 @@ do
     search:SetText("")
     search:GetScript("OnTextChanged")(search)
     assert(board.pane.empty._shown == false and board.pane.rows[1]:IsShown(), "a cleared search lists the quests again")
+    -- The drop chance of a drop quest: from the rate known for its quest (here the game data's,
+    -- 0.5 for quest 901, as item units per kill) when there are kills, "drop unknown" when no rate is known (quest 902),
+    -- and no text when there are no kills. The luck column is what it was.
+    do
+        local function Friend(quest, facts)
+            local wire = S.Wire(quest, facts)
+            peer.q[quest] = wire .. "," .. S.Seal(wire, "Ally")
+        end
+        Friend(921, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
+        Friend(922, { d = wallNow - 21, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 })
+        Friend(923, { d = wallNow - 22, t = 60, lv = 10, pl = 10, k = 3 })
+        -- Quest 921 is the game data's quest 901 (rate 0.5), quest 922 its quest 902 (unknown).
+        FG.StatsData.quests[921], FG.StatsData.quests[922] = "500;1;5", "0;1;"
+        S.dataCache, S.shared = {}, nil
+        local byQuest = {}
+        for _, h in ipairs(S:History(ally)) do
+            byQuest[h.q] = h
+        end
+        assert(byQuest[921].drop == 0.5, "kills and a known rate: the rate itself, not a percent")
+        assert(byQuest[922].drop == false and byQuest[922].luck == nil, "kills without a known rate: unknown")
+        assert(byQuest[923].drop == nil, "no kills: no drop chance")
+        local points = S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, {})
+        local out = {}
+        S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, out)
+        assert(
+            out.rated and byQuest[921].luck == math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)),
+            "luck unchanged"
+        )
+        assert(points == byQuest[921].pts, "points unchanged")
+        local titles = C_QuestLog.GetTitleForQuestID
+        C_QuestLog.GetTitleForQuestID = function(q)
+            return q == 921 and "Known Rate" or q == 922 and "Unknown Rate" or q == 923 and "No Kills" or titles(q)
+        end
+        S.selected = ally.full
+        local function Row(name)
+            search:SetText(name)
+            search:GetScript("OnTextChanged")(search)
+            return board.pane.rows[1]:IsShown() and board.pane.rows[1].name.text or ""
+        end
+        assert(Row("Known Rate"):find("50.0% drop", 1, true), "the row shows the drop chance")
+        assert(Row("Unknown Rate"):find("drop unknown", 1, true), "the row shows drop unknown")
+        assert(not Row("No Kills"):find("drop", 1, true), "no drop text without kills")
+        C_QuestLog.GetTitleForQuestID = titles
+        for _, q in ipairs({ 921, 922, 923 }) do
+            peer.q[q], FG.StatsData.quests[q] = nil, nil
+        end
+        S.dataCache, S.shared, S.selected = {}, nil, selected
+        search:SetText("")
+        search:GetScript("OnTextChanged")(search)
+    end
     PathwrightDB.stats.boardRows, PathwrightDB.stats.boardList, PathwrightDB.stats.boardPane = 5, 600, 100
     S:FillBoard()
     assert(not (board.rows[6] and board.rows[6]:IsShown()), "fewer rows when the window is made shorter")

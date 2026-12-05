@@ -1807,6 +1807,9 @@ function Stats:History(entry)
     local list = {}
     local function Add(questID, f, held)
         local pts = self:Score(f, questID, held, out)
+        -- Not an `and`/`or` chain: it would turn the false of an unknown rate into nil.
+        local drop = nil
+        if out.drops then drop = self:DropRate(questID) end
         local s = self:Shared()[questID]
         local bought = (f.ob or 0) + (s and s.farm and (f.ou or 0) or 0)
         list[#list + 1] = {
@@ -1821,7 +1824,7 @@ function Stats:History(entry)
             -- the records held, not the average luck is measured against (which leaves the row's
             -- own record out), so every row of a quest shows the same figure; Stats.DropText says
             -- it as a chance up to 1 and as "per kill" above.
-            drop = out.drops and self:DropRate(questID) or nil,
+            drop = drop,
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,
