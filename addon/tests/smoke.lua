@@ -3279,6 +3279,25 @@ do
             and S.DropText(false) == "butin inconnu",
         "drop chance text"
     )
+    -- A quest whose items drop: no known rate gives false ("drop unknown"), the rate once the
+    -- shared records hold luckKills kills gives the same number on every row of the quest.
+    do
+        local function Held(quest, ki, dr)
+            local wire = S.Wire(quest, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = ki, ki = ki, dr = dr })
+            peer.q[quest], S.shared = wire .. "," .. S.Seal(wire, "Ally Wick"), nil
+        end
+        local function DropOf(quest)
+            for _, row in ipairs(S:History(ally)) do
+                if row.q == quest then return row.drop end
+            end
+            return "missing"
+        end
+        Held(951, 3, 0)
+        assert(DropOf(951) == false, "items drop and no rate is known: drop is false, not nil")
+        Held(952, 20, 10)
+        assert(DropOf(952) == 0.5, "a known rate shows on the row")
+        peer.q[951], peer.q[952], S.shared = nil, nil, nil
+    end
     assert(S:History(mine)[1].escort and S:History(mine)[1].pts == 70, "my quests: the escort")
     S:ToggleBoard()
     local board = S.board
