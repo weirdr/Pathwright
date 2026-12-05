@@ -3280,7 +3280,8 @@ do
         "drop chance text"
     )
     -- A quest whose items drop: no known rate gives false ("drop unknown"), the rate once the
-    -- shared records hold luckKills kills gives the same number on every row of the quest.
+    -- shared records hold luckKills kills gives the same number, the combined drops over kills,
+    -- on my row and on a friend's row of the quest (each row's own record counted in it).
     do
         local function Held(quest, ki, dr)
             local wire = S.Wire(quest, { d = wallNow - 20, t = 60, lv = 10, pl = 10, k = ki, ki = ki, dr = dr })
@@ -3296,6 +3297,19 @@ do
         assert(DropOf(951) == false, "items drop and no rate is known: drop is false, not nil")
         Held(952, 20, 10)
         assert(DropOf(952) == 0.5, "a known rate shows on the row")
+        -- A record of mine of the same quest: neither record alone gives the combined rate.
+        S:Quests()[952] = { v = 2, d = wallNow - 20, t = 60, lv = 10, pl = 10, k = 10, ki = 10, dr = 9 }
+        S.shared = nil
+        local function MineOf(quest)
+            for _, row in ipairs(S:History(mine)) do
+                if row.q == quest then return row.drop end
+            end
+            return "missing"
+        end
+        local combined = S:Shared()[952]
+        assert(combined.k == 30 and combined.d == 19 and combined.k >= S.RULES.luckKills, "the shared total")
+        assert(DropOf(952) == 19 / 30 and MineOf(952) == 19 / 30, "both rows show the combined rate")
+        S:Quests()[952] = nil
         peer.q[951], peer.q[952], S.shared = nil, nil, nil
     end
     assert(S:History(mine)[1].escort and S:History(mine)[1].pts == 70, "my quests: the escort")
