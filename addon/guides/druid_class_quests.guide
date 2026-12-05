@@ -1,0 +1,282 @@
+# Druid class quests (class quest guide): every class quest of a Horde druid, in level order, from
+# the bear form at level 10 to A Better Ingredient at level 50. Not a leveling guide: it follows no
+# guide and leads to none, and its steps come back as the character reaches each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/druid_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the druid quests of the game data (notes/class_quests/druid.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Druid sort, with their chains, givers,
+# objectives and drops). The steps and tips of quests that our leveling, zone and dungeon guides
+# already do are those guides'; the aquatic form and cat form chains are in no other guide and
+# are written from the data alone. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Bear form: Tauren do Heeding the Call, Moonglade, Great Bear Spirit, Back to Thunder Bluff and
+#   Body and Heart (5928, 5922, 5930, 5932, 6002); Windshapers do The Great Ursera Spirit and
+#   Strength and Mercy on Zephras Isle (94006, 94638), then Child of Nature and Moonglade (94911,
+#   94913) once in Mulgore.
+# - Cat form: both start with The Great Cat Spirit (98340); Tauren go on to the Great Cat Spirit
+#   (98405, 98342, 98739), Windshapers to the Avatar of Saeyleenan (98341, 98404, 98738); both end
+#   with To Thunder Bluff (98362).
+# - Everything else is the same for both. The data offers the aquatic form quests (27, 28) and
+#   Wisdom of the Guardians (81924) to Tauren only; the guide shows them to Windshapers too, who
+#   skip them if the giver has nothing.
+#
+# What is in, by level:
+# - 10: the bear form.
+# - 14: Cure Poison: Lessons Anew, The Principal Source, Gathering the Cure, Curing the Sick, Power
+#       over Poison (6126 to 6130).
+# - 16: the aquatic form: A Lesson to Learn, Trial of the Lake, Trial of the Sea Lion, Aquatic Form
+#       (27, 28, 30, 31). The data's objectives for the two trials are incomplete: the Shrine Bauble
+#       of the lake (item 15877, Bauble Containers) and the two half pendants (15883 in a Strange
+#       Lockbox off the Barrens, 15882 in one off Silverpine Forest) are notes placed by hand.
+# - 20: the cat form (this client's chain, in Moonglade).
+# - 40: Wisdom of the Guardians (81924): three avatars, in Feralas, the Hinterlands and Azshara. A
+#       level 50 quest.
+# - 45: Brought to Heel (81919), in the Blasted Lands, shared with hunters.
+# - 50: Torwa Pathfinder's chain in Un'Goro Crater (9063, 9052, 9051), ending inside the Temple of
+#       Atal'Hakkar (A Better Ingredient, 9053).
+#
+# The breadcrumbs: Heeding the Call is given by Gennia Runetotem at Bloodhoof Village (5928) and by
+# the innkeepers of Thunder Bluff and Orgrimmar (5926, 5927); the guide takes the first.
+#
+# Left out:
+# - Verdant Note (3094) and A Student of Nature (92485): each follows the first quest of the
+#   starting area, and the starter guides do them. Vile Familiars (792) and Stalk With The
+#   Earthmother (76160, 76240): quests of several classes, which the zone guides do.
+# - The Emerald Dream... (7506): a book that drops rarely inside Dire Maul.
+# - Raid quests: Zul'Gurub (8110 to 8113, 8057, 8064, 8065, 8192), Ahn'Qiraj (8382, 8665 to 8669,
+#   8692, 8700, 8708), Naxxramas (9086 to 9093, 9241 to 9243) and Atiesh (9250, 9251, 9269).
+# - The dungeon set chain that every class shares (8913, 8927, 9007, 9016, 8963, 8967, 8986, 8989).
+# - Alliance quests.
+
+guide Druid Class Quests
+faction horde
+classes druid
+levels 10 60
+classquests
+
+# ---- Level 10: the bear form ----
+
+map Zephras Isle
+accept 94006 only windshaper
+tip Lotheluum Starbreeze, in Valanaar, has it at level 10.
+turnin 94006 only windshaper
+tip Urs'endris waits in the wilds north-east of Valanaar.
+accept 94638 only windshaper
+do 94638 only windshaper
+turnin 94638 only windshaper
+tip Urs'endris teaches you the Bear Form.
+
+map Mulgore
+accept 94911 only windshaper
+tip Muln Earthfury is at Skywatcher Plateau, where the skycutter from Zephras Isle lands, north-west of Thunder Bluff.
+accept 5928 only tauren
+tip Gennia Runetotem, the druid trainer of Bloodhoof Village, sends you to Thunder Bluff at level 10.
+
+map Thunder Bluff
+turnin 94911 only windshaper
+tip Turak Runetotem is on Elder Rise, over the bridges east of the central mesa.
+accept 94913 only windshaper
+turnin 5928 only tauren
+tip Turak Runetotem is on Elder Rise, over the bridges east of the central mesa.
+accept 5922 only tauren
+tip He teaches you Teleport: Moonglade.
+
+map Moonglade
+turnin 94913 only windshaper
+tip Cast Teleport: Moonglade. Dendrite Starblaze is upstairs in her building in Nighthaven.
+turnin 5922 only tauren
+tip Cast Teleport: Moonglade. Dendrite Starblaze is upstairs in her building in Nighthaven.
+accept 5930 only tauren
+do 5930 only tauren
+tip The Great Bear Spirit is in the woods north-west of Nighthaven. Hear it out.
+turnin 5930 only tauren
+accept 5932 only tauren
+
+map Thunder Bluff
+turnin 5932 only tauren
+tip Turak Runetotem, on Elder Rise.
+accept 6002 only tauren
+
+map The Barrens
+do 6002 only tauren
+tip Use the Cenarion Lunardust at the Moonkin Stone, on the road from Mulgore to Camp Taurajo, defeat Lunaclaw, then speak with its spirit.
+
+map Thunder Bluff
+turnin 6002 only tauren
+tip Turak Runetotem teaches you the Bear Form.
+
+# ---- Level 14: Cure Poison ----
+
+accept 6126
+tip Turak Runetotem, on Elder Rise, has it at level 14.
+
+map Moonglade
+turnin 6126
+tip Dendrite Starblaze, in Nighthaven.
+accept 6127
+
+map The Barrens
+do 6127
+tip Fill the sampler at the pool on top of Dreadmist Peak, north-west of the Crossroads.
+turnin 6127
+tip Tonga Runetotem is at the Crossroads.
+accept 6128
+tip He wants 5 Earthroot (picked by herbalists, or bought) and 5 Kodo Horns.
+do 6128.2
+tip The Lost Barrens Kodos around the Crossroads and the Barrens Kodos further south drop the horns.
+do 6128.1 at 52.3,31.9
+tip Earthroot grows along the hills and cliffs of the Barrens, Durotar and Mulgore: herbalists pick it, and the auction house has it.
+turnin 6128
+accept 6129
+do 6129
+tip Use the Curative Animal Salve on ten Sickly Gazelles. They graze north of the road that crosses the Crossroads.
+
+map Moonglade
+turnin 6129
+tip Dendrite Starblaze, in Nighthaven.
+accept 6130
+
+map Thunder Bluff
+turnin 6130
+tip Turak Runetotem teaches you Cure Poison.
+
+# ---- Level 16: the aquatic form ----
+
+accept 27
+tip Turak Runetotem, on Elder Rise, has it at level 16.
+
+map Moonglade
+turnin 27
+tip Dendrite Starblaze, in Nighthaven.
+accept 28
+tip A timed quest: you have half an hour to find a Shrine Bauble in the lake and bring it to the shrine.
+note "Loot a Shrine Bauble from a Bauble Container on the bed of Lake Elune'ara" at 54.0,52.0 have 15877 28 after 28
+tip The Bauble Containers lie on the bottom of the lake, south-west of Nighthaven. Swim down for one.
+do 28
+tip Use the Shrine Bauble at the Shrine of Remulos, on the west shore of Lake Elune'ara.
+turnin 28
+tip Tajarri stands by the shrine.
+accept 30
+tip Tajarri wants the two halves of the Pendant of the Sea Lion. Each is in a Strange Lockbox under water: one off the coast of the Barrens, one off the coast of Silverpine Forest.
+
+map The Barrens
+note "Open the Strange Lockbox for the Half Pendant of Aquatic Agility" at 56.7,8.3 have 15883 30 after 30
+tip The lockbox lies under water off the north coast of the Barrens, by the Sludge Fen. A test of speed: swim through the bubbly fissures to keep your breath.
+
+map Silverpine Forest
+note "Open the Strange Lockbox for the Half Pendant of Aquatic Endurance" at 29.6,29.2 have 15882 30 after 30
+tip The lockbox lies under water off the west coast of Silverpine Forest, north-west of the Sepulcher. A long swim: watch your breath.
+
+map Moonglade
+do 30 at 36.0,41.4 icon use "Join the two halves into the Pendant of the Sea Lion by the Shrine of Remulos"
+tip Cast Teleport: Moonglade. The halves can only be joined close to the shrine.
+turnin 30
+tip Dendrite Starblaze, in Nighthaven.
+accept 31
+
+map Thunder Bluff
+turnin 31
+tip Turak Runetotem teaches you the Aquatic Form.
+
+# ---- Level 20: the cat form ----
+
+accept 98340
+tip Turak Runetotem, on Elder Rise, has it at level 20.
+
+map Moonglade
+turnin 98340
+tip Dendrite Starblaze, in Nighthaven.
+accept 98405 only tauren after 98340
+turnin 98405 only tauren
+tip The Great Cat Spirit is in the south of Moonglade, south of the lake.
+accept 98342 only tauren
+accept 98341 only windshaper
+turnin 98341 only windshaper
+tip The Avatar of Saeyleenan is in the south-west of Moonglade, south of the lake.
+accept 98404 only windshaper
+do 98342.1 only tauren
+do 98342.3 only tauren
+do 98342.2 only tauren
+tip The three relics lie close together in the south-east of Moonglade.
+do 98404.1 only windshaper
+do 98404.3 only windshaper
+do 98404.2 only windshaper
+tip The three relics lie close together in the south-east of Moonglade.
+turnin 98342 only tauren
+accept 98739 only tauren
+turnin 98404 only windshaper
+accept 98738 only windshaper
+turnin 98739 only tauren
+tip Dendrite Starblaze, in Nighthaven.
+turnin 98738 only windshaper
+tip Dendrite Starblaze, in Nighthaven.
+accept 98362
+
+map Thunder Bluff
+turnin 98362
+tip Turak Runetotem teaches you the Cat Form.
+
+# ---- Level 40: Wisdom of the Guardians ----
+
+map Feralas
+accept 81924
+tip Tyrisius stands in the south of Feralas. The data gives this quest to Tauren druids: if he has nothing for you, right-click the step to skip it. A level 50 quest, with three avatars in three zones.
+do 81924.1
+tip The Treant Avatar stands north of the ruins, east of Feral Scar Vale (around 59,52).
+
+map Azshara
+do 81924.3
+tip The Hippogryph Avatar stands east of Xylem's mountain, in the west of Azshara (around 35,49).
+
+map The Hinterlands
+do 81924.2
+tip The Moonkin Avatar stands in the wilds south-east of Skulk Rock (around 66,53).
+
+map Feralas
+turnin 81924
+tip Tyrisius takes it once the three avatars are done.
+
+# ---- Level 45: Brought to Heel ----
+
+map Blasted Lands
+accept 81919
+tip Bloodmage Lynnore, at the camp in the north of the Blasted Lands, gives you an Infernal Lasso.
+do 81919 at 48.5,40.9 mobs 221740 useitem 220216
+tip Calefactus the Unleashed is a level 50 elite who roams the middle of the zone, between the Rise of the Defiler and the south. He carries the Fel Lifeblood.
+turnin 81919
+
+# ---- Level 50: Torwa Pathfinder ----
+
+map Thunder Bluff
+accept 9063
+tip Turak Runetotem, on Elder Rise, sends druids of level 50 to Torwa Pathfinder in Un'Goro Crater.
+
+map Un'Goro Crater
+turnin 9063
+tip Torwa Pathfinder camps at the foot of the slope down from Tanaris.
+accept 9052
+tip Eight Bloodcaps and eight Gorishi Stings.
+do 9052.2 bg
+tip The Bloodcaps grow in the Bloodpetal Sprouts, small plants found all over the crater.
+do 9052.1
+tip Every Gorishi of the hive, in the south, can drop a sting.
+do 9052.2 at 51.1,47.0
+turnin 9052
+accept 9051
+do 9051 icon use "Stab a Devilsaur with the Devilsaur Barb"
+tip Devilsaurs are level 54-55 elites that roam the whole floor of the crater.
+turnin 9051
+accept 9053
+tip The Putrid Vine is on Atal'alarion, the Guardian of the Idol, inside the Temple of Atal'Hakkar.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 9053
+tip Atal'alarion, at the bottom of the Pit of Sacrifice, carries the Putrid Vine, but rarely: it can take several runs.
+exit
+
+map Un'Goro Crater
+turnin 9053

@@ -1,0 +1,274 @@
+# Mage class quests (class quest guide): every class quest of a Horde mage, in level order, from
+# the first wand quest at level 10 to Destroy Morphaz at level 50. Not a leveling guide: it follows
+# no guide and leads to none, and its steps come back as the character reaches each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/mage_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the mage quests of the game data (notes/class_quests/mage.md, made from
+# data/forever.sqlite: m_quest by class mask and by the Mage sort, with their chains, givers,
+# objectives and drops). The steps and tips of quests that our leveling, zone and dungeon guides
+# already do are those guides'. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Level 10: the Undead do Speak with Anastasia and The Balnir Farmstead (1881, 1882); Orcs, Trolls
+#   and Windshapers do Speak with Un'thuwa and Ju-Ju Heaps (1883, 1884). The two exclude each other.
+# - Level 15: Report to Anastasia (1959) is one quest with several givers: the Undead take it in
+#   Brill, the others in Orgrimmar.
+# - Everything else is the same for every race.
+#
+# What is in, by level:
+# - 10: the first orb or staff.
+# - 15: the Spellfire Robes: Report to Anastasia, Investigate the Alchemist Shop, Gathering
+#       Materials, Spellfire Robes (1959 to 1962).
+# - 26: the Nether-lace garment: Waters of Xavian, Laughing Sisters, Nether-lace Garment (1944,
+#       1945, 1946).
+# - 30: the mage's wand: Journey to the Marsh, Items of Power, Hidden Secrets, Get the Scoop,
+#       Rituals of Power (inside the Scarlet Monastery's library), Mage's Wand (1947 to 1952). Level
+#       38 to 40 quests.
+# - 35: Tabetha's second chain: Return to the Marsh, The Infernal Orb, The Exorcism, Power in
+#       Uldaman (inside Uldaman), Mana Surges, Celestial Power (1953 to 1958). Level 40 quests.
+# - 42: A Lesson in Literacy (82084), with its papyrus inside Zul'Farrak.
+# - 50: Magecraft (8250) and Archmage Xylem's chain: Magic Dust, The Siren's Coral (8251, 8252) and
+#       Destroy Morphaz (8253), inside the Temple of Atal'Hakkar.
+#
+# Left out:
+# - The Glyphic Tablet, Scroll and Parchment (3086, 3098, 98576): each follows the first quest of
+#   the starting valley, and the starter guides do them. Vile Familiars (792): a quest of every
+#   class of the Valley of Trials.
+# - Speak with Deino (1943): an errand from Undercity to Orgrimmar for Waters of Xavian, which Deino
+#   gives without it.
+# - Research Access (97286): it follows the book quests of every class.
+# - The Arcanist's Cookbook (7500): a book that drops rarely inside Dire Maul.
+# - Raid quests: Zul'Gurub (8101 to 8104, 8060, 8068, 8069, 8189), Ahn'Qiraj (8381 and its set
+#   quests), Naxxramas and Atiesh.
+# - The dungeon set chain that every class shares (8915, 8939, 9014, 9018, 8962, 8966, 8987, 8991).
+# - Alliance quests.
+
+guide Mage Class Quests
+faction horde
+classes mage
+levels 10 60
+classquests
+
+# ---- Level 10: the first orb or staff ----
+
+map Tirisfal Glades
+accept 1881 only undead
+tip Cain Firesong, the mage trainer in the inn of Brill, sends you to Undercity at level 10.
+
+map Undercity
+turnin 1881 only undead
+tip Anastasia Hartwell is in the Magic Quarter.
+accept 1882 only undead
+
+map Tirisfal Glades
+do 1882 only undead
+tip The Balnir Snapdragons grow by the farmhouse of the Balnir Farmstead, east of Brill.
+
+map Undercity
+turnin 1882 only undead
+
+map Orgrimmar
+accept 1883 only orc troll windshaper
+tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends you to Un'Thuwa in Sen'jin Village at level 10.
+
+map Durotar
+turnin 1883 only orc troll windshaper
+tip Un'Thuwa is in Sen'jin Village.
+accept 1884 only orc troll windshaper
+do 1884 only orc troll windshaper
+tip Destroy four of the Ju-Ju Heaps that stand on the Echo Isles, off the coast east of Sen'jin Village.
+turnin 1884 only orc troll windshaper
+
+# ---- Level 15: the Spellfire Robes ----
+
+map Tirisfal Glades
+accept 1959 only undead
+tip Cain Firesong, in the inn of Brill, sends you to Anastasia Hartwell at level 15.
+
+map Orgrimmar
+accept 1959 only orc troll windshaper
+tip Uthel'nay, in the Valley of Spirits, sends you to Anastasia Hartwell in Undercity at level 15.
+
+map Undercity
+turnin 1959
+tip Anastasia Hartwell is in the Magic Quarter.
+accept 1960
+do 1960.2 at 85.6,9.9
+tip The Chest of Containment Coffers stands near Anastasia.
+do 1960.3 at 85.7,10.1
+tip The Cantation of Manifestation lies beside it. Reading it shows the Rift Spawn around you.
+do 1960.1 at 85.6,9.9
+tip Weaken a Rift Spawn with your spells, then use a coffer on it to trap it: three times.
+turnin 1960
+accept 1961
+tip Ten Linen Cloth and six Dalaran Mana Gems, for the tailor Josef Gregorian.
+
+map Silverpine Forest
+do 1961.2
+tip The Dalaran wizards of Ambermill carry the mana gems, about four in five.
+
+map Undercity
+do 1961.1 at 70.8,30.7
+tip Ten Linen Cloth: any humanoid of your level drops it.
+turnin 1961
+tip Josef Gregorian is a tailor in the Magic Quarter.
+accept 1962
+turnin 1962
+
+# ---- Level 26: the Nether-lace garment ----
+
+map Orgrimmar
+accept 1944
+tip Deino, in the Darkbriar Lodge of the Valley of Spirits, gives it to mages from level 26.
+
+map Ashenvale
+do 1944
+tip The Xavian Waterfall falls at the north end of Xavian, the satyr camp north of Satyrnaar: fill Deino's Flask there.
+
+map Orgrimmar
+turnin 1944
+accept 1945
+
+map Ashenvale
+do 1945
+tip The Laughing Sisters are the dryads of Raynewood Retreat, in the middle of Ashenvale. Every one carries hair.
+
+map The Barrens
+turnin 1945
+tip Kil'hala is the tailor of the Crossroads.
+accept 1946
+turnin 1946
+
+# ---- Level 30: the mage's wand ----
+
+map Orgrimmar
+accept 1947
+tip Deino, in the Valley of Spirits, sends mages of level 30 to Tabetha in Dustwallow Marsh. The quests she gives are level 38 to 40.
+
+map Dustwallow Marsh
+turnin 1947
+tip Tabetha lives in a hut in the swamp west of Theramore.
+accept 1948 1949
+
+map Thousand Needles
+turnin 1949
+tip Magus Tirth stands at the Mirage Raceway, on the Shimmering Flats.
+accept 1950
+do 1950
+tip The quest sends you to "Plucky" Johnson, a few steps from Tirth.
+turnin 1950
+accept 1951
+
+enter Scarlet Monastery: Library at 82.6,33.8 in Tirisfal_Glades
+tip A dungeon for five players, in the north-east of Tirisfal Glades.
+do 1951
+tip The book Rituals of Power lies beside the Compendium of the Fallen, in the library.
+exit
+
+map Arathi Highlands
+do 1948.2
+tip Tabetha's Instructions say how the Bolt Charged Bramble is made: bring a Witherbark Totem Stick from the Witherbark trolls to the Circle of Outer Binding, in the middle of the highlands.
+do 1948.1
+tip Jade is a gem: miners find it now and then, and the auction house sells it.
+
+map Dustwallow Marsh
+turnin 1948 1951
+tip Tabetha, in her hut west of Theramore.
+accept 1952
+turnin 1952
+
+# ---- Level 35: Tabetha's second chain ----
+
+map Orgrimmar
+accept 1953
+tip Deino, in the Valley of Spirits, sends mages of level 35 back to Tabetha. Level 40 quests.
+
+map Dustwallow Marsh
+turnin 1953
+tip Tabetha, in her hut west of Theramore.
+accept 1954
+
+map Desolace
+do 1954 at 80.3,77.6
+tip The Burning Blade Summoners stand in Shadowbreak Ravine and in Mannoroc Coven: about one in two drops the Infernal Orb.
+
+map Dustwallow Marsh
+turnin 1954
+accept 1955
+do 1955.1
+tip The Demon of the Orb, a level 40 elite, comes by the hut, and the quest gives you three minutes to kill it.
+turnin 1955
+accept 1956
+tip Tabetha wants an Obsidian Power Source from the Obsidian Sentinel inside Uldaman.
+
+enter Uldaman
+tip A dungeon for five players, in the north of the Badlands.
+do 1956
+tip The Obsidian Sentinel, in the west of the first level, drops the Obsidian Power Source.
+exit
+
+map Dustwallow Marsh
+turnin 1956
+accept 1957
+do 1957
+tip The Mana Surges rise by Tabetha's hut: you have ten minutes for the twelve.
+turnin 1957
+accept 1958
+turnin 1958
+
+# ---- Level 42: A Lesson in Literacy ----
+
+map Undercity
+accept 82084
+tip Owen Thadd, in the Magic Quarter, wants a quill from the Hinterlands, resin from Feralas and papyrus from inside Zul'Farrak. He has this from level 42.
+
+map The Hinterlands
+do 82084.1
+tip The owlbeasts of the Hinterlands (Vicious, Primitive and Savage) carry the Pristine Owlbeast Quill.
+
+map Feralas
+do 82084.2
+tip The Zukk'ash silithids of the Writhing Deep carry the resin.
+
+enter Zul'Farrak
+tip A dungeon for five players, in the north-west of Tanaris.
+do 82084.3
+tip The Farraki Papyrus is on the Zul'Farrak Zombies and in the Shallow Graves.
+exit
+
+map Undercity
+turnin 82084
+
+# ---- Level 50: Archmage Xylem ----
+
+map Orgrimmar
+accept 8250
+tip Uthel'nay, in the Darkbriar Lodge of the Valley of Spirits, sends mages of level 50 to Sanath Lim-yo, at the foot of Archmage Xylem's tower in Azshara. If he doesn't offer it, right-click to skip it.
+
+map Azshara
+turnin 8250
+tip Sanath Lim-yo stands at the foot of Xylem's mountain, north-east of Valormok. Talk to him again and he teleports you up.
+accept 8251 at 28,50
+tip Xylem walks the floors of his tower, up above. He wants ten Glittering Dust from the Blood Elf Surveyors and Reclaimers of the Thalassian Base Camp. Nyrill, at the top, sends you back down.
+do 8251 at 56.5,28.0
+tip The Surveyors and Reclaimers work the Thalassian Base Camp. Nearly every one drops Glittering Dust.
+turnin 8251 at 28,50
+accept 8252 at 28,50
+tip Six Enchanted Coral from the Spitelash Sirens of the Ruins of Eldarath.
+do 8252
+tip Most Spitelash Sirens carry the coral.
+turnin 8252 at 28,50
+accept 8253 at 28,50
+tip The Arcane Shard is on Morphaz, inside the Temple of Atal'Hakkar.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8253
+tip Morphaz carries the Arcane Shard, but rarely: it can take several runs. He stands with Hazzas, another green drake.
+exit
+
+map Azshara
+turnin 8253 at 28,50
+tip Sanath Lim-yo, at the foot of Xylem's mountain, teleports you up.

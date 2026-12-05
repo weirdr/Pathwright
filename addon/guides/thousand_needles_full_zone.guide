@@ -546,7 +546,7 @@ accept 79366 only shaman
 do 79366 only shaman
 tip The Ravaging Tempest is an elite of level 38-40 that roams the canyon floor between the Boiling Pool and Freewind Post, with elementals at its side: bring help.
 turnin 79366 only shaman
-accept 79442 only shaman
+accept 79442 only shaman after 79366
 tip Rau Cliffrunner, in the inn of Freewind Post. The Tempest's Weapons is for Bath'rah the Windwatcher in the Alterac Mountains.
 
 # The last hand-ins -----------------------------------------------------------------------------------

@@ -1,0 +1,166 @@
+# Hunter class quests (class quest guide): every class quest of a Horde hunter, in level order,
+# from Taming the Beast at level 10 to The Green Drake at level 50. Not a leveling guide: it follows
+# no guide and leads to none, and its steps come back as the character reaches each quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/hunter_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the hunter quests of the game data (notes/class_quests/hunter.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Hunter sort, with their chains, givers,
+# objectives and drops). The steps and tips of quests that our leveling, zone and dungeon guides
+# already do are those guides'. Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Orcs and Trolls tame their three beasts for Thotar at Razor Hill (6069, 6062, 6083, 6082) and
+#   end with Ormak Grimshot in Orgrimmar (6081).
+# - Tauren tame theirs for Yaw Sharpmane at Bloodhoof Village (6061, 6087, 6088) and end with Holt
+#   Thunderhorn in Thunder Bluff (6089). Yaw gives the first quest himself: the errands that send a
+#   Tauren to him from elsewhere (6065, 6066, 6067) are not needed.
+# - Windshapers tame theirs for Quel'ana Quickgale in Valanaar, on Zephras Isle (94978, 94979,
+#   94013, 94050). The data files these four under the Alliance's High Order and behind an errand
+#   (94007); the Zephras Isle guide gives them to Windshaper hunters with `nopre`, and so does this
+#   one.
+# - From then on every race does the same quests.
+#
+# What is in, by level:
+# - 10: Taming the Beast and Training the Beast.
+# - 26: Terror of the Desert Skies (78830), Hemet Nesingwary's hunt for Gharrik in the Badlands, a
+#       level 40 quest, for a hunter who did the quest of the same name that every class gets.
+# - 45: Brought to Heel (81919), in the Blasted Lands, shared with druids.
+# - 50: Ogtinc's chain in Azshara: The Hunter's Charm, Courser Antlers, Wavethrashing (8151, 8153,
+#       8231) and The Green Drake (8232), inside the Temple of Atal'Hakkar.
+#
+# Left out:
+# - The Etched Tablet, Parchment and Note (3082, 3087, 3092) and The Way of the Hunter (92482):
+#   each follows the first quest of the starting area, and the starter guides do them. Vile
+#   Familiars (792): a quest of every class of the Valley of Trials.
+# - The Greatest Race of Hunters (7503): a book that drops rarely inside Dire Maul.
+# - Raid quests: The Ancient Leaf and the bow of the Ancients (7632 to 7636: the leaf comes from
+#   Molten Core, the sinews from Azuregos and Onyxia), Zul'Gurub (8145 to 8148, 8062, 8066, 8067,
+#   8187), Ahn'Qiraj (8377, 8626, 8656 to 8659, 8696, 8704, 8712) and Naxxramas (9054 to 9061, 9244
+#   to 9246).
+# - The dungeon set chain that every class shares (8914, 8938, 9008, 9017, 8964, 8968, 8988, 8992).
+# - Alliance quests.
+
+guide Hunter Class Quests
+faction horde
+classes hunter
+levels 10 60
+classquests
+
+# ---- Level 10: Taming the Beast ----
+
+map Durotar
+accept 6069 only orc troll
+tip Kali Remik, the hunter trainer of Sen'jin Village, sends you to Thotar in Razor Hill at level 10. Thotar gives his first taming quest without it.
+turnin 6069 only orc troll
+tip Thotar is the hunter trainer of Razor Hill.
+accept 6062 only orc troll
+do 6062 only orc troll mobs 3099 at 52.8,35.2 icon use "Tame a Dire Mottled Boar with the Taming Rod"
+tip Use the Taming Rod from range and stay alive until the taming ends. Dire Mottled Boars roam north of Razor Hill.
+turnin 6062 only orc troll
+accept 6083 only orc troll
+do 6083 only orc troll mobs 3107 at 60.0,25.0 icon use "Tame a Surf Crawler with the Taming Rod"
+tip Surf Crawlers walk the beaches of the east coast.
+turnin 6083 only orc troll
+accept 6082 only orc troll
+do 6082 only orc troll mobs 3126 at 48.0,36.0 icon use "Tame an Armored Scorpid with the Taming Rod"
+tip Armored Scorpids crawl in the hills north of Razor Hill.
+turnin 6082 only orc troll
+tip Thotar teaches you Tame Beast.
+accept 6081 only orc troll
+
+map Orgrimmar
+turnin 6081 only orc troll
+tip Ormak Grimshot is the hunter trainer in the Valley of Honor. He teaches you Beast Training.
+
+map Mulgore
+accept 6061 only tauren
+tip Yaw Sharpmane, the hunter trainer of Bloodhoof Village, has it at level 10.
+do 6061 only tauren mobs 2956 at 53.5,64.0 icon use "Use the Taming Rod on an Adult Plainstrider"
+tip Use the Taming Rod from range and stay alive until the taming ends.
+turnin 6061 only tauren
+accept 6087 only tauren
+do 6087 only tauren mobs 2959 at 54.5,52.7 icon use "Use the Taming Rod on a Prairie Stalker"
+turnin 6087 only tauren
+accept 6088 only tauren
+do 6088 only tauren mobs 2970 at 50.6,46.2 icon use "Use the Taming Rod on a Swoop"
+turnin 6088 only tauren
+tip Yaw Sharpmane teaches you Tame Beast.
+accept 6089 only tauren
+
+map Thunder Bluff
+turnin 6089 only tauren
+tip Holt Thunderhorn is on Hunter Rise. He teaches you Beast Training.
+
+map Zephras Isle
+accept 94978 nopre only windshaper
+tip Quel'ana Quickgale, in Valanaar, has it at level 10.
+do 94978 only windshaper mobs 254588 at 53.7,73.2 "Tame a Windsong Crawler with the Taming Rod"
+tip Use the Taming Rod from range and stay alive until the taming ends.
+turnin 94978 only windshaper
+accept 94979 only windshaper
+do 94979 only windshaper mobs 251707 at 56.0,71.2 "Tame an Ornery Galestrider with the Taming Rod"
+turnin 94979 only windshaper
+accept 94013 only windshaper
+do 94013 only windshaper mobs 250874 at 56.0,70.7 "Tame a Vuldren Alpha with the Taming Rod"
+turnin 94013 only windshaper
+tip Quel'ana teaches you Tame Beast.
+accept 94050 only windshaper
+turnin 94050 only windshaper
+tip Quel'dora Quickgale stands beside her. She teaches you Beast Training.
+
+# ---- Level 26: Terror of the Desert Skies ----
+
+map Stranglethorn Vale
+accept 78830
+tip Hemet Nesingwary, at his camp in the north of Stranglethorn Vale, gives it to hunters who did his Terror of the Desert Skies. He hands you an Empty Bait Cage: keep it. A level 40 quest.
+
+map Badlands
+do 78830
+tip Gharrik (level 40) moves around the Dustbowl, south of Lotwil Veriatus's camp, in the west of the Badlands.
+
+map Stranglethorn Vale
+turnin 78830
+tip Hemet Nesingwary, at his camp.
+
+# ---- Level 45: Brought to Heel ----
+
+map Blasted Lands
+accept 81919
+tip Bloodmage Lynnore, at the camp in the north of the Blasted Lands, gives you an Infernal Lasso.
+do 81919 at 48.5,40.9 mobs 221740 useitem 220216
+tip Calefactus the Unleashed is a level 50 elite who roams the middle of the zone, between the Rise of the Defiler and the south. He carries the Fel Lifeblood.
+turnin 81919
+
+# ---- Level 50: The Hunter's Charm ----
+
+map Orgrimmar
+accept 8151
+tip Ormak Grimshot, the hunter trainer in the Valley of Honor, sends hunters of level 50 to Ogtinc in Azshara. Holt Thunderhorn in Thunder Bluff gives it too. If neither offers it, right-click to skip it.
+
+map Azshara
+turnin 8151
+tip Ogtinc sits on a narrow ledge high on the cliffs of central Azshara: mind the drop on the way up.
+accept 8153
+tip Two Perfect Courser Antlers from the Mosshoof Coursers. They drop rarely.
+do 8153 mobs 8761 at 50.0,27.0
+tip About one courser in twenty-five has a perfect antler.
+turnin 8153
+accept 8231
+tip Six Wavethrasher Scales, from the wavethrashers in the sea off the north, east and south coasts.
+do 8231 mobs 6348 6347 6349
+tip Wavethrashers swim off the east coast; about one in four has scales.
+turnin 8231
+accept 8232
+tip The green drake is Morphaz, inside the Temple of Atal'Hakkar. Ogtinc wants his tooth.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8232
+tip Morphaz carries the tooth, but rarely: it can take several runs. He stands with Hazzas, another green drake.
+exit
+
+map Azshara
+turnin 8232
+tip Ogtinc, on his ledge.

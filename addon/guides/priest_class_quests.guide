@@ -1,0 +1,129 @@
+# Priest class quests (class quest guide): every class quest of a Horde priest, in level order,
+# from the first garments at level 5 to Blood of Morphaz at level 50. Not a leveling guide: it
+# follows no guide and leads to none, and its steps come back as the character reaches each
+# quest's level.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/priest_class_quests.guide --db data/forever.sqlite
+#
+# Research (December 2026): the priest quests of the game data (notes/class_quests/priest.md, made
+# from data/forever.sqlite: m_quest by class mask and by the Priest sort, with their chains,
+# givers, objectives and drops). Not played in the game.
+#
+# Races (the script gives each branch its races, see the builder's `classquests`):
+# - Trolls: In Favor of Spirituality and Garments of Spirituality (5649, 5648) at Razor Hill, Hex
+#   of Weakness (5652) and Shadowguard (5680) from Ur'kyo in Orgrimmar.
+# - Undead: In Favor of Darkness and Garments of Darkness (5651, 5650) at Brill, Touch of Weakness
+#   (5658) and Dark Sacrifice (5679) from Aelthalyste in Undercity.
+# - The racial spell quests have one copy per priest trainer of the Horde, all excluding each
+#   other and all handed in to the race's own trainer: the guide takes the copy that trainer
+#   gives, so there is no errand.
+# - Level 50 is the same for every race.
+#
+# What is in, by level:
+# -  5: the garments: heal and fortify a guard.
+# - 10: Hex of Weakness or Touch of Weakness.
+# - 20: Shadowguard or Dark Sacrifice (Devouring Plague).
+# - 50: Ogtinc's chain in Azshara: Cenarion Aid, Of Coursers We Know, The Ichor of Undeath (8254,
+#       8255, 8256) and Blood of Morphaz (8257), inside the Temple of Atal'Hakkar.
+#
+# Left out:
+# - The Hallowed Tablet and Scroll (3085, 3097): each follows the first quest of the starting
+#   valley, and the starter guides do them. Vile Familiars (792): a quest of every class of the
+#   Valley of Trials.
+# - The Troll Scroll (79731): it starts from an item with no source in the data.
+# - Holy Bologna: What the Light Won't Tell You (7504): a book that drops rarely inside Dire Maul.
+# - Raid quests: A Warning and The Balance of Light and Shadow (7621, 7622: the Eye of Divinity
+#   comes from Molten Core), Zul'Gurub (8049 to 8052, 8061, 8070, 8071, 8191), Ahn'Qiraj,
+#   Naxxramas and Atiesh.
+# - The dungeon set chain that every class shares (8916, 8940, 9009, 9019, 8965, 8969, 8987, 8991).
+# - Alliance quests.
+
+guide Priest Class Quests
+faction horde
+classes priest
+levels 5 60
+classquests
+
+# ---- Level 5: the garments ----
+
+map Durotar
+accept 5649 only troll
+tip Ken'jai, the priest trainer of the Valley of Trials, sends you to Tai'jin in Razor Hill at level 5. Tai'jin gives her own quest without it.
+turnin 5649 only troll
+tip Tai'jin is the priest trainer of Razor Hill, in the barracks.
+accept 5648 only troll
+do 5648 only troll icon use "Heal Grunt Kor'ja, then cast Power Word: Fortitude on him"
+tip Grunt Kor'ja sits wounded south of Razor Hill. Cast Lesser Heal (rank 2) on him first, then Power Word: Fortitude.
+turnin 5648 only troll
+
+map Tirisfal Glades
+accept 5651 only undead
+tip Dark Cleric Duesten, the priest trainer of Deathknell, sends you to Dark Cleric Beryl in Brill at level 5. Beryl gives her own quest without it.
+turnin 5651 only undead
+tip Dark Cleric Beryl is upstairs in the inn of Brill.
+accept 5650 only undead
+do 5650 only undead icon use "Heal Deathguard Kel, then cast Power Word: Fortitude on him"
+tip Deathguard Kel stands wounded north-west of Brill. Cast Lesser Heal (rank 2) on him first, then Power Word: Fortitude.
+turnin 5650 only undead
+
+# ---- Level 10: the first racial spell ----
+
+map Orgrimmar
+accept 5652 only troll
+tip Ur'kyo, the priest trainer in the Valley of Spirits, teaches trolls Hex of Weakness at level 10. The other priest trainers of the Horde only send you to him.
+turnin 5652 only troll
+
+map Undercity
+accept 5658 only undead
+tip Aelthalyste, the priest trainer in the War Quarter, teaches the Undead Touch of Weakness at level 10. The other priest trainers of the Horde only send you to her.
+turnin 5658 only undead
+
+# ---- Level 20: the second racial spell ----
+
+map Orgrimmar
+accept 5680 only troll
+tip Ur'kyo, in the Valley of Spirits, teaches trolls Shadowguard at level 20.
+turnin 5680 only troll
+
+map Undercity
+accept 5679 only undead
+tip Aelthalyste, in the War Quarter, teaches the Undead Devouring Plague at level 20.
+turnin 5679 only undead
+
+# ---- Level 50: Cenarion Aid ----
+
+map Orgrimmar
+accept 8254
+tip Ur'kyo, the priest trainer in the Valley of Spirits, sends priests of level 50 to Ogtinc in Azshara. The priest trainers of Thunder Bluff give it too. If none offers it, right-click to skip it.
+
+map Azshara
+turnin 8254
+tip Ogtinc sits on a narrow ledge high on the cliffs of central Azshara: mind the drop on the way up.
+accept 8255
+tip Four Healthy Courser Glands from the Mosshoof Coursers.
+do 8255 mobs 8761 at 50.0,27.0
+tip Most coursers have a healthy gland.
+turnin 8255
+accept 8256
+tip One Ichor of Undeath. Many undead of level 45 and more drop it, and the auction house often has it.
+
+map Western Plaguelands
+do 8256
+tip The ghouls and other undead of the Plaguelands drop Ichor of Undeath, about one in five. Skip this if you already have one.
+
+map Azshara
+turnin 8256
+tip Ogtinc, on his ledge.
+accept 8257
+tip The Blood of Morphaz is on Morphaz, inside the Temple of Atal'Hakkar. Greta Mosshoof, in Felwood, takes it.
+
+enter The Temple of Atal'Hakkar
+tip A dungeon for five players, in the lake of the Swamp of Sorrows.
+do 8257
+tip Morphaz always carries his blood. He stands with Hazzas, another green drake.
+exit
+
+map Felwood
+turnin 8257
+tip Greta Mosshoof stands at the Emerald Sanctuary, in the south of Felwood.
