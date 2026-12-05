@@ -275,6 +275,7 @@ FG.Locales.koKR = {
     ["Source"] = "출처",
     ["drop %d%%"] = "획득 %d%%",
     ["%.1f%% drop"] = "%.1f%% 획득",
+    ["%.1f per kill"] = "처치당 %.1f",
     ["drop unknown"] = "획득 정보 없음",
     ["%d pts"] = "%d점",
     ["You: %s"] = "나: %s",

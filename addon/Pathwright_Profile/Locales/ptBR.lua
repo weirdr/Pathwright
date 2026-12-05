@@ -275,6 +275,7 @@ FG.Locales.ptBR = {
     ["Source"] = "Origem",
     ["drop %d%%"] = "saque %d%%",
     ["%.1f%% drop"] = "%.1f%% saque",
+    ["%.1f per kill"] = "%.1f por morte",
     ["drop unknown"] = "saque desconhecido",
     ["%d pts"] = "%d pts",
     ["You: %s"] = "Você: %s",

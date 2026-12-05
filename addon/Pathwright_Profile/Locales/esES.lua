@@ -275,6 +275,7 @@ FG.Locales.esES = {
     ["Source"] = "Origen",
     ["drop %d%%"] = "botín %d%%",
     ["%.1f%% drop"] = "%.1f%% botín",
+    ["%.1f per kill"] = "%.1f por muerte",
     ["drop unknown"] = "botín desconocido",
     ["%d pts"] = "%d pts",
     ["You: %s"] = "Tú: %s",

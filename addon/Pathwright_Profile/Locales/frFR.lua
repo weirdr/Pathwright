@@ -368,6 +368,7 @@ FG.Locales.frFR = {
     ["Source"] = "Origine",
     ["drop %d%%"] = "butin %d%%",
     ["%.1f%% drop"] = "%.1f%% butin",
+    ["%.1f per kill"] = "%.1f par kill",
     ["drop unknown"] = "butin inconnu",
     ["%d pts"] = "%d pts",
     ["You: %s"] = "Vous : %s",

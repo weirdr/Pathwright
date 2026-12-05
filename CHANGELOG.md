@@ -10,6 +10,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Addon
 - The leaderboard's drop chance ("12.5% drop", "drop unknown") is now translated into every language the addon supports.
+- **Leaderboard:** quests whose mobs drop several items to a kill now show "2.3 per kill" instead of "100.0% drop", and every row of a quest shows the same drop figure.
 - **Leaderboard:** a player's quests that drop their items now show the drop chance (such as "12.5% drop", or "drop unknown") next to the luck score.
 - **Class Quests:** eight more Horde class quest guides join the warlock's, one each for druids, hunters, mages, paladins, priests, rogues, shamans and warriors: every class quest in level order, from the first trainer quest to the level 50 chain and its dungeon, with the race's own quests where they differ (the totems, the druid forms, taming, Redemption and the paladin's charger, the rogue's poisons and Ravenholdt, the warrior's stances and Whirlwind weapon). Raid quests are left out.
 - **Class Quests:** a new tab in the Guides window for guides that walk a class through all of its class quests in level order, dungeons included. The first one is for Horde warlocks: the imp, the voidwalker, the succubus and the incubus, the Orb of Soran'ruk, the felhunter, the Enchanted Gold Bloodrobe, the Orb of Orahil, the Felsteed, Niby's infernal and Impsy's requests, the Dreadsteed and the Ritual of Doom. Quests your character is still too low for come back with the level. The "Default" tab is now called "Leveling Guides".

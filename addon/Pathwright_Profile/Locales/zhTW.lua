@@ -275,6 +275,7 @@ FG.Locales.zhTW = {
     ["Source"] = "來源",
     ["drop %d%%"] = "掉落 %d%%",
     ["%.1f%% drop"] = "%.1f%% 掉落",
+    ["%.1f per kill"] = "每次擊殺 %.1f",
     ["drop unknown"] = "掉落未知",
     ["%d pts"] = "%d 分",
     ["You: %s"] = "你：%s",
