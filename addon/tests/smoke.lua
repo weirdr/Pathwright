@@ -2779,8 +2779,10 @@ do
                 local where = def.name .. " variant " .. v .. " step " .. n
                 assert(kinds[s.k], where .. ": kind " .. tostring(s.k))
                 -- A dungeon guide is where they belong; only it goes into a dungeon.
-                assert(def.dungeon or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
-                assert(def.dungeon or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
+                -- A class quest guide follows its chains into dungeons too.
+                local goesIn = def.dungeon or def.classQuests
+                assert(goesIn or not (s.q and inDungeon[s.q]), where .. ": quest " .. tostring(s.q) .. " is done in a dungeon")
+                assert(goesIn or (s.k ~= "dungeon" and not s.di), where .. ": a dungeon outside a dungeon guide")
                 if s.di then
                     local e = n
                     while r.steps[e].di do

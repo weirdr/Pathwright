@@ -66,21 +66,24 @@ Options.GuideDetails = GuideDetails
 Options.RaceClass = RaceClass
 
 -- "default": the leveling guides. "zones": the full zone guides, every quest of one zone each.
--- "dungeons": the dungeon guides, every quest of one dungeon each.
-local sections = { "imported", "default", "zones", "dungeons", "restedxp" }
+-- "dungeons": the dungeon guides, every quest of one dungeon each. "classes": the class quest
+-- guides, every class quest of one class each.
+local sections = { "imported", "default", "zones", "dungeons", "classes", "restedxp" }
 local sectionNames = {
     imported = T("Imported"),
-    default = T("Default"),
+    default = T("Leveling Guides"),
     zones = T("Full Zone Guides"),
     dungeons = T("Dungeon Guides"),
+    classes = T("Class Quests"),
     restedxp = "RestedXP",
 }
--- The tabs' widths: the zone guides' name is the long one.
-local sectionWidths = { imported = 100, default = 100, zones = 150, dungeons = 140, restedxp = 100 }
+-- The tabs' widths, each with room for its count: six tabs in the width of the Guides window.
+local sectionWidths = { imported = 88, default = 126, zones = 134, dungeons = 126, classes = 108, restedxp = 96 }
 
 local function Section(g)
     if g.source ~= "builtin" then return "imported" end
     if g.route.dungeon == true then return "dungeons" end
+    if g.route.classQuests == true then return "classes" end
     if g.route.zone == true then return "zones" end
     return (g.route.origin or ""):match("^RXPGuides%s*/") and "restedxp" or "default"
 end
@@ -209,7 +212,7 @@ function Options.GuideFilters(parent, name, changed, themed)
     end
     function bar:Results()
         local list = FG.Import:List()
-        local counts = { imported = 0, default = 0, zones = 0, dungeons = 0, restedxp = 0 }
+        local counts = { imported = 0, default = 0, zones = 0, dungeons = 0, classes = 0, restedxp = 0 }
         local initial, current = nil, FG.Guide:RouteName()
         for _, g in ipairs(list) do
             local key = Section(g)
@@ -225,6 +228,7 @@ function Options.GuideFilters(parent, name, changed, themed)
                         or counts.default > 0 and "default"
                         or counts.zones > 0 and "zones"
                         or counts.dungeons > 0 and "dungeons"
+                        or counts.classes > 0 and "classes"
                         or "restedxp"
                     )
             )
