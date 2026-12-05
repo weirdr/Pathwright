@@ -220,7 +220,7 @@ do 99144 at 32.0,46.4 icon talk "Escort Bareth Dawnstone out of Crusader's Outpo
 tip If you are both paladins, both take the quest before either starts the escort. Keep the Scarlets off him until he is clear of the outpost.
 do 368 mobs 1543 1544 1545 at 36.0,42.0
 do 97558.3 mobs 1544 1545 at 36.0,42.0
-tip The Vile Fin murlocs also live on the western shore, north of the Scarlet Warriors' farm, between the pumpkins and Deathknell's lake: most stand around 34-37, 39-45. The skins drop from the Minor Oracles (level 8-9) and the Muckdwellers (level 9-10) only: take the Oracles first.
+tip The Vile Fin murlocs live on the western shore, just north of Crusader's Outpost and the pumpkin farm: most stand around 34-37, 39-45. The scales drop from all three kinds. The skins drop only from the Minor Oracles (level 8-9) and the Muckdwellers (level 9-10): go for the Oracles first.
 
 # Brill ----------------------------------------------------------------------------------------------
 
