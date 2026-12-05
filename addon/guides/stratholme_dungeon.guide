@@ -50,10 +50,10 @@
 # - Of Love and Family (5848) follows Tirion Fordring's chain (5542, 5543, 5544, Redemption 5742, Of
 #   Forgotten Memories 5781, Of Lost Honor 5845, Of Love and Family 5846).
 #
-# Lead-in left to the addon (it passes the accept, with its steps, for a character who never did
-# it): a chain through another dungeon.
 # - Menethil's Gift (5463) follows The Dying, Ras Frostwhisper (5462), the end of a chain done
-#   inside Scholomance (Doctor Theolen Krastinov, Kirtonos the Herald, The Human, Ras Frostwhisper).
+#   inside Scholomance (Doctor Theolen Krastinov 5382, Krastinov's Bag of Horrors 5515, Kirtonos the
+#   Herald 5384, The Human, Ras Frostwhisper 5461): the guide does it first, with three visits to
+#   Scholomance, as the Scholomance dungeon guide does it.
 #
 # Where it stops: after Of Love and Family, Find Myranda (5861) and Scarlet Subterfuge (5862) go on
 # in the Western Plaguelands (the zone guides do them); after Soulbound Keepsake, The Lich, Ras
@@ -168,6 +168,50 @@ tip Artist Renfray's ghost stands on the beach of Caer Darrow, the island of Sch
 accept 5848
 tip She wants the painting Of Love and Family, hidden in Stratholme.
 
+# ---- Eva Sarkhoff's chain inside Scholomance, which leads to Menethil's Gift ---------------------------
+
+accept 5382
+tip Eva Sarkhoff stands at the gate of Scholomance, on the island of Caer Darrow. Her chain takes three visits to Scholomance, another dungeon: a group, and someone with the Skeleton Key.
+
+enter Scholomance
+tip A first visit to Scholomance, for Doctor Theolen Krastinov.
+do 5382
+tip Kill Doctor Theolen Krastinov, then burn the two remains in his room.
+exit
+
+map Western Plaguelands
+turnin 5382
+accept 5515
+
+enter Scholomance
+tip A second visit, for Jandice Barov.
+do 5515
+tip Jandice Barov drops the bag.
+exit
+
+map Western Plaguelands
+turnin 5515
+accept 5384
+tip Eva Sarkhoff gives you the Blood of Innocents.
+
+enter Scholomance
+tip A third visit, for Kirtonos the Herald.
+do 5384
+tip Place the Blood of Innocents in the Brazier of the Herald, on the porch: Kirtonos the Herald comes.
+exit
+
+map Western Plaguelands
+turnin 5384
+accept 5461
+
+map Arathi Highlands
+do 5461
+tip The Keepsakes of Remembrance lie in the ruins of Stromgarde.
+
+map Western Plaguelands
+turnin 5461
+accept 5462
+
 map Eastern Plaguelands
 accept 5212
 tip Betina Bigglezink, at Light's Hope Chapel, wants 20 Plagued Flesh Samples from the undead of Stratholme.
@@ -177,8 +221,9 @@ accept 5214
 tip Smokey LaRue wants a box of Grimm's Premium Tobacco from the smoke shop in Stratholme.
 accept 5243
 tip Leonid Barthalomew the Revered, inside the chapel, wants 5 Stratholme Holy Water from the supply crates of the city.
+turnin 5462
 accept 5463
-tip Leonid gives it after The Dying, Ras Frostwhisper, a chain done inside Scholomance. If you never did it, this quest and its steps are passed.
+tip Leonid Barthalomew now gives Menethil's Gift, for the room of Baron Rivendare.
 accept 5281 at 69.9,53.7
 tip Caretaker Alen tends the graves south of the chapel. He sends you to Egan.
 turnin 5281 at 11.4,26.6

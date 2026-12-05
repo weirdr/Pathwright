@@ -53,7 +53,8 @@
 # Lead-ins left to the addon (it passes the accept, and the quest's steps, for a character who has
 # not done the lead-in):
 # - The Final Tablets follows The Lost Tablets of Mosh'aru (5065), the end of Yeh'kinya's chain
-#   through the Sunken Temple. The Tanaris zone guide does it.
+#   (3520, 3527 inside Zul'Farrak, 4787, 3528 inside the Sunken Temple, 5065). In: the guide does
+#   it before the Spire, with a run of Zul'Farrak and one of the Sunken Temple.
 #
 # Lead-ins, in:
 # - Egg Freezing follows Return to Tinkee (4810): Tinkee's own chain of the Burning Steppes, through
@@ -114,7 +115,9 @@ dungeon
 
 map Burning Steppes
 accept 4726
-tip Tinkee Steamboil is at Flame Crest. Her chain, through Everlook, leads to Egg Freezing, a quest of the Spire.
+tip Tinkee Steamboil is at Flame Crest, the orc camp on the northern ridge, east of the Blackrock Stronghold. Her chain, through Everlook, leads to Egg Freezing, a quest of the Spire.
+accept 4729 4862
+accept 4866
 do 4726
 tip Use the Draco-Incarcinatrix 900 on a Black Broodling, kill it, then pick up the essence it leaves on the ground. The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock.
 turnin 4726
@@ -128,6 +131,8 @@ accept 6804 6805
 tip Duke Hydraxis stands on an island in the east of Azshara. Both lead to Eye of the Emberseer, his task in the upper part of the Spire.
 
 map Winterspring
+accept 5306 skill Blacksmithing 250
+tip Kilram is in Everlook. His is one of the three weaponsmith choices of blacksmiths, and only one of them can be done.
 turnin 4808
 tip Felnok Steelspring is upstairs in the inn of Everlook.
 accept 4809
@@ -136,8 +141,6 @@ tip Every chimaera of Winterspring can drop an Uncracked Chillwind Horn.
 turnin 4809
 accept 4810
 tip Return to Tinkee goes back to Flame Crest, in the Burning Steppes.
-accept 5306 skill Blacksmithing 250
-tip Kilram is in Everlook. His is one of the three weaponsmith choices of blacksmiths, and only one of them can be done.
 accept 5126 skill Blacksmithing 270
 tip Lorax stands in Darkwhisper Gorge, among the demons. He speaks to blacksmiths only.
 do 5126 icon talk "Listen to Lorax's Tale"
@@ -149,7 +152,58 @@ map Silithus
 do 6805.2 at 23.0,13.0
 do 6805.1 at 22.0,24.0
 
+# Yeh'kinya's chain, through Zul'Farrak and the Sunken Temple, which leads to The Final Tablets.
 map Tanaris
+accept 3520
+tip Yeh'kinya stands at Steamwheedle Port. His chain leads through Feralas, Zul'Farrak and the Hinterlands to The God Hakkar.
+
+map Feralas
+do 3520 mobs 5308 at 46.9,48.3
+tip Kill a Rogue Vale Screecher, use Yeh'kinya's Bramble on its corpse, then talk to the Screecher Spirit that appears. More screechers fly north of the dock on the Forgotten Coast, around 45,40.
+
+map Tanaris
+turnin 3520
+accept 3527
+tip Both Mosh'aru Tablets are inside Zul'Farrak, another dungeon: this part needs a group.
+
+enter Zul'Farrak
+tip A run of Zul'Farrak for the two tablets of Yeh'kinya.
+do 3527.1
+tip Theka the Martyr carries the First Mosh'aru Tablet.
+do 3527.2
+tip Hydromancer Velratha carries the Second Mosh'aru Tablet.
+exit
+
+map Tanaris
+turnin 3527
+accept 4787
+
+map The Hinterlands
+do 4787
+tip The Ancient Egg lies in the cave behind the altar at the top of Jintha'Alor, the troll city of elites in the south: bring a group. Hitah'ya the Keeper, who walks there, also carries one.
+
+map Tanaris
+turnin 4787
+accept 3528
+tip The Egg of Hakkar is filled inside the Sunken Temple, another dungeon: this part needs a group.
+
+enter The Temple of Atal'Hakkar
+tip A run of the Sunken Temple for the Essence of Hakkar.
+do 3528
+tip The Avatar of Hakkar, called with the Egg of Hakkar, drops the Essence of Hakkar that fills the egg.
+exit
+
+map Tanaris
+turnin 3528
+accept 5065
+
+map Eastern Plaguelands
+do 5065
+tip The Third and Fourth Mosh'aru Tablets stand in the far north of the Eastern Plaguelands.
+
+map Tanaris
+turnin 5065
+tip Prospector Ironboot stands in Steamwheedle Port.
 accept 4788
 tip Prospector Ironboot stands in Steamwheedle Port. He gives it after The Lost Tablets of Mosh'aru, the end of Yeh'kinya's chain through the Sunken Temple.
 
@@ -175,10 +229,8 @@ tip The data gives Blood and Thunder no objective: speak with Warlord Goretooth 
 turnin 98325
 
 map Burning Steppes
-accept 4729 4862
-accept 4866
-tip Flame Crest is the orc camp on the northern ridge, east of the Blackrock Stronghold.
 turnin 4810
+tip Tinkee Steamboil is at Flame Crest.
 accept 4734
 tip Tinkee Steamboil gives it after Return to Tinkee. It is done in the upper part of the Spire, on the second visit.
 
@@ -377,8 +429,8 @@ tip Myranda the Hag sends you to Emberstrife, disguised by the Amulet of Draconi
 map Dustwallow Marsh
 turnin 6570
 tip Emberstrife is in his den in the Wyrmbog, in the south of the marsh. Wear the Amulet of Draconic Subversion to speak with him.
-accept 6582 6583 6584 6585
-tip Four elite dragons of level 60 and more, each in another zone: bring a group for each.
+accept 6582 6583 6584
+tip Three elite dragons of level 60 and more, each in another zone: bring a group for each. A fourth comes after them.
 
 map Winterspring
 do 6582
@@ -390,14 +442,19 @@ tip Chronalis guards the entrance of the Caverns of Time.
 
 map Swamp of Sorrows
 do 6583
-tip Somnus, the green drake, roams the east of the swamp.
+tip Somnus, the green drake, roams the middle of the swamp.
+
+map Dustwallow Marsh
+turnin 6582 6583 6584
+accept 6585
+tip Emberstrife gives the last test once the first three skulls are his.
 
 map Wetlands
 do 6585
 tip Axtroz stands in the Dragonmaw Gates, on the road to Grim Batol.
 
 map Dustwallow Marsh
-turnin 6582 6583 6584 6585
+turnin 6585
 accept 6601
 
 map Desolace

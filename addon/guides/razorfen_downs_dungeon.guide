@@ -22,10 +22,11 @@
 # - Scourge of the Downs (3523) and Extinguishing the Idol (3525): both given inside by Belnistrasz;
 #   the second is handed in inside, at Belnistrasz's Brazier.
 #
-# Lead-in left to the addon: Agamaggan's Blood follows Passing the Blame (93601), which follows Rot
-# and Regret (93404), whose vial is inside Maraudon: a chain through another dungeon, and the story
-# of Shen'dralas. The Shen'dralas zone guide does it. The addon passes the accept, and the quest's
-# steps, for a character who has not done Passing the Blame.
+# Lead-in, in: Agamaggan's Blood follows Passing the Blame (93601), which follows Rot and Regret
+# (93404), whose vial is inside Maraudon, after the story of Shen'dralas (92914, 96010, 96018,
+# 93016, 93394, 93341, 93594). The guide does all of it before the dungeon, with a run of Maraudon
+# for the vial, as the Maraudon dungeon guide does it; it is passed for a character who already did
+# it.
 #
 # Left out:
 # - A Host of Evil (6626) and An Unholy Alliance (6521, with its start 6522, the Small Scroll that
@@ -51,9 +52,56 @@ map Undercity
 accept 3341
 tip Andrew Brownell is in the Undercity.
 
+# The story of Shen'dralas and Rot and Regret, through Maraudon, which lead to Agamaggan's Blood.
 map Shen'dralas
+accept 92914
+tip The pylon stands on the hill west of the road. This chain ends with Woodwyrd and Kog'thug the Brave, who gives Agamaggan's Blood for Razorfen Downs.
+do 92914 at 72.7,23.1
+turnin 92914
+accept 96010
+
+map Desolace
+do 96010.1
+tip The fragment sits among the Magram tents, guarded.
+do 96010.2
+tip The shard is in the Gelkis Village, guarded.
+
+map Shen'dralas
+turnin 96010
+accept 96018
+do 96018.1 at 46.1,78.1
+tip Climb to the top floor of the temple; the sieve rests there.
+do 96018.2 at 43.5,34.2
+tip Catch the floating mana sparks with the sieve on the way north; many drift around 45,55.
+do 96018.3 at 73.0,23.3
+turnin 96018
+accept 93016
+turnin 93016
+accept 93394
+turnin 93394
+accept 93341
+do 93341 at 70.2,79.7
+turnin 93341
+accept 93594
+turnin 93594
+tip Woodwyrd stands in the Forlorn Gardens.
+accept 93404
+tip Woodwyrd wants a Vial of Earth Song Water from inside Maraudon, another dungeon: this part needs a group.
+
+enter Maraudon
+tip A run of Maraudon for Woodwyrd's vial.
+do 93404.2 icon pickup "Find a Vial of Earth Song Water inside Maraudon"
+tip The vial is taken from an object inside the dungeon. The game data does not say where: look for it on the way.
+exit
+
+map Shen'dralas
+do 93404.1 at 69.5,72.0 icon use "Extinguish Woodwyrd with the Vial of Earth Song Water"
+turnin 93404
+accept 93601
+turnin 93601
+tip Kog'thug the Brave is at the Bristleback Retreat, in the north-east of the zone.
 accept 93604
-tip Kog'thug the Brave, at the Bristleback Retreat in the north-east of the zone, gives it after Passing the Blame, the chain of Woodwyrd that goes through Maraudon.
+tip Agamaggan's Blood is inside Razorfen Downs.
 
 map Mulgore
 accept 97196

@@ -32,11 +32,12 @@
 #   Bulwark's own story: in, done before the dungeon with the steps of the Western Plaguelands zone
 #   guide.
 # - Dawn's Gambit follows Betina Bigglezink (5531) and Leonid Barthalomew (5522), which follow Egg
-#   Collection (4735), a Blackrock Spire quest. The Eastern Plaguelands zone guide has 5522 and 5531.
+#   Collection (4735) and Egg Freezing (4734), two quests of Upper Blackrock Spire, after Tinkee
+#   Steamboil's chain (4726, 4808, 4809, 4810). In: the guide does all of it first, with two visits
+#   to Upper Blackrock Spire.
 # - The Lich, Ras Frostwhisper follows Soulbound Keepsake (5465), after Menethil's Gift (5463, 5464)
-#   inside Stratholme: the Eastern Plaguelands zone guide does those. It is taken before the first
-#   visit, so that a character who already holds it needs one run only; a character who does the
-#   whole chain here comes back for it after Stratholme.
+#   inside Stratholme. In: after the third visit the guide goes through Stratholme, then comes back
+#   for a fourth visit and Ras Frostwhisper.
 # - The Darkreaver Menace follows Material Assistance (7667): two diamonds to buy or find. In, for
 #   shamans.
 #
@@ -80,6 +81,8 @@ map Tirisfal Glades
 accept 5096
 tip High Executor Derrington is at the Bulwark. Scarlet Diversions and All Along the Watchtowers come before his quest for the Skeleton Key of Scholomance.
 note "Take a Flame in a Bottle from the Box of Incendiaries next to High Executor Derrington: it burns the Scarlet tent" npc 10837 have 12814 5096
+accept 5341
+tip Alexi Barov is at the Bulwark. His four deeds lie inside Scholomance.
 
 map Western Plaguelands
 do 5096 at 40.7,52.0 icon use "Burn the Scarlet command tent with the Flame in a Bottle and plant the Scourge Banner"
@@ -99,8 +102,6 @@ map Tirisfal Glades
 turnin 5098
 accept 838
 tip High Executor Derrington, at the Bulwark. This chain makes the Skeleton Key that opens the door of Scholomance.
-accept 5341
-tip Alexi Barov is at the Bulwark. His four deeds lie inside Scholomance.
 turnin 838
 accept 964
 
@@ -116,6 +117,8 @@ tip Krinkle Goodsteel, in Gadgetzan, asks 15 gold for the mold.
 map Orgrimmar
 accept 7667 only shaman
 tip Shamans only: Sagorne Creststrider, in the Valley of Wisdom, wants an Azerothian Diamond and a Pristine Black Diamond: buy them at the auction house if you have none.
+do 7667 only shaman
+tip Shamans only: one Azerothian Diamond and one Pristine Black Diamond. Jewelcrafters and miners find them; the auction house is the quick way.
 turnin 7667 only shaman
 accept 8258 only shaman
 tip Sagorne Creststrider hands you the Divination Scryer.
@@ -145,17 +148,60 @@ tip The Skeleton Key is the reward.
 
 # ---- The quests to bring ----------------------------------------------------------------------------
 
+# Tinkee Steamboil's chain and her two quests of Upper Blackrock Spire, which lead to Dawn's Gambit.
+map Burning Steppes
+accept 4726
+tip Tinkee Steamboil is at Flame Crest, the orc camp on the northern ridge. Her chain goes through Everlook and Upper Blackrock Spire, and ends with Dawn's Gambit for Scholomance.
+do 4726
+tip Use the Draco-Incarcinatrix 900 on a Black Broodling, kill it, then pick up the essence it leaves on the ground. The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock.
+turnin 4726
+accept 4808
+
+map Winterspring
+turnin 4808
+tip Felnok Steelspring is upstairs in the inn of Everlook.
+accept 4809
+do 4809
+tip Every chimaera of Winterspring can drop an Uncracked Chillwind Horn.
+turnin 4809
+accept 4810
+
+map Burning Steppes
+turnin 4810
+accept 4734
+tip Egg Freezing is done in Upper Blackrock Spire, another dungeon: this part needs a group, and someone with the Seal of Ascension to open the door.
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip A first visit to Upper Blackrock Spire, for Tinkee's test.
+do 4734 "Use the Eggscilloscope Prototype on an egg in the Rookery"
+exit
+
+map Burning Steppes
+turnin 4734
+accept 4735
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip A second visit, for the eggs.
+do 4735 "Collect 8 Dragon Eggs in the Rookery with the Collectronic Module"
+exit
+
+map Burning Steppes
+turnin 4735
+accept 5522
+tip Tinkee sends you to Leonid Barthalomew at Light's Hope Chapel.
+
 map Eastern Plaguelands
+turnin 5522
+accept 5531
+turnin 5531
 accept 5529
 tip Betina Bigglezink is at Light's Hope Chapel.
 accept 4771
-tip She gives it after Betina Bigglezink, the errand that follows Leonid Barthalomew and Egg Collection, a Blackrock Spire quest.
+tip Dawn's Gambit: Betina gives you the device to set in the Viewing Room of Scholomance.
 
 map Western Plaguelands
 accept 5382
 tip Eva Sarkhoff stands at the gate of Scholomance, on the island of Caer Darrow.
-accept 5466
-tip Magistrate Marduke, at the gate of Scholomance too, gives it after Soulbound Keepsake, at the end of the chain that starts with Eva Sarkhoff's quests and goes through Stratholme.
 
 # ---- Inside: the first visit ------------------------------------------------------------------------
 
@@ -175,8 +221,6 @@ do 8258 only shaman
 tip Use the Divination Scryer in the basement of the Great Ossuary and defeat the spirits it calls: Death Knight Darkreaver then comes, and drops his head.
 do 5382
 tip Kill Doctor Theolen Krastinov, then burn the two remains in his room.
-do 5466
-tip Use the Soulbound Keepsake on Ras Frostwhisper, then kill him: only his human form drops the head.
 exit
 
 map Western Plaguelands
@@ -206,7 +250,6 @@ exit
 
 map Western Plaguelands
 turnin 5384
-turnin 5466
 accept 5461
 
 map Tirisfal Glades
@@ -233,6 +276,37 @@ turnin 5462
 tip Leonid Barthalomew the Revered is at Light's Hope Chapel. He then offers Menethil's Gift, a Stratholme quest; the chain comes back to Scholomance after it, with The Lich, Ras Frostwhisper.
 turnin 5529
 turnin 4771
+accept 5463
+tip Leonid Barthalomew gives Menethil's Gift: it is done inside Stratholme, another dungeon, and this part needs a group.
+
+# ---- Through Stratholme, then the fourth visit: Ras Frostwhisper ---------------------------------------
+
+enter Stratholme: Service Entrance at 43.5,19.4 in Eastern_Plaguelands
+tip A run of the undead side of Stratholme, to the room of Baron Rivendare.
+turnin 5463
+tip Menethil's Gift is on the floor of the Baron's room. Place the Keepsake of Remembrance there.
+accept 5464
+tip The same place gives you the Soulbound Keepsake.
+exit
+
+map Eastern Plaguelands
+turnin 5464
+tip Leonid Barthalomew the Revered, at Light's Hope Chapel.
+accept 5465
+
+map Western Plaguelands
+turnin 5465
+tip Magistrate Marduke stands at the gate of Scholomance, at Caer Darrow.
+accept 5466
+
+enter Scholomance
+tip A fourth visit, for Ras Frostwhisper.
+do 5466
+tip Use the Soulbound Keepsake on Ras Frostwhisper, then kill him: only his human form drops the head.
+exit
+
+map Western Plaguelands
+turnin 5466
 
 map Orgrimmar
 turnin 8258 only shaman

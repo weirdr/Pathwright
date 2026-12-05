@@ -88,6 +88,8 @@ turnin 86797
 tip Gatekeeper Rageroar is at Ursolan.
 accept 86798
 tip Timbermaw Reinforcements goes to Gorn One Eye in Timbermaw Hold, in Felwood.
+accept 92066
+tip Lorekeeper Nok is at Ursolan too.
 
 map Thunder Bluff
 turnin 92346
@@ -117,8 +119,6 @@ tip Ekkal stands in the north of the Ruins of Eldarath. He has this from level 5
 turnin 86814
 accept 92065
 tip Gatekeeper Rageroar, at Ursolan, gives it after Blackmaw Counter-Offensive. Players report that he offers his quests only at Neutral standing with Timbermaw Hold.
-accept 92066
-tip Lorekeeper Nok is at Ursolan too.
 
 # Inside ----------------------------------------------------------------------------------------------
 

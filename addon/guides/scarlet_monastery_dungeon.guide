@@ -23,8 +23,7 @@
 #   Mograine and Whitemane in the Cathedral.
 # - Hearts of Zeal (1113, Master Apothecary Faranell): 20 hearts from the Scarlets of all four
 #   wings. It follows Going, Going, Guano! (1109), which is done inside Razorfen Kraul, another
-#   dungeon: the lead-in is not written here, and the addon passes Hearts of Zeal for a character
-#   who never did it.
+#   dungeon: the guide does it before the monastery, with a run of Razorfen Kraul.
 # - Compendium of the Fallen (1049, Sage Truthseeker in Thunder Bluff): a book in the Library. The
 #   data gives it to orcs, tauren and trolls only (not to the Undead).
 # - Test of Lore (1160, Parqual Fintallas): a book in the Library. It is the eighth quest of the
@@ -38,7 +37,7 @@
 #   to the Marsh (1947), Hidden Secrets (1949), Get the Scoop (1950).
 # - Rogues: The Eye of Bhossca (78676), taken alone from inside the monastery. It follows The Horn
 #   of Xelthos (78261, done alone inside Shadowfang Keep, another dungeon, and 78307, which comes
-#   by mail): the lead-in is not written, the addon passes the quest without it.
+#   by mail): the guide does both before the monastery.
 #
 # Left out:
 # - Mage's Wand (1952), which follows Rituals of Power: it also asks for Items of Power (1948), a
@@ -60,6 +59,18 @@ guide Scarlet Monastery
 faction horde
 levels 26 42
 dungeon
+
+# ---- Going, Going, Guano!, inside Razorfen Kraul, which leads to Hearts of Zeal ----
+
+map Undercity
+accept 1109
+tip Master Apothecary Faranell is in the Apothecarium. His guano is inside Razorfen Kraul, another dungeon; Hearts of Zeal, for the monastery, comes after it.
+
+enter Razorfen Kraul
+tip A run of Razorfen Kraul for Faranell's guano: this part needs a group.
+do 1109
+tip The Kraul Bats and Greater Kraul Bats fill the west side of the Kraul; the Blind Hunter, at its north end, can drop the guano too. About one bat in nine has it.
+exit
 
 # ---- The quests to bring: Kalimdor ----
 
@@ -124,17 +135,29 @@ tip Parqual Fintallas is in Undercity.
 # ---- The quests to bring: Silverpine Forest and Undercity ----
 
 map Silverpine Forest
-accept 78676 only rogue
-tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. It gives this job after The Horn of Xelthos, the one inside Shadowfang Keep.
+accept 78261 only rogue
+tip Rogues: the Dead Drop is hidden just north of Pyrewood Village. The Horn of Xelthos comes before its job in the monastery.
+do 78261 only rogue at 44.8,67.8
+tip Rogues: go into Shadowfang Keep alone and take the Horn of Xelthos. The halves of the Twin Key are pick-pocketed in the courtyard.
+turnin 78261 only rogue
 
 map Undercity
 accept 1048
 tip Varimathras stands beside the Dark Lady in the Royal Quarter.
+turnin 1109
 accept 1113
-tip Master Apothecary Faranell is in the Apothecarium. He gives Hearts of Zeal after Going, Going, Guano!, his quest inside Razorfen Kraul.
+tip Master Apothecary Faranell is in the Apothecarium. He wants 20 Hearts of Zeal from the Scarlets of the monastery.
+accept 78307 only rogue at 68.2,38.3
+tip Rogues: the second part of The Horn of Xelthos comes by mail after the first. Take it from the letter at a mailbox.
 turnin 1159
 accept 1160
 tip Parqual Fintallas is in the Apothecarium. His book is in the Library of the Scarlet Monastery.
+
+map Silverpine Forest
+turnin 78307 only rogue
+tip Rogues: back at the Dead Drop north of Pyrewood Village.
+accept 78676 only rogue
+tip Rogues: the Dead Drop now gives The Eye of Bhossca, taken alone from inside the monastery.
 
 # ---- The Graveyard ----
 
