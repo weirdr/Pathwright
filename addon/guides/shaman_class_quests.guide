@@ -84,7 +84,7 @@ tip Seer Ravenfeather, at Camp Narache, has your first totem quest at level 4.
 do 1519 only tauren
 tip The Ritual Salve drops from the Bristleback Shamans only, in Brambleblade Ravine.
 turnin 1519 only tauren
-accept 1520 only tauren
+accept 1520 only tauren late
 do 1520 only tauren at 52.0,80.4 icon use "Drink the Earth Sapta at Kodo Rock"
 tip Go to Kodo Rock, east of the camp, and drink the Earth Sapta there: the Minor Manifestation of Earth appears.
 turnin 1520 only tauren
