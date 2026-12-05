@@ -260,7 +260,7 @@ accept 84414
 tip A Rotting Dwarf Corpse lies by a Mysterious Chest in the south-west of the Eastern Plaguelands, west of Darrowshire.
 
 map Stranglethorn Vale
-do 84414.2
+do 84414.2 at 28.5,75.8
 tip Rix Xizzix, in Booty Bay, sells Orthas' Favorite Gold Tooth.
 
 map Eastern Plaguelands
