@@ -457,6 +457,8 @@ SlashCmdList.PATHWRIGHT = function(msg)
     if type(msg) == "string" and msg:lower():match("^%s*colou?rs") and FG.Options and FG.Options.ToggleColors then
         return FG.Options:ToggleColors()
     end
+    -- "/pw dynamic": follow the guide planned from the quest log (the guide part: Dynamic.lua).
+    if type(msg) == "string" and msg:lower():match("^%s*dynamic") and FG.Dynamic then return FG.Dynamic:Say() end
     -- "/pw feedback": tell us what went wrong (the guide part).
     if type(msg) == "string" and msg:lower():match("^%s*feedback") and FG.Feedback then return FG.Feedback:Toggle() end
     FG:OpenSettings()

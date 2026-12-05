@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- **Dynamic guide:** a new guide, "Quest Log (dynamic)", plans a route through whatever is in your quest log, from where you stand: the objectives still to do, then each hand-in, ordered by travel time with the flight paths you know, boats, zeppelins and your hearthstone. It plans again when you take, finish, hand in or abandon a quest. Follow it from the Guides window (Imported tab) or type `/pw dynamic`. Objectives inside dungeons and quests well above your level come last; an objective the game data has no place for is left to you.
 - **Leaderboard:** a quest that drops its items with no known drop rate now shows "drop unknown" instead of no drop text.
 - **Leaderboard:** quests whose mobs drop several items to a kill now show "2.3 per kill" instead of "100.0% drop", and every row of a quest shows the same drop figure.
 - **Leaderboard:** a player's quests that drop their items now show the drop chance (such as "12.5% drop", or "drop unknown") next to the luck score.

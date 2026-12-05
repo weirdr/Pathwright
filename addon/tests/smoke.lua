@@ -11152,3 +11152,268 @@ FG.testBlock = (function()
     table.remove(FG.Builtin.defs)
     print("guide passed notice as the player reads it ok")
 end)()
+
+-- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
+-- and it agrees with the built guides, which place the same quests from the same database with a
+-- script's care: nearly every hand-in of a built guide is one of the places the data gives.
+;
+(function()
+    local Q = FG.Quests
+    assert(Q.Ready(), "QuestData.lua is loaded and of the format Quests.lua reads")
+    -- The Shattered Hand (orc and troll rogues): Tazan's Satchel, from Tazan, south of Ratchet.
+    local q = assert(Q.Get(1963), "The Shattered Hand is in the data")
+    assert(q.side == "H" and q.min == 10 and q.classes == 8, "a Horde rogue quest of level 10")
+    assert(#q.objectives == 1 and q.objectives[1].type == "item" and q.objectives[1].item == 7209)
+    local at = Q.ObjectivePlaces(1963, 1, "H")
+    assert(#at == 1 and at[1].name == "Tazan" and at[1].m == 1413, "the satchel is on Tazan, in the Barrens")
+    local back = Q.TurnInPlaces(1963, "H")
+    assert(#back == 1 and back[1].name == "Therzok" and back[1].m == 1454, "handed in to Therzok, in Orgrimmar")
+    -- Voodoo Feathers: its three objectives are inside the Temple of Atal'Hakkar, so each is placed
+    -- at the dungeon's entrance.
+    local feathers = Q.ObjectivePlaces(8425, 2, "H")
+    assert(#feathers > 0 and feathers[1].dungeon == "The Temple of Atal'Hakkar", "placed at the temple's door")
+    -- A place to reach (The Horn of Xelthos) and a quest the data does not have.
+    local horn = Q.ObjectivePlaces(78261, 1, "H")
+    assert(#horn == 1 and horn[1].m == 1421 and not horn[1].kind, "a place, no NPC")
+    assert(Q.Get(999999) == nil and #Q.TurnInPlaces(999999, "H") == 0, "an unknown quest has nothing")
+    -- A hand-in that both factions have: each is led to its own NPC only.
+    for _, side in ipairs({ "H", "A" }) do
+        for _, place in ipairs(Q.TurnInPlaces(8254, side)) do
+            local e = Q.Entity(place.kind, place.id)
+            assert(not e.friend or e.friend == "B" or e.friend == side, place.name .. " is not for " .. side)
+        end
+    end
+    -- Against the built guides: every turn-in step with a place.
+    local defs = {}
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) defs[#defs + 1] = d end
+    local list = io.popen('ls "addon/Pathwright_Guide/Builtin"')
+    for name in list:lines() do
+        if name:match("%.lua$") then assert(loadfile("addon/Pathwright_Guide/Builtin/" .. name))() end
+    end
+    list:close()
+    FG.Builtin.Register = register
+    local steps, known, near = 0, 0, 0
+    for _, def in ipairs(defs) do
+        local faction = def.faction == "Alliance" and "A" or "H"
+        for _, step in ipairs(def.steps or {}) do
+            if step.k == "turnin" and step.q and step.m and step.x and not step.di then
+                steps = steps + 1
+                local places = Q.TurnInPlaces(step.q, faction)
+                if #places > 0 then known = known + 1 end
+                for _, place in ipairs(places) do
+                    if place.m == step.m and math.abs(place.x - step.x) < 3 and math.abs(place.y - step.y) < 3 then
+                        near = near + 1
+                        break
+                    end
+                end
+            end
+        end
+    end
+    assert(steps > 1000, "the built guides' hand-ins were read: " .. steps)
+    assert(known / steps > 0.97, ("the data places %d of %d hand-ins"):format(known, steps))
+    assert(near / steps > 0.9, ("%d of %d hand-ins where the built guides have them"):format(near, steps))
+    -- And every objective step outside a dungeon: the data has a place for most, and one of its
+    -- places is in the guide's zone, close to where the script sends the character.
+    local objectives, placed, close = 0, 0, 0
+    for _, def in ipairs(defs) do
+        for _, step in ipairs(def.steps or {}) do
+            if step.k == "objective" and step.q and step.o and step.m and step.x and not step.di then
+                objectives = objectives + 1
+                local places = Q.ObjectivePlaces(step.q, step.o, "H")
+                if #places > 0 then placed = placed + 1 end
+                for _, place in ipairs(places) do
+                    if place.m == step.m and math.abs(place.x - step.x) < 10 and math.abs(place.y - step.y) < 10 then
+                        close = close + 1
+                        break
+                    end
+                end
+            end
+        end
+    end
+    assert(placed / objectives > 0.9, ("the data places %d of %d objectives"):format(placed, objectives))
+    assert(close / objectives > 0.85, ("%d of %d objectives near the built guides' place"):format(close, objectives))
+    print(("quest data: %d of %d built objectives placed, %d near the guide's place"):format(placed, objectives, close))
+    Q.Forget()
+    print(("quest data ok: %d of %d built hand-ins placed, %d at the guide's place"):format(known, steps, near))
+end)()
+
+-- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
+-- where a second is a yard.
+;(function()
+    local P = FG.Planner
+    local function at(n, w) return { c = 0, n = n, w = w or 0, key = n .. ":" .. (w or 0) } end
+    local function cost(a, b) return math.sqrt((a.n - b.n) ^ 2 + (a.w - b.w) ^ 2) end
+    local function ids(order)
+        local out = {}
+        for i, stop in ipairs(order) do
+            out[i] = stop.task.id
+        end
+        return table.concat(out, " ")
+    end
+    -- A hand-in comes after its objective, however close it is to the start.
+    local order = P.Plan({
+        { id = "in", places = { at(5) }, after = { "kill" } },
+        { id = "kill", places = { at(100) } },
+        { id = "near", places = { at(10) } },
+    }, at(0), cost)
+    assert(ids(order) == "near kill in", "the hand-in after its objective: " .. ids(order))
+    -- Two areas whose tasks alternate by distance: each area is done in one visit.
+    local zig = P.Plan({
+        { id = "a1", places = { at(100) } },
+        { id = "b1", places = { at(-110) } },
+        { id = "a2", places = { at(125) } },
+        { id = "b2", places = { at(-140) } },
+    }, at(0), cost)
+    assert(ids(zig) == "a1 a2 b1 b2", "one visit an area: " .. ids(zig))
+    -- A task with several places is done at the one on the way.
+    local pick, seconds = P.Plan({
+        { id = "far", places = { at(300) } },
+        { id = "herb", places = { at(-500), at(290) } },
+    }, at(0), cost)
+    assert(pick[1].task.id == "herb" and pick[1].place.n == 290, "the place on the way")
+    assert(seconds == 300, "290 yards then 10: " .. seconds)
+    -- A task kept for the end is last even when it is the nearest, and so is what comes after it.
+    local late = P.Plan({
+        { id = "dungeon", places = { at(1) }, later = true },
+        { id = "dungeon-in", places = { at(2) }, after = { "dungeon" }, later = true },
+        { id = "far", places = { at(400) } },
+    }, at(0), cost)
+    assert(ids(late) == "far dungeon dungeon-in", "kept for the end: " .. ids(late))
+    -- The task being done stays first while that costs little; not when it costs much.
+    local two = { { id = "left", places = { at(-100) } }, { id = "right", places = { at(95) } } }
+    assert(ids(P.Plan(two, at(0), cost)) == "right left", "the nearest first")
+    assert(ids(P.Plan(two, at(0), cost, "left")) == "left right", "the task being done is kept")
+    two[1].places = { at(-400) }
+    assert(ids(P.Plan(two, at(0), cost, "left")) == "right left", "not when it makes the way much longer")
+    -- A task nothing leads to is left out, with what comes after it.
+    local function wall(a, b) return (a.n < 0) == (b.n < 0) and cost(a, b) or nil end
+    local cut = P.Plan({
+        { id = "here", places = { at(50) } },
+        { id = "beyond", places = { at(-50) } },
+        { id = "beyond-in", places = { at(60) }, after = { "beyond" } },
+    }, at(10), wall)
+    assert(ids(cut) == "here", "what cannot be reached is left out: " .. ids(cut))
+    -- A full quest log (60 tasks) is planned at once, every hand-in after its objectives.
+    local many = {}
+    local seed = 7
+    local function rnd()
+        seed = (seed * 1103515245 + 12345) % 2147483648
+        return seed / 2147483648
+    end
+    for q = 1, 20 do
+        many[#many + 1] = { id = q .. ".1", places = { at(rnd() * 4000, rnd() * 4000), at(rnd() * 4000, rnd() * 4000) } }
+        many[#many + 1] = { id = q .. ".2", places = { at(rnd() * 4000, rnd() * 4000) } }
+        many[#many + 1] = { id = q .. ".in", places = { at(rnd() * 4000, rnd() * 4000) }, after = { q .. ".1", q .. ".2" } }
+    end
+    local calls = 0
+    local function counted(a, b)
+        calls = calls + 1
+        return cost(a, b)
+    end
+    local big, total = P.Plan(many, at(0), counted)
+    assert(#big == 60, "every task planned: " .. #big)
+    local seen = {}
+    for _, stop in ipairs(big) do
+        for _, id in ipairs(stop.task.after or {}) do
+            assert(seen[id], stop.task.id .. " before " .. id)
+        end
+        seen[stop.task.id] = true
+    end
+    -- Shorter than nearest-first alone would be on this log, and cheap.
+    assert(calls < 200000, "few enough cost calls: " .. calls)
+    print(("planner ok: 60 tasks in %d s of travel, %d cost calls"):format(total, calls))
+end)()
+
+-- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
+-- again when the log changes.
+;(function()
+    local D = FG.Dynamic
+    local real = {
+        count = C_QuestLog.GetNumQuestLogEntries,
+        info = C_QuestLog.GetInfo,
+        objectives = C_QuestLog.GetQuestObjectives,
+        complete = C_QuestLog.IsComplete,
+        level = UnitLevel,
+        faction = UnitFactionGroup,
+    }
+    -- The Shattered Hand to do, Path of Defense ready to hand in, Voodoo Feathers (inside the
+    -- Temple of Atal'Hakkar) to do, and a quest the data does not know.
+    local log = { 1963, 1498, 8425, 999999 }
+    local finished = { [1498] = true }
+    local done = {}
+    local texts = {
+        [1963] = { "Tazan's Satchel: 0/1" },
+        [1498] = { "Singed Scale: 5/5" },
+        [8425] = { "Amber Voodoo Feather: 0/2", "Blue Voodoo Feather: 0/2", "Green Voodoo Feather: 0/2" },
+        [999999] = { "Something: 0/1" },
+    }
+    C_QuestLog.GetNumQuestLogEntries = function() return #log end
+    C_QuestLog.GetInfo = function(i) return log[i] and { questID = log[i], title = "Quest " .. log[i], level = 20 } end
+    C_QuestLog.IsComplete = function(q) return finished[q] or false end
+    C_QuestLog.GetQuestObjectives = function(q)
+        local out = {}
+        for i, text in ipairs(texts[q] or {}) do
+            out[i] = { text = text, finished = finished[q] or done[q .. "." .. i] or false }
+        end
+        return out
+    end
+    UnitLevel = function() return 60 end
+    UnitFactionGroup = function() return "Horde" end
+    onQuest[1963], onQuest[1498], onQuest[8425], onQuest[999999] = true, true, true, true
+
+    FG.Import:Apply()
+    assert(FG.Routes[D.NAME] == D.Route(), "the dynamic guide is listed with the others")
+    local n = D:Follow()
+    assert(FG.Guide:RouteName() == D.NAME, "followed")
+    local steps = D.Route().steps
+    assert(n == #steps and n == 8, "eight steps: " .. tostring(n))
+    local kinds, at = {}, {}
+    for i, step in ipairs(steps) do
+        kinds[i] = step.k .. (step.q and (":" .. step.q) or "")
+        at[kinds[i]] = at[kinds[i]] or i
+    end
+    local line = table.concat(kinds, " ")
+    assert(at["objective:1963"] < at["turnin:1963"], "the satchel before its hand-in: " .. line)
+    assert(at["turnin:1498"], "the finished quest is handed in: " .. line)
+    assert(not line:find("999999", 1, true), "a quest the data does not know is left out")
+    -- The dungeon last: entered once, its three objectives inside, then its hand-in.
+    assert(
+        line:match("dungeon objective:8425 objective:8425 objective:8425 turnin:8425$"),
+        "the temple last, entered once: " .. line
+    )
+    assert(steps[at["dungeon"]].n == "The Temple of Atal'Hakkar" and steps[at["dungeon"] + 1].di == true)
+    local satchel = steps[at["objective:1963"]]
+    assert(satchel.e == "item" and satchel.id == 7209 and satchel.ic == "get" and satchel.o == 1)
+    assert(satchel.t == "Tazan's Satchel" and satchel.mobs[1] == "Tazan" and satchel.mi[1] == 6494)
+    local back = steps[at["turnin:1963"]]
+    assert(back.n == "Therzok" and back.t == "Turn in Quest 1963 to Therzok", back.t)
+    -- Nothing changed: not planned again. An objective finished: planned again, without its step.
+    assert(D:Plan() == nil, "the same log is not planned twice")
+    done["1963.1"] = true
+    assert(D:Plan() == 7 and D.Route().steps ~= steps, "planned again once the satchel is looted")
+    for _, step in ipairs(D.Route().steps) do
+        assert(not (step.k == "objective" and step.q == 1963), "the finished objective has no step")
+    end
+    -- The quest handed in and gone from the log: its hand-in goes too.
+    table.remove(log, 1)
+    onQuest[1963], completed[1963] = nil, true
+    assert(D:Plan() == 6, "planned again once the quest is handed in")
+    -- An empty log: the guide says so instead of "finished".
+    log = {}
+    assert(D:Plan() == 0, "nothing to plan")
+    local rendered
+    local ui = FG.Guide:UI()
+    local render = ui.Render
+    ui.Render = function(self, view) rendered = view end
+    FG.Guide:Refresh()
+    ui.Render = render
+    assert(rendered and rendered.message == FG.Guide.L.nothingPlanned, "an empty log is told")
+
+    C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = real.count, real.info
+    C_QuestLog.GetQuestObjectives, C_QuestLog.IsComplete = real.objectives, real.complete
+    UnitLevel, UnitFactionGroup = real.level, real.faction
+    onQuest[1498], onQuest[8425], onQuest[999999], completed[1963] = nil, nil, nil, nil
+    FG.Guide:Choose(nil)
+    print("dynamic guide ok")
+end)()

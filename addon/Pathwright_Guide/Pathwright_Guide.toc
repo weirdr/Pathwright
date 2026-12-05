@@ -59,6 +59,10 @@ Nearby.lua
 NpcMark.lua
 Poulpix.lua
 QuestItems.lua
+QuestData.lua
+Quests.lua
+Planner.lua
+Dynamic.lua
 Toolstrip.lua
 Taxi.lua
 Nameplates.lua

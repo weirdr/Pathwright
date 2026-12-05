@@ -22,6 +22,12 @@ of the databases keeps the sources it comes from (`sources` columns, `import_run
 Used to build the databases but not included in them: [WoWDBDefs](https://github.com/wowdev/WoWDBDefs)
 (client table definitions, CC BY-SA 4.0) and [TACTKeys](https://github.com/wowdev/TACTKeys).
 
+## Quest data in the addon
+
+`addon/Pathwright_Guide/QuestData.lua` (written by `addon/tools/quest_export.py`) is an extract of the Forever
+quest database: quests, their objectives, and where NPCs and objects stand. It carries the database's
+terms (`data/LICENSE`: GNU General Public License, version 3) and the credits of the table above.
+
 ## Questie
 
 Questie and QuestieDB have no license file. Their maintainers explain in

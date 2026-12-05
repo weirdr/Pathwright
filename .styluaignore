@@ -9,3 +9,5 @@ addon/Pathwright_Guide/Builtin/
 addon/Pathwright_Guide/Terrain/
 # Built by addon/tools/travel_export.py (boats, zeppelins, flight points, inns).
 addon/Pathwright_Guide/TravelData.lua
+# Built by addon/tools/quest_export.py (every quest, for the dynamic guide).
+addon/Pathwright_Guide/QuestData.lua

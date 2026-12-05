@@ -56,7 +56,8 @@ local function GuideDetails(guide)
         parts[#parts + 1] = string.format(T("computed on %s"), date("%Y-%m-%d", guide.created))
     end
     if guide.version then parts[#parts + 1] = "v" .. tostring(guide.version) end
-    parts[#parts + 1] = guide.source == "import" and T("imported")
+    parts[#parts + 1] = guide.source == "live" and T("planned from your quest log as you play")
+        or guide.source == "import" and T("imported")
         or guide.source == "builtin" and T("built into the addon")
         or T("from the app (managed by the app)")
     return table.concat(parts, "  •  ")
