@@ -970,6 +970,17 @@ function Stats:Score(f, questID, held, out)
     return Stats.Points(f, rate, s and s.farm, out)
 end
 
+--- The drop rate shown for a quest, the same on every row of it: item units per kill over all
+--- the records held (the one being shown included), the game data's chance before they hold
+--- enough kills; false when neither is known. It is not a chance: a quest whose mobs drop
+--- several units each has a rate above 1.
+function Stats:DropRate(questID)
+    local s = self:Shared()[questID]
+    if s and s.k >= RULES.luckKills and s.d > 0 then return s.d / s.k end
+    local p = Data(questID).p
+    return p > 0 and p or false
+end
+
 --- A record's score as shown: before these rules the one it got then, else worked out.
 local function Shown(self, questID, rec)
     if not rec.v then return rec.sc end
@@ -1612,14 +1623,18 @@ local B = {
     range = T("%d-%d of %d"),
     before = T("before these rules"),
     drop = T("%.1f%% drop"),
+    dropMany = T("%.1f per kill"),
     dropUnknown = T("drop unknown"),
 }
 
---- The text of a quest's drop chance ("12.5% drop"); nil for a quest without a drop objective.
+--- The text of a quest's drop rate (item units per kill, see Stats:DropRate): "12.5% drop" up to
+--- one unit per kill, where it is a chance, "2.3 per kill" above it, where it is not; nil for a
+--- quest without a drop objective.
 function Stats.DropText(drop)
     if drop == nil then return nil end
     if not drop then return B.dropUnknown end
-    return string.format(B.drop, math.min(100, drop))
+    if drop > 1 then return string.format(B.dropMany, drop) end
+    return string.format(B.drop, drop * 100)
 end
 
 local function Thousands(n)
@@ -1786,21 +1801,15 @@ function Stats:PeerTotal(peer)
     return 0, 0
 end
 
---- A record's drop chance as the board shows it (`out`: what Stats.Points filled): a number
---- (0-100) when its quest's rate is known, false when it has kills but no known rate, nil
---- when it has no kills. Not one `and`/`or` chain: it would turn false into nil.
-local function DropChance(out)
-    if not out.drops then return nil end
-    if out.rate and out.rate > 0 then return out.rate * 100 end
-    return false
-end
-
 --- A player's quests, latest first: { q, d (when), pts, t (seconds), luck (points, nil: none),
 --- color, escort, bought, of (units bought of the items asked), old (before these rules) }.
 function Stats:History(entry)
     local list = {}
     local function Add(questID, f, held)
         local pts = self:Score(f, questID, held, out)
+        -- Not an `and`/`or` chain: it would turn the false of an unknown rate into nil.
+        local drop = nil
+        if out.drops then drop = self:DropRate(questID) end
         local s = self:Shared()[questID]
         local bought = (f.ob or 0) + (s and s.farm and (f.ou or 0) or 0)
         list[#list + 1] = {
@@ -1809,9 +1818,13 @@ function Stats:History(entry)
             pts = pts,
             t = (f.x or 0) == 0 and f.t or nil,
             luck = out.rated and math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)) or nil,
-            -- The drop chance of the quest's items: a number (0-100) when known, false when the
-            -- quest has a drop objective but no rate is known, nil when it has none.
-            drop = DropChance(out),
+            -- The drop rate of the quest's items, in item units per kill (not a percent, and above
+            -- 1 for mobs that drop several units): a number when known, false when the quest has a
+            -- drop objective but no rate is known, nil when it has none. It is the rate over all
+            -- the records held, not the average luck is measured against (which leaves the row's
+            -- own record out), so every row of a quest shows the same figure; Stats.DropText says
+            -- it as a chance up to 1 and as "per kill" above.
+            drop = drop,
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,

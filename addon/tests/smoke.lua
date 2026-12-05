@@ -3270,7 +3270,14 @@ do
     local history = S:History(ally)
     assert(#history == 1 and history[1].q == 900 and history[1].pts == 103 and history[1].t == 60, "a friend's quests")
     assert(history[1].drop == nil and S.DropText(nil) == nil, "a quest without a drop objective: no drop chance")
-    assert(S.DropText(12.34) == "12.3% drop" and S.DropText(false) == "drop unknown", "drop chance text")
+    assert(
+        S.DropText(0.1234) == "12.3% drop"
+            and S.DropText(1) == "100.0% drop"
+            and S.DropText(2.34) == "2.3 per kill"
+            and S.DropText(40) == "40.0 per kill"
+            and S.DropText(false) == "drop unknown",
+        "drop chance text"
+    )
     assert(S:History(mine)[1].escort and S:History(mine)[1].pts == 70, "my quests: the escort")
     S:ToggleBoard()
     local board = S.board
@@ -3323,7 +3330,7 @@ do
     search:GetScript("OnTextChanged")(search)
     assert(board.pane.empty._shown == false and board.pane.rows[1]:IsShown(), "a cleared search lists the quests again")
     -- The drop chance of a drop quest: from the rate known for its quest (here the game data's,
-    -- 0.5 for quest 901) when there are kills, "drop unknown" when no rate is known (quest 902),
+    -- 0.5 for quest 901, as item units per kill) when there are kills, "drop unknown" when no rate is known (quest 902),
     -- and no text when there are no kills. The luck column is what it was.
     do
         local function Friend(quest, facts)
@@ -3340,8 +3347,8 @@ do
         for _, h in ipairs(S:History(ally)) do
             byQuest[h.q] = h
         end
-        assert(byQuest[921].drop == 50, "kills and a known rate: the rate times 100")
-        assert(byQuest[922].drop == false and byQuest[922].luck == nil, "kills without a known rate: unknown ")
+        assert(byQuest[921].drop == 0.5, "kills and a known rate: the rate itself, not a percent")
+        assert(byQuest[922].drop == false and byQuest[922].luck == nil, "kills without a known rate: unknown")
         assert(byQuest[923].drop == nil, "no kills: no drop chance")
         local points = S:Score({ d = 1, t = 60, lv = 10, pl = 10, k = 3, ki = 4, dr = 2 }, 921, false, {})
         local out = {}
