@@ -56,11 +56,11 @@ tip Andrew Brownell is in the Undercity.
 map Shen'dralas
 accept 92914
 tip The pylon stands on the hill west of the road. This chain ends with Woodwyrd and Kog'thug the Brave, who gives Agamaggan's Blood for Razorfen Downs.
+do 92914 at 73.5,23.0 "Find the other pylons of Shen'dralas"
 goto "Find the Eastern pylon" at 73.5,23.0
 tip Strange Pylons wants three pylons found: the western one that gave the quest, this eastern one, and one inside the temple. Pylon Protectors guard it and come back fast.
-goto "Find the Temple pylon, in the middle of the main building of Shen'dralas" at 47.4,77.7
+goto "Find the Temple pylon, in the middle of the main building of Shen'dralas" at 47.4,77.7 r 25
 tip The third pylon stands inside the temple, on the ground floor: no hostile creatures on the way from the west.
-do 92914 at 47.4,77.7 "Find the western, eastern and temple pylons"
 turnin 92914
 accept 96010
 
