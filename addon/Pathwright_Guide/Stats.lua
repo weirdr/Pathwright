@@ -905,6 +905,7 @@ function Stats.Points(f, rate, drops, out)
         if n <= 0 then
             if out then
                 out.base, out.speed, out.luck, out.lost, out.rated = 0, 0, 0, 0, false
+                out.rate, out.drops = nil, false
             end
             return 0
         end
@@ -922,6 +923,7 @@ function Stats.Points(f, rate, drops, out)
     if out then
         out.base, out.speed, out.luck = base * mult, speed * share * mult, luck * share * mult
         out.lost, out.rated = deaths * mult, rated
+        out.rate, out.drops = rate, (f.ki or 0) > 0
     end
     return math.max(0, math.floor((base + (speed + luck) * share - deaths) * mult + 0.5))
 end
@@ -1609,7 +1611,16 @@ local B = {
     summary = T("%d quests  avg %d per quest"),
     range = T("%d-%d of %d"),
     before = T("before these rules"),
+    drop = T("%.1f%% drop"),
+    dropUnknown = T("drop unknown"),
 }
+
+--- The text of a quest's drop chance ("12.5% drop"); nil for a quest without a drop objective.
+function Stats.DropText(drop)
+    if drop == nil then return nil end
+    if not drop then return B.dropUnknown end
+    return string.format(B.drop, math.min(100, drop))
+end
 
 local function Thousands(n)
     local s = tostring(math.floor(n + 0.5))
@@ -1789,6 +1800,9 @@ function Stats:History(entry)
             pts = pts,
             t = (f.x or 0) == 0 and f.t or nil,
             luck = out.rated and math.floor(out.luck + (out.luck >= 0 and 0.5 or -0.5)) or nil,
+            -- The drop chance of the quest's items: a number (0-100) when known, false when the
+            -- quest has a drop objective but no rate is known, nil when it has none.
+            drop = out.drops and ((out.rate and out.rate > 0) and out.rate * 100 or false) or nil,
             color = Stats.Color(f.lv, f.pl),
             escort = (f.x or 0) ~= 0,
             bought = bought > 0 and bought or nil,
@@ -2074,6 +2088,8 @@ local function FillPane(board, entry, questRows, paneW)
                 or h.escort and B.escort
                 or h.bought and string.format(B.bought, h.bought, h.of or h.bought)
                 or nil
+            local dropText = Stats.DropText(h.drop)
+            if dropText then tag = (tag and (tag .. ", ") or "") .. dropText end
             r.name:SetText(QuestName(h.q) .. (tag and ("  |cff7e8ba3" .. tag .. "|r") or ""))
             r.time:SetText(h.t and Clock(h.t) or "-")
             r.luck:SetText(h.luck and (h.luck > 0 and "+" .. h.luck or tostring(h.luck)) or "-")
