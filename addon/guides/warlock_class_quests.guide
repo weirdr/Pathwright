@@ -17,10 +17,15 @@
 # and the script says which race does which branch:
 # - Undead do the Tirisfal Glades and Undercity quests for the imp, the voidwalker, the succubus and
 #   the incubus (1470; 1478, 1473, 1471; 1472, 1476, 1474; 65593, 65597).
-# - Orcs, Trolls and Windshapers do the Durotar and Orgrimmar ones (1485, 1499; 1506, 1501, 1504;
+# - Orcs and Trolls do the Durotar and Orgrimmar ones (1485, 1499; 1506, 1501, 1504;
 #   1507 to 1513; 65601, 65610, 65604).
 # The two sets exclude each other in the data, so a character who did the other one has these steps
-# passed. From level 30 on every race does the same quests.
+# passed. From level 30 on every race does the same quests. The client's table of races and classes
+# has no Windshaper warlock, so there are three variants: Orc, Undead, Troll.
+#
+# The Completed Orb quests (4964, 4975) carry a negative prerequisite in the data (-4962, -4963:
+# "not the other shard"), which the addon cannot test: both are given `after 4976`, and the data's
+# exclusive links pass the one that does not fit the shard chosen.
 #
 # What is in, by level:
 # -  1: the imp.
@@ -78,21 +83,21 @@ classquests
 
 map Tirisfal Glades
 accept 1470 only undead
-tip Venya Marthand stands in the chapel of Deathknell. Orcs, Trolls and Windshapers get their imp from Ruzan in the Valley of Trials instead.
+tip Venya Marthand stands in the chapel of Deathknell. Orcs and Trolls get their imp from Ruzan in the Valley of Trials instead.
 do 1470 only undead
 tip The Rattlecage Skeletons stand in the field north of the houses.
 turnin 1470 only undead
 tip Venya teaches you to summon your imp.
 
 map Durotar
-accept 1485 only orc troll windshaper
+accept 1485 only orc troll
 tip Ruzan stands at the back of the Valley of Trials, by the Den. If you already have your imp, right-click the step to skip it.
-do 1485 only orc troll windshaper
+do 1485 only orc troll
 tip The Vile Familiars are in the north of the valley, below the Burning Blade Coven's cave.
-turnin 1485 only orc troll windshaper
+turnin 1485 only orc troll
 tip Ruzan teaches you to summon your imp.
-accept 1499 only orc troll windshaper
-turnin 1499 only orc troll windshaper
+accept 1499 only orc troll late
+turnin 1499 only orc troll
 
 # ---- Level 10: the voidwalker ----
 
@@ -117,24 +122,24 @@ tip Use the runes on the pink circle beside Carendin Halgar, and beat the voidwa
 turnin 1471 only undead
 
 map Durotar
-accept 1506 only orc troll windshaper
+accept 1506 only orc troll
 tip Ophek, in Razor Hill, sends level 10 warlocks to Gan'rul Bloodeye in Orgrimmar.
 
 map Orgrimmar
-turnin 1506 only orc troll windshaper
+turnin 1506 only orc troll
 tip Gan'rul Bloodeye is in the Cleft of Shadow.
-accept 1501 only orc troll windshaper
+accept 1501 only orc troll
 
 map Durotar
-do 1501 only orc troll windshaper
+do 1501 only orc troll
 tip The Tablet of Verga is in the Burning Blade Stash, at the back of Skull Rock, the cave in the cliff east of Orgrimmar.
 
 map Orgrimmar
-turnin 1501 only orc troll windshaper
-accept 1504 only orc troll windshaper
-do 1504 only orc troll windshaper mobs 5676 at 49.4,50.0 icon kill "Use the Glyphs of Summoning in the Cleft of Shadow and defeat the Voidwalker"
+turnin 1501 only orc troll
+accept 1504 only orc troll
+do 1504 only orc troll mobs 5676 at 49.4,50.0 icon kill "Use the Glyphs of Summoning in the Cleft of Shadow and defeat the Voidwalker"
 tip Summon it on the summoning circle near Gan'rul and beat it down.
-turnin 1504 only orc troll windshaper
+turnin 1504 only orc troll
 
 # ---- Level 20: the succubus, the incubus and the Orb of Soran'ruk ----
 
@@ -156,45 +161,45 @@ map Wetlands
 do 1476.2 only undead
 tip Corma Villard (level 22) is in the north of the Wetlands (around 50,13).
 
-# Orcs, Trolls and Windshapers: Gan'rul Bloodeye's chain for Dogran, and Cazul's errand for the incubus.
+# Orcs and Trolls: Gan'rul Bloodeye's chain for Dogran, and Cazul's errand for the incubus.
 map Orgrimmar
-accept 1507 only orc troll windshaper
+accept 1507 only orc troll
 tip Gan'rul Bloodeye, in the Cleft of Shadow, has it at level 20.
-turnin 1507 only orc troll windshaper
-accept 1508 65601 only orc troll windshaper
+turnin 1507 only orc troll
+accept 1508 65601 only orc troll
 tip Cazul stands a few steps from Gan'rul. Blind Cazul leads to the succubus, Love Hurts to the incubus.
-turnin 1508 only orc troll windshaper
+turnin 1508 only orc troll
 tip Zankaja is in the Valley of Spirits.
-accept 1509 only orc troll windshaper
-turnin 65601 only orc troll windshaper
+accept 1509 only orc troll
+turnin 65601 only orc troll
 tip Magar is in the Drag.
-accept 65610 only orc troll windshaper
+accept 65610 only orc troll
 tip The Withered Scarf he wants is in Ashenvale: the guide comes to it.
 
 map The Barrens
-turnin 1509 only orc troll windshaper
+turnin 1509 only orc troll
 tip Gazrog stands in the middle of the Crossroads.
-accept 1510 only orc troll windshaper
+accept 1510 only orc troll
 
 map Stonetalon Mountains
-turnin 1510 only orc troll windshaper
+turnin 1510 only orc troll
 tip Ken'zigla is in Malaka'jin, the troll camp in the south-east of Stonetalon.
-accept 1511 only orc troll windshaper
+accept 1511 only orc troll
 
 map The Barrens
-turnin 1511 only orc troll windshaper
+turnin 1511 only orc troll
 tip Grunt Logmar is at Camp Taurajo, by the flight master.
-accept 1515 only orc troll windshaper
-turnin 1515 only orc troll windshaper
+accept 1515 only orc troll
+turnin 1515 only orc troll
 tip Dogran is held in one of a pair of huts in a Bristleback quilboar camp, north of Camp Taurajo. Its hunters and geomancers are level 17-20, and Swinegart Spearhide, a level 22 rare elite, can walk there: clear it one group at a time.
-accept 1512 only orc troll windshaper
+accept 1512 only orc troll
 do 65593.2 only undead
 tip Isaac Pearson (level 22) is at Ratchet.
 accept 1740
 tip Doan Karhan stands on the hill east of Camp Taurajo. The three small fragments of his orb are inside Blackfathom Deeps, the large one inside Shadowfang Keep.
 
 map Ashenvale
-do 65610 only orc troll windshaper mobs 3782 3784
+do 65610 only orc troll mobs 3782 3784
 tip The Withered Scarf is on one of the Shadethicket Stone Movers and Bark Rippers, the treants of the woods south and east of Splintertree Post (level 25-27).
 
 enter Blackfathom Deeps
@@ -204,17 +209,17 @@ tip Every Twilight Acolyte drops a Soran'ruk Fragment. They are in the last part
 exit
 
 map Orgrimmar
-turnin 1512 only orc troll windshaper
+turnin 1512 only orc troll
 tip Gan'rul Bloodeye, in the Cleft of Shadow.
-accept 1513 only orc troll windshaper
-do 1513 only orc troll windshaper at 49.4,50.0 mobs 5677 icon kill "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"
+accept 1513 only orc troll
+do 1513 only orc troll at 49.4,50.0 mobs 5677 icon kill "Use Dogran's Pendant on the summoning circle in Neeru's tent and defeat the Summoned Succubus"
 tip The circle is in Neeru Fireblade's tent, a few steps from Gan'rul. Heal up and have your pet out before you call her.
-turnin 1513 only orc troll windshaper
-turnin 65610 only orc troll windshaper
-accept 65604 only orc troll windshaper
-do 65604 only orc troll windshaper at 49.4,50.0
+turnin 1513 only orc troll
+turnin 65610 only orc troll
+accept 65604 only orc troll
+do 65604 only orc troll at 49.4,50.0
 tip The Summoned Incubus is called on the same circle. Heal up and have your pet out first.
-turnin 65604 only orc troll windshaper
+turnin 65604 only orc troll
 
 enter Shadowfang Keep
 tip A dungeon for five players, in the south of Silverpine Forest.
@@ -354,11 +359,11 @@ tip The Burning Exiles around the Circle of West Binding drop the Smoldering Coa
 map The Barrens
 turnin 4976
 tip Menara Voidrender, north of Ratchet.
-accept 4964
+accept 4964 after 4976
 tip After Shard of a Felhound. With Shard of an Infernal she gives The Completed Orb of Noh'Orahil instead, the next steps.
 do 4964
 turnin 4964
-accept 4975
+accept 4975 after 4976
 do 4975
 turnin 4975
 do 4784.1 at 62.5,35.5
