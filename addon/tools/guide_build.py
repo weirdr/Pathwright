@@ -560,6 +560,11 @@ def emit(step, n, opts, filt):
         if opts["icon"] != "kill" and opts.get("mobs") is None:
             step.pop("mobs", None)
             step.pop("mi", None)
+        if opts["icon"] not in ("pickup", "get") and step.get("nt"):
+            # Not a pickup: the builder's own "Loot them from ..." line would mislead.
+            step["nt"] = [n for n in step["nt"] if not n["t"].startswith("Loot them from ")]
+            if not step["nt"]:
+                del step["nt"]
         if opts["icon"] == "talk" and step.get("n") and step["k"] not in ("note", "goto"):
             step["t"] = f"Talk to {step['n']}"
     if opts.get("nopre"):
