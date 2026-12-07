@@ -347,4 +347,10 @@ FG.Locales.ptBR = {
     ["Sizes"] = "Tamanhos",
     ["Targeting"] = "Seleção de alvo",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "As configurações do addon têm uma janela própria: este botão, /pw ou a engrenagem do guia.",
+    ["Food and water"] = "Comida e bebida",
+    ["Use the best food"] = "Usar a melhor comida",
+    ["Use the best drink"] = "Usar a melhor bebida",
+    ["No food in your bags"] = "Nenhuma comida nas suas bolsas",
+    ["No drink in your bags"] = "Nenhuma bebida nas suas bolsas",
+    ["Eat and drink"] = "Comer e beber",
 }

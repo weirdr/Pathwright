@@ -347,4 +347,10 @@ FG.Locales.deDE = {
     ["Sizes"] = "Größen",
     ["Targeting"] = "Zielerfassung",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "Die Einstellungen des Addons haben ein eigenes Fenster: diese Schaltfläche, /pw oder das Zahnrad am Guide.",
+    ["Food and water"] = "Essen und Trinken",
+    ["Use the best food"] = "Bestes Essen benutzen",
+    ["Use the best drink"] = "Bestes Getränk benutzen",
+    ["No food in your bags"] = "Kein Essen in deinen Taschen",
+    ["No drink in your bags"] = "Kein Getränk in deinen Taschen",
+    ["Eat and drink"] = "Essen und trinken",
 }

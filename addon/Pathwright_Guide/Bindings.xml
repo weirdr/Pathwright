@@ -42,4 +42,10 @@
     </Binding>
     <Binding name="CLICK PWStrip5:LeftButton" category="Pathwright">
     </Binding>
+    <Binding name="CLICK PWFood:LeftButton" header="PATHWRIGHTCONSUMABLES" category="Pathwright">
+    </Binding>
+    <Binding name="CLICK PWDrink:LeftButton" category="Pathwright">
+    </Binding>
+    <Binding name="CLICK PWBoth:LeftButton" category="Pathwright">
+    </Binding>
 </Bindings>

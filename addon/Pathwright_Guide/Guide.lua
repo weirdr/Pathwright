@@ -2995,6 +2995,10 @@ BINDING_HEADER_PATHWRIGHTTOOLSTRIP = T("Toolstrip")
 for i = 1, 5 do
     _G["BINDING_NAME_CLICK PWStrip" .. i .. ":LeftButton"] = string.format(T("Toolstrip button %d"), i)
 end
+BINDING_HEADER_PATHWRIGHTCONSUMABLES = T("Food and water")
+_G["BINDING_NAME_CLICK PWFood:LeftButton"] = T("Use the best food")
+_G["BINDING_NAME_CLICK PWDrink:LeftButton"] = T("Use the best drink")
+_G["BINDING_NAME_CLICK PWBoth:LeftButton"] = T("Eat and drink")
 BINDING_NAME_PATHWRIGHT_NEXT = T("Next step")
 BINDING_NAME_PATHWRIGHT_PREV = T("Previous step")
 BINDING_NAME_PATHWRIGHT_SKIP = T("Mark this step as done")

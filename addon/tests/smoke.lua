@@ -11506,3 +11506,165 @@ end)()
     FG.Guide:Choose(nil)
     print("quest guide button ok")
 end)()
+
+-- The food and water window: the best food and drink of the bags on two secure buttons.
+;(function()
+    local C = assert(FG.Consumables, "Consumables.lua loaded")
+    local real = {
+        container = C_Container,
+        info = FG.ItemInfo,
+        instant = FG.ItemInfoInstant,
+        count = FG.ItemCount,
+        spell = GetItemSpell,
+        cItemSpell = C_Item and C_Item.GetItemSpell,
+        spellInfo = GetSpellInfo,
+        cSpell = C_Spell,
+        level = UnitLevel,
+        power = UnitPowerMax,
+        combat = InCombatLockdown,
+        tooltip = GameTooltip,
+    }
+    GameTooltip = {
+        SetOwner = function(self, owner) self.owner = owner end,
+        SetHyperlink = function() end,
+        Show = function() end,
+        Hide = function(self) self.owner = nil end,
+        SetText = function(self, text) self.lines = { text } end,
+        AddLine = function(self, text) table.insert(self.lines, text) end,
+        IsOwned = function(self, frame) return self.owner == frame end,
+    }
+    if C_Item then C_Item.GetItemSpell = nil end
+    C_Spell = nil
+    GetSpellInfo = function(id)
+        return id == 433 and "Food" or id == 430 and "Drink" or id == 167152 and "Refreshment" or nil
+    end
+    -- name, level needed, item level, spell
+    local items = {
+        [98001] = { "Old Bread", 5, 5, "Food" },
+        [98002] = { "Good Bread", 25, 35, "Food" },
+        [98003] = { "Feast Bread", 45, 55, "Food" },
+        [98004] = { "Spring Water", 25, 35, "Drink" },
+        [98005] = { "Small Bread", 25, 30, "Food" },
+        [98006] = { "Potion", 1, 5, "Healing Potion" },
+        [98007] = { "Mage Table", 35, 45, "Refreshment" },
+    }
+    local bags = { 98001, 98002, 98003, 98004, 98005, 98006 }
+    local counts = { [98001] = 20, [98002] = 4, [98003] = 5, [98004] = 10, [98005] = 2, [98006] = 1, [98007] = 20 }
+    C_Container = {
+        GetContainerNumSlots = function(bag) return bag == 0 and #bags or 0 end,
+        GetContainerItemInfo = function(_, slot)
+            local id = bags[slot]
+            return id and { itemID = id, stackCount = counts[id] } or nil
+        end,
+        GetItemCooldown = function() return 0, 0, 1 end,
+    }
+    FG.ItemInfoInstant = function(id) return id, nil, nil, nil, 134400, items[id] and 0 or 12, 0 end
+    FG.ItemInfo = function(id)
+        local it = items[id]
+        if not it then return nil end
+        return it[1], nil, 1, it[3], it[2], nil, nil, nil, nil, 1000 + id
+    end
+    FG.ItemCount = function(id) return counts[id] or 0 end
+    GetItemSpell = function(id) return items[id] and items[id][4] or nil end
+    local level, mana, combat = 30, 100, false
+    UnitLevel = function() return level end
+    UnitPowerMax = function() return mana end
+    InCombatLockdown = function() return combat end
+
+    -- What the bags hold, and the best of it at level 30: the highest level needed that the
+    -- character has, then the highest item level. The potion is neither.
+    local scanned = C.Scan()
+    assert(#scanned == 5, "five foods and drinks, not the potion: " .. #scanned)
+    local best = C.Pick(scanned, 30)
+    assert(best.food.id == 98002 and best.drink.id == 98004, "level 25 food and drink at level 30")
+    assert(C.Pick(scanned, 45).food.id == 98003, "the level 45 food once it may be eaten")
+    assert(C.Pick(scanned, 4).food == nil, "nothing below what the food needs")
+    -- Equal tiers: the smaller stack first.
+    assert(C.Pick({
+        { id = 1, kind = "food", level = 5, itemLevel = 5, count = 9 },
+        { id = 2, kind = "food", level = 5, itemLevel = 5, count = 3 },
+    }, 10).food.id == 2, "the smaller stack")
+    -- A mage's table is both food and drink.
+    local both = C.Pick({ { id = 98007, kind = "both", level = 35, itemLevel = 45, count = 20 } }, 40)
+    assert(both.food and both.drink and both.food.id == 98007 and both.drink.id == 98007, "both")
+
+    -- Off by default: no window.
+    assert(FG:Get("consumables") == false, "off by default")
+    C:Refresh()
+    assert(not C.Frame() or not C.Frame():IsShown(), "hidden while off")
+    -- On: the window, its food and drink buttons with their items (the button for both is off).
+    FG:Save("consumables", true)
+    C:Refresh()
+    assert(C.Frame() and C.Frame():IsShown(), "shown once on")
+    local food, drink, both = C.buttons.food, C.buttons.drink, C.buttons.both
+    assert(food and drink and both, "three buttons")
+    assert(food:GetName() == "PWFood" and drink:GetName() == "PWDrink", "the names the key bindings click")
+    assert(both:GetName() == "PWBoth" and not both:IsShown(), "the button for both is off by default")
+    assert(food:GetAttribute("type") == "item" and food:GetAttribute("item") == "item:98002", "the food's item")
+    assert(drink:GetAttribute("item") == "item:98004" and drink:IsShown(), "the drink's item")
+    assert(food.count.text == "4", "its count: " .. tostring(food.count.text))
+    -- Eaten up during a fight: nothing changes until it ends, then the next best.
+    combat = true
+    bags[2], counts[98002] = 98006, 0
+    fire("BAG_UPDATE_DELAYED")
+    assert(food:GetAttribute("item") == "item:98002", "a secure button is not changed in a fight")
+    combat = false
+    fire("PLAYER_REGEN_ENABLED")
+    assert(food:GetAttribute("item") == "item:98005", "the next best after the fight")
+    -- A level up: the level 45 food.
+    level = 45
+    fire("PLAYER_LEVEL_UP", 45)
+    assert(food:GetAttribute("item") == "item:98003", "the better food at 45")
+    -- The button for both: one click uses the food and the drink, each count on it.
+    FG:Save("consumablesBoth", true)
+    C:Refresh()
+    assert(both:IsShown() and food:IsShown() and drink:IsShown(), "the three buttons")
+    assert(both:GetAttribute("type") == "macro", "a macro")
+    assert(both:GetAttribute("macrotext") == "/use item:98003\n/use item:98004", tostring(both:GetAttribute("macrotext")))
+    assert(both.count.text == "5" and both.drinks.text == "10", "the food's and the drink's counts")
+    both:GetScript("OnEnter")(both)
+    assert(GameTooltip.lines[1] == FG.T("Eat and drink") and GameTooltip.lines[2] == "Feast Bread", "names both")
+    assert(GameTooltip.lines[3] == "Spring Water", tostring(GameTooltip.lines[3]))
+    both:GetScript("OnLeave")(both)
+    -- Each turned off on its own: the button for both alone.
+    FG:Save("consumablesFood", false)
+    FG:Save("consumablesDrink", false)
+    C:Refresh()
+    assert(both:IsShown() and not food:IsShown() and not drink:IsShown(), "the button for both alone")
+    -- No mana: the button for both only eats.
+    mana = 0
+    C:Refresh()
+    assert(both:GetAttribute("type") == "item" and both:GetAttribute("item") == "item:98003", "it only eats")
+    -- And no drink button even when asked for.
+    FG:Save("consumablesDrink", true)
+    C:Refresh()
+    assert(not drink:IsShown(), "no drink for a character without mana")
+    mana = 100
+    FG:Save("consumablesFood", true)
+    FG:Save("consumablesBoth", false)
+    -- None asked for: no window.
+    FG:Save("consumablesFood", false)
+    FG:Save("consumablesDrink", false)
+    C:Refresh()
+    assert(not C.Frame():IsShown(), "no button, no window")
+    FG:Save("consumablesFood", true)
+    FG:Save("consumablesDrink", true)
+    -- No drink left: dimmed, no item, says so.
+    bags[4] = 98006
+    C:Refresh()
+    assert(drink:GetAttribute("type") == nil and drink:GetAlpha() < 1, "dimmed when there is none")
+    drink:GetScript("OnEnter")(drink)
+    assert(GameTooltip.lines[1] == FG.T("No drink in your bags"), tostring(GameTooltip.lines[1]))
+    drink:GetScript("OnLeave")(drink)
+    -- Off again: hidden.
+    FG:Save("consumables", false)
+    C:Refresh()
+    assert(not C.Frame():IsShown(), "hidden once off")
+
+    C_Container, FG.ItemInfo, FG.ItemInfoInstant, FG.ItemCount = real.container, real.info, real.instant, real.count
+    GetItemSpell, GetSpellInfo, C_Spell = real.spell, real.spellInfo, real.cSpell
+    if C_Item then C_Item.GetItemSpell = real.cItemSpell end
+    UnitLevel, UnitPowerMax, InCombatLockdown = real.level, real.power, real.combat
+    GameTooltip = real.tooltip
+    print("food and water window ok")
+end)()
