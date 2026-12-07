@@ -430,7 +430,9 @@ turnin 4146
 tip Larion, at Marshal's Refuge.
 accept 4148
 do 4148
+tip Bloodpetal Sprouts drop from the Tyrant Devilsaurs, Devilsaurs and Frenzied Pterrordax of the crater, and from Simone the Inconspicuous. Larion won't finish Bloodpetal Zapper without one, so kill them before you walk back to him.
 turnin 4148
+tip Needs a Bloodpetal Sprout in your bags: if you skipped the step before, go back and loot one first.
 turnin 9053 only druid
 
 map Tanaris
