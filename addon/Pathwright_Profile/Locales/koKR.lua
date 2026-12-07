@@ -347,4 +347,10 @@ FG.Locales.koKR = {
     ["Sizes"] = "크기",
     ["Targeting"] = "대상 지정",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "애드온 설정은 별도의 창에 있습니다: 이 버튼, /pw 또는 가이드의 톱니바퀴.",
+    ["Food and water"] = "음식과 음료",
+    ["Use the best food"] = "가장 좋은 음식 사용",
+    ["Use the best drink"] = "가장 좋은 음료 사용",
+    ["No food in your bags"] = "가방에 음식이 없습니다",
+    ["No drink in your bags"] = "가방에 음료가 없습니다",
+    ["Eat and drink"] = "먹고 마시기",
 }

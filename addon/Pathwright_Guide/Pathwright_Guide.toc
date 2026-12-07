@@ -64,6 +64,7 @@ Quests.lua
 Planner.lua
 Dynamic.lua
 Toolstrip.lua
+Consumables.lua
 Taxi.lua
 Nameplates.lua
 QuestieShare.lua

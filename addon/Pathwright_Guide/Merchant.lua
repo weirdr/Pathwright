@@ -141,6 +141,8 @@ local function Classify(id)
     if kind then return kind, need or 1 end
     return nil
 end
+-- The food and water window (Consumables.lua) sorts the bags with it too.
+FG.FoodKind = Classify
 
 --- How many of `kind` the bags hold that the character can use, of tier `best` or above: every
 --- item counts, whichever it is (another merchant's, a mage's, one that was cooked).

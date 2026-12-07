@@ -347,4 +347,10 @@ FG.Locales.zhCN = {
     ["Sizes"] = "大小",
     ["Targeting"] = "目标选择",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "插件的设置有自己的窗口：此按钮、/pw 或指南上的齿轮。",
+    ["Food and water"] = "食物和饮料",
+    ["Use the best food"] = "使用最好的食物",
+    ["Use the best drink"] = "使用最好的饮料",
+    ["No food in your bags"] = "背包里没有食物",
+    ["No drink in your bags"] = "背包里没有饮料",
+    ["Eat and drink"] = "进食和饮水",
 }

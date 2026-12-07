@@ -144,6 +144,7 @@ local function Layout()
             {
                 { title = "Sizes", rows = { "toolstripIcon", "toolstripNameLength", "toolstripFont" } },
                 { title = "Targeting", rows = { "targetMark", "targetPing", "targetSkipTapped" } },
+                { title = "Food and water", rows = { "consumables", "consumablesFood", "consumablesDrink", "consumablesBoth" } },
             },
         },
         {

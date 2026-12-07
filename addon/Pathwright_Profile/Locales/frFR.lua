@@ -440,4 +440,10 @@ FG.Locales.frFR = {
     ["Sizes"] = "Tailles",
     ["Targeting"] = "Ciblage",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "Les réglages de l'addon ont leur propre fenêtre : ce bouton, /pw, ou l'engrenage du guide.",
+    ["Food and water"] = "Nourriture et boisson",
+    ["Use the best food"] = "Utiliser la meilleure nourriture",
+    ["Use the best drink"] = "Utiliser la meilleure boisson",
+    ["No food in your bags"] = "Pas de nourriture dans vos sacs",
+    ["No drink in your bags"] = "Pas de boisson dans vos sacs",
+    ["Eat and drink"] = "Manger et boire",
 }

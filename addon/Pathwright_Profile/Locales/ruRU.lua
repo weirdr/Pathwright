@@ -347,4 +347,10 @@ FG.Locales.ruRU = {
     ["Sizes"] = "Размеры",
     ["Targeting"] = "Выбор цели",
     ["The addon's settings have their own window: this button, /pw, or the cog on the guide."] = "У настроек аддона своё окно: эта кнопка, /pw или шестерёнка на руководстве.",
+    ["Food and water"] = "Еда и питьё",
+    ["Use the best food"] = "Использовать лучшую еду",
+    ["Use the best drink"] = "Использовать лучшее питьё",
+    ["No food in your bags"] = "В сумках нет еды",
+    ["No drink in your bags"] = "В сумках нет питья",
+    ["Eat and drink"] = "Есть и пить",
 }
