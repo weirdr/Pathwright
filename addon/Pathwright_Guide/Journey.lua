@@ -272,14 +272,26 @@ local function Arrivals()
     return profile.hearths
 end
 
---- Whether the character is on an escort of the guide: leaving it by hearthstone would fail the quest.
+--- Whether the character is on an escort that is still running: in the log, not complete and not
+--- failed (a finished or failed escort stays in the log, and the hearthstone is the way on). The
+--- game's own list of escorts counts (built-in guides carry no escort flag), and so does a step the
+--- app wrote with one.
 local function Escorting()
     local log = C_QuestLog
-    if not (FG.Guide and FG.Guide.IsEscort and log and log.GetNumQuestLogEntries and log.GetInfo) then return false end
+    if not (log and log.GetNumQuestLogEntries and log.GetInfo) then return false end
     for i = 1, tonumber(FG.Readable(log.GetNumQuestLogEntries())) or 0 do
         local info = FG.Readable(log.GetInfo(i))
         local questID = type(info) == "table" and not info.isHeader and FG.Readable(info.questID)
-        if type(questID) == "number" and FG.Guide:IsEscort(questID) then return true end
+        if type(questID) == "number" then
+            local escort = (FG.Stats and FG.Stats.IsEscort and FG.Stats.IsEscort(questID))
+                or (FG.Guide and FG.Guide.IsEscort and FG.Guide:IsEscort(questID))
+            if escort then
+                local done = FG.Readable(info.isComplete) == true
+                    or (log.IsComplete and FG.Readable(log.IsComplete(questID)) == true)
+                local failed = log.IsFailed and FG.Readable(log.IsFailed(questID)) == true
+                if not done and not failed then return true end
+            end
+        end
     end
     return false
 end

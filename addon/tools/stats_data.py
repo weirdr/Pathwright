@@ -34,7 +34,7 @@ ESCORT = re.compile(
     re.I,
 )
 # Escorts the database does not flag (WoW Forever's own), and flagged quests that are none.
-EXTRA_ESCORTS = {86796}
+EXTRA_ESCORTS = {86796, 1560}  # 1560: Tooga's Quest, flagged an event but an escort
 NOT_ESCORTS = set()
 
 
