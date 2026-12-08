@@ -361,4 +361,8 @@ FG.Locales.koKR = {
     ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "따라갈 플레이어가 없습니다: 플레이어를 대상으로 지정하고 \"따라갈 플레이어 선택\"을 누르세요.",
     ["AFK"] = "AFK",
     ["%s is out of the game (Alt+Tab)"] = "%s 님은 게임 밖에 있습니다 (Alt+Tab)",
+    ["Following"] = "따라가는 중",
+    ["Follows you"] = "따라오는 중",
+    ["You are following %s"] = "%s님을 따라가는 중",
+    ["%s is following you"] = "%s님이 따라오는 중",
 }

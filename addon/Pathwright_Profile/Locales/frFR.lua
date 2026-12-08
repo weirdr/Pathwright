@@ -454,4 +454,8 @@ FG.Locales.frFR = {
     ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "Aucun joueur à suivre : ciblez-en un et appuyez sur « Choisir le joueur à suivre ».",
     ["AFK"] = "AFK",
     ["%s is out of the game (Alt+Tab)"] = "%s est sorti du jeu (Alt+Tab)",
+    ["Following"] = "Vous suivez",
+    ["Follows you"] = "Vous suit",
+    ["You are following %s"] = "Vous suivez %s",
+    ["%s is following you"] = "%s vous suit",
 }

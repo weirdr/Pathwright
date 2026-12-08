@@ -361,4 +361,8 @@ FG.Locales.ruRU = {
     ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "Игрок для следования не выбран: возьмите его в цель и нажмите «Выбрать игрока для следования».",
     ["AFK"] = "AFK",
     ["%s is out of the game (Alt+Tab)"] = "%s вне игры (Alt+Tab)",
+    ["Following"] = "Следую",
+    ["Follows you"] = "Следует за вами",
+    ["You are following %s"] = "Вы следуете за %s",
+    ["%s is following you"] = "%s следует за вами",
 }
