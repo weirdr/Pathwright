@@ -21,6 +21,15 @@ local Readable = FG.Readable
 --- "id:f1,f2;id:f1" for the quests of the log ("x": the objective is finished). Read through
 --- FG.QuestLog, as the rest of the addon: WoW Forever has C_QuestLog and no GetQuestLogTitle (the
 --- global one sent an empty log there, so nobody saw anyone's progress).
+--- Whether an objective of quest `questID` counts as finished: the game says so, or the quest is
+--- in the log and the log calls it complete. Some objectives (using an object) keep reading 0/1
+--- once the quest is complete, which showed a finished player as behind.
+function FG.ObjectiveFinished(questID, o)
+    if type(o) == "table" and Readable(o.finished) then return true end
+    if not (questID and QuestLog.IsOnQuest and QuestLog.IsComplete) then return false end
+    return Readable(QuestLog.IsOnQuest(questID)) and Readable(QuestLog.IsComplete(questID)) and true or false
+end
+
 function Party.Encode()
     local parts = {}
     for i = 1, (QuestLog.GetNumQuestLogEntries() or 0) do
