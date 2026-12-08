@@ -459,6 +459,10 @@ SlashCmdList.PATHWRIGHT = function(msg)
     end
     -- "/pw dynamic": follow the guide planned from the quest log (the guide part: Dynamic.lua).
     if type(msg) == "string" and msg:lower():match("^%s*dynamic") and FG.Dynamic then return FG.Dynamic:Say() end
+    -- "/pw follow [name]": choose the player the "Follow the chosen player" key follows (Follow.lua).
+    if type(msg) == "string" and msg:lower():match("^%s*follow") and FG.Follow then
+        return FG.Follow:Choose(msg:match("^%s*%a+%s*(.*)$"))
+    end
     -- "/pw feedback": tell us what went wrong (the guide part).
     if type(msg) == "string" and msg:lower():match("^%s*feedback") and FG.Feedback then return FG.Feedback:Toggle() end
     FG:OpenSettings()

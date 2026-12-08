@@ -353,4 +353,12 @@ FG.Locales.zhCN = {
     ["No food in your bags"] = "背包里没有食物",
     ["No drink in your bags"] = "背包里没有饮料",
     ["Eat and drink"] = "进食和饮水",
+    ["Choose the player to follow (your target)"] = "选择要跟随的玩家（你的目标）",
+    ["Follow the chosen player"] = "跟随选定的玩家",
+    ["Chosen to follow: %s. Target another player to change."] = "已选择跟随：%s。选中其他玩家即可更换。",
+    ["Target a player to choose whom to follow."] = "选中一名玩家以选择要跟随的人。",
+    ["You will follow %s with the key \"Follow the chosen player\"."] = "你将用“跟随选定的玩家”按键跟随 %s。",
+    ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "未选择要跟随的玩家：选中一名玩家并按“选择要跟随的玩家”。",
+    ["AFK"] = "AFK",
+    ["%s is out of the game (Alt+Tab)"] = "%s 已离开游戏（Alt+Tab）",
 }

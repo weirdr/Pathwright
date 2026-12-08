@@ -253,7 +253,9 @@ local function PartyText(members, cut)
         if cut and #name > cut then name = name:sub(1, cut) .. "." end
         local count = m.need and string.format("%d/%d", m.have or 0, m.need) or tostring(m.have or 0)
         local color = m.done and Skin.Hex("green") or ""
-        parts[i] = color .. name .. " (" .. count .. ")" .. (m.done and "|r" or "")
+        -- Out of the game (Alt+Tab, Away.lua).
+        local away = m.away and (" " .. Skin.Hex("muted") .. T("AFK") .. "|r" .. color) or ""
+        parts[i] = color .. name .. away .. " (" .. count .. ")" .. (m.done and "|r" or "")
     end
     return table.concat(parts, ", ")
 end

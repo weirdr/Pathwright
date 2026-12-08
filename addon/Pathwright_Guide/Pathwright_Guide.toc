@@ -74,6 +74,8 @@ Talents.lua
 Safety.lua
 Buffs.lua
 Party.lua
+Away.lua
+Follow.lua
 Timing.lua
 XpPlan.lua
 Bank.lua

@@ -32,6 +32,12 @@
     <Binding name="PATHWRIGHT_GUIDES" category="Pathwright">
         Pathwright.GuideBrowser:Toggle()
     </Binding>
+    <Binding name="PATHWRIGHT_FOLLOW_CHOOSE" category="Pathwright">
+        Pathwright.Follow:Choose()
+    </Binding>
+    <Binding name="PATHWRIGHT_FOLLOW" category="Pathwright">
+        Pathwright.Follow:Go()
+    </Binding>
     <Binding name="CLICK PWStrip1:LeftButton" header="PATHWRIGHTTOOLSTRIP" category="Pathwright">
     </Binding>
     <Binding name="CLICK PWStrip2:LeftButton" category="Pathwright">

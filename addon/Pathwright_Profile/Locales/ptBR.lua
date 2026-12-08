@@ -353,4 +353,12 @@ FG.Locales.ptBR = {
     ["No food in your bags"] = "Nenhuma comida nas suas bolsas",
     ["No drink in your bags"] = "Nenhuma bebida nas suas bolsas",
     ["Eat and drink"] = "Comer e beber",
+    ["Choose the player to follow (your target)"] = "Escolher o jogador a seguir (seu alvo)",
+    ["Follow the chosen player"] = "Seguir o jogador escolhido",
+    ["Chosen to follow: %s. Target another player to change."] = "Escolhido para seguir: %s. Selecione outro jogador para mudar.",
+    ["Target a player to choose whom to follow."] = "Selecione um jogador para escolher quem seguir.",
+    ["You will follow %s with the key \"Follow the chosen player\"."] = "Você seguirá %s com a tecla \"Seguir o jogador escolhido\".",
+    ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "Nenhum jogador escolhido para seguir: selecione um e pressione \"Escolher o jogador a seguir\".",
+    ["AFK"] = "AFK",
+    ["%s is out of the game (Alt+Tab)"] = "%s está fora do jogo (Alt+Tab)",
 }
