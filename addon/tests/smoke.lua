@@ -11857,3 +11857,93 @@ end)()
         real.plate, real.ambiguate, real.frame, real.portraitTexture
     print("tabbed out ok")
 end)()
+
+-- Following: the game says whom the character follows; the group's Pathwright users hear it.
+;(function()
+    local F = FG.Follow
+    local real = {
+        exists = UnitExists,
+        name = UnitName,
+        isPlayer = UnitIsPlayer,
+        group = IsInGroup,
+        raid = IsInRaid,
+        chat = C_ChatInfo,
+        plate = C_NamePlate,
+        ambiguate = Ambiguate,
+        frame = PartyMemberFrame1,
+        frame2 = PartyMemberFrame2,
+        portraitTexture = SetPortraitTexture,
+        fullName = GetUnitName,
+    }
+    local units = { player = "Me", party1 = "Thrall", party2 = "Jaina" }
+    UnitExists = function(u) return units[u] ~= nil end
+    UnitName = function(u) return units[u] end
+    GetUnitName = function(u) return units[u] end
+    UnitIsPlayer = function(u) return units[u] ~= nil end
+    IsInGroup = function() return true end
+    IsInRaid = function() return false end
+    Ambiguate = function(n) return (n:gsub("%-.*", "")) end
+    SetPortraitTexture = function(tex, unit) tex.unit = unit end
+    local sent = {}
+    C_ChatInfo = { SendAddonMessage = function(prefix, text, channel) sent[#sent + 1] = prefix .. ":" .. text .. "@" .. channel end }
+    PartyMemberFrame1 = CreateFrame("Button", "PartyMemberFrame1", UIParent)
+    PartyMemberFrame1.unit = "party1"
+    PartyMemberFrame2 = CreateFrame("Button", "PartyMemberFrame2", UIParent)
+    PartyMemberFrame2.unit = "party2"
+    local plate = CreateFrame("Frame", nil, UIParent)
+    C_NamePlate = { GetNamePlateForUnit = function(u) return u == "nameplate1" and plate or nil end }
+    units.nameplate1 = "Thrall"
+
+    -- We follow Thrall: told to the group, his portrait above the guide, "Following" on him.
+    fire("AUTOFOLLOW_BEGIN", "Thrall")
+    assert(F.following == "Thrall", "following")
+    assert(sent[#sent] == "PWFOLLOW1:FThrall@PARTY", tostring(sent[#sent]))
+    local shown = F.Shown()
+    assert(#shown == 1 and shown[1].unit == "party1" and shown[1].label == FG.T("Following"), "shown")
+    assert(F.Bar() and F.Bar():IsShown(), "the bar")
+    assert(F.Portraits[1].face.unit == "party1", "his portrait")
+    assert(F.Badge(PartyMemberFrame1):IsShown() and F.Badge(PartyMemberFrame1).text.text == FG.T("Following"), "on his frame")
+    assert(F.Badge(plate):IsShown(), "over his head")
+    assert(not F.Badge(PartyMemberFrame2):IsShown(), "not on Jaina")
+    -- Stops: told, and gone.
+    fire("AUTOFOLLOW_END")
+    assert(F.following == nil and sent[#sent] == "PWFOLLOW1:S@PARTY", "stopped")
+    assert(not F.Bar():IsShown() and not F.Badge(PartyMemberFrame1):IsShown(), "gone")
+
+    -- Jaina follows us: her portrait, "Follows you" on her. Following Thrall instead is not shown.
+    fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FMe", "PARTY", "Jaina-Realm")
+    shown = F.Shown()
+    assert(#shown == 1 and shown[1].name == "Jaina" and shown[1].label == FG.T("Follows you"), "follows us")
+    assert(F.Badge(PartyMemberFrame2):IsShown() and F.Badge(PartyMemberFrame2).text.text == FG.T("Follows you"), "on her frame")
+    fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FThrall", "PARTY", "Jaina-Realm")
+    assert(#F.Shown() == 0 and not F.Badge(PartyMemberFrame2):IsShown(), "she follows another")
+    fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FMe", "PARTY", "Jaina-Realm")
+    fire("CHAT_MSG_ADDON", "PWFOLLOW1", "S", "PARTY", "Jaina-Realm")
+    assert(#F.Shown() == 0, "she stopped")
+    -- Settings: sharing off says nothing; showing off shows nothing.
+    FG:Save("followShare", false)
+    local n = #sent
+    fire("AUTOFOLLOW_BEGIN", "Thrall")
+    assert(#sent == n, "not told")
+    FG:Save("followShow", false)
+    F:Show()
+    assert(#F.Shown() == 0 and not F.Bar():IsShown(), "not shown")
+    FG:Save("followShow", true)
+    FG:Save("followShare", true)
+    fire("AUTOFOLLOW_END")
+    -- Someone not in the group: the bar still shows them, without a portrait of a unit.
+    fire("AUTOFOLLOW_BEGIN", "Stranger")
+    shown = F.Shown()
+    assert(#shown == 1 and shown[1].unit == nil, "a stranger")
+    fire("AUTOFOLLOW_END")
+    for message in pairs(PathwrightDB.errors or {}) do
+        assert(not message:find("^follow"), message)
+    end
+
+    F.heard = {}
+    UnitExists, UnitName, UnitIsPlayer, GetUnitName = real.exists, real.name, real.isPlayer, real.fullName
+    IsInGroup, IsInRaid, C_ChatInfo = real.group, real.raid, real.chat
+    C_NamePlate, Ambiguate, SetPortraitTexture = real.plate, real.ambiguate, real.portraitTexture
+    PartyMemberFrame1, PartyMemberFrame2 = real.frame, real.frame2
+    print("following shown ok")
+end)()

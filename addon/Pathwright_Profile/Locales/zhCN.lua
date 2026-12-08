@@ -361,4 +361,8 @@ FG.Locales.zhCN = {
     ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "未选择要跟随的玩家：选中一名玩家并按“选择要跟随的玩家”。",
     ["AFK"] = "AFK",
     ["%s is out of the game (Alt+Tab)"] = "%s 已离开游戏（Alt+Tab）",
+    ["Following"] = "跟随中",
+    ["Follows you"] = "跟随你",
+    ["You are following %s"] = "你正在跟随 %s",
+    ["%s is following you"] = "%s 正在跟随你",
 }
