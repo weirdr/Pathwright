@@ -28,8 +28,11 @@ function Party.Encode()
         local questID = info and not Readable(info.isHeader) and Readable(info.questID)
         if type(questID) == "number" and questID > 0 then
             local counts = {}
+            -- A quest the log calls complete is done whatever its objectives say: some (using an
+            -- object) keep counting 0/1 once finished, which showed a member who was done as behind.
+            local complete = QuestLog.IsComplete and Readable(QuestLog.IsComplete(questID)) and true or false
             for _, o in ipairs(QuestLog.GetQuestObjectives(questID) or {}) do
-                local finished, have = Readable(o.finished), tonumber(Readable(o.numFulfilled)) or 0
+                local finished, have = Readable(o.finished) or complete, tonumber(Readable(o.numFulfilled)) or 0
                 table.insert(counts, finished and "x" or tostring(have))
             end
             table.insert(parts, questID .. ":" .. table.concat(counts, ","))

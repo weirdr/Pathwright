@@ -11848,6 +11848,23 @@ end)()
     local mark = A.Mark(PartyMemberFrame1)
     assert(mark:IsShown() and mark.text.text == FG.T("AFK"), "on the party frame")
     assert(A.Mark(plate):IsShown(), "over the head")
+    -- A complete quest is sent as finished even when its objective still reads 0/1 (quest 4287).
+    do
+        local QL, was = FG.QuestLog, {}
+        for _, k in ipairs({ "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete" }) do
+            was[k] = QL[k]
+        end
+        QL.GetNumQuestLogEntries = function() return 1 end
+        QL.GetInfo = function() return { questID = 4287, isHeader = false } end
+        QL.GetQuestObjectives = function() return { { finished = false, numFulfilled = 0, numRequired = 1 } } end
+        QL.IsComplete = function() return true end
+        assert(FG.Party.Encode()[1] == "4287:x", "complete quest sent as finished")
+        QL.IsComplete = function() return false end
+        assert(FG.Party.Encode()[1] == "4287:0", "incomplete quest keeps its count")
+        for k, v in pairs(was) do
+            QL[k] = v
+        end
+    end
     FG.Party.progress.Thrall = { [1963] = { "2" } }
     local members = FG.Party:Members(1963, 1, 5)
     assert(members[1] and members[1].away == true, "the party line's member")
