@@ -277,7 +277,9 @@ end
 --- game's own list of escorts counts (built-in guides carry no escort flag), and so does a step the
 --- app wrote with one.
 local function Escorting()
-    local log = C_QuestLog
+    -- Through FG.QuestLog like the rest of the addon: Classic Era and TBC have no C_QuestLog.GetInfo,
+    -- and their entries carry no isComplete (only the wrapper's IsComplete/IsFailed read the state).
+    local log = FG.QuestLog
     if not (log and log.GetNumQuestLogEntries and log.GetInfo) then return false end
     for i = 1, tonumber(FG.Readable(log.GetNumQuestLogEntries())) or 0 do
         local info = FG.Readable(log.GetInfo(i))
