@@ -353,4 +353,12 @@ FG.Locales.ruRU = {
     ["No food in your bags"] = "В сумках нет еды",
     ["No drink in your bags"] = "В сумках нет питья",
     ["Eat and drink"] = "Есть и пить",
+    ["Choose the player to follow (your target)"] = "Выбрать игрока для следования (ваша цель)",
+    ["Follow the chosen player"] = "Следовать за выбранным игроком",
+    ["Chosen to follow: %s. Target another player to change."] = "Выбран для следования: %s. Возьмите в цель другого игрока, чтобы сменить.",
+    ["Target a player to choose whom to follow."] = "Возьмите игрока в цель, чтобы выбрать, за кем следовать.",
+    ["You will follow %s with the key \"Follow the chosen player\"."] = "Вы будете следовать за %s клавишей «Следовать за выбранным игроком».",
+    ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "Игрок для следования не выбран: возьмите его в цель и нажмите «Выбрать игрока для следования».",
+    ["AFK"] = "AFK",
+    ["%s is out of the game (Alt+Tab)"] = "%s вне игры (Alt+Tab)",
 }

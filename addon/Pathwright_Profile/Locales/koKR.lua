@@ -353,4 +353,12 @@ FG.Locales.koKR = {
     ["No food in your bags"] = "가방에 음식이 없습니다",
     ["No drink in your bags"] = "가방에 음료가 없습니다",
     ["Eat and drink"] = "먹고 마시기",
+    ["Choose the player to follow (your target)"] = "따라갈 플레이어 선택 (대상)",
+    ["Follow the chosen player"] = "선택한 플레이어 따라가기",
+    ["Chosen to follow: %s. Target another player to change."] = "따라갈 플레이어: %s. 바꾸려면 다른 플레이어를 대상으로 지정하세요.",
+    ["Target a player to choose whom to follow."] = "따라갈 플레이어를 선택하려면 플레이어를 대상으로 지정하세요.",
+    ["You will follow %s with the key \"Follow the chosen player\"."] = "\"선택한 플레이어 따라가기\" 키로 %s 님을 따라갑니다.",
+    ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "따라갈 플레이어가 없습니다: 플레이어를 대상으로 지정하고 \"따라갈 플레이어 선택\"을 누르세요.",
+    ["AFK"] = "AFK",
+    ["%s is out of the game (Alt+Tab)"] = "%s 님은 게임 밖에 있습니다 (Alt+Tab)",
 }

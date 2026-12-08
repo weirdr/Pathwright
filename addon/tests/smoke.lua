@@ -11668,3 +11668,192 @@ end)()
     GameTooltip = real.tooltip
     print("food and water window ok")
 end)()
+
+-- Follow a chosen player: one key chooses the target, another follows that player.
+;(function()
+    local F = assert(FG.Follow, "Follow.lua loaded")
+    local real = {
+        exists = UnitExists,
+        isPlayer = UnitIsPlayer,
+        isUnit = UnitIsUnit,
+        name = UnitName,
+        fullName = GetUnitName,
+        follow = FollowUnit,
+        raid = IsInRaid,
+        print = print,
+    }
+    local units = { target = { name = "Murloc", player = false } }
+    UnitExists = function(u) return units[u] ~= nil end
+    UnitIsPlayer = function(u) return units[u] and units[u].player or false end
+    UnitIsUnit = function(a, b) return a == b end
+    UnitName = function(u) return units[u] and units[u].name end
+    GetUnitName = function(u, withRealm)
+        local unit = units[u]
+        if not unit then return nil end
+        return withRealm and unit.realm and (unit.name .. "-" .. unit.realm) or unit.name
+    end
+    IsInRaid = function() return false end
+    local followed
+    FollowUnit = function(u) followed = u end
+    local said = {}
+    print = function(text) said[#said + 1] = text end
+    local state = FG.Guide:State()
+    state.followName = nil
+
+    -- Nothing chosen: the follow key says how to choose.
+    assert(F:Go() == nil and followed == nil, "nothing to follow")
+    local hint = FG.T('No player chosen to follow: target one and press "Choose the player to follow".')
+    assert(said[#said]:find(hint, 1, true), tostring(said[#said]))
+    -- A mob targeted: not chosen.
+    assert(F:Choose() == nil and F.Chosen() == nil, "not a mob")
+    -- A player targeted: chosen, with the realm when another.
+    units.target = { name = "Thrall", realm = "Other", player = true }
+    assert(F:Choose() == "Thrall-Other" and state.followName == "Thrall-Other", "the target chosen")
+    -- Another target later: the key still follows the chosen player, by name when not near.
+    units.target = { name = "Murloc", player = false }
+    assert(F:Go() == "Thrall-Other" and followed == "Thrall-Other", "by name")
+    -- In the party: followed as the party member.
+    units.party2 = { name = "Thrall", realm = "Other", player = true }
+    assert(F:Go() == "party2" and followed == "party2", "the party member")
+    -- No target and a choice: says who is chosen, keeps it.
+    units.target = nil
+    assert(F:Choose() == nil and F.Chosen() == "Thrall-Other", "kept")
+    -- By name with the chat command.
+    SlashCmdList.PATHWRIGHT("follow  Jaina ")
+    assert(F.Chosen() == "Jaina", tostring(F.Chosen()))
+    -- The key bindings have their names.
+    assert(BINDING_NAME_PATHWRIGHT_FOLLOW and BINDING_NAME_PATHWRIGHT_FOLLOW_CHOOSE, "named")
+
+    state.followName = nil
+    UnitExists, UnitIsPlayer, UnitIsUnit, UnitName = real.exists, real.isPlayer, real.isUnit, real.name
+    GetUnitName, FollowUnit, IsInRaid, print = real.fullName, real.follow, real.raid, real.print
+    print("follow a player ok")
+end)()
+
+-- Tabbed out: a group member's addon says it, the others show "AFK".
+;(function()
+    local A = assert(FG.Away, "Away.lua loaded")
+    local real = {
+        exists = UnitExists,
+        name = UnitName,
+        connected = UnitIsConnected,
+        isPlayer = UnitIsPlayer,
+        group = IsInGroup,
+        raid = IsInRaid,
+        chat = C_ChatInfo,
+        cvar = GetCVar,
+        cCVar = C_CVar,
+        plate = C_NamePlate,
+        ambiguate = Ambiguate,
+        frame = PartyMemberFrame1,
+        portraitTexture = SetPortraitTexture,
+    }
+    local units = { player = "Me", party1 = "Thrall", party2 = "Jaina" }
+    UnitExists = function(u) return units[u] ~= nil end
+    UnitName = function(u) return units[u] end
+    UnitIsPlayer = function(u) return units[u] ~= nil or u == "nameplate1" end
+    local online = true
+    UnitIsConnected = function() return online end
+    IsInGroup = function() return true end
+    IsInRaid = function() return false end
+    Ambiguate = function(n) return (n:gsub("%-.*", "")) end
+    SetPortraitTexture = function(tex, unit) tex.unit = unit end
+    local sent = {}
+    C_ChatInfo = { SendAddonMessage = function(prefix, text, channel) sent[#sent + 1] = text .. "@" .. channel end }
+    local cvars = { useMaxFPSBk = "1", maxFPSBk = "30", useMaxFPS = "0", maxFPS = "200" }
+    C_CVar = nil
+    GetCVar = function(k) return cvars[k] end
+
+    -- The background cap, and a frame rate held at it.
+    assert(A.BackgroundCap() == 30, "the background cap")
+    cvars.useMaxFPS, cvars.maxFPS = "1", "30"
+    assert(A.BackgroundCap() == nil, "a foreground cap as low cannot be told apart")
+    cvars.useMaxFPS = "0"
+    assert(A.Backgrounded({ 30, 29.8, 30.1, 30, 29.9 }, 30), "held at the cap")
+    assert(not A.Backgrounded({ 30, 29.8, 45, 30, 29.9 }, 30), "a frame rate that moves is played")
+    assert(not A.Backgrounded({ 30, 30 }, 30), "not long enough")
+    -- The character's own: "here" now and every 10 seconds, "away" once at the cap, back at once.
+    A:Tick({ 60, 61, 59, 60, 60 }, 100)
+    assert(sent[#sent] == "H@PARTY", tostring(sent[#sent]))
+    local n = #sent
+    A:Tick({ 60, 61, 59, 60, 60 }, 105)
+    assert(#sent == n, "not again before 10 seconds")
+    A:Tick({ 60, 61, 59, 60, 60 }, 110)
+    assert(#sent == n + 1 and sent[#sent] == "H@PARTY", "the heartbeat")
+    A:Tick({ 30, 30, 30, 30, 30 }, 111)
+    assert(sent[#sent] == "A@PARTY", "away")
+    A:Tick({ 30, 30, 30, 30, 30 }, 112)
+    assert(#sent == n + 2, "said once")
+    A:Tick({ 30, 30, 30, 30, 60 }, 113)
+    assert(sent[#sent] == "H@PARTY", "back")
+    -- Sharing off: "O" once, then nothing.
+    FG:Save("awayShare", false)
+    A:Tick({}, 114)
+    assert(sent[#sent] == "O@PARTY", "stops sharing")
+    n = #sent
+    A:Tick({}, 130)
+    assert(#sent == n, "nothing more")
+    FG:Save("awayShare", true)
+
+    -- The others: a member who says "away" is shown so; one heard "here" goes out after 25 s of silence.
+    A:Heard("Thrall", "H", 200)
+    A:Heard("Jaina", "H", 200)
+    A:Heard("Me", "A", 200)
+    assert(not A.Is("Thrall") and not A.Is("Me"), "here, and never ourselves")
+    A:Heard("Thrall", "A", 201)
+    assert(A.Is("Thrall") and A.Is("party1"), "away, by name and by unit")
+    A:Check(220)
+    assert(not A.Is("Jaina"), "20 s of silence is not out yet")
+    A:Check(226)
+    assert(A.Is("Jaina"), "25 s of silence in fullscreen")
+    -- A loading screen is not being out; nor is being offline.
+    A:Heard("Jaina", "L", 227)
+    A:Check(300)
+    assert(not A.Is("Jaina"), "loading")
+    online = false
+    assert(not A.Is("Thrall"), "offline")
+    online = true
+    local list = A.List()
+    assert(#list == 1 and list[1].name == "Thrall" and list[1].unit == "party1", "the list")
+
+    -- Shown: on the party frame's portrait, over the head, in the party lines, above the guide.
+    PartyMemberFrame1 = CreateFrame("Button", "PartyMemberFrame1", UIParent)
+    PartyMemberFrame1.unit = "party1"
+    PartyMemberFrame1.portrait = PartyMemberFrame1:CreateTexture()
+    local plate = CreateFrame("Frame", nil, UIParent)
+    C_NamePlate = { GetNamePlateForUnit = function(u) return u == "nameplate1" and plate or nil end }
+    units.nameplate1 = "Thrall"
+    A:Show()
+    local mark = A.Mark(PartyMemberFrame1)
+    assert(mark:IsShown() and mark.text.text == FG.T("AFK"), "on the party frame")
+    assert(A.Mark(plate):IsShown(), "over the head")
+    FG.Party.progress.Thrall = { [1963] = { "2" } }
+    local members = FG.Party:Members(1963, 1, 5)
+    assert(members[1] and members[1].away == true, "the party line's member")
+    assert(FG.Party:Suffix(1963, 1, 5):find("Thrall " .. FG.T("AFK"), 1, true), FG.Party:Suffix(1963, 1, 5))
+    for message in pairs(PathwrightDB.errors or {}) do
+        assert(not message:find("^away"), message)
+    end
+    -- Back: everything goes.
+    A:Heard("Thrall", "H", 301)
+    assert(not mark:IsShown() and not A.Mark(plate):IsShown(), "gone once back")
+    assert(FG.Party:Members(1963, 1, 5)[1].away == false, "the party line too")
+    -- Showing off: nothing shown.
+    A:Heard("Thrall", "A", 302)
+    FG:Save("awayShow", false)
+    A:Show()
+    assert(not A.Is("Thrall") and not mark:IsShown(), "not shown when off")
+    FG:Save("awayShow", true)
+    -- Left the group: forgotten.
+    units.party1, units.nameplate1 = nil, nil
+    A:Check(303)
+    assert(A.members.Thrall == nil, "forgotten")
+
+    FG.Party.progress.Thrall = nil
+    A.members = {}
+    UnitExists, UnitName, UnitIsConnected, UnitIsPlayer = real.exists, real.name, real.connected, real.isPlayer
+    IsInGroup, IsInRaid, C_ChatInfo, GetCVar, C_CVar = real.group, real.raid, real.chat, real.cvar, real.cCVar
+    C_NamePlate, Ambiguate, PartyMemberFrame1, SetPortraitTexture =
+        real.plate, real.ambiguate, real.frame, real.portraitTexture
+    print("tabbed out ok")
+end)()

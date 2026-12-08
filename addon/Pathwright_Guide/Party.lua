@@ -185,7 +185,14 @@ function Party:Members(questID, objective, need)
         if c then
             local done = c == "x" or (need and tonumber(c) and tonumber(c) >= need) or false
             local have = c == "x" and need or tonumber(c) or 0
-            out[#out + 1] = { name = name, have = have, need = need, done = done and true or false }
+            out[#out + 1] = {
+                name = name,
+                have = have,
+                need = need,
+                done = done and true or false,
+                -- Out of the game (Alt+Tab): "AFK" after the name (Away.lua).
+                away = FG.Away and FG.Away.Is(name) or false,
+            }
         end
     end
     table.sort(out, function(a, b) return a.name < b.name end)
@@ -231,7 +238,8 @@ function Party:Suffix(questID, objective, required)
         local c = quests[questID] and quests[questID][objective]
         if c then
             local done = c == "x" or (required and tonumber(c) and tonumber(c) >= required)
-            table.insert(parts, name .. " " .. (done and "|TInterface\\RaidFrame\\ReadyCheck-Ready:10|t" or c))
+            local away = FG.Away and FG.Away.Is(name) and (" " .. FG.T("AFK")) or ""
+            table.insert(parts, name .. away .. " " .. (done and "|TInterface\\RaidFrame\\ReadyCheck-Ready:10|t" or c))
         end
     end
     table.sort(parts)

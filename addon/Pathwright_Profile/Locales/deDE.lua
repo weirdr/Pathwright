@@ -353,4 +353,12 @@ FG.Locales.deDE = {
     ["No food in your bags"] = "Kein Essen in deinen Taschen",
     ["No drink in your bags"] = "Kein Getränk in deinen Taschen",
     ["Eat and drink"] = "Essen und trinken",
+    ["Choose the player to follow (your target)"] = "Spieler zum Folgen wählen (dein Ziel)",
+    ["Follow the chosen player"] = "Dem gewählten Spieler folgen",
+    ["Chosen to follow: %s. Target another player to change."] = "Zum Folgen gewählt: %s. Wähle einen anderen Spieler als Ziel, um zu wechseln.",
+    ["Target a player to choose whom to follow."] = "Wähle einen Spieler als Ziel, um zu bestimmen, wem du folgst.",
+    ["You will follow %s with the key \"Follow the chosen player\"."] = "Du folgst %s mit der Taste \"Dem gewählten Spieler folgen\".",
+    ["No player chosen to follow: target one and press \"Choose the player to follow\"."] = "Kein Spieler zum Folgen gewählt: Nimm einen ins Ziel und drücke \"Spieler zum Folgen wählen\".",
+    ["AFK"] = "AFK",
+    ["%s is out of the game (Alt+Tab)"] = "%s ist außerhalb des Spiels (Alt+Tab)",
 }
