@@ -10364,6 +10364,27 @@ JourneyTest = function()
     Pathing:Aim(0, 3000, 3000)
     hearth = Journey.Hearth()
     assert(hearth and hearth.continent == 0 and hearth.north == 3000, "learned on arrival")
+    -- During an escort of the guide the hearthstone is not offered: it would abandon the escort.
+    -- The real escort lookup (the game's list, which the built-in guides rely on); only the log is stubbed.
+    local realLog, realData = C_QuestLog, FG.StatsData
+    FG.StatsData = nil
+    assert(loadfile("addon/Pathwright_Guide/StatsData.lua"))("Pathwright_Guide", {})
+    local entry, failed = { questID = 1560 }, false
+    C_QuestLog = {
+        GetNumQuestLogEntries = function() return entry and 1 or 0 end,
+        GetInfo = function() return entry end,
+        IsFailed = function() return failed end,
+    }
+    assert(FG.Stats.IsEscort(1560), "Tooga's Quest is a known escort")
+    assert(not FG.Guide:IsEscort(1560), "the built-in guide carries no escort flag")
+    assert(Journey.Hearth() == nil, "escorting: no hearthstone")
+    entry = { questID = 1560, isComplete = true }
+    assert(Journey.Hearth() ~= nil, "escort complete: the hearthstone again")
+    entry, failed = { questID = 1560 }, true
+    assert(Journey.Hearth() ~= nil, "escort failed: the hearthstone again")
+    entry, failed = nil, false
+    assert(Journey.Hearth() ~= nil, "escort abandoned: the hearthstone again")
+    C_QuestLog, FG.StatsData = realLog, realData
 
     UnitFactionGroup, GetBindLocation, GetItemCount, GetTime = faction, bound, count, clock
     FG.Print = print0

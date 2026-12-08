@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- **Escorts:** the guide no longer offers the hearthstone while you are on an escort quest (such as Tooga's Quest), which it would have failed.
 - **Party progress:** a quest you have finished (such as using the Eastern Crystal Pylon) now shows as done to your group, not as still to do.
 - **Following, shown:** when you follow a player (the game's Follow, or Pathwright's follow key), their portrait shows above your guide with "Following", and "Following" shows on their party frame and over their head. Group members who run Pathwright see your portrait above their guide and "Follows you" on you when you follow them. Two settings in the Party and Sync tab: tell the group whom you follow, and show it.
 - **Tabbed out:** group members who run Pathwright now see "AFK" on you when you switch away from the game (Alt+Tab): on the party frames, over your head (friendly nameplates), next to your name in the guide's and tracker's party lines, and as your portrait above their guide. It is guessed (the game has no way to tell an addon): windowed, the game drops to its background frame rate; in fullscreen your addon goes quiet. Two settings in the Party and Sync tab: tell the group, and show the group's.
