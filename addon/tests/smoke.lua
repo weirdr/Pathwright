@@ -10364,6 +10364,17 @@ JourneyTest = function()
     Pathing:Aim(0, 3000, 3000)
     hearth = Journey.Hearth()
     assert(hearth and hearth.continent == 0 and hearth.north == 3000, "learned on arrival")
+    -- During an escort of the guide the hearthstone is not offered: it would abandon the escort.
+    local realLog, realEscort = C_QuestLog, FG.Guide.IsEscort
+    C_QuestLog = {
+        GetNumQuestLogEntries = function() return 1 end,
+        GetInfo = function() return { questID = 1560 } end,
+    }
+    FG.Guide.IsEscort = function(_, id) return id == 1560 end
+    assert(Journey.Hearth() == nil, "escorting: no hearthstone")
+    FG.Guide.IsEscort = function() return false end
+    assert(Journey.Hearth() ~= nil, "escort over: the hearthstone again")
+    C_QuestLog, FG.Guide.IsEscort = realLog, realEscort
 
     UnitFactionGroup, GetBindLocation, GetItemCount, GetTime = faction, bound, count, clock
     FG.Print = print0
