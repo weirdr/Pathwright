@@ -10480,6 +10480,24 @@ JourneyTest = function()
     assert(Journey.Hearth() ~= nil, "escort failed: the hearthstone again")
     entry, failed = nil, false
     assert(Journey.Hearth() ~= nil, "escort abandoned: the hearthstone again")
+    -- Classic Era and TBC: C_QuestLog has no GetInfo, IsComplete or IsFailed; the log is read through
+    -- GetQuestLogTitle, whose entries carry a state (1 complete, -1 failed) and no isComplete.
+    local g1, g2, g3 = GetNumQuestLogEntries, GetQuestLogTitle, GetQuestLogIndexByID
+    local state, present = nil, true
+    C_QuestLog = {}
+    GetNumQuestLogEntries = function() return present and 1 or 0 end
+    GetQuestLogTitle = function(i)
+        if i == 1 and present then return "Tooga's Quest", 20, nil, false, false, state, nil, 1560 end
+    end
+    GetQuestLogIndexByID = function(id) return id == 1560 and present and 1 or 0 end
+    assert(Journey.Hearth() == nil, "classic escorting: no hearthstone")
+    state = 1
+    assert(Journey.Hearth() ~= nil, "classic escort complete: the hearthstone again")
+    state = -1
+    assert(Journey.Hearth() ~= nil, "classic escort failed: the hearthstone again")
+    state, present = nil, false
+    assert(Journey.Hearth() ~= nil, "classic escort abandoned: the hearthstone again")
+    GetNumQuestLogEntries, GetQuestLogTitle, GetQuestLogIndexByID = g1, g2, g3
     C_QuestLog, FG.StatsData = realLog, realData
 
     UnitFactionGroup, GetBindLocation, GetItemCount, GetTime = faction, bound, count, clock
