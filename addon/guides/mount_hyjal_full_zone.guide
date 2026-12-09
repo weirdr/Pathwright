@@ -49,15 +49,15 @@
 # The route: first the quests to bring (Undercity, the Bulwark, Orgrimmar's auction house, Azshara,
 # Un'Goro Crater, Felwood); Everlook in Winterspring for Shroud of the Winter Wilds, then down
 # Darkwhisper Gorge, the only way into Mount Hyjal, which comes out in the east of the Tainted
-# Foothills; Thark Gorax and Ketharas; the outpost and the foothills; Kaylaena's workshop;
-# back to the outpost; the Felblood Scar and Velician; Ketharas; the summit's flight path and mail; Moonglade and
-# Everlook; Kaylaena, Sunderbark, Ketharas and the Curious Crow; Elderwild; the Barkskin Burrow and
-# the Deadwood camps; the Cradle of Tranquility and Mourning's Rest, one stay for the Wild Gods and
-# Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and Head Scratcher; the
-# Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of Eternity; Ketharas, Jereman, the
-# Barkskin Burrow and Deadwood Den; Elderwild. Then the trip out: Sen'jin Village, Thousand Needles
-# (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains (Undead); and back to Mourning's Rest for
-# the veteran's last wishes.
+# Foothills; Thark Gorax and Ketharas; the outpost and the foothills; Kaylaena's workshop; back to
+# the outpost; the Felblood Scar and Velician; Ketharas; the summit's flight path and mail;
+# Moonglade and Everlook; Kaylaena, Sunderbark, Ketharas and the Curious Crow; Elderwild; the
+# Barkskin Burrow and the Deadwood camps; the Cradle of Tranquility and Mourning's Rest, one stay
+# for the Wild Gods and Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and
+# Head Scratcher; the Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of Eternity;
+# Ketharas, Jereman, the Barkskin Burrow and Deadwood Den; Elderwild. Then the trip out: Sen'jin
+# Village, Thousand Needles (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains (Undead); and
+# back to Mourning's Rest for the veteran's last wishes.
 #
 # The summit (issue #275): the summit's flight path and Sebelia's Mending Communications (93197) are
 # taken after Ketharas' Aid from Moonglade, just before the trip to Moonglade and Everlook where the
@@ -157,7 +157,7 @@ tip Use the Sacred Stag Bundle between the two standing stones south-west of the
 turnin 95611
 accept 90487
 
-# Kaylaena's workshop and the summit -----------------------------------------------------------------
+# Kaylaena's workshop --------------------------------------------------------------------------------
 
 turnin 96796
 accept 92008 92594
@@ -232,7 +232,7 @@ turnin 96131
 accept 92612
 tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: the summit comes first, then fly to Moonglade from there.
 
-# The summit, on the way to Moonglade ----------------------------------------------------------
+# The summit, on the way to Moonglade ----------------------------------------------------------------
 
 fpath 41861
 tip The Summit of Eternity is north-east of Kaylaena's workshop; the foothills' quests are done, so Sebelia's mail is picked up on the way to Moonglade and Everlook.
