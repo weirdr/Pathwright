@@ -1127,6 +1127,27 @@ do
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
     assert(#def.steps == 179, "the guide keeps its steps")
 end
+-- The summit's flight path and Sebelia's mail (93197) are taken after Ketharas' Aid from Moonglade
+-- (92612), once the foothills' quests and the Felblood Scar are done, not on an early ride (#275).
+for _, file in ipairs({ "MountHyjal", "MountHyjal15859" }) do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file .. ".lua"))()
+    FG.Builtin.Register = register
+    local fpath, accept, turnin, outpost, ketharas
+    for i, st in ipairs(def.steps) do
+        if st.k == "flight_master" and st.id == 41861 then fpath = i end
+        if st.k == "accept" and st.q == 93197 then accept = i end
+        if st.k == "turnin" and st.q == 93197 then turnin = i end
+        if st.k == "turnin" and st.q == 91754 then outpost = i end
+        if st.k == "accept" and st.q == 92612 then ketharas = i end
+    end
+    assert(fpath and accept and turnin and outpost and ketharas, file .. ": the steps are in the guide")
+    assert(outpost < ketharas and ketharas < fpath, file .. ": the summit comes after the outpost and Ketharas")
+    assert(accept == fpath + 1, file .. ": the mail is taken right at the summit's flight path")
+    assert(accept < turnin, file .. ": the mail is handed in later")
+end
 -- Stolen Power (95006) has its own objective step to speak with Orokai, between its accept and its
 -- turn-in, in both guides that run it (#212).
 for _, file in ipairs({ "FelwoodWinterspring5456", "MountHyjal15859" }) do

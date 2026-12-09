@@ -140,15 +140,11 @@ do 91755
 tip Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth.
 do 91923
 turnin 92594
-fpath 41861
-tip The Summit of Eternity is north-east of the workshop.
-accept 93197
-tip Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2.
 
 # The outpost ----------------------------------------------------------------------------------------
 
 turnin 91754 91755
-tip Fly back down to the outpost.
+tip Back to the outpost to hand in Hyacinth and Fraxinus.
 accept 91770
 do 91770 icon use "Use the Herbal Soil Poultice on Fraxinus"
 tip Fraxinus is the ancient beside Hyacinth.
@@ -208,6 +204,13 @@ tip Zet'gan takes it in Elderwild, at the end of this guide.
 turnin 96131
 accept 92612
 tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: fly there from the outpost.
+
+# The summit, on the way to Moonglade ----------------------------------------------------------
+
+fpath 41861
+tip The Summit of Eternity is north-east of Kaylaena's workshop; the foothills' quests are done, so Sebelia's mail is picked up on the way to Moonglade and Everlook.
+accept 93197
+tip Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2.
 
 # Moonglade ------------------------------------------------------------------------------------------
 
