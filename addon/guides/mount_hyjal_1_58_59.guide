@@ -52,10 +52,14 @@
 #
 # The route: Orgrimmar's auction house; Everlook (Shroud of the Winter Wilds) and the ride down
 # Darkwhisper Gorge; Thark Gorax and Ketharas' cave; the Tainted Foothills outpost and the
-# foothills; Kaylaena's workshop and the summit for the flight path and Sebelia's mail; back to the
-# outpost; the Felblood Scar (the Curious Crow and Felflick) and Velician; Ketharas; Moonglade
-# (Orokai) and Everlook (Vizzie, Nami); Kaylaena, Sunderbark, Ketharas and the Curious Crow;
-# Elderwild; the Barkskin Burrow and the Deadwood camps.
+# foothills; Kaylaena's workshop; back to the outpost; the Felblood Scar (the Curious Crow and
+# Felflick) and Velician; back to Ketharas for Aid from Moonglade; the summit for the flight path
+# and Sebelia's mail; Moonglade (Orokai); Everlook (Vizzie, Nami); Kaylaena, Sunderbark, Ketharas
+# and the Curious Crow; Elderwild; the Barkskin Burrow and the Deadwood camps.
+#
+# The summit (issue #275): the summit's flight path and Sebelia's Mending Communications (93197) are
+# taken after Ketharas' Aid from Moonglade, just before the trip to Moonglade and Everlook where the
+# mail is handed in, so the foothills' quests are not left for an early cross-zone ride.
 #
 # December 2026: the route used to ride into Mount Hyjal from Bloodvenom Post in Felwood, straight
 # to Elderwild in the west. On WoW Forever the zone is reached only through Winterspring, so the
@@ -130,7 +134,7 @@ tip Use the Sacred Stag Bundle between the two standing stones south-west of the
 turnin 95611
 accept 90487
 
-# Kaylaena's workshop and the summit -----------------------------------------------------------------
+# Kaylaena's workshop --------------------------------------------------------------------------------
 
 turnin 96796
 accept 92008 92594
@@ -205,7 +209,7 @@ turnin 96131
 accept 92612
 tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: the summit comes first, then fly to Moonglade from there.
 
-# The summit, on the way to Moonglade ----------------------------------------------------------
+# The summit, on the way to Moonglade ----------------------------------------------------------------
 
 fpath 41861
 tip The Summit of Eternity is north-east of Kaylaena's workshop; the foothills' quests are done, so Sebelia's mail is picked up on the way to Moonglade and Everlook.
