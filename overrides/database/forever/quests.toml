@@ -3528,3 +3528,10 @@ pre_all = [2976]
 # next_in_chain to 1122, and on issue #124; no other source was checked.
 id = 1122
 pre_any = [1120, 1121]
+
+[[quest]]
+# Tabetha's Task (Deino, mage trainer, sent every class to Tabetha) is gone from WoW Forever
+# (player report, GitHub #274); Tiara of the Deep is taken from Tabetha without it.
+id = 2861
+status = "removed"
+reason = "Tabetha's Task is gone from WoW Forever; Tiara of the Deep (2846) is taken from Tabetha without it"

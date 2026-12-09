@@ -20,7 +20,7 @@
 #   (1276, Thunder Bluff), The Troll Witchdoctor, Marg Speaks, Report to Zor and Service to the Horde
 #   (1240, 1261, 1262, 7541), Deadmire (1205) and its follow-up Mirrorscale (97378, Feralas), both
 #   Cortello's Riddles (625, 626).
-# - Tabetha: Tabetha's Task (2861) and Tiara of the Deep (2846, a Zul'Farrak quest, left to the
+# - Tabetha: Tiara of the Deep (2846, a Zul'Farrak quest, left to the
 #   dungeon); the mages' wand chain (1947-1952) and robe chain (1953-1958); the warlocks' Orb of
 #   Orahil (4967, 1799, 4962, 4961, 4976).
 # - Nat Pagle: You Too Good. (6608) and Nat Pagle, Angler Extreme (6607), for fishers at 225. Its
@@ -76,8 +76,6 @@ leave 2846 736 79361
 map Orgrimmar
 accept 95283
 tip The quests of this first part are taken outside Dustwallow Marsh and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
-accept 2861
-tip Deino, the mage trainer in the Valley of Spirits, gives Tabetha's Task to every class.
 accept 1947 1953 only mage
 accept 6608 skill Fishing 225
 tip Lumak, the fishing trainer in the Valley of Honor, sends you to Nat Pagle.
@@ -228,9 +226,8 @@ do 1187
 tip The Gizmorium Shipping Crate lies in the middle of the marsh.
 do 4450.3
 tip The Overdue Package is in a Damaged Crate a few steps from it.
-turnin 2861
-tip Tabetha lives in a hut in the middle of the marsh.
 accept 2846
+tip Tabetha lives in a hut in the middle of the marsh.
 tip The Tiara of the Deep is carried by Hydromancer Velratha, inside Zul'Farrak: the guide leaves it to the dungeon.
 turnin 1947 1953 only mage
 accept 1948 1949 only mage
