@@ -5,7 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
-- Mount Hyjal full zone guide: the early ride to the summit for Sebelia's mail and the flight path now says why it comes first (the mail is handed in at Everlook).
+- Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: the summit's flight path and Sebelia's mail are now picked up just before the trip to Moonglade, after the foothills' quests, instead of on an early ride across the zone.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide now go into the zone the only way there is on WoW Forever, down Darkwhisper Gorge from Winterspring: the route starts in the Tainted Foothills and works west, with Elderwild and the Barkskin Burrow last before the Cradle. On the way in you pick up Shroud of the Winter Wilds in Everlook for its Potion of Winterspring Shrouding.
 - **Party progress:** a complete quest whose objective still reads 0/1, like The Eastern Pylon in Un'Goro Crater, now completes its step and stays "done" for the party.
 - **Escorts:** the guide no longer offers the hearthstone while you are on an escort quest (such as Tooga's Quest), which it would have failed.

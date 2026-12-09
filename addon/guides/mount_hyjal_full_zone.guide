@@ -49,8 +49,8 @@
 # The route: first the quests to bring (Undercity, the Bulwark, Orgrimmar's auction house, Azshara,
 # Un'Goro Crater, Felwood); Everlook in Winterspring for Shroud of the Winter Wilds, then down
 # Darkwhisper Gorge, the only way into Mount Hyjal, which comes out in the east of the Tainted
-# Foothills; Thark Gorax and Ketharas; the outpost and the foothills; Kaylaena's workshop and the
-# summit's inn; back to the outpost; the Felblood Scar and Velician; Ketharas; Moonglade and
+# Foothills; Thark Gorax and Ketharas; the outpost and the foothills; Kaylaena's workshop;
+# back to the outpost; the Felblood Scar and Velician; Ketharas; the summit's flight path and mail; Moonglade and
 # Everlook; Kaylaena, Sunderbark, Ketharas and the Curious Crow; Elderwild; the Barkskin Burrow and
 # the Deadwood camps; the Cradle of Tranquility and Mourning's Rest, one stay for the Wild Gods and
 # Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and Head Scratcher; the
@@ -59,10 +59,9 @@
 # (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains (Undead); and back to Mourning's Rest for
 # the veteran's last wishes.
 #
-# The early ride to the summit (issue #275): after Kaylaena's workshop the route takes the summit's
-# flight path and Sebelia's Mending Communications (93197), then flies back to the outpost, before
-# the rest of the foothills' quests. It is deliberate: the mail is turned in at Everlook on the
-# Moonglade trip, which comes before the summit's second visit; the step's tip says so.
+# The summit (issue #275): the summit's flight path and Sebelia's Mending Communications (93197) are
+# taken after Ketharas' Aid from Moonglade, just before the trip to Moonglade and Everlook where the
+# mail is handed in, so the foothills' quests are not left for an early cross-zone ride.
 #
 # December 2026: the route used to go into Mount Hyjal from Felwood, straight to Elderwild in the
 # west, and cross the zone eastwards. On WoW Forever the zone is reached only through Winterspring
@@ -168,15 +167,11 @@ do 91755
 tip Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth.
 do 91923
 turnin 92594
-fpath 41861
-tip The Summit of Eternity is north-east of the workshop.
-accept 93197
-tip Sebelia keeps the summit's inn. This short trip across the zone is on purpose: her Mending Communications (the mail) is handed in at Everlook on the trip to Moonglade below, so it has to be taken now, and the flight path saves the ride back to the outpost. The summit's other quests come later, once Ketharas has sent you up.
 
 # The outpost ----------------------------------------------------------------------------------------
 
 turnin 91754 91755
-tip Fly back down to the outpost.
+tip Back to the outpost to hand in Hyacinth and Fraxinus.
 accept 91770
 do 91770 icon use "Use the Herbal Soil Poultice on Fraxinus"
 tip Fraxinus is the ancient beside Hyacinth.
@@ -235,7 +230,14 @@ tip Zet'gan takes it in Elderwild, later in the guide.
 
 turnin 96131
 accept 92612
-tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: fly there from the outpost.
+tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: the summit comes first, then fly to Moonglade from there.
+
+# The summit, on the way to Moonglade ----------------------------------------------------------
+
+fpath 41861
+tip The Summit of Eternity is north-east of Kaylaena's workshop; the foothills' quests are done, so Sebelia's mail is picked up on the way to Moonglade and Everlook.
+accept 93197
+tip Sebelia keeps the summit's inn. Taking her mail now, just before Everlook, spares the foothills a detour: the summit's other quests come later, once Ketharas has sent you up.
 
 # Moonglade ------------------------------------------------------------------------------------------
 
