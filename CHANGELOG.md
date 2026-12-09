@@ -38,6 +38,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 
 ### Guides
 - The Zul'Farrak guide no longer offers Tabetha's Task, a quest that is no longer in the game.
+- The Dustwallow Marsh guide no longer offers Tabetha's Task, a quest that is no longer in the game.
 - The Temple of Atal'Hakkar guide now says, before the Bloodpetal Zapper hand-in, that Bloodpetal Sprouts drop from the crater's devilsaurs, pterrordax and Simone the Inconspicuous, and that you need one before you go back to Larion.
 - Undead Starter (1-13) and the Tirisfal Glades zone guide: the Vile Fin tip now says the murlocs are on the western shore just north of Crusader's Outpost and the pumpkin farm.
 - Undead Starter (1-13) and the Tirisfal Glades zone guide: the Vile Fin scales and murloc skins are now taken on the western shore, right after the pumpkins and the Scarlet Warriors, and A New Plague is handed in at the following Brill stop.
