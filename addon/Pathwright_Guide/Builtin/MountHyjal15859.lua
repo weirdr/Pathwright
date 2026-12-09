@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796796895,
+    created = 1796798934,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -137,7 +137,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in The Experimental Method to Curious Crow", q = 95316, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 58, px = 140372 },
         { k = "accept", t = "Accept The Western Post from Curious Crow", q = 94782, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, min = 54, pa = { 95316 }, nt = { { l = 2, t = "Zet'gan takes it in Elderwild, at the end of this guide." } }, lvl = 58, px = 140372 },
         { k = "turnin", t = "Turn in An Oldstone But An Old Friend to Ketharas", q = 96131, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, lvl = 58, px = 140997, wp = { 4320, -2599, 4313, -2604, 4313, -2671, 4321, -2679, 4338, -2904, 4363, -2929, 4371, -2988, 4421, -3038, 4429, -3479, 4413, -3488, 4404, -3479 } },
-        { k = "accept", t = "Accept Aid from Moonglade from Ketharas", q = 92612, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pa = { 96131 }, nt = { { l = 2, t = "Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: fly there from the outpost." } }, lvl = 58, px = 140997 },
+        { k = "accept", t = "Accept Aid from Moonglade from Ketharas", q = 92612, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, min = 54, pa = { 96131 }, nt = { { l = 2, t = "Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: the summit comes first, then fly to Moonglade from there." } }, lvl = 58, px = 140997 },
         { k = "flight_master", t = "Get the flight path from Fayran Elthas", n = "Fayran Elthas", e = "npc", id = 41861, m = 2482, x = 68.71, y = 46.8, nt = { { l = 2, t = "The Summit of Eternity is north-east of Kaylaena's workshop; the foothills' quests are done, so Sebelia's mail is picked up on the way to Moonglade and Everlook." } }, lvl = 58, px = 140997 },
         { k = "accept", t = "Accept Mending Communications from Sebelia", q = 93197, n = "Sebelia", e = "npc", id = 243815, m = 2482, x = 70.87, y = 51.55, min = 56, nt = { { l = 2, t = "Sebelia keeps the summit's inn. The summit's other quests wait for Mount Hyjal 2." } }, lvl = 58, px = 140997, wp = { 5221, -3309, 5138, -3388 } },
         { k = "turnin", t = "Turn in Aid from Moonglade to Dendrite Starblaze", q = 92612, n = "Dendrite Starblaze", e = "npc", id = 11802, m = 1450, x = 56.21, y = 30.64, lvl = 58, px = 141622 },
