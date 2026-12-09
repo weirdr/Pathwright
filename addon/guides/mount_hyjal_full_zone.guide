@@ -17,6 +17,8 @@
 #   Hunter's Hunter (91877, Loramus Thalipedes in Azshara), Hol'anyee's Big Book of Big Lizards
 #   (92020, Hol'anyee Marshal in Un'Goro Crater) and The Source of the Corruption (91952, Greta
 #   Mosshoof in Felwood). All five are breadcrumbs into the zone with no lead-in of their own.
+# - Shroud of the Winter Wilds (92859, Evie Whirlbrew in Everlook), taken and done on the way in: its
+#   Potion of Winterspring Shrouding is for the ride into the zone.
 # - One trip out at the end in place of two: Sen'jin Village, the veteran's carving or anchor and
 #   Undercity are done in one loop, and the guide ends in Mount Hyjal with the veteran's last wishes.
 #
@@ -45,13 +47,22 @@
 # - Dungeon and raid quests: none has a part in the zone.
 #
 # The route: first the quests to bring (Undercity, the Bulwark, Orgrimmar's auction house, Azshara,
-# Un'Goro Crater, Felwood); Elderwild; the Barkskin Burrow and the Deadwood camps; Velician and the Felblood Scar; the Tainted Foothills;
-# Kaylaena's workshop and the summit's inn; Moonglade and Everlook; back to the foothills for
-# Sunderbark and The Pact; the Cradle of Tranquility and Mourning's Rest, one stay for the Wild Gods
-# and Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and Head Scratcher; the Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of
-# Eternity; Ketharas, Jereman, the Barkskin Burrow and Deadwood Den; Elderwild. Then the trip out:
-# Sen'jin Village, Thousand Needles (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains
-# (Undead); and back to Mourning's Rest for the veteran's last wishes.
+# Un'Goro Crater, Felwood); Everlook in Winterspring for Shroud of the Winter Wilds, then down
+# Darkwhisper Gorge, the only way into Mount Hyjal, which comes out in the east of the Tainted
+# Foothills; Thark Gorax and Ketharas; the outpost and the foothills; Kaylaena's workshop and the
+# summit's inn; back to the outpost; the Felblood Scar and Velician; Ketharas; Moonglade and
+# Everlook; Kaylaena, Sunderbark, Ketharas and the Curious Crow; Elderwild; the Barkskin Burrow and
+# the Deadwood camps; the Cradle of Tranquility and Mourning's Rest, one stay for the Wild Gods and
+# Elderwild's quests there; Elderwild's hand-ins, the veteran's scabbard and Head Scratcher; the
+# Shrine of Aviana; Dae'gun; Kaylaena and Ketharas; the Summit of Eternity; Ketharas, Jereman, the
+# Barkskin Burrow and Deadwood Den; Elderwild. Then the trip out: Sen'jin Village, Thousand Needles
+# (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains (Undead); and back to Mourning's Rest for
+# the veteran's last wishes.
+#
+# December 2026: the route used to go into Mount Hyjal from Felwood, straight to Elderwild in the
+# west, and cross the zone eastwards. On WoW Forever the zone is reached only through Winterspring
+# (overrides/forever/passes.toml), so the first half now runs from the east: the foothills first,
+# Elderwild and the Barkskin Burrow last, before the Cradle.
 
 guide Mount Hyjal
 faction horde
@@ -91,9 +102,184 @@ map Felwood
 accept 91952
 tip Greta Mosshoof stands at the Emerald Sanctuary, in the south of Felwood.
 
-# Elderwild ------------------------------------------------------------------------------------------
+# Winterspring: the way in ---------------------------------------------------------------------------
+
+map Winterspring
+accept 92859
+tip Evie Whirlbrew stands in Everlook. Her Shroud of the Winter Wilds gives a Potion of Winterspring Shrouding: take it before you head into Mount Hyjal.
+do 92859
+tip The Chillwind chimaeras drop the fur, and the Winterspring owls and screechers the feathers, in the hills north of Everlook.
+turnin 92859
+tip Mount Hyjal has one way in: Darkwhisper Gorge, in the south of Winterspring. Ride down the gorge; it comes out in the east of the Tainted Foothills.
+
+# The Tainted Foothills: Thark Gorax and Ketharas ----------------------------------------------------
 
 map Mount Hyjal
+turnin 97319
+accept 96830
+tip Thark Gorax, a Horde scout, camps north-east of Ketharas' cave, near where Darkwhisper Gorge comes down into the foothills. Ortak Lomgok takes his news in Elderwild, the Horde camp in the west of the zone, later in the guide.
+accept 94479
+tip The Loose Cog lies in the scrap just north-east of Ketharas' cave.
+turnin 91952
+turnin 94479
+accept 96796
+accept 95568 95569
+tip Ketharas lives in the cave at the east end of the Tainted Foothills.
+do 95568
+tip The Untainted Seeds are small flowers in the meadows east and north of the cave.
+do 95569
+tip The Hyjal Owl Eggs sit in nests at the foot of the trees.
+turnin 95568 95569
+accept 93747 93759
+
+# The outpost and the foothills ----------------------------------------------------------------------
+
+accept 91754 91755
+accept 91923
+fpath 260626
+tip Hyacinth, Thylaen and Bluebell the flight mistress stand at the outpost of dryads and ancients, west of Ketharas' cave.
+do 91754 bg
+tip The Untainted Soil is in small blue-glowing patches on the ground.
+do 91923 bg
+tip Celastrus the Bitter, a level 57 elite treant, walks the foothills west of the cave: it needs a group.
+do 93747 at 66.2,78.8 "Use the Bag of Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine"
+tip The ballista stands west of the cave, the flying machine south of it and the catapult further west.
+do 93759
+tip Only the untainted Hyjal Stags give the venison; the Scarlet Dart Tubers are leafy plants in the meadows.
+turnin 93747 93759
+accept 95611
+do 95611 at 66.7,84.4 "Bury the Sacred Stag Bundle at the shrine"
+tip Use the Sacred Stag Bundle between the two standing stones south-west of the cave.
+turnin 95611
+accept 90487
+
+# Kaylaena's workshop and the summit -----------------------------------------------------------------
+
+turnin 96796
+accept 92008 92594
+tip Kaylaena Springwhisper's workshop stands north of the foothills. Premiere Parts sends you to Nami in Everlook.
+do 92594
+do 91755
+tip Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth.
+do 91923
+turnin 92594
+fpath 41861
+tip The Summit of Eternity is north-east of the workshop.
+accept 93197
+tip Sebelia keeps the summit's inn. The summit's other quests come later, once Ketharas has sent you up.
+
+# The outpost ----------------------------------------------------------------------------------------
+
+turnin 91754 91755
+tip Fly back down to the outpost.
+accept 91770
+do 91770 icon use "Use the Herbal Soil Poultice on Fraxinus"
+tip Fraxinus is the ancient beside Hyacinth.
+turnin 91770 90487
+accept 92959 95766
+turnin 91923
+
+# The Felblood Scar and Velician ---------------------------------------------------------------------
+
+turnin 95766
+accept 95320 95317
+tip The Curious Crow perches in the burned woods of the Felblood Scar, west of the outpost.
+turnin 95320
+accept 95318
+tip Felflick, a bound demon, waits north of the Crow.
+do 95318
+do 95317
+tip The Ashen Acolytes of the Ashen Reign camp drop the notes; the camp lies north-west of Felflick.
+turnin 95318
+accept 95319
+do 95319
+tip The Fel-Slime Crystals glow by the slime pools south of Felflick; the Pristine one sits alone by the pool nearest the Crow.
+turnin 95317
+accept 95380 96262
+do 95380 at 47.2,83.5
+tip Noxious Slimes ooze around the pools.
+do 96262
+tip The Prickly Pinecones lie under the healthy trees south of the Crow.
+turnin 95380 96262
+accept 95316
+turnin 95319
+accept 95378 95379
+do 95316 at 46.0,69.0 "Use the Slimy Pinecone by each of the four Ashen Reign workstations"
+tip The vessel, disease, alchemy and slime workstations stand around the Ashen Reign camp: use the Slimy Pinecone next to each one.
+do 95378
+do 95379
+tip Brashann Grimdark, Tyaeha Darkoath, Dazka Shadowsleep and Frezzlie Popwhiz are the camp's warlocks; their bones drop when they die.
+turnin 95378 95379
+accept 96435
+turnin 96435
+tip Throw the warlock bones on the Bone Pile by the slime pools south-west of Felflick.
+accept 96255
+do 96255
+tip The bones wake the Awakened Fel Ash Slime, a level 58 elite with a lot of health: bring a group, and fight it away from the other slimes.
+accept 96321
+tip Velician, a dying Wild God, lies a little west of the Bone Pile. Take the Faintly Glowing Staff he gives you.
+turnin 96255
+accept 96322
+turnin 96321
+accept 96131
+turnin 96322 95316
+accept 94782
+tip Zet'gan takes it in Elderwild, later in the guide.
+
+# Ketharas, then Moonglade ---------------------------------------------------------------------------
+
+turnin 96131
+accept 92612
+tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below: fly there from the outpost.
+
+# Moonglade ------------------------------------------------------------------------------------------
+
+map Moonglade
+turnin 92612
+accept 96209
+tip Dendrite Starblaze stands in Nighthaven.
+turnin 96209
+accept 95006
+tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
+turnin 95006
+accept 93773
+
+# Everlook -------------------------------------------------------------------------------------------
+
+map Winterspring
+turnin 93197
+accept 93406
+accept 97490 late
+tip Umaron Stragarelm stands on the east side of Everlook.
+do 93406 at 67.0,42.3 mobs 7458
+tip The Ice Thistle Yetis on the hills east of Everlook carry the Missing Mail.
+do 97490
+tip Hailspite, a level 60 elite giant, walks the hills of southern Winterspring. The frost moss grows on him: he needs a group.
+turnin 93406 97490
+accept 93269
+tip Sebelia takes it at the summit, later in the guide.
+turnin 92008
+accept 92009
+tip Nami's crate comes last, after Moonglade, and goes straight to Kaylaena by air: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
+
+# Kaylaena, Sunderbark, Ketharas and the Curious Crow ------------------------------------------------
+
+map Mount Hyjal
+do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
+turnin 92009
+accept 92011
+tip Kaylaena's scrap lies in Dae'gun, further on.
+do 92959 at 63.3,74.1 "Wake Sunderbark at the Corrupted Tree, kill him and plant the Seed of the Ancients in his remains"
+tip Sunderbark is an elite ancient who roots you in place: he needs a group.
+turnin 93773
+accept 96930 92171
+turnin 92959
+turnin 96930
+accept 96931
+tip Jereman waits at the Cradle of Tranquility, after Elderwild and the Barkskin Burrow in the west of the zone.
+
+# Elderwild ------------------------------------------------------------------------------------------
+
 accept 92609 95026 92592
 tip Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone.
 accept 95769
@@ -105,6 +291,12 @@ do 97119 at 12.9,52.9 icon get "Bring 6 Savory Stag Sliders"
 turnin 97119
 bind 244512
 tip Ortak Lomgok keeps the camp's inn. Set your hearthstone here.
+turnin 96830
+accept 91794 late
+tip Kal'tinzan's flag and heraldry are in Dae'gun, later in the guide.
+turnin 94782
+accept 95248
+tip Thisalee Crow takes it at the summit, later in the guide.
 accept 90865
 tip Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: the guide does them in one stay, later, with the Wild Gods' quests there.
 
@@ -140,159 +332,6 @@ tip Totemics and Fel-Tenders live in all three Deadwood camps: the two east of t
 do 93825
 turnin 93825
 turnin 93826
-
-# Velician and the Felblood Scar --------------------------------------------------------------------
-
-accept 96321
-tip Velician, a dying Wild God, lies in the south-western foothills. Take the Faintly Glowing Staff he gives you.
-turnin 96321
-accept 96131 95320 95317
-tip The Curious Crow perches in the burned woods of the Felblood Scar.
-turnin 95320
-accept 95318
-tip Felflick, a bound demon, waits north of the Crow.
-do 95318
-do 95317
-tip The Ashen Acolytes of the Ashen Reign camp drop the notes; the camp lies north-west of Felflick.
-turnin 95318
-accept 95319
-do 95319
-tip The Fel-Slime Crystals glow by the slime pools south of Felflick; the Pristine one sits alone by the pool nearest the Crow.
-turnin 95317
-accept 95380 96262
-do 95380 at 47.2,83.5
-tip Noxious Slimes ooze around the pools.
-do 96262
-tip The Prickly Pinecones lie under the healthy trees south of the Crow.
-turnin 95380 96262
-accept 95316
-turnin 95319
-accept 95378 95379
-do 95316 at 46.0,69.0 "Use the Slimy Pinecone by each of the four Ashen Reign workstations"
-tip The vessel, disease, alchemy and slime workstations stand around the Ashen Reign camp: use the Slimy Pinecone next to each one.
-do 95378
-do 95379
-tip Brashann Grimdark, Tyaeha Darkoath, Dazka Shadowsleep and Frezzlie Popwhiz are the camp's warlocks; their bones drop when they die.
-turnin 95378 95379
-accept 96435
-turnin 96435
-tip Throw the warlock bones on the Bone Pile by the slime pools south-west of Felflick.
-accept 96255
-do 96255
-tip The bones wake the Awakened Fel Ash Slime, a level 58 elite with a lot of health: bring a group, and fight it away from the other slimes.
-turnin 96255
-accept 96322
-turnin 96322 95316
-accept 94782
-tip Zet'gan takes it in Elderwild, on the next visit to the camp.
-
-# The Tainted Foothills ------------------------------------------------------------------------------
-
-accept 91754 91755
-accept 91923
-fpath 260626
-tip Hyacinth, Thylaen and Bluebell the flight mistress stand at the outpost of dryads and ancients east of the Crow.
-accept 94479
-tip The Loose Cog lies in the scrap just north-east of Ketharas' cave.
-turnin 91952
-turnin 96131
-accept 92612
-tip Aid from Moonglade goes to Nighthaven, with the trip to Everlook below.
-turnin 94479
-accept 96796
-accept 95568 95569
-tip Ketharas lives in the cave at the east end of the Tainted Foothills.
-turnin 97319
-accept 96830
-tip Thark Gorax, a Horde scout, camps north-east of the cave. Ortak Lomgok takes his news in Elderwild, on the next visit to the camp.
-do 92609 bg
-do 95568
-tip The Untainted Seeds are small flowers in the meadows east and north of the cave.
-do 95569
-tip The Hyjal Owl Eggs sit in nests at the foot of the trees.
-turnin 95568 95569
-accept 93747 93759
-do 91754 bg
-tip The Untainted Soil is in small blue-glowing patches on the ground.
-do 91923 bg
-tip Celastrus the Bitter, a level 57 elite treant, walks the foothills west of the cave: it needs a group.
-do 93747 at 66.2,78.8 "Use the Bag of Enchanted Seeds by the Ruined Ballista, the Ruined Catapult and the Ruined Flying Machine"
-tip The ballista stands west of the cave, the flying machine south of it and the catapult further west.
-do 93759
-tip Only the untainted Hyjal Stags give the venison; the Scarlet Dart Tubers are leafy plants in the meadows.
-turnin 93747 93759
-accept 95611
-do 95611 at 66.7,84.4 "Bury the Sacred Stag Bundle at the shrine"
-tip Use the Sacred Stag Bundle between the two standing stones south-west of the cave.
-turnin 95611
-accept 90487
-
-# Kaylaena's workshop and the summit -----------------------------------------------------------------
-
-turnin 96796
-accept 92008 92594
-tip Kaylaena Springwhisper's workshop stands north of the foothills. Premiere Parts sends you to Nami in Everlook.
-do 92594
-do 91755
-tip Every Tainted Shrubbery you kill counts for Kaylaena and drops Verdant Leaves for Hyacinth.
-do 91923
-turnin 92594
-fpath 41861
-tip The Summit of Eternity is north-east of the workshop.
-accept 93197
-tip Sebelia keeps the summit's inn. The summit's other quests come later, once Ketharas has sent you up.
-
-# Moonglade ------------------------------------------------------------------------------------------
-
-map Moonglade
-turnin 92612
-accept 96209
-tip Dendrite Starblaze stands in Nighthaven.
-turnin 96209
-accept 95006
-tip Orokai, an ancient, stands south-west of Nighthaven. Stay by him while he speaks.
-turnin 95006
-accept 93773
-
-# Everlook -------------------------------------------------------------------------------------------
-
-map Winterspring
-turnin 93197
-accept 93406
-accept 97490
-tip Umaron Stragarelm stands on the east side of Everlook.
-do 93406 at 67.0,42.3 mobs 7458
-tip The Ice Thistle Yetis on the hills east of Everlook carry the Missing Mail.
-do 97490
-tip Hailspite, a level 60 elite giant, walks the hills of southern Winterspring. The frost moss grows on him: he needs a group.
-turnin 93406 97490
-accept 93269
-tip Sebelia takes it at the summit, later in the guide.
-turnin 92008
-accept 92009
-tip Nami's crate comes last, after Moonglade, and goes straight to Kaylaena by air: it must reach Kaylaena within two hours. Flying is safe, but riding with it now and then hurts and slows you: walk the short bits, or keep jumping while you ride.
-
-# The outpost, Kaylaena, Ketharas and the Curious Crow ------------------------------------------------
-
-map Mount Hyjal
-turnin 91754 91755
-accept 91770
-do 91770 icon use "Use the Herbal Soil Poultice on Fraxinus"
-tip Fraxinus is the ancient beside Hyacinth.
-turnin 91770 90487
-accept 92959 95766
-turnin 91923
-do 92009 at 60.4,62.1 "Bring the Crate of Exotic Parts to Kaylaena's workshop"
-turnin 92009
-accept 92011
-tip Kaylaena's scrap lies in Dae'gun, further on.
-do 92959 at 63.3,74.1 "Wake Sunderbark at the Corrupted Tree, kill him and plant the Seed of the Ancients in his remains"
-tip Sunderbark is an elite ancient who roots you in place: he needs a group.
-turnin 93773
-accept 96930 92171
-turnin 92959
-turnin 95766 96930
-accept 96931
 
 # The Cradle of Tranquility and Mourning's Rest --------------------------------------------------------
 
@@ -367,11 +406,6 @@ do 96550 icon use "Use the Embroidered Scabbard to call the veteran back and hea
 turnin 96550
 turnin 92609
 accept 92446
-turnin 94782
-accept 95248
-turnin 96830
-accept 91794 late
-tip Kal'tinzan's flag and heraldry are in Dae'gun.
 do 92446 at 35.5,70.6 "Lure out Head Scratcher with the Rabbit Carcass, kill him and take his claws"
 tip Head Scratcher is a level 60 elite bear in the woods north of the Deadwood camps. Put the Rabbit Carcass down to call him; he is one of the easier elites of the zone, but still needs a group.
 

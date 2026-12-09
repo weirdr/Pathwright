@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide now go into the zone the only way there is on WoW Forever, down Darkwhisper Gorge from Winterspring: the route starts in the Tainted Foothills and works west, with Elderwild and the Barkskin Burrow last before the Cradle. On the way in you pick up Shroud of the Winter Wilds in Everlook for its Potion of Winterspring Shrouding.
 - **Party progress:** a complete quest whose objective still reads 0/1, like The Eastern Pylon in Un'Goro Crater, now completes its step and stays "done" for the party.
 - **Escorts:** the guide no longer offers the hearthstone while you are on an escort quest (such as Tooga's Quest), which it would have failed.
 - **Party progress:** a quest you have finished (such as using the Eastern Crystal Pylon) now shows as done to your group, not as still to do.
