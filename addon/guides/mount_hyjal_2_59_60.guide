@@ -8,12 +8,13 @@
 #
 # Research: see Mount Hyjal 1 (58-59).
 #
-# Starts at the Curious Crow in the Felblood Scar, where Mount Hyjal 1 ends. Ends in Undercity
+# Starts on the way north to the Cradle of Tranquility, after Mount Hyjal 1 ends at the Barkskin
+# Burrow. Ends in Undercity
 # (Orcs, Tauren, Trolls and Windshapers) or at Sen'jin Village in Durotar (Undead).
 #
 # Carried in from Mount Hyjal 1: Heading Up the Mountain (96931), Taking to New Heights (92171),
-# Rubble Rummage (92011), Top of the Post (93269), Feathers in Flight (92609), The Western Post
-# (94782), Farsight Guided (96830), Windswept Wards (93827), Barkskin Beginnings (94504), Eyes of the
+# Rubble Rummage (92011), Top of the Post (93269), Feathers in Flight (92609), Flags of Our
+# Forebears (91794), To the Summit of Eternity (95248), Windswept Wards (93827), Barkskin Beginnings (94504), Eyes of the
 # Watchers (90865), Blight No More (95026), Final Death (92592), Herbs for the Bruised and Weary
 # (96616). Optional
 # breadcrumbs from other zones, their steps skip themselves without them: Grain of Memory (97000,
@@ -36,7 +37,7 @@
 guide Mount Hyjal 2 (59-60)
 faction horde
 levels 59 60
-carry 90865 91877 92011 92020 92171 92592 92609 93269 93827 94504 94782 95026 96616 96830 96931 97000
+carry 90865 91794 91877 92011 92020 92171 92592 92609 93269 93827 94504 95026 95248 96616 96931 97000
 
 map Mount Hyjal
 
@@ -113,11 +114,6 @@ do 96550 icon use "Use the Embroidered Scabbard to call the veteran back and hea
 turnin 96550
 turnin 92609
 accept 92446
-turnin 94782
-accept 95248
-turnin 96830
-accept 91794 late
-tip Kal'tinzan's flag and heraldry are in Dae'gun.
 do 92446 at 35.5,70.6 "Lure out Head Scratcher with the Rabbit Carcass, kill him and take his claws"
 tip Head Scratcher is a level 60 elite bear in the woods north of the Deadwood camps. Put the Rabbit Carcass down to call him; he is one of the easier elites of the zone for two.
 
