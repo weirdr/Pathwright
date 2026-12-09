@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- The Zul'Farrak guide no longer offers Tabetha's Task, a quest that is no longer in the game.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide now go into the zone the only way there is on WoW Forever, down Darkwhisper Gorge from Winterspring: the route starts in the Tainted Foothills and works west, with Elderwild and the Barkskin Burrow last before the Cradle. On the way in you pick up Shroud of the Winter Wilds in Everlook for its Potion of Winterspring Shrouding.
 - **Party progress:** a complete quest whose objective still reads 0/1, like The Eastern Pylon in Un'Goro Crater, now completes its step and stays "done" for the party.
 - **Escorts:** the guide no longer offers the hearthstone while you are on an escort quest (such as Tooga's Quest), which it would have failed.
