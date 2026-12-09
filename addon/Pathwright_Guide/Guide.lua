@@ -25,6 +25,8 @@ local L = {
     farmTip = T(
         "XP to earn from the mobs killed on the way to this step (since it became current). The mobs of a quest objective not finished yet do not count."
     ),
+    notSharable = T("This quest can't be shared with your party."),
+    sharable = T("This quest can be shared with your party."),
     passedPrerequisite = T("The guide passed %s because %s was never handed in."),
     alternatives = T("%s or %s"),
     listSeparator = T(", "),
@@ -1561,6 +1563,26 @@ end
 --- Switch between the full guide and the minimal one (kept for the next sessions).
 function Guide:ToggleMode() FG:Save("guideMode", FG:Get("guideMode") == "minimal" and "full" or "minimal") end
 
+--- Whether the game lets the quest in the log be shared: true or false, nil when it is not in the
+--- log or this client cannot tell.
+local function QuestSharable(questID)
+    if type(questID) ~= "number" or not QuestLog.GetLogIndexForQuestID then return nil end
+    local index = QuestLog.GetLogIndexForQuestID(questID)
+    if type(index) ~= "number" or index < 1 then return nil end
+    if C_QuestLog and C_QuestLog.IsPushableQuest then
+        local ok, yes = pcall(C_QuestLog.IsPushableQuest, questID)
+        if not ok then return nil end
+        return yes and true or false
+    end
+    -- Classic Era and TBC answer for the quest selected in the log.
+    if not SelectQuestLogEntry or not GetQuestLogPushable then return nil end
+    local was = GetQuestLogSelection and GetQuestLogSelection()
+    SelectQuestLogEntry(index)
+    local yes = GetQuestLogPushable()
+    if was and was ~= index then SelectQuestLogEntry(was) end
+    return yes and true or false
+end
+
 --- Tooltip of a step's line: its full text, then what clicks do.
 function Guide:StepTooltip(owner, index)
     local step = index and route and route.steps[index]
@@ -1572,6 +1594,12 @@ function Guide:StepTooltip(owner, index)
         local level = math.max(1, math.min(3, tonumber(n.l) or 1))
         local c = NOTE_COLOR[level]
         GameTooltip:AddLine(NoteMark({ nt = { n } }, 12) .. " " .. (n.t or ""), c[1], c[2], c[3], true)
+    end
+    local sharable = QuestSharable(step.q)
+    if sharable == false then
+        GameTooltip:AddLine(L.notSharable, 1, 0.5, 0.25, true)
+    elseif sharable then
+        GameTooltip:AddLine(L.sharable, 0.5, 1, 0.5, true)
     end
     local passed = PassedNotice(index)
     if passed then
