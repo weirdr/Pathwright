@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Mount Hyjal 1 (58-59): Ketharas' Aid from Moonglade tip now says to go to the summit first and fly to Moonglade from there, as in the full zone guide.
 - Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: the summit's flight path and Sebelia's mail are now picked up just before the trip to Moonglade, after the foothills' quests, instead of on an early ride across the zone.
 - The Zul'Farrak guide no longer offers Tabetha's Task, a quest that is no longer in the game.
 - The Dustwallow Marsh guide no longer offers Tabetha's Task, a quest that is no longer in the game.
