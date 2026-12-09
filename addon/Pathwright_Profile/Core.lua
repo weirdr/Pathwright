@@ -248,6 +248,30 @@ FG.QuestLog = setmetatable({}, {
     __index = function(_, name) return C_QuestLog[name] or classicLog[name] end,
 })
 
+--- Whether the game lets the quest in the log be shared with the party: true or false, nil when
+--- the quest is not in the log, this client cannot tell, or the answer is hidden from addons. The
+--- one check behind the sharing itself and the tooltips that say so.
+function FG.QuestLog.IsSharable(questID)
+    if type(questID) ~= "number" then return nil end
+    local index = FG.QuestLog.GetLogIndexForQuestID(questID)
+    if type(index) ~= "number" or index < 1 then return nil end
+    if C_QuestLog and C_QuestLog.IsPushableQuest then
+        local ok, yes = pcall(C_QuestLog.IsPushableQuest, questID)
+        if not ok then return nil end
+        -- A hidden value is no answer; a plain nil is the game's "no".
+        if yes ~= nil and FG.Readable(yes) == nil then return nil end
+        return yes and true or false
+    end
+    -- Classic Era and TBC answer for the quest selected in the log, which is put back.
+    if not SelectQuestLogEntry or not GetQuestLogPushable then return nil end
+    local was = GetQuestLogSelection and FG.Readable(GetQuestLogSelection())
+    SelectQuestLogEntry(index)
+    local yes = GetQuestLogPushable()
+    if was and was ~= index then SelectQuestLogEntry(was) end
+    if yes ~= nil and FG.Readable(yes) == nil then return nil end
+    return yes and true or false
+end
+
 --- Parse a GUID into its entity type ("npc", "object", "player") and ID.
 function FG.ParseGUID(guid)
     guid = FG.Readable(guid)

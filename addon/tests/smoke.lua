@@ -7043,6 +7043,68 @@ do
     C_Container = realContainer
     FG.Tracker:Refresh()
 end
+-- Hovering a quest line: whether the quest can be shared, asked when the tooltip opens.
+do
+    local realPush, realIndex = C_QuestLog.IsPushableQuest, C_QuestLog.GetLogIndexForQuestID
+    local realSelect, realPushable, realSelection = SelectQuestLogEntry, GetQuestLogPushable, GetQuestLogSelection
+    local realSecret, realLines = issecretvalue, GameTooltip.lines
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
+    local line
+    for _, f in ipairs(frames) do
+        if rawget(f, "questID") == 8102 and f._shown then line = f end
+    end
+    assert(line, "a quest line")
+    local function hover()
+        GameTooltip.lines = {}
+        line:GetScript("OnEnter")(line)
+        return GameTooltip.lines
+    end
+    local function has(lines, text)
+        for i, l in ipairs(lines) do
+            if l:find(text, 1, true) then return i end
+        end
+    end
+    local hint = "Maj-clic" -- the click hint, in the language of the moment
+    C_QuestLog.IsPushableQuest = function() return true end
+    local lines = hover()
+    assert(has(lines, "can be shared with your party") and not has(lines, "can't be shared"), "the sharable line")
+    assert(has(lines, "can be shared") < has(lines, hint) and has(lines, hint) == #lines, "before the click hint")
+    C_QuestLog.IsPushableQuest = function() return false end
+    lines = hover()
+    assert(has(lines, "can't be shared with your party") < has(lines, hint), "the not sharable line")
+    C_QuestLog.GetLogIndexForQuestID = function() return nil end
+    lines = hover()
+    assert(not has(lines, "shared with your party") and has(lines, hint), "no line when it cannot tell")
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8100 end
+    -- A hidden answer: no line, no error.
+    local hidden = {}
+    C_QuestLog.IsPushableQuest = function() return hidden end
+    issecretvalue = function(v) return v == hidden end
+    local ok, err = pcall(hover)
+    assert(ok, "no error on a hidden value: " .. tostring(err))
+    assert(not has(GameTooltip.lines, "shared with your party"), "no line for a hidden value")
+    assert(FG.QuestLog.IsSharable(8102) == nil, "a hidden value is no answer")
+    issecretvalue = realSecret
+    -- The older path: select the entry, ask, put the selection back.
+    C_QuestLog.IsPushableQuest = nil
+    local selected, answer = 5, true
+    GetQuestLogSelection = function() return selected end
+    SelectQuestLogEntry = function(i) selected = i end
+    GetQuestLogPushable = function()
+        assert(selected == 2, "asked for the quest's own entry")
+        return answer
+    end
+    assert(FG.QuestLog.IsSharable(8102) == true and selected == 5, "the older path: yes, selection restored")
+    answer = false
+    assert(FG.QuestLog.IsSharable(8102) == false and selected == 5, "the older path: no, selection restored")
+    answer = hidden
+    issecretvalue = function(v) return v == hidden end
+    assert(FG.QuestLog.IsSharable(8102) == nil and selected == 5, "the older path: hidden, selection restored")
+    issecretvalue = realSecret
+    C_QuestLog.IsPushableQuest, C_QuestLog.GetLogIndexForQuestID = realPush, realIndex
+    SelectQuestLogEntry, GetQuestLogPushable, GetQuestLogSelection = realSelect, realPushable, realSelection
+    GameTooltip.lines = realLines
+end
 -- A click on a quest makes the game track it, as from the game's own tracker.
 for _, f in ipairs(frames) do
     if rawget(f, "questID") == 8102 and f._shown then
@@ -11332,11 +11394,9 @@ FG.testBlock = (function()
     useRoute(nil)
     table.remove(FG.Builtin.defs)
     print("guide passed notice as the player reads it ok")
-end)()
--- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
--- and it agrees with the built guides, which place the same quests from the same database with a
+end)()-- and it agrees with the built guides, which place the same quests from the same database with a
 -- script's care: nearly every hand-in of a built guide is one of the places the data gives.
-;
+; -- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
 (function()
     local Q = FG.Quests
     assert(Q.Ready(), "QuestData.lua is loaded and of the format Quests.lua reads")
@@ -11416,10 +11476,8 @@ end)()
     print(("quest data: %d of %d built objectives placed, %d near the guide's place"):format(placed, objectives, close))
     Q.Forget()
     print(("quest data ok: %d of %d built hand-ins placed, %d at the guide's place"):format(known, steps, near))
-end)()
--- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
--- where a second is a yard.
-;
+end)()-- where a second is a yard.
+; -- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
 (function()
     local P = FG.Planner
     local function at(n, w) return { c = 0, n = n, w = w or 0, key = n .. ":" .. (w or 0) } end
@@ -11505,10 +11563,8 @@ end)()
     -- Shorter than nearest-first alone would be on this log, and cheap.
     assert(calls < 200000, "few enough cost calls: " .. calls)
     print(("planner ok: 60 tasks in %d s of travel, %d cost calls"):format(total, calls))
-end)()
--- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
--- again when the log changes.
-;
+end)()-- again when the log changes.
+; -- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
 (function()
     local D = FG.Dynamic
     local real = {
@@ -11598,10 +11654,8 @@ end)()
     onQuest[1498], onQuest[8425], onQuest[999999], completed[1963] = nil, nil, nil, nil
     FG.Guide:Choose(nil)
     print("dynamic guide ok")
-end)()
--- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
--- the selected quest alone, which ends with the quest and gives the guide followed before back.
-;
+end)()-- the selected quest alone, which ends with the quest and gives the guide followed before back.
+; -- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
 (function()
     local D = FG.Dynamic
     local real = {
@@ -11681,9 +11735,7 @@ end)()
     onQuest[1498], onQuest[999999], completed[1963] = nil, nil, nil
     FG.Guide:Choose(nil)
     print("quest guide button ok")
-end)()
--- The food and water window: the best food and drink of the bags on two secure buttons.
-;
+end)(); -- The food and water window: the best food and drink of the bags on two secure buttons.
 (function()
     local C = assert(FG.Consumables, "Consumables.lua loaded")
     local real = {
@@ -11846,9 +11898,7 @@ end)()
     UnitLevel, UnitPowerMax, InCombatLockdown = real.level, real.power, real.combat
     GameTooltip = real.tooltip
     print("food and water window ok")
-end)()
--- Follow a chosen player: one key chooses the target, another follows that player.
-;
+end)(); -- Follow a chosen player: one key chooses the target, another follows that player.
 (function()
     local F = assert(FG.Follow, "Follow.lua loaded")
     local real = {
@@ -11907,9 +11957,7 @@ end)()
     UnitExists, UnitIsPlayer, UnitIsUnit, UnitName = real.exists, real.isPlayer, real.isUnit, real.name
     GetUnitName, FollowUnit, IsInRaid, print = real.fullName, real.follow, real.raid, real.print
     print("follow a player ok")
-end)()
--- Tabbed out: a group member's addon says it, the others show "AFK".
-;
+end)(); -- Tabbed out: a group member's addon says it, the others show "AFK".
 (function()
     local A = assert(FG.Away, "Away.lua loaded")
     local real = {
@@ -12052,9 +12100,7 @@ end)()
     C_NamePlate, Ambiguate, PartyMemberFrame1, SetPortraitTexture =
         real.plate, real.ambiguate, real.frame, real.portraitTexture
     print("tabbed out ok")
-end)()
--- Following: the game says whom the character follows; the group's Pathwright users hear it.
-;
+end)(); -- Following: the game says whom the character follows; the group's Pathwright users hear it.
 (function()
     local F = FG.Follow
     local real = {
