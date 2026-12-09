@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796788975,
+    created = 1796789282,
     carry = { 90865, 91794, 91877, 92011, 92020, 92171, 92592, 92609, 93269, 93827, 94504, 95026, 95248, 96616, 96931, 97000 },
     variants = {
         { race = 2, class = 1, faction = "Horde" },
@@ -93,7 +93,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Battle Recall from Embroidered Scabbard", q = 96550, ic = "object", n = "Embroidered Scabbard", e = "object", id = 654121, m = 2482, x = 8.75, y = 46.48, min = 54, pa = { 92100 }, lvl = 59, px = 67294 },
         { k = "objective", t = "Use the Embroidered Scabbard to call the veteran back and hear his story", q = 96550, o = 1, ic = "use", n = "Veteran of the Third War", e = "npc", id = 255038, m = 2482, x = 8.79, y = 46.47, lvl = 59, px = 67294 },
         { k = "turnin", t = "Turn in Battle Recall to Veteran of the Third War", q = 96550, n = "Veteran of the Third War", e = "npc", id = 255038, m = 2482, x = 8.79, y = 46.47, lvl = 59, px = 68844 },
-        { k = "turnin", t = "Turn in Feathers in Flight to Zet'gan", q = 92609, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, lvl = 59, px = 74844 },
+        { k = "turnin", t = "Turn in Feathers in Flight to Zet'gan", q = 92609, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, lvl = 59, px = 74844, wp = { 5229, -1228, 5054, -1404 } },
         { k = "accept", t = "Accept Head Scratcher from Zet'gan", q = 92446, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pa = { 92609 }, lvl = 59, px = 74844 },
         { k = "objective", t = "Lure out Head Scratcher with the Rabbit Carcass, kill him and take his claws", q = 92446, o = 1, ic = "get", n = "Head Scratcher's Scratchers", e = "item", id = 251781, c = 1, m = 2482, x = 35.5, y = 70.6, spots = { { m = 2482, x = 35.65, y = 75.53 }, { m = 2482, x = 24.91, y = 76.92 } }, mobs = { "Head Scratcher" }, mi = { 251199 }, nt = { { l = 2, t = "Head Scratcher is a level 60 elite bear in the woods north of the Deadwood camps. Put the Rabbit Carcass down to call him; he is one of the easier elites of the zone for two." } }, lvl = 59, px = 75415, wp = { 5037, -1403, 4854, -1579, 4788, -1629, 4771, -1629, 4746, -1654, 4713, -1654, 4638, -1721, 4563, -1746, 4504, -1804, 4504, -1971, 4538, -2013, 4538, -2138, 4563, -2171, 4588, -2154 } },
         { k = "turnin", t = "Turn in Taking to New Heights to Skylord Omnuron", q = 92171, n = "Skylord Omnuron", e = "npc", id = 254131, m = 2482, x = 54.31, y = 63.95, lvl = 59, px = 76040, wp = { 4670, -2156, 4654, -2171, 4571, -2171, 4529, -2138, 4513, -2138, 4504, -2121, 4504, -1963, 4529, -1938, 4529, -1854, 4538, -1846, 4546, -1763, 4596, -1713, 4629, -1704, 4729, -1604, 4829, -1604, 4888, -1663, 4946, -1663, 4963, -1671, 5046, -1754, 5046, -1771, 5071, -1796, 5071, -1846, 5163, -1929, 5179, -1929, 5196, -1946, 5179, -1988, 5096, -2071, 5096, -2138, 5088, -2146, 5088, -2379, 5071, -2404, 5063, -2454, 4913, -2604, 4913, -2629, 4896, -2671, 4854, -2713, 4846, -2738, 4829, -2754 } },
