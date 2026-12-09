@@ -1274,6 +1274,25 @@ do
     FG.Guide:StepTooltip({}, 1)
     GameTooltip.AddLine = addLine
     assert(lines[2]:find("Read me", 1, true) and lines[3]:find("Good to know", 1, true), "the notes in the tooltip")
+    -- Sharable: only quests in the log get the line.
+    local function tip()
+        local out = {}
+        GameTooltip.AddLine = function(_, text) table.insert(out, text) end
+        FG.Guide:StepTooltip({}, 1)
+        GameTooltip.AddLine = addLine
+        return table.concat(out, "\n")
+    end
+    local realIndex, realPush = C_QuestLog.GetLogIndexForQuestID, C_QuestLog.IsPushableQuest
+    C_QuestLog.GetLogIndexForQuestID = function() return nil end
+    C_QuestLog.IsPushableQuest = function() return false end
+    assert(not tip():find("shared with your party", 1, true), "no line for a quest not in the log")
+    C_QuestLog.GetLogIndexForQuestID = function() return 3 end
+    assert(tip():find("can't be shared with your party", 1, true), "the not sharable line")
+    C_QuestLog.IsPushableQuest = function() return true end
+    assert(tip():find("can be shared with your party", 1, true), "the sharable line")
+    C_QuestLog.IsPushableQuest = nil
+    assert(pcall(tip), "no error without the API")
+    C_QuestLog.GetLogIndexForQuestID, C_QuestLog.IsPushableQuest = realIndex, realPush
     FG.Card.Render, FG.Mini.Render = card, mini
     useRoute("skip-test")
 end
