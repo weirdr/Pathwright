@@ -50,11 +50,6 @@ reason = "A Bijou for Zanza takes one of the ten bijous (Zul'Gurub), any of them
 
 [[accept]]
 check = "other-class-quests"
-key = "quest 2861"
-reason = "Tabetha's Task: any class, sent to Tabetha by a mage trainer"
-
-[[accept]]
-check = "other-class-quests"
 key = "quest 3002"
 reason = "The Gordunni Orb: any class, turned in to a mage trainer in Orgrimmar"
 

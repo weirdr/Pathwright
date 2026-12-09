@@ -19,7 +19,7 @@
 # - The Prophecy of Mosh'aru (3527), with Screecher Spirits (3520, done in Feralas) before it.
 # - Gahz'rilla (2770), from the Shimmering Flats: its Sacred Mallet is taken from Qiaga the Keeper
 #   and tempered at the altar of Jintha'Alor, both in the Hinterlands, before the dungeon.
-# - Tiara of the Deep (2846), with Tabetha's Task (2861) before it.
+# - Tiara of the Deep (2846), taken from Tabetha (Tabetha's Task, 2861, is no longer in the game).
 # - The Spider God (2936), with the Shadra chain that leads to it from its start: Venom Bottles
 #   (2933), Undamaged Venom Sac (2934), Consult Master Gadrin (2935).
 # - Zum'rah's Head (96775), from the Earthen Ring's camp in Mulgore.
@@ -76,10 +76,6 @@ map Mulgore
 accept 96775
 tip Mazu'kon is at Skywatcher Plateau, the Earthen Ring's camp in the north-west of Mulgore, west of Thunder Bluff. He has this from level 42.
 
-map Orgrimmar
-accept 2861
-tip Deino, the mage trainer in the Valley of Spirits, gives Tabetha's Task to every class.
-
 # The quests to bring: the Eastern Kingdoms -----------------------------------------------------------
 
 map Undercity
@@ -128,9 +124,8 @@ tip Master Gadrin is in Sen'jin Village.
 accept 2936
 
 map Dustwallow Marsh
-turnin 2861
-tip Tabetha lives in a hut in the middle of the marsh.
 accept 2846
+tip Tabetha lives in a hut in the middle of the marsh.
 
 map Feralas
 do 3520 mobs 5308 at 46.9,48.3
