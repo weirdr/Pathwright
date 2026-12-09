@@ -733,6 +733,8 @@ function IsDone(step, index)
         -- An item to buy: done once in the bags, the quest taken or not yet.
         if step.by and step.id and (FG.ItemCount(step.id) or 0) >= (step.c or 1) then return true end
         if not QuestLog.IsOnQuest(q) or ObjectivesLoading(q) then return false end
+        -- A quest the log calls complete is done whatever its objective reads (some keep 0/1).
+        if FG.ObjectiveFinished(q, FindObjective(step)) then return true end
         local o = FindObjective(step)
         if o then return o.finished end
         return QuestLog.IsComplete(q)
@@ -1625,8 +1627,7 @@ function Guide:Refresh()
         if FG.Arrow then FG.Arrow:SetTarget(nil) end
         ui:Render({
             hidden = not shown,
-            message = route and (route.live and L.nothingPlanned or L.done)
-                or (AnyGuide() and L.noRoute or L.noGuides),
+            message = route and (route.live and L.nothingPlanned or L.done) or (AnyGuide() and L.noRoute or L.noGuides),
         })
         if FG.Tabs then FG.Tabs:Render(ui) end
         if FG.Toolstrip then FG.Toolstrip:SetSteps({}) end

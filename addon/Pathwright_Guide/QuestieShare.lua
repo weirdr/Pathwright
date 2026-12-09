@@ -300,12 +300,16 @@ function QuestieShare.Objectives(questID, ids)
         o = Readable(o)
         if type(o) == "table" then
             local typ = Readable(o.type)
+            local fin = FG.ObjectiveFinished(questID, o)
+            local ful, req = Readable(o.numFulfilled) or 0, Readable(o.numRequired) or 0
+            -- The flat full list has no finished flag: a finished objective is sent as req of req.
+            if fin and req > 0 then ful = req end
             out[index] = {
                 id = ids and ids[index] or nil,
                 typ = type(typ) == "string" and typ:sub(1, 1) or "m",
-                fin = Readable(o.finished) and true or false,
-                ful = Readable(o.numFulfilled) or 0,
-                req = Readable(o.numRequired) or 0,
+                fin = fin,
+                ful = ful,
+                req = req,
             }
         end
     end

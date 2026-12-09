@@ -3624,6 +3624,102 @@ do
     assert(#sentParty == 0, "not asked again at once")
     C_ChatInfo, IsInGroup, IsInRaid, GetNumGroupMembers = realChat, realGroup, realRaid, realMembers
     UnitInParty = realParty
+    -- A complete quest whose objective still reads 0/1 (The Eastern Pylon, #264/#269).
+    do
+        local realObjectives, realComplete, realNum, realInfo, realUser =
+            C_QuestLog.GetQuestObjectives,
+            C_QuestLog.IsComplete,
+            C_QuestLog.GetNumQuestLogEntries,
+            C_QuestLog.GetInfo,
+            UnitInParty
+        local realGroup, realRaid, realUsers = IsInGroup, IsInRaid, P.users
+        local finished, complete, inLog = false, true, { [4287] = true, [4288] = true }
+        C_QuestLog.GetQuestObjectives = function(q)
+            if q == 4287 then
+                return {
+                    {
+                        text = "Eastern Crystal Pylon: 0/1",
+                        type = "object",
+                        finished = finished,
+                        numFulfilled = 0,
+                        numRequired = 1,
+                    },
+                }
+            end
+            if q == 4288 then
+                return {
+                    { text = "Wolves: 0/1", type = "monster", finished = false, numFulfilled = 0, numRequired = 1 },
+                }
+            end
+            return realObjectives(q)
+        end
+        C_QuestLog.IsComplete = function(q) return q == 4287 and complete or false end
+        C_QuestLog.GetNumQuestLogEntries = function() return 2 end
+        C_QuestLog.GetInfo = function(i) return { questID = 4286 + i } end
+        UnitInParty = function(name) return name:match("^Thrall") ~= nil end
+        IsInGroup, IsInRaid = function() return true end, function() return false end
+        P.users = { Thrall = true }
+        onQuest[4287], onQuest[4288] = true, true
+        FG.Routes["pylon-test"] = {
+            race = 7,
+            class = 8,
+            faction = "Horde",
+            fromLevel = 1,
+            toLevel = 60,
+            time = 1,
+            steps = {
+                { k = "objective", q = 4287, o = 1, n = "Eastern Crystal Pylon", lvl = 50 },
+                { k = "grind", t = "Grind", lvl = 60 },
+            },
+        }
+        useRoute("pylon-test")
+        local step = FG.Routes["pylon-test"].steps[1]
+        local step2 = { k = "objective", q = 4288, o = 1, n = "Wolves", lvl = 50 }
+        local function full()
+            local entry = { 2 }
+            for _, q in ipairs({ 4287, 4288 }) do
+                local objs = QS.Objectives(q)
+                table.insert(entry, q)
+                table.insert(entry, #objs)
+                for _, o in ipairs(objs) do
+                    for _, v in ipairs({ 0, o.typ:byte(), o.ful, o.req }) do
+                        table.insert(entry, v)
+                    end
+                end
+            end
+            return QS.Serialize({ ver = "1.0.0", msgVer = 5, msgId = 12, [1] = entry })
+        end
+        for _, flag in ipairs({ false, true }) do
+            finished = flag
+            P.progress = {}
+            assert(FG.Guide:IsDone(step, 1), "complete quest 0/1 (finished=" .. tostring(flag) .. "): the step is done")
+            local o = QS.Objectives(4287)[1]
+            assert(o.fin == true and o.ful == 1 and o.req == 1, "Questie objective reads done")
+            QS:Store(full(), "Thrall")
+            assert(P:Members(4287, 1, 1)[1].done == true, "the full list reads done on the other side")
+            -- Order: the PWSYNC1 message first, the Questie full list last.
+            P.progress = {}
+            P:Store("Thrall", 4287, { "x" })
+            QS:Store(full(), "Thrall")
+            assert(P:Members(4287, 1, 1)[1].done == true, "still done after the Questie list")
+            FG:Save("partyWait", true)
+            assert(#P:Behind(4287, 1, 1) == 0, "nobody behind")
+            FG:Save("partyWait", nil)
+        end
+        -- Not complete: as before.
+        assert(not FG.Guide:IsDone(step2, 1), "an incomplete quest is not done")
+        local o = QS.Objectives(4288)[1]
+        assert(o.fin == false and o.ful == 0 and o.req == 1, "an incomplete objective reads 0/1")
+        P.progress = {}
+        QS:Store(full(), "Thrall")
+        assert(P:Members(4288, 1, 1)[1].done == false, "stored as not done")
+        P.progress = {}
+        C_QuestLog.GetQuestObjectives, C_QuestLog.IsComplete, C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo =
+            realObjectives, realComplete, realNum, realInfo
+        UnitInParty, IsInGroup, IsInRaid, P.users = realUser, realGroup, realRaid, realUsers
+        onQuest[4287], onQuest[4288] = nil, nil
+        FG.Routes["pylon-test"] = nil
+    end
     -- An "R" leaves the old progress shown until its first chunk comes.
     P.progress = {}
     local realAmb = Ambiguate
@@ -10364,6 +10460,45 @@ JourneyTest = function()
     Pathing:Aim(0, 3000, 3000)
     hearth = Journey.Hearth()
     assert(hearth and hearth.continent == 0 and hearth.north == 3000, "learned on arrival")
+    -- During an escort of the guide the hearthstone is not offered: it would abandon the escort.
+    -- The real escort lookup (the game's list, which the built-in guides rely on); only the log is stubbed.
+    local realLog, realData = C_QuestLog, FG.StatsData
+    FG.StatsData = nil
+    assert(loadfile("addon/Pathwright_Guide/StatsData.lua"))("Pathwright_Guide", {})
+    local entry, failed = { questID = 1560 }, false
+    C_QuestLog = {
+        GetNumQuestLogEntries = function() return entry and 1 or 0 end,
+        GetInfo = function() return entry end,
+        IsFailed = function() return failed end,
+    }
+    assert(FG.Stats.IsEscort(1560), "Tooga's Quest is a known escort")
+    assert(not FG.Guide:IsEscort(1560), "the built-in guide carries no escort flag")
+    assert(Journey.Hearth() == nil, "escorting: no hearthstone")
+    entry = { questID = 1560, isComplete = true }
+    assert(Journey.Hearth() ~= nil, "escort complete: the hearthstone again")
+    entry, failed = { questID = 1560 }, true
+    assert(Journey.Hearth() ~= nil, "escort failed: the hearthstone again")
+    entry, failed = nil, false
+    assert(Journey.Hearth() ~= nil, "escort abandoned: the hearthstone again")
+    -- Classic Era and TBC: C_QuestLog has no GetInfo, IsComplete or IsFailed; the log is read through
+    -- GetQuestLogTitle, whose entries carry a state (1 complete, -1 failed) and no isComplete.
+    local g1, g2, g3 = GetNumQuestLogEntries, GetQuestLogTitle, GetQuestLogIndexByID
+    local state, present = nil, true
+    C_QuestLog = {}
+    GetNumQuestLogEntries = function() return present and 1 or 0 end
+    GetQuestLogTitle = function(i)
+        if i == 1 and present then return "Tooga's Quest", 20, nil, false, false, state, nil, 1560 end
+    end
+    GetQuestLogIndexByID = function(id) return id == 1560 and present and 1 or 0 end
+    assert(Journey.Hearth() == nil, "classic escorting: no hearthstone")
+    state = 1
+    assert(Journey.Hearth() ~= nil, "classic escort complete: the hearthstone again")
+    state = -1
+    assert(Journey.Hearth() ~= nil, "classic escort failed: the hearthstone again")
+    state, present = nil, false
+    assert(Journey.Hearth() ~= nil, "classic escort abandoned: the hearthstone again")
+    GetNumQuestLogEntries, GetQuestLogTitle, GetQuestLogIndexByID = g1, g2, g3
+    C_QuestLog, FG.StatsData = realLog, realData
 
     UnitFactionGroup, GetBindLocation, GetItemCount, GetTime = faction, bound, count, clock
     FG.Print = print0
@@ -11158,7 +11293,6 @@ FG.testBlock = (function()
     table.remove(FG.Builtin.defs)
     print("guide passed notice as the player reads it ok")
 end)()
-
 -- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
 -- and it agrees with the built guides, which place the same quests from the same database with a
 -- script's care: nearly every hand-in of a built guide is one of the places the data gives.
@@ -11243,10 +11377,10 @@ end)()
     Q.Forget()
     print(("quest data ok: %d of %d built hand-ins placed, %d at the guide's place"):format(known, steps, near))
 end)()
-
 -- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
 -- where a second is a yard.
-;(function()
+;
+(function()
     local P = FG.Planner
     local function at(n, w) return { c = 0, n = n, w = w or 0, key = n .. ":" .. (w or 0) } end
     local function cost(a, b) return math.sqrt((a.n - b.n) ^ 2 + (a.w - b.w) ^ 2) end
@@ -11308,9 +11442,11 @@ end)()
         return seed / 2147483648
     end
     for q = 1, 20 do
-        many[#many + 1] = { id = q .. ".1", places = { at(rnd() * 4000, rnd() * 4000), at(rnd() * 4000, rnd() * 4000) } }
+        many[#many + 1] =
+            { id = q .. ".1", places = { at(rnd() * 4000, rnd() * 4000), at(rnd() * 4000, rnd() * 4000) } }
         many[#many + 1] = { id = q .. ".2", places = { at(rnd() * 4000, rnd() * 4000) } }
-        many[#many + 1] = { id = q .. ".in", places = { at(rnd() * 4000, rnd() * 4000) }, after = { q .. ".1", q .. ".2" } }
+        many[#many + 1] =
+            { id = q .. ".in", places = { at(rnd() * 4000, rnd() * 4000) }, after = { q .. ".1", q .. ".2" } }
     end
     local calls = 0
     local function counted(a, b)
@@ -11330,10 +11466,10 @@ end)()
     assert(calls < 200000, "few enough cost calls: " .. calls)
     print(("planner ok: 60 tasks in %d s of travel, %d cost calls"):format(total, calls))
 end)()
-
 -- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
 -- again when the log changes.
-;(function()
+;
+(function()
     local D = FG.Dynamic
     local real = {
         count = C_QuestLog.GetNumQuestLogEntries,
@@ -11423,10 +11559,10 @@ end)()
     FG.Guide:Choose(nil)
     print("dynamic guide ok")
 end)()
-
 -- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
 -- the selected quest alone, which ends with the quest and gives the guide followed before back.
-;(function()
+;
+(function()
     local D = FG.Dynamic
     local real = {
         count = C_QuestLog.GetNumQuestLogEntries,
@@ -11506,9 +11642,9 @@ end)()
     FG.Guide:Choose(nil)
     print("quest guide button ok")
 end)()
-
 -- The food and water window: the best food and drink of the bags on two secure buttons.
-;(function()
+;
+(function()
     local C = assert(FG.Consumables, "Consumables.lua loaded")
     local real = {
         container = C_Container,
@@ -11620,7 +11756,10 @@ end)()
     C:Refresh()
     assert(both:IsShown() and food:IsShown() and drink:IsShown(), "the three buttons")
     assert(both:GetAttribute("type") == "macro", "a macro")
-    assert(both:GetAttribute("macrotext") == "/use item:98003\n/use item:98004", tostring(both:GetAttribute("macrotext")))
+    assert(
+        both:GetAttribute("macrotext") == "/use item:98003\n/use item:98004",
+        tostring(both:GetAttribute("macrotext"))
+    )
     assert(both.count.text == "5" and both.drinks.text == "10", "the food's and the drink's counts")
     both:GetScript("OnEnter")(both)
     assert(GameTooltip.lines[1] == FG.T("Eat and drink") and GameTooltip.lines[2] == "Feast Bread", "names both")
@@ -11668,9 +11807,9 @@ end)()
     GameTooltip = real.tooltip
     print("food and water window ok")
 end)()
-
 -- Follow a chosen player: one key chooses the target, another follows that player.
-;(function()
+;
+(function()
     local F = assert(FG.Follow, "Follow.lua loaded")
     local real = {
         exists = UnitExists,
@@ -11729,9 +11868,9 @@ end)()
     GetUnitName, FollowUnit, IsInRaid, print = real.fullName, real.follow, real.raid, real.print
     print("follow a player ok")
 end)()
-
 -- Tabbed out: a group member's addon says it, the others show "AFK".
-;(function()
+;
+(function()
     local A = assert(FG.Away, "Away.lua loaded")
     local real = {
         exists = UnitExists,
@@ -11827,6 +11966,23 @@ end)()
     local mark = A.Mark(PartyMemberFrame1)
     assert(mark:IsShown() and mark.text.text == FG.T("AFK"), "on the party frame")
     assert(A.Mark(plate):IsShown(), "over the head")
+    -- A complete quest is sent as finished even when its objective still reads 0/1 (quest 4287).
+    do
+        local QL, was = FG.QuestLog, {}
+        for _, k in ipairs({ "GetNumQuestLogEntries", "GetInfo", "GetQuestObjectives", "IsComplete" }) do
+            was[k] = QL[k]
+        end
+        QL.GetNumQuestLogEntries = function() return 1 end
+        QL.GetInfo = function() return { questID = 4287, isHeader = false } end
+        QL.GetQuestObjectives = function() return { { finished = false, numFulfilled = 0, numRequired = 1 } } end
+        QL.IsComplete = function() return true end
+        assert(FG.Party.Encode()[1] == "4287:x", "complete quest sent as finished")
+        QL.IsComplete = function() return false end
+        assert(FG.Party.Encode()[1] == "4287:0", "incomplete quest keeps its count")
+        for k, v in pairs(was) do
+            QL[k] = v
+        end
+    end
     FG.Party.progress.Thrall = { [1963] = { "2" } }
     local members = FG.Party:Members(1963, 1, 5)
     assert(members[1] and members[1].away == true, "the party line's member")
@@ -11857,9 +12013,9 @@ end)()
         real.plate, real.ambiguate, real.frame, real.portraitTexture
     print("tabbed out ok")
 end)()
-
 -- Following: the game says whom the character follows; the group's Pathwright users hear it.
-;(function()
+;
+(function()
     local F = FG.Follow
     local real = {
         exists = UnitExists,
@@ -11885,7 +12041,9 @@ end)()
     Ambiguate = function(n) return (n:gsub("%-.*", "")) end
     SetPortraitTexture = function(tex, unit) tex.unit = unit end
     local sent = {}
-    C_ChatInfo = { SendAddonMessage = function(prefix, text, channel) sent[#sent + 1] = prefix .. ":" .. text .. "@" .. channel end }
+    C_ChatInfo = {
+        SendAddonMessage = function(prefix, text, channel) sent[#sent + 1] = prefix .. ":" .. text .. "@" .. channel end,
+    }
     PartyMemberFrame1 = CreateFrame("Button", "PartyMemberFrame1", UIParent)
     PartyMemberFrame1.unit = "party1"
     PartyMemberFrame2 = CreateFrame("Button", "PartyMemberFrame2", UIParent)
@@ -11902,7 +12060,10 @@ end)()
     assert(#shown == 1 and shown[1].unit == "party1" and shown[1].label == FG.T("Following"), "shown")
     assert(F.Bar() and F.Bar():IsShown(), "the bar")
     assert(F.Portraits[1].face.unit == "party1", "his portrait")
-    assert(F.Badge(PartyMemberFrame1):IsShown() and F.Badge(PartyMemberFrame1).text.text == FG.T("Following"), "on his frame")
+    assert(
+        F.Badge(PartyMemberFrame1):IsShown() and F.Badge(PartyMemberFrame1).text.text == FG.T("Following"),
+        "on his frame"
+    )
     assert(F.Badge(plate):IsShown(), "over his head")
     assert(not F.Badge(PartyMemberFrame2):IsShown(), "not on Jaina")
     -- Stops: told, and gone.
@@ -11914,7 +12075,10 @@ end)()
     fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FMe", "PARTY", "Jaina-Realm")
     shown = F.Shown()
     assert(#shown == 1 and shown[1].name == "Jaina" and shown[1].label == FG.T("Follows you"), "follows us")
-    assert(F.Badge(PartyMemberFrame2):IsShown() and F.Badge(PartyMemberFrame2).text.text == FG.T("Follows you"), "on her frame")
+    assert(
+        F.Badge(PartyMemberFrame2):IsShown() and F.Badge(PartyMemberFrame2).text.text == FG.T("Follows you"),
+        "on her frame"
+    )
     fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FThrall", "PARTY", "Jaina-Realm")
     assert(#F.Shown() == 0 and not F.Badge(PartyMemberFrame2):IsShown(), "she follows another")
     fire("CHAT_MSG_ADDON", "PWFOLLOW1", "FMe", "PARTY", "Jaina-Realm")
