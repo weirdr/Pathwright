@@ -459,19 +459,8 @@ end
 
 --- The quest's place in the log when the game lets it be shared, nil otherwise.
 local function Shareable(questID)
-    local index = QuestLog.GetLogIndexForQuestID(questID)
-    if type(index) ~= "number" or index < 1 or not QuestLogPushQuest then return nil end
-    if C_QuestLog and C_QuestLog.IsPushableQuest then
-        local ok, yes = pcall(C_QuestLog.IsPushableQuest, questID)
-        return ok and Readable(yes) and index or nil
-    end
-    -- Classic Era and TBC answer for the quest selected in the log.
-    if not SelectQuestLogEntry or not GetQuestLogPushable then return nil end
-    local was = GetQuestLogSelection and GetQuestLogSelection()
-    SelectQuestLogEntry(index)
-    local yes = GetQuestLogPushable()
-    if was and was ~= index then SelectQuestLogEntry(was) end
-    return yes and index or nil
+    if not QuestLogPushQuest or not QuestLog.IsSharable(questID) then return nil end
+    return QuestLog.GetLogIndexForQuestID(questID)
 end
 
 --- Share the quest at `index` of the log: the game shares the quest selected in the log, which

@@ -180,6 +180,8 @@ local T = {
     take = T("take"),
     leave = T("leave"),
     markHint = T("Click: mark as in the bank (or not)"),
+    notSharable = T("This quest can't be shared with your party."),
+    sharable = T("This quest can be shared with your party."),
     questHint = T("Click: quest log • Shift-click: the compass goes there"),
     neededBy = T("For:"),
     noItems = T("No item to keep"),
@@ -258,6 +260,16 @@ local function Line(i)
             else
                 GameTooltip:AddLine(l, 0.73, 0.77, 0.84, true)
             end
+        end
+        if self.questID then
+            -- Asked now, not on a refresh: Classic Era and TBC select a log entry to answer.
+            local sharable = QuestLog.IsSharable(self.questID)
+            if sharable == false then
+                GameTooltip:AddLine(T.notSharable, 1, 0.5, 0.25, true)
+            elseif sharable then
+                GameTooltip:AddLine(T.sharable, 0.5, 1, 0.5, true)
+            end
+            GameTooltip:AddLine(T.questHint, 0.73, 0.77, 0.84, true)
         end
         GameTooltip:Show()
     end)
@@ -576,7 +588,6 @@ function Tracker:Refresh()
                 end
             end
             if q.complete then table.insert(tip, L.turnIn .. (who and (" • " .. who) or "")) end
-            table.insert(tip, T.questHint)
             line.tooltip = tip
             -- Usable quest item, re-assigned only out of combat (secure button).
             local link, icon
