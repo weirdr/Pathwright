@@ -1127,6 +1127,27 @@ do
     assert(mail < turnin and turnin < owl, "Unfrozen Deliveries is handed in before the owlbeasts")
     assert(#def.steps == 179, "the guide keeps its steps")
 end
+-- The Mount Hyjal full zone guide explains its early ride to the summit: sebelia's mail is handed in
+-- at Everlook, so Mending Communications (93197) is taken before the Moonglade trip (#275).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/MountHyjal.lua"))()
+    FG.Builtin.Register = register
+    local accept, turnin, noted
+    for i, st in ipairs(def.steps) do
+        if st.k == "accept" and st.q == 93197 then
+            accept = i
+            for _, n in ipairs(st.nt or {}) do
+                if n.t:find("on purpose", 1, true) then noted = true end
+            end
+        end
+        if st.k == "turnin" and st.q == 93197 then turnin = i end
+    end
+    assert(accept and turnin and accept < turnin, "Mending Communications is taken before it is handed in")
+    assert(noted, "the summit trip says why it comes early")
+end
 -- Stolen Power (95006) has its own objective step to speak with Orokai, between its accept and its
 -- turn-in, in both guides that run it (#212).
 for _, file in ipairs({ "FelwoodWinterspring5456", "MountHyjal15859" }) do

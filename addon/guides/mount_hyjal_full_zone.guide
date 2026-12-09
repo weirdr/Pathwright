@@ -59,6 +59,11 @@
 # (Orcs, Tauren, Trolls), Undercity, the Redridge Mountains (Undead); and back to Mourning's Rest for
 # the veteran's last wishes.
 #
+# The early ride to the summit (issue #275): after Kaylaena's workshop the route takes the summit's
+# flight path and Sebelia's Mending Communications (93197), then flies back to the outpost, before
+# the rest of the foothills' quests. It is deliberate: the mail is turned in at Everlook on the
+# Moonglade trip, which comes before the summit's second visit; the step's tip says so.
+#
 # December 2026: the route used to go into Mount Hyjal from Felwood, straight to Elderwild in the
 # west, and cross the zone eastwards. On WoW Forever the zone is reached only through Winterspring
 # (overrides/forever/passes.toml), so the first half now runs from the east: the foothills first,
@@ -166,7 +171,7 @@ turnin 92594
 fpath 41861
 tip The Summit of Eternity is north-east of the workshop.
 accept 93197
-tip Sebelia keeps the summit's inn. The summit's other quests come later, once Ketharas has sent you up.
+tip Sebelia keeps the summit's inn. This short trip across the zone is on purpose: her Mending Communications (the mail) is handed in at Everlook on the trip to Moonglade below, so it has to be taken now, and the flight path saves the ride back to the outpost. The summit's other quests come later, once Ketharas has sent you up.
 
 # The outpost ----------------------------------------------------------------------------------------
 

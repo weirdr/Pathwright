@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796789282,
+    created = 1796795590,
     zone = true,
     levelsIgnored = true,
     variants = {
@@ -92,7 +92,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Broken Frond of Celastrus", q = 91923, o = 1, ic = "get", n = "Broken Frond of Celastrus", e = "item", id = 282028, c = 1, m = 2482, x = 64.29, y = 70.2, spots = { { m = 2482, x = 65.49, y = 79.13 }, { m = 2482, x = 65.63, y = 74.39 }, { m = 2482, x = 69.21, y = 70.77 } }, mobs = { "Celastrus the Bitter" }, mi = { 249051 }, lvl = 57, px = 39500 },
         { k = "turnin", t = "Turn in Kindling, Kinda to Kaylaena Springwhisper", q = 92594, n = "Kaylaena Springwhisper", e = "npc", id = 249235, m = 2482, x = 60.1, y = 61.18, lvl = 57, px = 43850, wp = { 4679, -3156, 4713, -3121, 4763, -3121, 4821, -3188, 4879, -3129, 4879, -3021 } },
         { k = "flight_master", t = "Get the flight path from Fayran Elthas", n = "Fayran Elthas", e = "npc", id = 41861, m = 2482, x = 68.71, y = 46.8, nt = { { l = 2, t = "The Summit of Eternity is north-east of the workshop." } }, lvl = 57, px = 43850 },
-        { k = "accept", t = "Accept Mending Communications from Sebelia", q = 93197, n = "Sebelia", e = "npc", id = 243815, m = 2482, x = 70.87, y = 51.55, min = 56, nt = { { l = 2, t = "Sebelia keeps the summit's inn. The summit's other quests come later, once Ketharas has sent you up." } }, lvl = 57, px = 43850, wp = { 5221, -3309, 5138, -3388 } },
+        { k = "accept", t = "Accept Mending Communications from Sebelia", q = 93197, n = "Sebelia", e = "npc", id = 243815, m = 2482, x = 70.87, y = 51.55, min = 56, nt = { { l = 2, t = "Sebelia keeps the summit's inn. This short trip across the zone is on purpose: her Mending Communications (the mail) is handed in at Everlook on the trip to Moonglade below, so it has to be taken now, and the flight path saves the ride back to the outpost. The summit's other quests come later, once Ketharas has sent you up." } }, lvl = 57, px = 43850, wp = { 5221, -3309, 5138, -3388 } },
         { k = "turnin", t = "Turn in Rub Some Dirt In It to Hyacinth", q = 91754, n = "Hyacinth", e = "npc", id = 248367, m = 2482, x = 54.05, y = 84.39, lvl = 57, px = 46750 },
         { k = "turnin", t = "Turn in Leaves to Ligatures to Hyacinth", q = 91755, n = "Hyacinth", e = "npc", id = 248367, m = 2482, x = 54.05, y = 84.39, nt = { { l = 2, t = "Fly back down to the outpost." } }, lvl = 57, px = 52550 },
         { k = "accept", t = "Accept Bark Bite from Hyacinth", q = 91770, n = "Hyacinth", e = "npc", id = 248367, m = 2482, x = 54.05, y = 84.39, min = 54, pre = { 91754, 91755 }, lvl = 57, px = 52550 },
