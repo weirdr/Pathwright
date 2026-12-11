@@ -12223,6 +12223,12 @@ end)()
     assert(f.import, "an import button in the settings window")
     f.import:GetScript("OnClick")(f.import, "LeftButton")
     assert(opened == 1, "it opens the import window")
+    local realAsk, asked = FG.Import.AskClear, 0
+    FG.Import.AskClear = function() asked = asked + 1 end
+    assert(f.clearImported, "a delete button in the settings window")
+    f.clearImported:GetScript("OnClick")(f.clearImported, "LeftButton")
+    assert(asked == 1, "it asks to delete the imported guides")
+    FG.Import.AskClear = realAsk
     if not FG.GuideBrowser:IsShown() then FG.GuideBrowser:Toggle() end
     assert(FG.GuideBrowser:IsShown(), "the Guides window")
     FG.GuideBrowser:Toggle()

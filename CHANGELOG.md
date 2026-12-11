@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- **Delete the imported guides:** the button is back too, next to "Import a guide…" in the Guides window and at the bottom of the settings window. It asks before deleting.
 - **Import a guide:** the "Import a guide…" button is back. It went missing when the settings moved to their own window; it now sits at the top of the settings window (/pw) and of the Guides window.
 - Hovering a quest in the tracker now also says whether it can be shared with your party.
 - Hovering a quest's step in the guide or tracker now says whether the quest can be shared with your party, for quests in your log.
