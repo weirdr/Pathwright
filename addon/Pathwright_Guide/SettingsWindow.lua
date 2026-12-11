@@ -692,8 +692,13 @@ local function Create()
         if FG.GuideBrowser then FG.GuideBrowser:Toggle() end
     end)
     frame.guides:SetPoint("TOPRIGHT", -34, -8)
-    frame.search = Skin:Input(frame, 170)
-    frame.search:SetPoint("RIGHT", frame.guides, "LEFT", -10, 0)
+    -- Paste a guide made in the Pathwright web app (Import.lua).
+    frame.import = Skin:Button(frame, T("Import a guide…"), 120, function()
+        if FG.Import then FG.Import:Open() end
+    end)
+    frame.import:SetPoint("RIGHT", frame.guides, "LEFT", -6, 0)
+    frame.search = Skin:Input(frame, 140)
+    frame.search:SetPoint("RIGHT", frame.import, "LEFT", -10, 0)
     frame.search:SetAutoFocus(false)
     frame.search:SetScript("OnEscapePressed", function(self) self:ClearFocus() end)
     frame.search:SetScript("OnEnterPressed", function(self) self:ClearFocus() end)

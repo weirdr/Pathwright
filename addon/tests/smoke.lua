@@ -12213,3 +12213,19 @@ end)()
     PartyMemberFrame1, PartyMemberFrame2 = real.frame, real.frame2
     print("following shown ok")
 end)()
+
+-- Importing a guide: a button in the settings window and in the Guides window.
+;(function()
+    local realOpen, opened = FG.Import.Open, 0
+    FG.Import.Open = function() opened = opened + 1 end
+    FG.SettingsWindow:Open()
+    local f = FG.SettingsWindow:HelpTexts()
+    assert(f.import, "an import button in the settings window")
+    f.import:GetScript("OnClick")(f.import, "LeftButton")
+    assert(opened == 1, "it opens the import window")
+    if not FG.GuideBrowser:IsShown() then FG.GuideBrowser:Toggle() end
+    assert(FG.GuideBrowser:IsShown(), "the Guides window")
+    FG.GuideBrowser:Toggle()
+    FG.Import.Open = realOpen
+    print("import guide button ok")
+end)()
