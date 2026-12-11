@@ -268,6 +268,7 @@ tip Jereman waits at the Cradle of Tranquility, in Mount Hyjal 2: first come Eld
 accept 92609 95026 92592
 tip Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone.
 accept 95769
+tip Kal'tinzan only gives this quest to a Tailor with 230 Tailoring, and only once Final Death and Blight No More are handed in: do those first, or skip this quest.
 do 95769 at 13.8,53.1 icon get "Bring 6 Bolts of Runecloth"
 turnin 95769
 tip No cloth? Right-click the step to skip the quest.

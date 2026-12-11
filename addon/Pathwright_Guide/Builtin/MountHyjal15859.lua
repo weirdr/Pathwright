@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796798934,
+    created = 1796976209,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -170,7 +170,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Feathers in Flight from Zet'gan", q = 92609, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, lvl = 58, px = 178979, wp = { 4320, -2599, 4513, -2404, 4521, -2371, 4538, -2354, 4538, -2254, 4529, -2246, 4529, -2221, 4513, -2204, 4513, -2129, 4504, -2121, 4504, -1963, 4529, -1938, 4529, -1854, 4538, -1846, 4546, -1763, 4596, -1713, 4629, -1704, 4729, -1604, 4804, -1604, 4938, -1463, 4988, -1454 } },
         { k = "accept", t = "Accept Blight No More from Zet'gan", q = 95026, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, lvl = 58, px = 178979 },
         { k = "accept", t = "Accept Final Death from Zet'gan", q = 92592, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 57, nt = { { l = 2, t = "Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone." } }, lvl = 58, px = 178979 },
-        { k = "accept", t = "Accept Threading a Solution from Kal'tinzan", q = 95769, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, min = 54, lvl = 58, px = 178979 },
+        { k = "accept", t = "Accept Threading a Solution from Kal'tinzan", q = 95769, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, min = 54, nt = { { l = 2, t = "Kal'tinzan only gives this quest to a Tailor with 230 Tailoring, and only once Final Death and Blight No More are handed in: do those first, or skip this quest." } }, lvl = 58, px = 178979 },
         { k = "objective", t = "Bring 6 Bolts of Runecloth", q = 95769, o = 1, ic = "get", n = "Bolt of Runecloth", e = "item", id = 14048, c = 6, m = 2482, x = 13.8, y = 53.1, spots = { { m = 1434, x = 32.82, y = 36.98 }, { m = 1434, x = 25.77, y = 49.6 } }, lvl = 58, px = 178979 },
         { k = "turnin", t = "Turn in Threading a Solution to Kal'tinzan", q = 95769, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, nt = { { l = 2, t = "No cloth? Right-click the step to skip the quest." } }, lvl = 58, px = 181979 },
         { k = "accept", t = "Accept Herbs for the Bruised and Weary from Ortak Lomgok", q = 96616, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, min = 54, lvl = 58, px = 181979 },
