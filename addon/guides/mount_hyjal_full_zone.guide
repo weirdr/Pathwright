@@ -305,8 +305,6 @@ turnin 96830
 accept 91794 late
 tip Kal'tinzan's flag and heraldry are in Dae'gun, later in the guide.
 turnin 94782
-accept 95248
-tip To the Summit of Eternity needs Blight No More and Final Death handed in first: Zet'gan will not give it before. Thisalee Crow takes it at the summit, later in the guide.
 accept 90865
 tip Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: the guide does them in one stay, later, with the Wild Gods' quests there.
 
@@ -400,6 +398,8 @@ tip Marn Euhorn takes Galvinquam's belongings at the summit, later in the guide.
 
 turnin 90865
 turnin 95026 92592
+accept 95248
+tip Thisalee Crow takes To the Summit of Eternity at the summit, later in the guide.
 accept 90854
 do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
 do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"
