@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: a new step before handing in A Revenge Now Bitter says to talk to Felflick and choose his dialogue option first, as the quest cannot be turned in until you have.
 - Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: Now We're Cooking is only taken with Cooking 225, and its step says so.
 - **Delete the imported guides:** the button is back too, next to "Import a guide…" in the Guides window and at the bottom of the settings window. It asks before deleting.
 - **Import a guide:** the "Import a guide…" button is back. It went missing when the settings moved to their own window; it now sits at the top of the settings window (/pw) and of the Guides window.
