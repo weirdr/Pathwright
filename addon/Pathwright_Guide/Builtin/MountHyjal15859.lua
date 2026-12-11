@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796978446,
+    created = 1796979816,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -133,7 +133,8 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept A Revenge Now Bitter from Felflick", q = 96322, n = "Felflick", e = "npc", id = 263757, m = 2482, x = 48.58, y = 73.54, min = 54, pa = { 96255 }, lvl = 58, px = 125997 },
         { k = "turnin", t = "Turn in The Dying God to Curious Crow", q = 96321, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 58, px = 126622, wp = { 4602, -2610, 4571, -2646, 4454, -2646, 4429, -2621, 4388, -2621, 4363, -2596 } },
         { k = "accept", t = "Accept An Oldstone But An Old Friend from Curious Crow", q = 96131, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, min = 54, pa = { 96321 }, lvl = 58, px = 126622 },
-        { k = "turnin", t = "Turn in A Revenge Now Bitter to Curious Crow", q = 96322, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 58, px = 134372 },
+        { k = "note", t = "Talk to Felflick and choose his dialogue option before you hand in A Revenge Now Bitter: the quest cannot be turned in until you have chosen it", n = "Felflick", e = "npc", id = 263757, m = 2482, x = 48.58, y = 73.54, pre = { 96322 }, lvl = 58, px = 126622, wp = { 4320, -2599, 4371, -2638, 4521, -2638, 4538, -2621, 4596, -2621 } },
+        { k = "turnin", t = "Turn in A Revenge Now Bitter to Curious Crow", q = 96322, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 58, px = 134372, wp = { 4602, -2610, 4571, -2646, 4454, -2646, 4429, -2621, 4388, -2621, 4363, -2596 } },
         { k = "turnin", t = "Turn in The Experimental Method to Curious Crow", q = 95316, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 58, px = 140372 },
         { k = "accept", t = "Accept The Western Post from Curious Crow", q = 94782, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, min = 54, pa = { 95316 }, nt = { { l = 2, t = "Zet'gan takes it in Elderwild, at the end of this guide." } }, lvl = 58, px = 140372 },
         { k = "turnin", t = "Turn in An Oldstone But An Old Friend to Ketharas", q = 96131, n = "Ketharas", e = "npc", id = 256222, m = 2482, x = 73.34, y = 81.88, lvl = 58, px = 140997, wp = { 4320, -2599, 4313, -2604, 4313, -2671, 4321, -2679, 4338, -2904, 4363, -2929, 4371, -2988, 4421, -3038, 4429, -3479, 4413, -3488, 4404, -3479 } },
