@@ -272,7 +272,9 @@ accept 95769
 do 95769 at 13.8,53.1 icon get "Bring 6 Bolts of Runecloth"
 turnin 95769
 tip No cloth? Right-click the step to skip the quest.
-accept 96616 97119
+accept 96616
+accept 97119 skill Cooking 225
+tip Now We're Cooking needs Cooking 225 before Ortak Lomgok gives it: without it, skip the quest.
 do 97119 at 12.9,52.9 icon get "Bring 6 Savory Stag Sliders"
 turnin 97119
 bind 244512
