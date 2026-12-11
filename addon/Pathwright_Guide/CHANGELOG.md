@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Threading a Solution is now only offered to Tailors with 230 Tailoring, after Final Death and Blight No More are handed in.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: To the Summit of Eternity is now taken from Zet'gan after Blight No More and Final Death are handed in, when he offers it.
 - Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: a new step before handing in A Revenge Now Bitter says to talk to the goblin in the cage by the Curious Crow and choose whether to give him the key, as the quest cannot be turned in until you have.
 - Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: Now We're Cooking is only taken with Cooking 225, and its step says so.
