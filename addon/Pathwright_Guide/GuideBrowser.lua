@@ -176,6 +176,11 @@ local function Create()
     frame.title:SetPoint("TOPLEFT", 14, -12)
     frame.title:SetText(L.title)
     frame.close = Skin:CloseButton(frame)
+    -- Paste a guide made in the Pathwright web app (Import.lua).
+    frame.import = Skin:Button(frame, T("Import a guide…"), 120, function()
+        if FG.Import then FG.Import:Open() end
+    end)
+    frame.import:SetPoint("TOPRIGHT", -34, -8)
 
     frame.filters = FG.Options.GuideFilters(frame, "PathwrightBrowserGuideFilters", function()
         Browser.offset, Browser.picked = 0, nil

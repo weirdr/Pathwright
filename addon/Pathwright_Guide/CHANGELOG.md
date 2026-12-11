@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- **Import a guide:** the "Import a guide…" button is back. It went missing when the settings moved to their own window; it now sits at the top of the settings window (/pw) and of the Guides window.
 - Hovering a quest in the tracker now also says whether it can be shared with your party.
 - Hovering a quest's step in the guide or tracker now says whether the quest can be shared with your party, for quests in your log.
 - Mount Hyjal 1 (58-59): Ketharas' Aid from Moonglade tip now says to go to the summit first and fly to Moonglade from there, as in the full zone guide.
