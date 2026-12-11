@@ -181,6 +181,11 @@ local function Create()
         if FG.Import then FG.Import:Open() end
     end)
     frame.import:SetPoint("TOPRIGHT", -34, -8)
+    -- Delete the guides imported from the web app (asks first; Import.lua).
+    frame.clearImported = Skin:Button(frame, T("Delete the imported guides"), 170, function()
+        if FG.Import then FG.Import:AskClear() end
+    end)
+    frame.clearImported:SetPoint("RIGHT", frame.import, "LEFT", -6, 0)
 
     frame.filters = FG.Options.GuideFilters(frame, "PathwrightBrowserGuideFilters", function()
         Browser.offset, Browser.picked = 0, nil
