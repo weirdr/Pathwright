@@ -222,6 +222,7 @@ turnin 96255
 accept 96322
 turnin 96321
 accept 96131
+do 96322 at 48.3,85.6 "Talk to the goblin in the cage and choose whether to give him the key: do this before you turn in A Revenge Now Bitter"
 turnin 96322 95316
 accept 94782
 tip Zet'gan takes it in Elderwild, later in the guide.
