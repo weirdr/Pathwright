@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796984840,
+    created = 1796498939,
     zone = true,
     levelsIgnored = true,
     classQuests = true,

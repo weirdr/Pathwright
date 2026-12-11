@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796984840,
+    created = 1796165178,
     next = "Stranglethorn Vale (37-38)",
     carry = { 1106, 1115, 1136, 1180, 1373, 1712, 1714, 5762, 5763, 79007 },
     variants = {

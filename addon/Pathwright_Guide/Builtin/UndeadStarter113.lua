@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796984840,
+    created = 1796430444,
     next = "Silverpine Forest (13-15)",
     variants = {
         { race = 5, class = 1, faction = "Horde" },

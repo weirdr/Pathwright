@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796984840,
+    created = 1796165178,
     next = "The Barrens & Stonetalon Mountain (15-21)",
     carry = { 93739, 94913, 98024 },
     variants = {
