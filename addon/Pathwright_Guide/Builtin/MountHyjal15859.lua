@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977827,
+    created = 1796978634,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -170,7 +170,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Blight No More from Zet'gan", q = 95026, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, lvl = 58, px = 178979 },
         { k = "accept", t = "Accept Final Death from Zet'gan", q = 92592, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 57, nt = { { l = 2, t = "Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone." } }, lvl = 58, px = 178979 },
         { k = "accept", t = "Accept Herbs for the Bruised and Weary from Ortak Lomgok", q = 96616, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, min = 54, lvl = 58, px = 178979 },
-        { k = "accept", t = "Accept Now We're Cooking from Ortak Lomgok", q = 97119, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, min = 54, lvl = 58, px = 178979 },
+        { k = "accept", t = "Accept Now We're Cooking from Ortak Lomgok", q = 97119, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, min = 54, line = 185, sk = 225, nt = { { l = 2, t = "Now We're Cooking needs Cooking 225 before Ortak Lomgok gives it: without it, skip the quest." } }, lvl = 58, px = 178979 },
         { k = "objective", t = "Bring 6 Savory Stag Sliders", q = 97119, o = 1, ic = "get", n = "Savory Stag Sliders", e = "item", id = 250065, c = 6, m = 2482, x = 12.9, y = 52.9, lvl = 58, px = 178979 },
         { k = "turnin", t = "Turn in Now We're Cooking to Ortak Lomgok", q = 97119, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, lvl = 58, px = 181979 },
         { k = "bind", t = "Set your hearthstone with Ortak Lomgok", n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, nt = { { l = 2, t = "Ortak Lomgok keeps the camp's inn. Set your hearthstone here." } }, lvl = 58, px = 181979 },

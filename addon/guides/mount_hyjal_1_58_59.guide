@@ -265,7 +265,9 @@ tip Jereman waits at the Cradle of Tranquility, in Mount Hyjal 2: first come Eld
 
 accept 92609 95026 92592
 tip Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone.
-accept 96616 97119
+accept 96616
+accept 97119 skill Cooking 225
+tip Now We're Cooking needs Cooking 225 before Ortak Lomgok gives it: without it, skip the quest.
 do 97119 at 12.9,52.9 icon get "Bring 6 Savory Stag Sliders"
 turnin 97119
 bind 244512
