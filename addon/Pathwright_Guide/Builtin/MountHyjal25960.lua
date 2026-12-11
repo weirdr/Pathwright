@@ -8,8 +8,8 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796980352,
-    carry = { 90865, 91794, 91877, 92011, 92020, 92171, 92592, 92609, 93269, 93827, 94504, 95026, 95248, 96616, 96931, 97000 },
+    created = 1796984851,
+    carry = { 90865, 91794, 91877, 92011, 92020, 92171, 92592, 92609, 93269, 93827, 94504, 95026, 96616, 96931, 97000 },
     variants = {
         { race = 2, class = 1, faction = "Horde" },
         { race = 2, class = 3, faction = "Horde" },
@@ -84,6 +84,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept Threading a Solution from Kal'tinzan", q = 95769, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, min = 54, pre = { 95026, 92592 }, line = 197, sk = 230, nt = { { l = 2, t = "Kal'tinzan's Threading a Solution is for Tailors with 230 Tailoring: he wants 6 Bolts of Runecloth, buy them in an auction house or make them." } }, lvl = 59, px = 53044 },
         { k = "objective", t = "Bring 6 Bolts of Runecloth", q = 95769, o = 1, ic = "get", n = "Bolt of Runecloth", e = "item", id = 14048, c = 6, m = 2482, x = 13.8, y = 53.1, spots = { { m = 1434, x = 32.82, y = 36.98 }, { m = 1434, x = 25.77, y = 49.6 } }, lvl = 59, px = 53044 },
         { k = "turnin", t = "Turn in Threading a Solution to Kal'tinzan", q = 95769, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, nt = { { l = 2, t = "No cloth? Right-click the step to skip the quest." } }, lvl = 59, px = 56044 },
+        { k = "accept", t = "Accept To the Summit of Eternity from Zet'gan", q = 95248, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pre = { 92592, 94782, 95026 }, nt = { { l = 2, t = "Thisalee Crow takes To the Summit of Eternity at the summit, later in this guide." } }, lvl = 59, px = 56044 },
         { k = "accept", t = "Accept Leather for Inclement Weather from Zet'gan", q = 90854, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pa = { 92449, 95026 }, lvl = 59, px = 56044 },
         { k = "objective", t = "Bring 2 Rugged Armor Kits", q = 90854, o = 1, ic = "get", n = "Rugged Armor Kit", e = "item", id = 15564, c = 2, m = 2482, x = 13.8, y = 54.8, spots = { { m = 1449, x = 53.57, y = 44.41 } }, lvl = 59, px = 56044 },
         { k = "objective", t = "Bring a Cured Rugged Hide", q = 90854, o = 2, ic = "get", n = "Cured Rugged Hide", e = "item", id = 15407, c = 1, m = 2482, x = 13.8, y = 54.8, lvl = 59, px = 56044 },

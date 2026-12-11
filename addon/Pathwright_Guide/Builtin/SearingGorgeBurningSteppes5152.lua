@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "Azshara, Felwood & Winterspring (52-53)",
     carry = { 3568, 3908, 4120, 97378 },
     variants = {

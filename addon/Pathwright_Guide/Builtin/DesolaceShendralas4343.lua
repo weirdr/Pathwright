@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "Dustwallow Marsh & Tanaris (43-44)",
     carry = { 243, 1117, 1137, 1183, 1261, 1373, 2864, 2872, 7068, 93464, 95033, 95296 },
     variants = {

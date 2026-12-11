@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "The Hinterlands (48-49)",
     carry = { 580, 625, 1119, 1205, 1429, 2932, 3122, 3520 },
     variants = {

@@ -24,7 +24,7 @@
 # Left to Mount Hyjal 2, whose objectives or hand-ins are on its route: Heading Up the Mountain
 # (96931), Taking to New Heights (92171), Rubble Rummage (92011), Top of the Post (93269), Feathers
 # in Flight (92609), Windswept Wards (93827), Barkskin Beginnings (94504), Flags of Our Forebears
-# (91794), To the Summit of Eternity (95248), and Elderwild's quests for Mourning's Rest, taken on
+# (91794), and Elderwild's quests for Mourning's Rest, taken on
 # the first visit and done with the Wild Gods' quests there in one stay: Eyes of the Watchers (90865), Blight No More
 # (95026), Final Death (92592) and Herbs for the Bruised and Weary (96616).
 #
@@ -69,7 +69,7 @@ guide Mount Hyjal 1 (58-59)
 faction horde
 levels 58 59
 carry 91952 97319
-leave 90865 91794 92011 92171 92592 92609 93269 93827 94504 95026 95248 96616 96931
+leave 90865 91794 92011 92171 92592 92609 93269 93827 94504 95026 96616 96931
 next Mount Hyjal 2 (59-60)
 
 # Orgrimmar ------------------------------------------------------------------------------------------
@@ -197,7 +197,7 @@ turnin 96255
 accept 96322
 turnin 96321
 accept 96131
-note "Talk to Felflick and choose his dialogue option before you hand in A Revenge Now Bitter: the quest cannot be turned in until you have chosen it" npc 263757 after 96322
+note "Talk to the goblin in the cage by the Curious Crow and choose whether to give him the key: A Revenge Now Bitter cannot be turned in until you have chosen" at 48.3,85.6 after 96322
 turnin 96322 95316
 accept 94782
 tip Zet'gan takes it in Elderwild, at the end of this guide.
@@ -277,8 +277,6 @@ turnin 96830
 accept 91794 late
 tip Kal'tinzan's flag and heraldry are in Dae'gun, in Mount Hyjal 2.
 turnin 94782
-accept 95248
-tip Thisalee Crow takes it at the summit, in Mount Hyjal 2.
 accept 90865
 tip Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: Mount Hyjal 2 does them in one stay, with the Wild Gods' quests there.
 

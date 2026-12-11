@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "Thousand Needles (28-30)",
     carry = { 529, 546, 567, 1067, 1536, 6543 },
     variants = {

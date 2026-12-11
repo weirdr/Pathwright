@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "Azshara (54-54)",
     carry = { 3518, 3541, 3568, 3909, 4120, 4494, 5084, 5158, 97378 },
     variants = {

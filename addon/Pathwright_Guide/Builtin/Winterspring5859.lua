@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796977805,
+    created = 1796984840,
     next = "Silithus (59-60)",
     carry = { 1123, 4987, 8276, 92346 },
     variants = {

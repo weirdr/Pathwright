@@ -14,7 +14,7 @@
 #
 # Carried in from Mount Hyjal 1: Heading Up the Mountain (96931), Taking to New Heights (92171),
 # Rubble Rummage (92011), Top of the Post (93269), Feathers in Flight (92609), Flags of Our
-# Forebears (91794), To the Summit of Eternity (95248), Windswept Wards (93827), Barkskin Beginnings (94504), Eyes of the
+# Forebears (91794), Windswept Wards (93827), Barkskin Beginnings (94504), Eyes of the
 # Watchers (90865), Blight No More (95026), Final Death (92592), Herbs for the Bruised and Weary
 # (96616). Optional
 # breadcrumbs from other zones, their steps skip themselves without them: Grain of Memory (97000,
@@ -37,7 +37,7 @@
 guide Mount Hyjal 2 (59-60)
 faction horde
 levels 59 60
-carry 90865 91794 91877 92011 92020 92171 92592 92609 93269 93827 94504 95026 95248 96616 96931 97000
+carry 90865 91794 91877 92011 92020 92171 92592 92609 93269 93827 94504 95026 96616 96931 97000
 
 map Mount Hyjal
 
@@ -103,6 +103,8 @@ tip Kal'tinzan's Threading a Solution is for Tailors with 230 Tailoring: he want
 do 95769 at 13.8,53.1 icon get "Bring 6 Bolts of Runecloth"
 turnin 95769
 tip No cloth? Right-click the step to skip the quest.
+accept 95248
+tip Thisalee Crow takes To the Summit of Eternity at the summit, later in this guide.
 accept 90854
 do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
 do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"
