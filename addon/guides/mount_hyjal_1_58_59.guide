@@ -199,6 +199,7 @@ turnin 96255
 accept 96322
 turnin 96321
 accept 96131
+note "Talk to Felwick and choose his dialogue option before you hand in A Revenge Now Bitter: the quest cannot be turned in until you have chosen it"
 turnin 96322 95316
 accept 94782
 tip Zet'gan takes it in Elderwild, at the end of this guide.

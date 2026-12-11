@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796796895,
+    created = 1796976257,
     zone = true,
     levelsIgnored = true,
     variants = {
@@ -138,6 +138,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept A Revenge Now Bitter from Felflick", q = 96322, n = "Felflick", e = "npc", id = 263757, m = 2482, x = 48.58, y = 73.54, min = 54, pa = { 96255 }, lvl = 57, px = 128016 },
         { k = "turnin", t = "Turn in The Dying God to Curious Crow", q = 96321, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 57, px = 128641, wp = { 4602, -2610, 4571, -2646, 4454, -2646, 4429, -2621, 4388, -2621, 4363, -2596 } },
         { k = "accept", t = "Accept An Oldstone But An Old Friend from Curious Crow", q = 96131, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, min = 54, pa = { 96321 }, lvl = 57, px = 128641 },
+        { k = "note", t = "Talk to Felwick and choose his dialogue option before you hand in A Revenge Now Bitter: the quest cannot be turned in until you have chosen it", lvl = 57, px = 128641 },
         { k = "turnin", t = "Turn in A Revenge Now Bitter to Curious Crow", q = 96322, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 57, px = 136391 },
         { k = "turnin", t = "Turn in The Experimental Method to Curious Crow", q = 95316, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, lvl = 57, px = 142391 },
         { k = "accept", t = "Accept The Western Post from Curious Crow", q = 94782, n = "Curious Crow", e = "npc", id = 257753, m = 2482, x = 48.26, y = 85.72, min = 54, pa = { 95316 }, nt = { { l = 2, t = "Zet'gan takes it in Elderwild, later in the guide." } }, lvl = 57, px = 142391 },
