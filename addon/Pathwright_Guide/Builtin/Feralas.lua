@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796265561,
+    created = 1796978437,
     zone = true,
     levelsIgnored = true,
     variants = {
@@ -223,7 +223,7 @@ Pathwright.Builtin.Register({
         { k = "accept", t = "Accept The Stone Circle from Marvon Rivetseeker", q = 3444, n = "Marvon Rivetseeker", e = "npc", id = 7771, m = 1446, x = 52.71, y = 45.92, min = 46, pa = { 3380, 3445 }, lvl = 43, px = 38570 },
         { k = "turnin", t = "Turn in Screecher Spirits to Yeh'kinya", q = 3520, n = "Yeh'kinya", e = "npc", id = 8579, m = 1446, x = 67.02, y = 22.57, lvl = 43, px = 42320, wp = { -7987, -3856, -7571, -4263, -7479, -4263, -7479, -4271, -7463, -4271, -6938, -4804, -6929, -4804, -6913, -4821 } },
         { k = "accept", t = "Accept The Super Egg-O-Matic from Egg-O-Matic", q = 2741, ic = "object", n = "Egg-O-Matic", e = "object", id = 142071, m = 1446, x = 52.39, y = 26.97, min = 42, nt = { { l = 2, t = "The Egg-O-Matic in Gadgetzan gives The Super Egg-O-Matic only when you carry a Hippogryph Egg from Feralas: skip this and the hand-in if you have none." } }, lvl = 43, px = 42320, wp = { -6913, -4843, -6929, -4821, -6929, -4271, -6938, -4271, -7096, -4104, -7096, -3804, -7104, -3796, -7113, -3804 } },
-        { k = "objective", t = "Carry the Hippogryph Egg from Feralas", q = 2741, o = 1, ic = "text", n = "Hippogryph Egg", e = "item", id = 8564, c = 1, m = 1446, x = 52.4, y = 27, nt = { { l = 1, t = "Loot them from Hippogryph Egg." } }, lvl = 43, px = 42320 },
+        { k = "objective", t = "Carry the Hippogryph Egg from Feralas", q = 2741, o = 1, ic = "text", n = "Hippogryph Egg", e = "item", id = 8564, c = 1, m = 1446, x = 52.4, y = 27, lvl = 43, px = 42320 },
         { k = "turnin", t = "Turn in The Super Egg-O-Matic to Egg-O-Matic", q = 2741, ic = "object", n = "Egg-O-Matic", e = "object", id = 142071, m = 1446, x = 52.39, y = 26.97, lvl = 43, px = 46520 },
         { k = "note", t = "Open the Egg Crate and hand the egg inside to Curgle Cranklehop, next to the Egg-O-Matic (only if you brought a Hippogryph Egg from Feralas)", n = "Curgle Cranklehop", e = "npc", id = 7763, m = 1446, x = 52.34, y = 26.98, lvl = 43, px = 46520 },
         { k = "objective", t = "Stone Circle", q = 3444, o = 1, ic = "pickup", n = "Stone Circle", e = "item", id = 10556, c = 1, m = 1413, x = 62.5, y = 38.54, nt = { { l = 1, t = "Loot them from Marvon's Chest." }, { l = 2, t = "Marvon's Chest stands outside his workshop in Ratchet." } }, lvl = 43, px = 46520 },
