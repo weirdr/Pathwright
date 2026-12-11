@@ -222,7 +222,7 @@ turnin 96255
 accept 96322
 turnin 96321
 accept 96131
-note "Talk to the goblin in the cage and choose whether to give him the key: do this before you turn in A Revenge Now Bitter" at 48.3,85.6 after 96322
+note "Talk to Felflick and choose his dialogue option before you hand in A Revenge Now Bitter: the quest cannot be turned in until you have chosen it" npc 263757 after 96322
 turnin 96322 95316
 accept 94782
 tip Zet'gan takes it in Elderwild, later in the guide.
