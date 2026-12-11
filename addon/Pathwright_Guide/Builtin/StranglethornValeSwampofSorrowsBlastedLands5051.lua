@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796977805,
     next = "Searing Gorge & Burning Steppes (51-52)",
     carry = { 580, 648, 836, 1122, 1444, 2874, 2932, 3568, 3908, 4120, 97378 },
     variants = {

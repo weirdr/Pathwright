@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796977805,
     next = "Stranglethorn Vale & Swamp of Sorrows (46-47)",
     carry = { 1118, 3520, 95033 },
     variants = {

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796977805,
     next = "Hillsbrad Foothills & Arathi Highlands (30-33)",
     carry = { 529, 546, 567, 874, 1534, 5881, 79007 },
     variants = {

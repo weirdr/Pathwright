@@ -98,6 +98,11 @@ tip Marn Euhorn takes Galvinquam's belongings at the summit, later in the guide.
 
 turnin 90865
 turnin 95026 92592
+accept 95769 skill Tailoring 230 after 95026 92592
+tip Kal'tinzan's Threading a Solution is for Tailors with 230 Tailoring: he wants 6 Bolts of Runecloth, buy them in an auction house or make them.
+do 95769 at 13.8,53.1 icon get "Bring 6 Bolts of Runecloth"
+turnin 95769
+tip No cloth? Right-click the step to skip the quest.
 accept 90854
 do 90854.1 at 13.8,54.8 icon get "Bring 2 Rugged Armor Kits"
 do 90854.2 at 13.8,54.8 icon get "Bring a Cured Rugged Hide"

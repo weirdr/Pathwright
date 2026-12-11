@@ -78,8 +78,6 @@ map Orgrimmar
 ah 90854.1 npc 8673
 ah 90854.2 npc 8673
 tip Zet'gan in Elderwild wants 2 Rugged Armor Kits and a Cured Rugged Hide, Leatherworking goods nothing drops in Hyjal: buy them here or bring your own. He asks for them in Mount Hyjal 2: keep them in the bank or your bags.
-ah 95769.1 npc 8673
-tip Kal'tinzan wants 6 Bolts of Runecloth.
 ah 97119.1 npc 8673
 tip Ortak Lomgok wants 6 Savory Stag Sliders.
 
@@ -267,11 +265,6 @@ tip Jereman waits at the Cradle of Tranquility, in Mount Hyjal 2: first come Eld
 
 accept 92609 95026 92592
 tip Zet'gan, Kal'tinzan and Ortak Lomgok stand together in Elderwild, the Horde camp in the west of the zone.
-accept 95769
-tip Kal'tinzan only gives this quest to a Tailor with 230 Tailoring, and only once Final Death and Blight No More are handed in: do those first, or skip this quest.
-do 95769 at 13.8,53.1 icon get "Bring 6 Bolts of Runecloth"
-turnin 95769
-tip No cloth? Right-click the step to skip the quest.
 accept 96616 97119
 do 97119 at 12.9,52.9 icon get "Bring 6 Savory Stag Sliders"
 turnin 97119

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796977805,
     carry = { 1373 },
     variants = {
         { race = 2, class = 1, faction = "Horde" },

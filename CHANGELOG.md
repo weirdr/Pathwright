@@ -9,7 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
-- Mount Hyjal 1 (58-59) and the Mount Hyjal full zone guide: the Threading a Solution step now says the quest needs 230 Tailoring and that Final Death and Blight No More must be handed in first.
+- Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Threading a Solution is now only offered to Tailors with 230 Tailoring, after Final Death and Blight No More are handed in.
 - **Delete the imported guides:** the button is back too, next to "Import a guide…" in the Guides window and at the bottom of the settings window. It asks before deleting.
 - **Import a guide:** the "Import a guide…" button is back. It went missing when the settings moved to their own window; it now sits at the top of the settings window (/pw) and of the Guides window.
 - Hovering a quest in the tracker now also says whether it can be shared with your party.
