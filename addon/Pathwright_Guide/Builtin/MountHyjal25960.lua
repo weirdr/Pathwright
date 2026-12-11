@@ -8,8 +8,8 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796789282,
-    carry = { 90865, 91794, 91877, 92011, 92020, 92171, 92592, 92609, 93269, 93827, 94504, 95026, 95248, 96616, 96931, 97000 },
+    created = 1796982926,
+    carry = { 90865, 91794, 91877, 92011, 92020, 92171, 92592, 92609, 93269, 93827, 94504, 95026, 96616, 96931, 97000 },
     variants = {
         { race = 2, class = 1, faction = "Horde" },
         { race = 2, class = 3, faction = "Horde" },
@@ -81,6 +81,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Eyes of the Watchers to Eluneth", q = 90865, n = "Eluneth", e = "npc", id = 264089, m = 2482, x = 18.78, y = 62.01, lvl = 59, px = 40444, wp = { 5044, -2065, 5071, -2038, 5104, -2038, 5138, -2004, 5188, -1979, 5171, -1954, 5171, -1938, 5079, -1846, 5038, -1796, 5038, -1779, 4996, -1738, 4988, -1696 } },
         { k = "turnin", t = "Turn in Blight No More to Zet'gan", q = 95026, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, lvl = 59, px = 46644, wp = { 4869, -1575, 4938, -1513, 4946, -1488 } },
         { k = "turnin", t = "Turn in Final Death to Zet'gan", q = 92592, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, lvl = 59, px = 53044 },
+        { k = "accept", t = "Accept To the Summit of Eternity from Zet'gan", q = 95248, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pre = { 92592, 94782, 95026 }, nt = { { l = 2, t = "Thisalee Crow takes To the Summit of Eternity at the summit, later in this guide." } }, lvl = 59, px = 53044 },
         { k = "accept", t = "Accept Leather for Inclement Weather from Zet'gan", q = 90854, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pa = { 92449, 95026 }, lvl = 59, px = 53044 },
         { k = "objective", t = "Bring 2 Rugged Armor Kits", q = 90854, o = 1, ic = "get", n = "Rugged Armor Kit", e = "item", id = 15564, c = 2, m = 2482, x = 13.8, y = 54.8, spots = { { m = 1449, x = 53.57, y = 44.41 } }, lvl = 59, px = 53044 },
         { k = "objective", t = "Bring a Cured Rugged Hide", q = 90854, o = 2, ic = "get", n = "Cured Rugged Hide", e = "item", id = 15407, c = 1, m = 2482, x = 13.8, y = 54.8, lvl = 59, px = 53044 },

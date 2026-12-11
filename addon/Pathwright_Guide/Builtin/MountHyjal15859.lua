@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796981649,
+    created = 1796983316,
     next = "Mount Hyjal 2 (59-60)",
     carry = { 91952, 97319 },
     variants = {
@@ -182,7 +182,6 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Farsight Guided to Ortak Lomgok", q = 96830, n = "Ortak Lomgok", e = "npc", id = 244512, m = 2482, x = 12.93, y = 52.85, lvl = 58, px = 187979 },
         { k = "accept", t = "Accept Flags of Our Forebears from Kal'tinzan", q = 91794, n = "Kal'tinzan", e = "npc", id = 265788, m = 2482, x = 13.77, y = 53.06, min = 54, nt = { { l = 2, t = "Kal'tinzan's flag and heraldry are in Dae'gun, in Mount Hyjal 2." } }, lvl = 58, px = 187979 },
         { k = "turnin", t = "Turn in The Western Post to Zet'gan", q = 94782, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, lvl = 58, px = 188579 },
-        { k = "accept", t = "Accept To the Summit of Eternity from Zet'gan", q = 95248, n = "Zet'gan", e = "npc", id = 244511, m = 2482, x = 13.82, y = 54.75, min = 54, pre = { 92592, 94782, 95026 }, nt = { { l = 2, t = "Thisalee Crow takes it at the summit, in Mount Hyjal 2." } }, lvl = 58, px = 188579 },
         { k = "accept", t = "Accept Eyes of the Watchers from Eluneth", q = 90865, n = "Eluneth", e = "npc", id = 264089, m = 2482, x = 18.78, y = 62.01, min = 54, nt = { { l = 2, t = "Eluneth stands south-east of the camp, on the way to the Barkskin. Her sentries, Zet'gan's Scourge and Ortak's herbs are all at Mourning's Rest: Mount Hyjal 2 does them in one stay, with the Wild Gods' quests there." } }, lvl = 58, px = 188579, wp = { 5037, -1403, 4963, -1479, 4954, -1479 } },
         { k = "accept", t = "Accept Balance Through Strength from Brerufa", q = 93952, n = "Brerufa", e = "npc", id = 256978, m = 2482, x = 20.56, y = 71.73, min = 54, nt = { { l = 2, t = "Brerufa waits outside the Barkskin Burrow." } }, lvl = 58, px = 188579, wp = { 4869, -1575, 4846, -1604, 4813, -1604, 4788, -1629, 4763, -1638 } },
         { k = "objective", t = "Hyjal Owl Feather x9", q = 92609, o = 1, ic = "get", n = "Hyjal Owl Feather", e = "item", id = 253341, c = 9, m = 2482, x = 36, y = 68.7, spots = { { m = 2482, x = 36.05, y = 68.65 }, { m = 2482, x = 30.98, y = 79.2 }, { m = 2482, x = 22.31, y = 68.85 } }, mobs = { "Hyjal Owl", "Tainted Hyjal Owl" }, mi = { 249053, 261914 }, bg = true, nt = { { l = 2, t = "Hyjal Owls drop the feathers, and owl nests in the trees hold a few too. Kill the owls you meet all through this guide." } }, lvl = 58, px = 192852 },
