@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796165178,
+    created = 1796976489,
     next = "Azshara, Felwood & Winterspring (52-53)",
     carry = { 3568, 3908, 4120, 97378 },
     variants = {
@@ -135,7 +135,7 @@ Pathwright.Builtin.Register({
         { k = "turnin", t = "Turn in Krom'Grul to Thal'trak Proudtusk", q = 3822, n = "Thal'trak Proudtusk", e = "npc", id = 9082, m = 1418, x = 3.36, y = 48.06, lvl = 52, px = 21786 },
         { k = "turnin", t = "Turn in Disharmony of Flame to Thunderheart", q = 3906, n = "Thunderheart", e = "npc", id = 9084, m = 1418, x = 3.33, y = 48.26, nt = { { l = 2, t = "Thunderheart patrols around Kargath. Leave his next task, Disharmony of Fire, and Galamav the Marksman's Commander Gor'shak: both are done inside Blackrock Depths, a dungeon." } }, lvl = 52, px = 26886 },
         { k = "objective", t = "Fractured Elemental Shard x10", q = 4061, o = 1, ic = "get", n = "Fractured Elemental Shard", e = "item", id = 11266, c = 10, m = 1428, x = 67.29, y = 37.89, spots = { { m = 1428, x = 62.27, y = 41.42 }, { m = 1428, x = 57.8, y = 38.88 }, { m = 1428, x = 61.56, y = 35.16 } }, mobs = { "War Reaver", "Greater Obsidian Elemental", "Firesworn" }, mi = { 7039, 7032, 228725 }, nt = { { l = 2, t = "War Reavers walk the slopes just south of Flame Crest; the Greater Obsidian Elementals and Firesworn drop shards too." } }, lvl = 52, px = 32254, wp = { -6690, -2162, -6729, -2204, -6771, -2229, -6929, -2388, -6929, -2404, -6938, -2404, -7038, -2504, -7038, -2546, -7096, -2613, -7096, -3204, -7171, -3279, -7171, -3363, -7229, -3421, -7454, -3421, -7529, -3371, -7588, -3313, -7588, -3196, -7554, -3121, -7521, -3088, -7521, -3071, -7538, -3046, -7529, -3038, -7529, -3004, -7513, -2988, -7554, -2929, -7571, -2929, -7596, -2913, -7646, -2863, -7646, -2663, -7696, -2613, -7696, -2579, -7754, -2521, -7754, -2488, -7771, -2471 } },
-        { k = "objective", t = "Transcribe the Tablet of the Seven", q = 4296, o = 1, ic = "use", n = "Tablet Transcript", e = "item", id = 11470, c = 1, m = 1428, x = 54.12, y = 40.76, nt = { { l = 1, t = "Loot them from Tablet of the Seven." }, { l = 2, t = "The tablet stands in the Ruins of Thaurissan, west of the reavers." } }, lvl = 52, px = 32254, wp = { -7771, -2238, -7796, -2213, -7796, -2054, -7821, -2029 } },
+        { k = "objective", t = "Transcribe the Tablet of the Seven", q = 4296, o = 1, ic = "use", n = "Tablet Transcript", e = "item", id = 11470, c = 1, m = 1428, x = 54.12, y = 40.76, nt = { { l = 2, t = "The tablet stands in the Ruins of Thaurissan, west of the reavers." } }, lvl = 52, px = 32254, wp = { -7771, -2238, -7796, -2213, -7796, -2054, -7821, -2029 } },
         { k = "turnin", t = "Turn in Tablet of the Seven to Maxwort Uberglint", q = 4296, n = "Maxwort Uberglint", e = "npc", id = 9536, m = 1428, x = 65.15, y = 23.91, lvl = 52, px = 34604, wp = { -7827, -1852, -7838, -1863, -7604, -2096, -7604, -2121, -7546, -2179 } },
         { k = "turnin", t = "Turn in The Rise of the Machines to Hierophant Theodora Mulvadania", q = 4061, n = "Hierophant Theodora Mulvadania", e = "npc", id = 9079, m = 1418, x = 3.02, y = 47.81, lvl = 52, px = 40054 },
     },

@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796265561,
+    created = 1796976489,
     zone = true,
     levelsIgnored = true,
     variants = {
@@ -78,7 +78,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "Broodling Essence x8", q = 4726, o = 1, ic = "pickup", n = "Broodling Essence", e = "item", id = 12283, c = 8, m = 1428, x = 86.98, y = 31.41, spots = { { m = 1428, x = 23.39, y = 68.95 }, { m = 1428, x = 59.3, y = 31.72 }, { m = 1428, x = 80.26, y = 27.39 } }, nt = { { l = 1, t = "Loot them from Broodling Essence." }, { l = 2, t = "The broodlings fly in small groups along the eastern cliffs, around Cyrus' cave and south of Dreadmaul Rock." } }, lvl = 50, px = 17957, wp = { -7647, -3052, -7654, -3021, -7646, -3013 } },
         { k = "turnin", t = "Turn in Broodling Essence to Tinkee Steamboil", q = 4726, n = "Tinkee Steamboil", e = "npc", id = 10267, m = 1428, x = 65.24, y = 24, lvl = 50, px = 23057, wp = { -7644, -2814, -7654, -2804, -7654, -2454, -7638, -2421, -7646, -2213, -7629, -2196, -7629, -2171, -7604, -2146, -7571, -2179 } },
         { k = "accept", t = "Accept Felnok Steelspring from Tinkee Steamboil", q = 4808, n = "Tinkee Steamboil", e = "npc", id = 10267, m = 1428, x = 65.24, y = 24, min = 50, pa = { 4726 }, nt = { { l = 2, t = "Felnok is in Everlook: the guide goes there after the zone." } }, lvl = 50, px = 23057 },
-        { k = "objective", t = "Transcribe the Tablet of the Seven", q = 4296, o = 1, ic = "use", n = "Tablet Transcript", e = "item", id = 11470, c = 1, m = 1428, x = 54.12, y = 40.76, nt = { { l = 1, t = "Loot them from Tablet of the Seven." }, { l = 2, t = "The tablet stands in the Ruins of Thaurissan, south-west of Flame Crest." } }, lvl = 50, px = 23057, wp = { -7500, -2178, -7496, -2163, -7796, -1863, -7821, -1863 } },
+        { k = "objective", t = "Transcribe the Tablet of the Seven", q = 4296, o = 1, ic = "use", n = "Tablet Transcript", e = "item", id = 11470, c = 1, m = 1428, x = 54.12, y = 40.76, nt = { { l = 2, t = "The tablet stands in the Ruins of Thaurissan, south-west of Flame Crest." } }, lvl = 50, px = 23057, wp = { -7500, -2178, -7496, -2163, -7796, -1863, -7821, -1863 } },
         { k = "turnin", t = "Turn in Red Bag Blues to Red Bag", q = 84146, n = "Red Bag", e = "npc", id = 218236, m = 1428, x = 53, y = 24.4, nt = { { l = 2, t = "The Red Bag lies north of the Ruins of Thaurissan, below the ridge." } }, lvl = 50, px = 29657, wp = { -7827, -1852, -7821, -1846, -7796, -1871, -7713, -1871, -7704, -1879, -7663, -1879, -7654, -1888, -7604, -1888, -7563, -1929, -7538, -1929, -7496, -1888, -7496, -1846 } },
         { k = "accept", t = "Accept Poacher's Den from Red Bag", q = 84211, n = "Red Bag", e = "npc", id = 218236, m = 1428, x = 53, y = 24.4, min = 58, pa = { 84146 }, lvl = 50, px = 29657, only = { 1, 7, 13, 17, 24 } },
         { k = "objective", t = "Vertically Composited Patch Hampler x5", q = 84211, o = 1, ic = "get", n = "Vertically Composited Patch Hampler", e = "item", id = 226698, c = 5, m = 1428, x = 47.45, y = 27.62, spots = { { m = 1428, x = 49.55, y = 35.94 }, { m = 1428, x = 59.49, y = 28.04 }, { m = 1428, x = 46.6, y = 22.52 } }, mobs = { "Blackrock Bootlegger", "Sulfuron Smuggler", "Abel", "Plio" }, mi = { 228610, 228609, 228233, 228232 }, lvl = 50, px = 32489, only = { 1, 7, 13, 17, 24 } },
