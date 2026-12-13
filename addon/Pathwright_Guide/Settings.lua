@@ -250,11 +250,28 @@ function FG:DragHandle(f)
     return f
 end
 
+-- Whether Ctrl is held, as last seen: the wheel of the zoomable windows follows it.
+local ctrlDown = false
+
+--- Give the wheel to the zoomable windows while Ctrl is held. Not during combat: a window the
+--- game protects (a secure quest item button hangs on it) blocks the call, so the windows wait
+--- for the end of the fight (PLAYER_REGEN_ENABLED) and take the state of Ctrl then.
+local function ApplyWheel()
+    if InCombatLockdown() then return end
+    for _, frame in ipairs(zoomable) do
+        frame:EnableMouseWheel(ctrlDown)
+    end
+end
+
 FG:On("MODIFIER_STATE_CHANGED", function(key, down)
     if key ~= "LCTRL" and key ~= "RCTRL" then return end
-    for _, frame in ipairs(zoomable) do
-        frame:EnableMouseWheel(down == 1)
-    end
+    ctrlDown = down == 1
+    ApplyWheel()
+end)
+
+FG:On("PLAYER_REGEN_ENABLED", function()
+    if IsControlKeyDown then ctrlDown = IsControlKeyDown() and true or false end
+    ApplyWheel()
 end)
 
 --- The settings kept in game before the options (PathwrightDB.ui: the window size, the

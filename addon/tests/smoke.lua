@@ -5039,6 +5039,22 @@ FG:Save("scale", nil)
 assert(FG:Get("scale") == 1 and PathwrightDB.settings.scale == nil, "back to the default size")
 print("scale ok")
 
+-- Ctrl during combat does not touch the wheel of the windows (the game blocks it on protected
+-- ones); the end of the fight gives them the state of Ctrl.
+do
+    local calls, inCombat, saved = 0, InCombatLockdown, IsControlKeyDown
+    wheel.EnableMouseWheel = function() calls = calls + 1 end
+    InCombatLockdown = function() return true end
+    fire("MODIFIER_STATE_CHANGED", "LCTRL", 0)
+    assert(calls == 0, "no wheel change during combat")
+    InCombatLockdown = function() return false end
+    IsControlKeyDown = function() return false end
+    fire("PLAYER_REGEN_ENABLED")
+    assert(calls > 0, "wheel restored after combat")
+    InCombatLockdown, IsControlKeyDown = inCombat, saved
+    wheel.EnableMouseWheel = nil
+end
+
 -- A part of the profile the game fails to give keeps its previous value, the error is kept.
 local inventory = GetInventoryItemID
 GetInventoryItemID = function() error("gone") end
