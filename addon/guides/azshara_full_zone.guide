@@ -162,7 +162,7 @@ tip The Hippogryph Avatar stands east of Xylem's mountain (around 35,49).
 
 accept 86746
 accept 86752 rep 576 4
-tip Ekkal stands in the north of the Ruins of Eldarath. Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. With a lower standing the guide skips them, and so Gatekeeper Rageroar, Furze and Elder Bramblesnap; The Legashi Threat and Blue Gold don't need them.
+tip Ekkal stands in the north of the Ruins of Eldarath. Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. With a lower standing the guide skips them, and so Gatekeeper Rageroar, Furze, Elder Bramblesnap and Korsa's Master Feardred; The Legashi Threat and Blue Gold don't need them. If Ekkal still doesn't offer it, right-click to skip it.
 accept 97327
 tip Blackmaw Pouches is a quest of the Blackmaw Hold dungeon: the guide leaves it to the dungeon.
 turnin 8151
@@ -199,7 +199,8 @@ tip The cauldron stands in the middle of the Legashi Encampment.
 accept 86925
 turnin 86791
 tip Korsa and the surviving scouts hide on the hill east of the encampment, south-west of the stronghold. A player found Korsa hostile and offering no quest: he may be so for who could not take the Ursolan quests. If you cannot talk to him, right-click his quests.
-accept 86777 86792
+accept 86777 rep 576 4
+accept 86792
 do 86925 at 61.5,25.0
 tip Any Legashi satyr can carry the recipe.
 turnin 86925

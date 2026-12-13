@@ -349,9 +349,9 @@ local function ReputationMissing(step)
     if C_Reputation and C_Reputation.GetFactionDataByID then
         local data = FG.Readable(C_Reputation.GetFactionDataByID(step.rf))
         standing = type(data) == "table" and data.reaction or nil
-    elseif GetFactionInfoByID then
-        standing = select(3, GetFactionInfoByID(step.rf))
     end
+    -- The newer API tells nothing for a faction this client has not discovered: ask the older one.
+    if type(standing) ~= "number" and GetFactionInfoByID then standing = select(3, GetFactionInfoByID(step.rf)) end
     return type(standing) == "number" and standing > 0 and standing < step.rs
 end
 
@@ -2440,7 +2440,7 @@ end
 
 --- The quests of route `r` (the guide `name`) that the guide passes for this character without
 --- their being done, as a set: marked done by hand, planned well below its level, an alternative
---- taken, carried in from an earlier guide and not in the log, a profession it lacks, a recipe it
+--- taken, carried in from an earlier guide and not in the log, a profession it lacks, a standing with a faction that is too low, a recipe it
 --- has already, a parent quest done, or needing a quest that is itself passed. Told from the route alone, by the rules of IsDone, so that a guide
 --- never opened is judged as the guide followed is. (Not judged here: a prerequisite an earlier
 --- guide of the chain was to take.) With `anyLevel`, a zone guide's quest the character is still too
@@ -2501,7 +2501,7 @@ function Guide:QuestsPassed(r, name, anyLevel)
             end
             passed = open < need
         end
-        if not passed and ProfessionMissing(s) then passed = true end
+        if not passed and (ProfessionMissing(s) or ReputationMissing(s)) then passed = true end
         passed = passed or SpellKnown(s) or ParentDone(s)
         acceptPassed[q] = passed
         return passed
