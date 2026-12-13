@@ -341,6 +341,20 @@ local function ProfessionMissing(step)
     return rank == nil or rank < step.sk
 end
 
+--- The step's faction (`rf`) standing is lower than the one the quest asks (`rs`, 4 is Neutral): the
+--- giver offers nothing. A standing the game does not tell (a faction not discovered) is not judged.
+local function ReputationMissing(step)
+    if not (step and step.rf and step.rs) then return false end
+    local standing
+    if C_Reputation and C_Reputation.GetFactionDataByID then
+        local data = FG.Readable(C_Reputation.GetFactionDataByID(step.rf))
+        standing = type(data) == "table" and data.reaction or nil
+    end
+    -- The newer API tells nothing for a faction this client has not discovered: ask the older one.
+    if type(standing) ~= "number" and GetFactionInfoByID then standing = select(3, GetFactionInfoByID(step.rf)) end
+    return type(standing) == "number" and standing > 0 and standing < step.rs
+end
+
 --- The quest of an accept step is not offered to who knows the spell `ns` already (the recipe a
 --- Camping 101 quest teaches): the character has it.
 local function SpellKnown(step)
@@ -714,6 +728,8 @@ function IsDone(step, index)
         if ParentDone(step) then return true, true end
         -- Profession quest (optional): skipped without the skill it needs.
         if ProfessionMissing(step) then return true, true end
+        -- Reputation quest: skipped while the standing with its faction is too low.
+        if ReputationMissing(step) then return true, true end
         -- A zone guide takes its quests at any level: one the character is still too low for is
         -- passed, with its steps, and comes back with the level.
         if route.zone == true and step.min and UnitLevel("player") < step.min then return true, true end
@@ -2424,7 +2440,7 @@ end
 
 --- The quests of route `r` (the guide `name`) that the guide passes for this character without
 --- their being done, as a set: marked done by hand, planned well below its level, an alternative
---- taken, carried in from an earlier guide and not in the log, a profession it lacks, a recipe it
+--- taken, carried in from an earlier guide and not in the log, a profession it lacks, a standing with a faction that is too low, a recipe it
 --- has already, a parent quest done, or needing a quest that is itself passed. Told from the route alone, by the rules of IsDone, so that a guide
 --- never opened is judged as the guide followed is. (Not judged here: a prerequisite an earlier
 --- guide of the chain was to take.) With `anyLevel`, a zone guide's quest the character is still too
@@ -2485,7 +2501,7 @@ function Guide:QuestsPassed(r, name, anyLevel)
             end
             passed = open < need
         end
-        if not passed and ProfessionMissing(s) then passed = true end
+        if not passed and (ProfessionMissing(s) or ReputationMissing(s)) then passed = true end
         passed = passed or SpellKnown(s) or ParentDone(s)
         acceptPassed[q] = passed
         return passed

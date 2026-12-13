@@ -1059,6 +1059,69 @@ do
     FG.ProfessionSkill, playerLevel = saved, savedLevel
     FG.Routes["builtin-skinning-test"] = nil
 end
+-- The Ursolan furbolg quests (Report to Rageroar 86752, Encroaching Corruption 86799) want Neutral
+-- with Timbermaw Hold: below it their accept, hand-in and follow-up steps are passed; at Neutral
+-- they are kept (#302).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/AzsharaFelwoodWinterspring5253.lua"))()
+    FG.Builtin.Register = register
+    local accept, turnin, next, noted, korsa
+    for i, st in ipairs(def.steps) do
+        if st.k == "accept" and st.q == 86752 then accept = i end
+        if st.k == "turnin" and st.q == 86752 then turnin = i end
+        if st.k == "accept" and st.q == 86791 then next = i end
+        if st.k == "accept" and st.q == 86777 then korsa = i end
+        if st.k == "note" and st.t:find("Timbermaw standing is too low", 1, true) then noted = true end
+    end
+    assert(accept and turnin and next, "the guide takes and hands in Report to Rageroar")
+    assert(not noted, "no note asks the player to skip by hand")
+    assert(def.steps[accept].rf == 576 and def.steps[accept].rs == 4, "Report to Rageroar asks for Neutral")
+    FG.Routes["builtin-rep-test"] = {
+        builtin = true,
+        race = 2,
+        class = 4,
+        faction = "Horde",
+        fromLevel = 52,
+        toLevel = 53,
+        time = 1,
+        steps = def.steps,
+    }
+    useRoute("builtin-rep-test")
+    local steps = FG.Guide:Route().steps
+    local savedLevel, standing = playerLevel, 3
+    local saved = C_Reputation
+    C_Reputation = { GetFactionDataByID = function(id) return id == 576 and { reaction = standing } or nil end }
+    playerLevel = 52
+    assert(korsa and def.steps[korsa].rf == 576, "Master Feardred asks for the standing too")
+    local passedSet = FG.Guide:QuestsPassed(FG.Routes["builtin-rep-test"], "builtin-rep-test")
+    for _, q in ipairs({ 86752, 86791, 86799, 86777 }) do
+        assert(passedSet[q], "QuestsPassed counts " .. q .. " at Unfriendly")
+    end
+    for _, i in ipairs({ accept, turnin, next, korsa }) do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "unfriendly with the Timbermaw, step " .. i .. " is passed")
+    end
+    standing = 4
+    passedSet = FG.Guide:QuestsPassed(FG.Routes["builtin-rep-test"], "builtin-rep-test")
+    for _, q in ipairs({ 86752, 86791, 86799, 86777 }) do
+        assert(not passedSet[q], "QuestsPassed keeps " .. q .. " at Neutral")
+    end
+    assert(not FG.Guide:IsDone(steps[accept], accept), "a Neutral character still takes Report to Rageroar")
+    assert(not FG.Guide:IsDone(steps[next], next), "and still takes the quest after it")
+    -- The newer API knows nothing of the faction: the older one is asked.
+    C_Reputation = { GetFactionDataByID = function() return nil end }
+    local realInfo = GetFactionInfoByID
+    GetFactionInfoByID = function() return "Timbermaw Hold", "", 3 end
+    assert(FG.Guide:IsDone(steps[accept], accept), "the older API tells an Unfriendly standing")
+    GetFactionInfoByID = realInfo
+    C_Reputation = nil
+    assert(not FG.Guide:IsDone(steps[accept], accept), "an unknown standing is not judged")
+    C_Reputation, playerLevel = saved, savedLevel
+    FG.Routes["builtin-rep-test"] = nil
+end
 -- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
 -- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
 -- Winterfall) were handed in by the guide before it (#170).

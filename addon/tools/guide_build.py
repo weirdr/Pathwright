@@ -86,6 +86,9 @@ Options after a step, in any order:
     late            an accept taken on purpose at a later visit to its giver (no warning)
     skill <prof> [n] an accept offered only to characters with that profession (First_Aid for two
                     words) at rank n (1 if left out): skipped, with its other steps, without it
+    rep <faction> <standing>  an accept offered only at that standing with the faction (ids of the
+                    game: 576 is Timbermaw Hold, standing 4 is Neutral): passed, with its other steps,
+                    while the character's standing is lower
     only <who>...   alliance, horde, class names (warrior, mage...) and race names (orc, undead,
                     tauren, troll, windshaper...): who the step is for ("only priest troll")
     after <quest>...  on a note: the quests it follows, so that it is passed when one of them
@@ -365,6 +368,10 @@ def parse_opts(n, words, quiet=False):
             if i < len(words) and words[i].isdigit():
                 rank = int(words[i]); i += 1
             o["skill"] = (PROFESSION_LINES[prof], rank)
+        elif w == "rep":
+            if i + 2 >= len(words) or not (words[i + 1].isdigit() and words[i + 2].isdigit()):
+                fail(n, "rep <faction id> <standing 1-8>")
+            o["rep"] = (int(words[i + 1]), int(words[i + 2])); i += 3
         elif w == "after":
             o["after"] = []
             i += 1
@@ -434,7 +441,7 @@ def parse_opts(n, words, quiet=False):
     return o
 
 
-OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "after", "alt", "icon", "npc", "mobs", "only", "have", "useitem", "spots"}
+OPTION_WORDS = {"at", "in", "r", "bg", "nopre", "late", "skill", "rep", "after", "alt", "icon", "npc", "mobs", "only", "have", "useitem", "spots"}
 
 
 def opts_ok(words):
@@ -807,6 +814,8 @@ for n, text in lines:
                     step["line"], step["sk"] = need_line, max(need_rank, 1)
                 if opts.get("skill"):
                     step["line"], step["sk"] = opts["skill"]
+                if opts.get("rep"):
+                    step["rf"], step["rs"] = opts["rep"]
                 # Not offered once the character knows a spell (a negative required_spell: the
                 # Camping 101 quests teach a recipe, and are refused to who has it already).
                 (spell,) = one("select coalesce(required_spell, 0) from m_quest where id=?", q["id"])
@@ -1503,7 +1512,7 @@ def lua(v):
 
 
 ORDER = ["k", "t", "q", "o", "ic", "n", "e", "id", "c", "by", "hv", "hn", "hq", "m", "x", "y", "r", "spots", "mobs", "mi", "ui", "min",
-         "inn", "ia", "pre", "pa", "alt", "line", "sk", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "di", "ds", "wp", "wv"]
+         "inn", "ia", "pre", "pa", "alt", "line", "sk", "rf", "rs", "ns", "pq", "bg", "path", "nt", "lvl", "pl", "px", "only", "di", "ds", "wp", "wv"]
 slug = re.sub(r"[^A-Za-z0-9]", "", guide["name"])
 path = os.path.join(args.out, slug + ".lua")
 src = os.path.relpath(args.script).replace(os.sep, "/")

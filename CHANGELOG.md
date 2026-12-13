@@ -9,6 +9,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 ## Unreleased
 
 ### Addon
+- Azshara, Felwood & Winterspring (52-53) and the Azshara full zone guide: the Ursolan furbolg quests (Report to Rageroar, Encroaching Corruption and what follows them) are now skipped by themselves while your Timbermaw Hold standing is below Neutral, instead of stopping on a note.
 - Ctrl + mouse wheel zoom no longer causes a blocked-action error when Ctrl is pressed during combat; the windows get the wheel back after the fight.
 - Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Threading a Solution is now only offered to Tailors with 230 Tailoring, after Final Death and Blight No More are handed in.
 - Mount Hyjal 1 (58-59), Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: To the Summit of Eternity is now taken from Zet'gan after Blight No More and Final Death are handed in, when he offers it.

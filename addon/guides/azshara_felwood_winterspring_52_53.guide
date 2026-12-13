@@ -126,8 +126,9 @@ do 91568
 tip Use the Treasure Trowel 3000 on the sand mounds along the shore east of the ruins. Sometimes a Makrinni Burrower comes out instead: kill it, it carries fragments too.
 do 91610 at 46.0,52.0 icon use "Fish up 10 Winter Squid along the shore"
 tip Kurll offers this only if you know Fishing; the guide skips it otherwise. Squid bought at the auction house count too.
-accept 86746 86752
-tip Ekkal stands in the north of the ruins. Players report that Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. If Ekkal doesn't offer Report to Rageroar, right-click to skip it and see the note at Ursolan.
+accept 86746
+accept 86752 rep 576 4
+tip Ekkal stands in the north of the ruins. Report to Rageroar and the other Ursolan furbolg quests want Neutral standing with Timbermaw Hold, which starts at Hostile. With a lower standing the guide skips them, and so Gatekeeper Rageroar, Furze, Elder Bramblesnap and Korsa's Master Feardred; The Legashi Threat and Blue Gold don't need them. If Ekkal still doesn't offer it, right-click to skip it.
 
 # Valormok ---------------------------------------------------------------------------------------------
 
@@ -154,10 +155,9 @@ turnin 8254
 tip Priests only.
 accept 8255
 tip Four Healthy Courser Glands from the Mosshoof Coursers that roam east of Ursolan.
-note "Ursolan: if Gatekeeper Rageroar, Furze and Elder Bramblesnap offer you nothing, your Timbermaw standing is too low for them. Skip their quests: right-click the first step of each (Encroaching Corruption, An Unlikely Source and so on), and that quest's other steps go with it. The Legashi Threat and Blue Gold don't need them" npc 236573
 turnin 86752
 accept 86791
-accept 86799
+accept 86799 rep 576 4
 tip Furze lies sick at the east end of Ursolan.
 turnin 86799
 accept 86804
@@ -170,7 +170,7 @@ tip The cauldron stands in the middle of the Legashi Encampment.
 accept 86925
 turnin 86791
 tip Korsa and the surviving scouts hide on the hill east of the encampment.
-accept 86777
+accept 86777 rep 576 4
 do 86925 at 61.5,25.0
 tip Any Legashi satyr can carry the recipe.
 turnin 86925
