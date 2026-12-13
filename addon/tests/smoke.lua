@@ -1122,6 +1122,23 @@ do
     C_Reputation, playerLevel = saved, savedLevel
     FG.Routes["builtin-rep-test"] = nil
 end
+-- In the Azshara full zone guide both of Korsa's quests ask for the standing, so a character below
+-- Neutral is not stopped by Thinning Their Forces.
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/Azshara.lua"))()
+    FG.Builtin.Register = register
+    local seen = {}
+    for _, st in ipairs(def.steps) do
+        if st.k == "accept" and (st.q == 86777 or st.q == 86792) then
+            assert(st.rf == 576 and st.rs == 4, "Korsa's quest " .. st.q .. " asks for Neutral")
+            seen[st.q] = true
+        end
+    end
+    assert(seen[86777] and seen[86792], "the full zone guide takes both of Korsa's quests")
+end
 -- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
 -- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
 -- Winterfall) were handed in by the guide before it (#170).

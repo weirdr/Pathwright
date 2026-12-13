@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Azshara full zone guide: Thinning Their Forces is now skipped by itself, like Master Feardred, while your Timbermaw Hold standing is below Neutral.
 - Azshara, Felwood & Winterspring (52-53) and the Azshara full zone guide: the Ursolan furbolg quests (Report to Rageroar, Encroaching Corruption and what follows them) are now skipped by themselves while your Timbermaw Hold standing is below Neutral, instead of stopping on a note.
 - Ctrl + mouse wheel zoom no longer causes a blocked-action error when Ctrl is pressed during combat; the windows get the wheel back after the fight.
 - Mount Hyjal 2 (59-60) and the Mount Hyjal full zone guide: Threading a Solution is now only offered to Tailors with 230 Tailoring, after Final Death and Blight No More are handed in.
