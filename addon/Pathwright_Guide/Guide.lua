@@ -341,6 +341,20 @@ local function ProfessionMissing(step)
     return rank == nil or rank < step.sk
 end
 
+--- The step's faction (`rf`) standing is lower than the one the quest asks (`rs`, 4 is Neutral): the
+--- giver offers nothing. A standing the game does not tell (a faction not discovered) is not judged.
+local function ReputationMissing(step)
+    if not (step and step.rf and step.rs) then return false end
+    local standing
+    if C_Reputation and C_Reputation.GetFactionDataByID then
+        local data = FG.Readable(C_Reputation.GetFactionDataByID(step.rf))
+        standing = type(data) == "table" and data.reaction or nil
+    elseif GetFactionInfoByID then
+        standing = select(3, GetFactionInfoByID(step.rf))
+    end
+    return type(standing) == "number" and standing > 0 and standing < step.rs
+end
+
 --- The quest of an accept step is not offered to who knows the spell `ns` already (the recipe a
 --- Camping 101 quest teaches): the character has it.
 local function SpellKnown(step)
@@ -714,6 +728,8 @@ function IsDone(step, index)
         if ParentDone(step) then return true, true end
         -- Profession quest (optional): skipped without the skill it needs.
         if ProfessionMissing(step) then return true, true end
+        -- Reputation quest: skipped while the standing with its faction is too low.
+        if ReputationMissing(step) then return true, true end
         -- A zone guide takes its quests at any level: one the character is still too low for is
         -- passed, with its steps, and comes back with the level.
         if route.zone == true and step.min and UnitLevel("player") < step.min then return true, true end

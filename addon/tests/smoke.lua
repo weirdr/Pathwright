@@ -1059,6 +1059,53 @@ do
     FG.ProfessionSkill, playerLevel = saved, savedLevel
     FG.Routes["builtin-skinning-test"] = nil
 end
+-- The Ursolan furbolg quests (Report to Rageroar 86752, Encroaching Corruption 86799) want Neutral
+-- with Timbermaw Hold: below it their accept, hand-in and follow-up steps are passed; at Neutral
+-- they are kept (#302).
+do
+    local def
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) def = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/AzsharaFelwoodWinterspring5253.lua"))()
+    FG.Builtin.Register = register
+    local accept, turnin, next, noted
+    for i, st in ipairs(def.steps) do
+        if st.k == "accept" and st.q == 86752 then accept = i end
+        if st.k == "turnin" and st.q == 86752 then turnin = i end
+        if st.k == "accept" and st.q == 86791 then next = i end
+        if st.k == "note" and st.t:find("Timbermaw standing is too low", 1, true) then noted = true end
+    end
+    assert(accept and turnin and next, "the guide takes and hands in Report to Rageroar")
+    assert(not noted, "no note asks the player to skip by hand")
+    assert(def.steps[accept].rf == 576 and def.steps[accept].rs == 4, "Report to Rageroar asks for Neutral")
+    FG.Routes["builtin-rep-test"] = {
+        builtin = true,
+        race = 2,
+        class = 4,
+        faction = "Horde",
+        fromLevel = 52,
+        toLevel = 53,
+        time = 1,
+        steps = def.steps,
+    }
+    useRoute("builtin-rep-test")
+    local steps = FG.Guide:Route().steps
+    local savedLevel, standing = playerLevel, 3
+    local saved = C_Reputation
+    C_Reputation = { GetFactionDataByID = function(id) return id == 576 and { reaction = standing } or nil end }
+    playerLevel = 52
+    for _, i in ipairs({ accept, turnin, next }) do
+        local done, passed = FG.Guide:IsDone(steps[i], i)
+        assert(done and passed, "unfriendly with the Timbermaw, step " .. i .. " is passed")
+    end
+    standing = 4
+    assert(not FG.Guide:IsDone(steps[accept], accept), "a Neutral character still takes Report to Rageroar")
+    assert(not FG.Guide:IsDone(steps[next], next), "and still takes the quest after it")
+    C_Reputation = nil
+    assert(not FG.Guide:IsDone(steps[accept], accept), "an unknown standing is not judged")
+    C_Reputation, playerLevel = saved, savedLevel
+    FG.Routes["builtin-rep-test"] = nil
+end
 -- The breadcrumbs of Felwood & Winterspring (54-56), A Strange One (6605) and Trouble in
 -- Winterspring! (6603), are passed once the quests they lead to (Well of Corruption, Threat of the
 -- Winterfall) were handed in by the guide before it (#170).
@@ -11410,8 +11457,7 @@ FG.testBlock = (function()
     useRoute(nil)
     table.remove(FG.Builtin.defs)
     print("guide passed notice as the player reads it ok")
-end)()
--- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
+end)()-- The quest data of the dynamic guide (QuestData.lua, read by Quests.lua): the format reads back,
 -- and it agrees with the built guides, which place the same quests from the same database with a
 -- script's care: nearly every hand-in of a built guide is one of the places the data gives.
 ;
@@ -11494,8 +11540,7 @@ end)()
     print(("quest data: %d of %d built objectives placed, %d near the guide's place"):format(placed, objectives, close))
     Q.Forget()
     print(("quest data ok: %d of %d built hand-ins placed, %d at the guide's place"):format(known, steps, near))
-end)()
--- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
+end)()-- The planner of the dynamic guide (Planner.lua): the order of a set of tasks, on a flat world
 -- where a second is a yard.
 ;
 (function()
@@ -11583,8 +11628,7 @@ end)()
     -- Shorter than nearest-first alone would be on this log, and cheap.
     assert(calls < 200000, "few enough cost calls: " .. calls)
     print(("planner ok: 60 tasks in %d s of travel, %d cost calls"):format(total, calls))
-end)()
--- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
+end)()-- The dynamic guide (Dynamic.lua): the quest log planned and followed as a guide, and planned
 -- again when the log changes.
 ;
 (function()
@@ -11676,8 +11720,7 @@ end)()
     onQuest[1498], onQuest[8425], onQuest[999999], completed[1963] = nil, nil, nil, nil
     FG.Guide:Choose(nil)
     print("dynamic guide ok")
-end)()
--- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
+end)()-- A quest's own guide (Dynamic:Quest): the quest log's "Guide this quest" button opens a guide for
 -- the selected quest alone, which ends with the quest and gives the guide followed before back.
 ;
 (function()
@@ -11759,8 +11802,7 @@ end)()
     onQuest[1498], onQuest[999999], completed[1963] = nil, nil, nil
     FG.Guide:Choose(nil)
     print("quest guide button ok")
-end)()
--- The food and water window: the best food and drink of the bags on two secure buttons.
+end)()-- The food and water window: the best food and drink of the bags on two secure buttons.
 ;
 (function()
     local C = assert(FG.Consumables, "Consumables.lua loaded")
@@ -11924,8 +11966,7 @@ end)()
     UnitLevel, UnitPowerMax, InCombatLockdown = real.level, real.power, real.combat
     GameTooltip = real.tooltip
     print("food and water window ok")
-end)()
--- Follow a chosen player: one key chooses the target, another follows that player.
+end)()-- Follow a chosen player: one key chooses the target, another follows that player.
 ;
 (function()
     local F = assert(FG.Follow, "Follow.lua loaded")
@@ -11985,8 +12026,7 @@ end)()
     UnitExists, UnitIsPlayer, UnitIsUnit, UnitName = real.exists, real.isPlayer, real.isUnit, real.name
     GetUnitName, FollowUnit, IsInRaid, print = real.fullName, real.follow, real.raid, real.print
     print("follow a player ok")
-end)()
--- Tabbed out: a group member's addon says it, the others show "AFK".
+end)()-- Tabbed out: a group member's addon says it, the others show "AFK".
 ;
 (function()
     local A = assert(FG.Away, "Away.lua loaded")
@@ -12130,8 +12170,7 @@ end)()
     C_NamePlate, Ambiguate, PartyMemberFrame1, SetPortraitTexture =
         real.plate, real.ambiguate, real.frame, real.portraitTexture
     print("tabbed out ok")
-end)()
--- Following: the game says whom the character follows; the group's Pathwright users hear it.
+end)()-- Following: the game says whom the character follows; the group's Pathwright users hear it.
 ;
 (function()
     local F = FG.Follow
@@ -12229,9 +12268,9 @@ end)()
     PartyMemberFrame1, PartyMemberFrame2 = real.frame, real.frame2
     print("following shown ok")
 end)()
-
 -- Importing a guide: a button in the settings window and in the Guides window.
-;(function()
+;
+(function()
     local realOpen, opened = FG.Import.Open, 0
     FG.Import.Open = function() opened = opened + 1 end
     FG.SettingsWindow:Open()
