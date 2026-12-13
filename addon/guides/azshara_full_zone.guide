@@ -198,9 +198,9 @@ turnin 86804
 tip The cauldron stands in the middle of the Legashi Encampment.
 accept 86925
 turnin 86791
-tip Korsa and the surviving scouts hide on the hill east of the encampment, south-west of the stronghold. A player found Korsa hostile and offering no quest: he may be so for who could not take the Ursolan quests. If you cannot talk to him, right-click his quests.
+tip Korsa and the surviving scouts hide on the hill east of the encampment, south-west of the stronghold. A player found Korsa hostile and offering no quest: he may be so for who could not take the Ursolan quests. The guide passes his quests while your Timbermaw Hold standing is below Neutral. If it cannot read your standing and you cannot talk to him, right-click his quests.
 accept 86777 rep 576 4
-accept 86792
+accept 86792 rep 576 4
 do 86925 at 61.5,25.0
 tip Any Legashi satyr can carry the recipe.
 turnin 86925
