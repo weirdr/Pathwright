@@ -12331,3 +12331,25 @@ end)()
     FG.Import.Open = realOpen
     print("import guide button ok")
 end)()
+
+-- Nathanos' Chest gives two things, and taking the Crusader documents first loses the Rotten Apple:
+-- the step that opens it says which to take first.
+;(function()
+    for _, file in ipairs({ "WesternEasternPlaguelands5658", "EasternPlaguelands" }) do
+        local registered
+        local register = FG.Builtin.Register
+        FG.Builtin.Register = function(d) registered = d end
+        assert(loadfile("addon/Pathwright_Guide/Builtin/" .. file .. ".lua"))()
+        FG.Builtin.Register = register
+        local said
+        for _, step in ipairs(registered.steps) do
+            if step.q == 6146 and step.k == "objective" then
+                for _, note in ipairs(step.nt or {}) do
+                    said = said or note.t:find("take the Rotten Apple first", 1, true)
+                end
+            end
+        end
+        assert(said, file .. ": the chest step says to take the apple first")
+    end
+    print("Nathanos' Chest loot order ok")
+end)()

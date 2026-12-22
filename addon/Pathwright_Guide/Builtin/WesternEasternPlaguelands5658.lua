@@ -8,7 +8,7 @@ Pathwright.Builtin.Register({
     locale = "enUS",
     version = 1,
     format = 2,
-    created = 1796310771,
+    created = 1797980894,
     next = "Winterspring (58-59)",
     carry = { 1123, 3564, 5601, 6029, 6030, 84399, 86814, 92346 },
     variants = {
@@ -302,7 +302,7 @@ Pathwright.Builtin.Register({
         { k = "objective", t = "The Grand Crusader's Command", q = 6145, o = 1, ic = "get", n = "The Grand Crusader's Command", e = "item", id = 15868, c = 1, m = 1423, x = 54.8, y = 46.8, spots = { { m = 1423, x = 62.12, y = 68.76 }, { m = 1423, x = 62.18, y = 54.76 }, { m = 1423, x = 63.44, y = 61.84 } }, mobs = { "Crimson Courier" }, mi = { 12337 }, nt = { { l = 2, t = "The Crimson Courier, a level 60 elite, rides the roads between Tyr's Hand and Stratholme." } }, lvl = 58, px = 32720, wp = { 2257, -5341, 2363, -5229, 2363, -5129, 2354, -5121, 2354, -5029, 2346, -5021 } },
         { k = "turnin", t = "Turn in The Crimson Courier to Nathanos Blightcaller", q = 6145, n = "Nathanos Blightcaller", e = "npc", id = 11878, m = 1423, x = 22.4, y = 63.8, lvl = 58, px = 39320, wp = { 2350, -4614, 2279, -4538, 2279, -4396, 2263, -4379, 2263, -4263, 2171, -4154, 2171, -3971, 2163, -3963, 2154, -3863, 2138, -3846, 2138, -3813, 2129, -3813, 2129, -3729, 1863, -3454 } },
         { k = "accept", t = "Accept Nathanos' Ruse from Nathanos Blightcaller", q = 6146, n = "Nathanos Blightcaller", e = "npc", id = 11878, m = 1423, x = 22.4, y = 63.8, min = 56, pa = { 6145 }, lvl = 58, px = 39320 },
-        { k = "objective", t = "Open Nathanos' Chest: the Grand Crusader's Command and the Rotten Apple", q = 6146, o = 1, ic = "use", n = "The Grand Crusader's Command", e = "item", id = 13852, c = 1, m = 1423, x = 22.4, y = 63.8, lvl = 58, px = 39320 },
+        { k = "objective", t = "Open Nathanos' Chest: the Grand Crusader's Command and the Rotten Apple", q = 6146, o = 1, ic = "use", n = "The Grand Crusader's Command", e = "item", id = 13852, c = 1, m = 1423, x = 22.4, y = 63.8, nt = { { l = 2, t = "Turn auto loot off, open Nathanos' Chest once and take the Rotten Apple first, then the Crusader documents (taking them first loses the apple). Lost it? Abandon Nathanos' Ruse and take it again." } }, lvl = 58, px = 39320 },
         { k = "turnin", t = "Turn in Nathanos' Ruse to Crusader Lord Valdelmar", q = 6146, n = "Crusader Lord Valdelmar", e = "npc", id = 11898, m = 1423, x = 75.2, y = 71.2, nt = { { l = 2, t = "Eat the Rotten Apple at the gate of Tyr's Hand: the guise lets you walk to Crusader Lord Valdelmar." } }, lvl = 58, px = 45920, wp = { 1863, -3220, 1863, -3646, 1879, -3663, 1879, -3738, 1838, -3779, 1829, -4538, 1796, -4571, 1788, -4621, 1754, -4671, 1754, -4721, 1738, -4738, 1738, -4804, 1704, -4838, 1704, -5338, 1654, -5388 } },
         { k = "accept", t = "Accept Return to Nathanos from Crusader Lord Valdelmar", q = 6147, n = "Crusader Lord Valdelmar", e = "npc", id = 11898, m = 1423, x = 75.2, y = 71.2, min = 56, pa = { 6146 }, lvl = 58, px = 45920 },
         { k = "turnin", t = "Turn in Return to Nathanos to Nathanos Blightcaller", q = 6147, n = "Nathanos Blightcaller", e = "npc", id = 11878, m = 1423, x = 22.4, y = 63.8, lvl = 58, px = 49220, wp = { 1651, -5491, 1654, -5463, 1704, -5404, 1704, -5196, 1738, -5163, 1738, -4796, 1838, -4696, 1838, -4263, 1854, -4246, 1863, -3763, 1879, -3746, 1879, -3713, 1863, -3696 } },

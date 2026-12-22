@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- Plaguelands guides: the Nathanos' Chest step of Nathanos' Ruse now says to turn auto loot off and take the Rotten Apple before the Crusader documents, so the apple is not lost.
 - Azshara full zone guide: Thinning Their Forces is now skipped by itself, like Master Feardred, while your Timbermaw Hold standing is below Neutral.
 - Azshara, Felwood & Winterspring (52-53) and the Azshara full zone guide: the Ursolan furbolg quests (Report to Rageroar, Encroaching Corruption and what follows them) are now skipped by themselves while your Timbermaw Hold standing is below Neutral, instead of stopping on a note.
 - Ctrl + mouse wheel zoom no longer causes a blocked-action error when Ctrl is pressed during combat; the windows get the wheel back after the fight.
