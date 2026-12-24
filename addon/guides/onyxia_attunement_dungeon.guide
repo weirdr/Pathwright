@@ -1,0 +1,88 @@
+# Onyxia Attunement (dungeon guide): the end of the Horde's chain to Onyxia's Lair, from Emberstrife
+# to the Drakefire Amulet. Not a leveling guide and not a boss guide. It is listed with the dungeon
+# guides: Onyxia's Lair is a raid, and the last quest of the chain goes into Upper Blackrock Spire.
+#
+# Built into the addon with:
+#   python3 addon/tools/guide_build.py addon/guides/onyxia_attunement_dungeon.guide --db data/forever.sqlite
+#
+# Research (December 2026): the chain from the game data (data/forever.sqlite): m_quest_link's
+# pre_any and pre_all of 6602 back to Warlord's Command (4903). Givers, objectives, prerequisites,
+# rewards and places are the data's; the tips are those of our Blackrock Spire guide. Not checked
+# against a quest database or in the game.
+#
+# In the guide (7 quests): Emberstrife (6570), The Test of Skulls, Scryer, Somnus, Chronalis and
+# Axtroz (6582-6585), Ascension... (6601) and Blood of the Black Dragon Champion (6602), whose reward
+# is the Drakefire Amulet.
+#
+# Left to other guides:
+# - Everything before Emberstrife, which the Blackrock Spire guide does, mostly inside the Spire:
+#   Warlord's Command (4903), Eitrigg's Wisdom (4941), For The Horde! (4974), What the Wind Carries
+#   (6566), The Champion of the Horde (6567), The Testament of Rexxar (6568) and Oculus Illusions
+#   (6569). The addon passes Emberstrife, and what follows it, for a character who has not done
+#   Oculus Illusions, so the first step says where to go.
+#
+# Left out:
+# - Victory for the Horde and For All To See (7490, 7491): they start from Onyxia's head, after the
+#   raid.
+# - The Alliance attunement (Drakefire Amulet, 6502, and the chain before it).
+
+guide Onyxia Attunement
+faction horde
+levels 55 60
+dungeon
+
+note Before this guide: the chain up to Oculus Illusions, done by the Blackrock Spire dungeon guide
+tip This guide starts at Emberstrife. Warlord's Command, Eitrigg's Wisdom, For The Horde!, What the Wind Carries, The Champion of the Horde, The Testament of Rexxar and Oculus Illusions come first: follow the Blackrock Spire guide for them. Without them the steps here are passed.
+
+map Western Plaguelands
+accept 6570
+tip Myranda the Hag, by Sorrow Hill, sends you to Emberstrife after Oculus Illusions. She gives you the Amulet of Draconic Subversion.
+
+map Dustwallow Marsh
+turnin 6570
+tip Emberstrife is in his den in the Wyrmbog, in the south of the marsh. Wear the Amulet of Draconic Subversion to speak with him.
+accept 6582 6583 6584
+tip Three elite dragons of level 60 and more, each in another zone: bring a group for each. A fourth comes after them.
+
+map Winterspring
+do 6582
+tip Scryer is the blue dragon of the caves of Mazthoril.
+
+map Tanaris
+do 6584
+tip Chronalis guards the entrance of the Caverns of Time.
+
+map Swamp of Sorrows
+do 6583
+tip Somnus, the green drake, roams the middle of the swamp.
+
+map Dustwallow Marsh
+turnin 6582 6583 6584
+accept 6585
+tip Emberstrife gives the last test once the first three skulls are his.
+
+map Wetlands
+do 6585
+tip Axtroz stands in the Dragonmaw Gates, on the road to Grim Batol.
+
+map Dustwallow Marsh
+turnin 6585
+accept 6601
+
+map Desolace
+turnin 6601
+tip Rexxar walks the roads of Desolace, from the Stonetalon border in the north to the Feralas border in the south: the map shows his path.
+path
+accept 6602
+tip Rexxar wants the blood of General Drakkisath, the last boss of the upper part of Blackrock Spire.
+
+enter Upper Blackrock Spire at 34.8,85.3 in Searing_Gorge
+tip A dungeon for a group, inside Blackrock Mountain. General Drakkisath is in the upper part.
+do 6602
+tip General Drakkisath drops the blood.
+exit
+
+map Desolace
+turnin 6602
+tip Rexxar's reward is the Drakefire Amulet: keep it, it lets you into Onyxia's Lair.
+path
