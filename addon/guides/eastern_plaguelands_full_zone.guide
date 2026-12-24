@@ -22,7 +22,6 @@
 # - Tirion Fordring's chain to its end: Of Love and Family (5848, the painting inside Stratholme),
 #   Find Myranda (5861), Scarlet Subterfuge (5862) and In Dreams (5944), in the Western Plaguelands.
 # - The Lost Tablets of Mosh'aru (5065), from Tanaris: the tablets stand in Zul'Mashar.
-# - Poisoned Water (6804), from Duke Hydraxis in Azshara: its elementals are in the Infectis Scar.
 # - A Plague Upon Thee (5901, 5902, 6390), from the Bulwark: the termites are in Plaguewood.
 # - The Argent Dawn Commission of Light's Hope (5503), Leonid Barthalomew (5522, from the Burning
 #   Steppes) and Betina Bigglezink (5531).
@@ -88,10 +87,6 @@ map Orgrimmar
 accept 8930
 tip The quests of this first part are taken outside the Eastern Plaguelands and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
 tip Mokvar gives it once the first part of his dungeon set chain is done. Keep the Extra-Dimensional Ghost Revealer he gives you.
-
-map Azshara
-accept 6804
-tip Duke Hydraxis stands on an island off the far south-east coast. Keep the Aspect of Neptulon he gives you.
 
 map Winterspring
 accept 6030
@@ -167,8 +162,6 @@ accept 84319 only paladin
 tip Orthas stands in Corin's Crossing. His armor is in Plaguewood.
 do 6022 mobs 8531 8525 8526 8543 at 52.5,59.0
 tip Corin's Crossing is full of Scourge: once you loot the first Living Rot you have 10 minutes for the other six. Then use the Mortar and Pestle.
-do 6804 mobs 8519 8520 at 54.2,68.5 icon use "Use the Aspect of Neptulon on the poisoned elementals for 12 Discordant Bracers"
-tip The Plague Ravagers and Blighted Surges are the water elementals of the Infectis Scar, south of Corin's Crossing. The Discordant Surge carries the bracers.
 do 5542.2 at 59.3,58.3
 do 6042.1 at 58.8,54.2
 
@@ -438,9 +431,6 @@ turnin 97176 only paladin
 map Orgrimmar
 turnin 97988
 tip Corswyn Aseril stands in the Valley of Wisdom.
-
-map Azshara
-turnin 6804
 
 map Tanaris
 turnin 5065

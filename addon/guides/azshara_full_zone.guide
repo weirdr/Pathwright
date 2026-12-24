@@ -1,5 +1,5 @@
 # Azshara (full zone guide): every quest a Horde character can do in Azshara, in one guide, at any
-# level (its quests ask for 44 to 50, Duke Hydraxis for 55, the mages' last tasks for 60: hence the
+# level (its quests ask for 44 to 50, Demon Hunter's Hunter for 55, the mages' last tasks for 60: hence the
 # levels line). Not a leveling guide: it follows no guide and leads to none.
 #
 # Built into the addon with:
@@ -24,8 +24,6 @@
 #   Formation of Felbane (3621) and, outside the zone, Galvan's weaponry (3625-3626) and the end of
 #   the chain in the Blasted Lands (3627-3628). Demon Hunter's Hunter (91877), to Mount Hyjal.
 # - A Crew Under Fire (3382), on the southern shore.
-# - Duke Hydraxis: Poisoned Water (6804) and Stormers and Rumblers (6805), done in the Eastern
-#   Plaguelands and Silithus.
 # - Class quests: the rest of Ogtinc's tasks for hunters (Courser Antlers 8153, Wavethrashing 8231),
 #   Xylem's for mages (The Siren's Coral 8252; at 60, Scalebeard 90789 and Fragmented Magic 9364),
 #   the rogues' Sealed Azure Bag (8233-8235), and the Hippogryph Avatar of Wisdom of the Guardians
@@ -48,7 +46,8 @@
 #   Orgrimmar, only one of the three can be done.
 # - Get to the Roots of It (92343), given in Thunder Bluff, and A Lost Memento (92070), from a drop
 #   inside the dungeon: done wholly inside Blackmaw Hold.
-# - Duke Hydraxis's later tasks (Eye of the Emberseer 6821, The Molten Core 6822, Agent of Hydraxis
+# - Duke Hydraxis: Poisoned Water (6804) and Stormers and Rumblers (6805) are not in WoW Forever
+#   yet (GitHub #310). His later tasks, which need them (Eye of the Emberseer 6821, The Molten Core 6822, Agent of Hydraxis
 #   6823, Hands of the Enemy 6824, A Hero's Reward 7486): the Molten Core raid chain.
 # - Azuregos's Magical Ledger (8575) and The Wrath of Neptulon (8729): the raid chain of the Scepter
 #   of the Shifting Sands.
@@ -62,11 +61,11 @@
 # Horde, Orgrimmar, Feralas for druids); into the zone at Loh'atu; Valormok and its fields; Ekkal and
 # Ogtinc; Ursolan, Kim'jael, the Legashi camps, the Thalassian Base Camp, the stronghold and the
 # north coast; Ursolan again; the Ruins of Eldarath and the shore; Valormok and Archmage Xylem; the
-# south and east (Lake Mennar, the wrecked ship, Loramus, Duke Hydraxis, Lord Arkkoroc and Hetaera,
+# south and east (Lake Mennar, the wrecked ship, Loramus, Lord Arkkoroc and Hetaera,
 # the Azsharite); the ruins once more, Valormok and Loh'atu. Then the hand-ins: Orgrimmar, Thunder
 # Bluff, Timbermaw Hold, Mount Hyjal, Silithus; Undercity, the Eastern Plaguelands, Stranglethorn
-# and the Blasted Lands; Orgrimmar, and back to Azshara for Jediga's payments, Prince Halanox,
-# Kim'jael and Duke Hydraxis.
+# and the Blasted Lands; Orgrimmar, and back to Azshara for Jediga's payments, Prince Halanox and
+# Kim'jael.
 
 guide Azshara
 faction horde
@@ -338,7 +337,7 @@ do 3382 at 52.9,87.8 "Protect Captain Vanessa Beltis from the naga attack"
 tip Taking the quest starts the attack. The captain must survive.
 turnin 3382
 
-# Loramus, Duke Hydraxis, Lord Arkkoroc and Hetaera ----------------------------------------------------
+# Loramus, Lord Arkkoroc and Hetaera ----------------------------------------------------
 
 turnin 2744
 tip Loramus Thalipedes lives on an island in the bay.
@@ -351,8 +350,6 @@ tip Wait for Loramus to finish his spell.
 accept 3509
 accept 91877
 tip Demon Hunter's Hunter is for level 55 and up: it goes to Maerion Thaelemaches on Mount Hyjal, with the hand-ins at the end.
-accept 6804 6805
-tip Duke Hydraxis stands on an island further east. Both quests are for level 55 and up and are done far away, in the Eastern Plaguelands and in Silithus: the guide does them with the hand-ins at the end.
 turnin 3509
 tip Lord Arkkoroc stands in the Temple of Arkkoran, on the east coast.
 accept 3510
@@ -423,19 +420,11 @@ accept 86814
 map Mount Hyjal
 turnin 91877
 
-map Silithus
-do 6805
-tip The Dust Stormers and Desert Rumblers roam the north-west of Silithus.
-
 # The hand-ins: the Eastern Kingdoms -------------------------------------------------------------------
 
 map Undercity
 turnin 3542
 accept 3564
-
-map Eastern Plaguelands
-do 6804
-tip The bracers come from Discordant Surges. Duke Hydraxis gave you the Aspect of Neptulon for this.
 
 map Stranglethorn Vale
 turnin 3621
@@ -481,4 +470,3 @@ turnin 5534
 turnin 86814
 accept 92065
 tip Blackmaw Reclamation is done inside Blackmaw Hold: the guide leaves it to the dungeon.
-turnin 6804 6805

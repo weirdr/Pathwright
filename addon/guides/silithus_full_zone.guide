@@ -13,8 +13,6 @@
 # What it adds to the leveling guide:
 # - The quests it only carried: they are taken here. The New Frontier (1018) and Rabine Saturna
 #   (1123) lead to Wasteland (1124); A Reliquary of Purity (5527); Taking Back Silithus (8276).
-# - Stormers and Rumblers (6805), from Duke Hydraxis in Azshara: its elementals are in the
-#   north-west of Silithus.
 # - The cooking quests of Calandrath, for cooks at 285: Desert Recipe (8307), Sharing the Knowledge
 #   (8313) and Kitchen Assistance (8317).
 # - The end of Layo Starstrike's chain in Moonglade: Uncovering Past Secrets (6845) and Under the
@@ -47,9 +45,9 @@
 #   Abyssal Crests, Signets and Scepters (8362-8364).
 # - Goldleaf's Discovery (8343), Lords of the Council (8341) and Bor Wishes to Speak (8351): they
 #   need Revered with the Cenarion Circle, which only the repeatable quests reach.
-# - Shards of the Felvine (5526), after A Reliquary of Purity: done wholly inside Dire Maul. Eye of
-#   the Emberseer (6821), after Stormers and Rumblers: it also needs Poisoned Water (Eastern
-#   Plaguelands) and is done inside Blackrock Spire.
+# - Shards of the Felvine (5526), after A Reliquary of Purity: done wholly inside Dire Maul.
+# - Stormers and Rumblers (6805), from Duke Hydraxis in Azshara: not in WoW Forever yet (GitHub
+#   #310), and so neither is Eye of the Emberseer (6821), which needs it.
 # - The dungeon set quests with a part here (Hunting for Ectoplasm 8924, Three Kings of Flame 8961)
 #   and the Zul'Gurub enchant quests (8410, 8411): long dungeon chains, not zone quests.
 # - Alliance quests (Taking Back Silithus 8275, Report to Marshal Bluewall 9415, Scouring the Desert
@@ -77,10 +75,6 @@ accept 1018
 tip The quests of this first part are taken outside Silithus and done or handed in there. Right-click a step to leave one out: its other steps are passed with it. A quest that follows one you never did is passed by itself.
 accept 8276
 tip Cenarion Emissary Blackhoof stands in the Valley of Wisdom.
-
-map Azshara
-accept 6805
-tip Duke Hydraxis stands on an island off the south-east coast of Azshara. His Dust Stormers and Desert Rumblers are in the north-west of Silithus.
 
 map Thunder Bluff
 turnin 1018
@@ -138,12 +132,8 @@ do 8280 at 54.2,31.4
 # The north-west: the Twilight tablets, the elementals and the cultists' base camp ------------------
 
 do 8277.2 at 35.7,20.3
-do 6805.1 bg at 22.0,24.0
-do 6805.2 bg at 23.0,13.0
 do 8284 at 22.0,10.0
 tip The fragments glow blue on the ground around the Twilight camp in the north-west; the Dust Stormers and Desert Rumblers there carry them too.
-do 6805.2 at 23.0,13.0
-do 6805.1 at 22.0,24.0
 do 8318 at 25.4,38.8
 tip Twilight Prophets are level 60 elites and always drop a text; the other cultists drop them now and then.
 
@@ -292,9 +282,6 @@ map Silithus
 turnin 8286
 
 # The hand-ins: Azshara and Moonglade ---------------------------------------------------------------
-
-map Azshara
-turnin 6805
 
 map Moonglade
 turnin 5527
