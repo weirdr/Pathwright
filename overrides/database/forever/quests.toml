@@ -3535,3 +3535,16 @@ pre_any = [1120, 1121]
 id = 2861
 status = "removed"
 reason = "Tabetha's Task is gone from WoW Forever; Tiara of the Deep (2846) is taken from Tabetha without it"
+
+[[quest]]
+# Duke Hydraxis's two tasks are not in WoW Forever yet (player report, GitHub #310); they will
+# most likely come in a later phase. Delete these two entries, and put their steps back into the
+# guides, once the game offers them.
+id = 6804
+status = "removed"
+reason = "Poisoned Water is not offered on WoW Forever yet (GitHub #310)"
+
+[[quest]]
+id = 6805
+status = "removed"
+reason = "Stormers and Rumblers is not offered on WoW Forever yet (GitHub #310)"
