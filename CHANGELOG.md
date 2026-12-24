@@ -51,6 +51,7 @@ An addon change also goes, in the same words, under Unreleased in that addon's o
 - Steps where you use a quest item now stand out with a gold "!" and the name of the item to use.
 
 ### Guides
+- New Onyxia Attunement guide (Horde), under Dungeon Guides: from Emberstrife and the Tests of Skulls to the Drakefire Amulet. The quests before Emberstrife are in the Blackrock Spire guide.
 - The Zul'Farrak guide no longer offers Tabetha's Task, a quest that is no longer in the game.
 - The Dustwallow Marsh guide no longer offers Tabetha's Task, a quest that is no longer in the game.
 - The Temple of Atal'Hakkar guide now says, before the Bloodpetal Zapper hand-in, that Bloodpetal Sprouts drop from the crater's devilsaurs, pterrordax and Simone the Inconspicuous, and that you need one before you go back to Larion.
