@@ -12353,3 +12353,37 @@ end)()
     end
     print("Nathanos' Chest loot order ok")
 end)()
+
+-- Onyxia Attunement: it opens on the note that names the guide to do first; ticked off, it goes on
+-- to Emberstrife for a character who did Oculus Illusions, and passes all of it for one who did not.
+;(function()
+    local registered
+    local register = FG.Builtin.Register
+    FG.Builtin.Register = function(d) registered = d end
+    assert(loadfile("addon/Pathwright_Guide/Builtin/OnyxiaAttunement.lua"))()
+    FG.Builtin.Register = register
+    assert(registered.dungeon, "listed with the dungeon guides")
+    local level = UnitLevel
+    UnitLevel = function() return 60 end
+    for _, did in ipairs({ true, false }) do
+        local name = "builtin-onyxia-" .. tostring(did)
+        FG.Routes[name] = FG.Builtin.Expand(registered, 1)
+        completed[6569] = did or nil
+        FG.Guide:Choose(name)
+        assert(char.guide.route == name and char.guide.step == 1, "it opens on the first step")
+        local steps = FG.Routes[name].steps
+        assert(steps[1].k == "note" and steps[1].nt[1].t:find("Blackrock Spire guide", 1, true), "the lead-in")
+        FG.Guide:ToggleSkip(1)
+        FG.Guide:Advance()
+        local now = steps[char.guide.step]
+        if did then
+            assert(now and now.k == "accept" and now.q == 6570, "on to Emberstrife, step " .. char.guide.step)
+        else
+            assert(char.guide.step > #steps, "passed without the lead-in, step " .. char.guide.step)
+        end
+        FG.Guide:CloseTab(name)
+        FG.Routes[name] = nil
+    end
+    completed[6569], UnitLevel = nil, level
+    print("Onyxia Attunement guide ok")
+end)()
