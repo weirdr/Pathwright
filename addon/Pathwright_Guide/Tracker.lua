@@ -807,9 +807,17 @@ function Tracker:Refresh()
     -- A panel that keeps its size (in combat) keeps the lines within it, scrolled as it was.
     local room, offset = fitted.room or math.huge, fitted.offset
     if resize then
-        -- A position saved anchored by the bottom: from now on the tracker grows downwards.
+        -- A position saved anchored by the bottom or center: from now on the tracker grows downwards.
+        -- Its top is read with the height of the whole list, which that position was saved for (the
+        -- panel has none yet at the first refresh), and saved where `Place` reads it.
+        local full = 0
+        for i = 1, n do
+            full = full + rows[i].tall
+        end
+        frame:SetHeight(HEADER + full + FOOTER)
         local pinned = FG.PinTopIfNeeded(frame)
-        if pinned then FG.Guide:State().trackerPoint = pinned end
+        local layout = pinned and FG.Guide and FG.Guide:Layout()
+        if layout then layout.trackerPoint = pinned end
         room, offset = Room(), Tracker.scroll
     end
     local first, last, used, furthest = Fit(n, room, offset)

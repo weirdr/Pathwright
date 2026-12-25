@@ -7383,6 +7383,26 @@ do
     FG.Bank.Items = bankItems
     FG:Set("trackerTab", tab)
     FG.Tracker:Refresh()
+    -- A place saved anchored by the bottom: the top is read with the whole list's height, saved, and
+    -- the cap measured from it.
+    local saved, anchor = layout.trackerPoint, "BOTTOMLEFT"
+    height = nil
+    panel.GetPoint = function() return anchor end
+    panel.GetLeft = function() return 40 end
+    panel.GetTop = function() return height and (anchor == "BOTTOMLEFT" and 20 + height or top) end
+    local setPoint = panel.SetPoint
+    panel.SetPoint = function(_, p, _, _, _, y)
+        if p == "TOPLEFT" and y then
+            anchor, top = p, y
+        end
+    end
+    FG.Tracker:Refresh()
+    local whole = 20 + 30 + 10 * 16 + 6
+    assert(layout.trackerPoint[5] == whole, "the top of the whole list saved: " .. tostring(layout.trackerPoint[5]))
+    assert(height <= whole - 10, "capped under that top: " .. height)
+    panel.GetPoint, panel.GetLeft, panel.SetPoint = nil, nil, setPoint
+    panel.GetTop = function() return top end
+    layout.trackerPoint, panel.placed = saved, nil
     -- Everything fits: no scrolling, the wheel is the camera's again.
     top = 900
     panel.OnUpdate(panel)
