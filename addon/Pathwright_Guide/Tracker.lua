@@ -423,8 +423,11 @@ local function Create()
     -- The room under the panel changes without a refresh: the card above it grows or moves, the
     -- panel is dragged, the windows or the screen change size. Its top tells.
     frame:SetScript("OnUpdate", function(self)
+        -- Not while it is dragged: fitted once, where it is dropped.
+        if FG.Dragging(self) or not FG.CanLayout(self) then return end
         local top = tonumber(self:GetTop())
-        if top and fitted.top and math.abs(top - fitted.top) > 0.5 and FG.CanLayout(self) then
+        if self.stale or (top and fitted.top and math.abs(top - fitted.top) > 0.5) then
+            self.stale = nil
             fitted.top = top
             FG:Try("tracker", Tracker.Refresh, Tracker)
         end
@@ -481,6 +484,7 @@ end
 --- The mouse wheel over the panel: a line up or down. In combat a panel holding quest item
 --- buttons moves once the fight is over.
 function Tracker:Scroll(delta)
+    if FG.Dragging(frame) then return end
     local to = math.max(0, math.min(Tracker.maxScroll, Tracker.scroll - delta))
     if to == Tracker.scroll then return end
     Tracker.scroll = to
@@ -537,6 +541,13 @@ end
 function Tracker:Refresh()
     dirty = false
     if not frame then return end
+    -- A drag holds the panel by one of its lines, and a line hidden meanwhile gets no drag stop
+    -- from the game: everything waits for the drop (OnUpdate).
+    if FG.Dragging(frame) then
+        frame.stale = true
+        return
+    end
+    frame.stale = nil
     -- During combat, a tracker holding quest item buttons (secure) keeps its size and visibility;
     -- its lines and tabs still update, except those that inherited that protection (the newer
     -- clients): they keep their place and visibility too, refreshed after the fight (`FG.CanLayout`).
@@ -560,7 +571,15 @@ function Tracker:Refresh()
     local available = Available(followed, items, later)
     local tab = bankTab or FG:Get("trackerTab")
     if not available[tab] then tab = "quests" end
-    if tab ~= Tracker.tab then Tracker.scroll = 0 end
+    -- Scrolled lines that inherited the protection stay hidden and in place during combat: another
+    -- tab would be written out of view, so the one shown stays until the fight is over.
+    if fitted.offset > 0 and rows[1] and not FG.CanLayout(rows[1]) then
+        tab = Tracker.tab
+        available[tab] = true
+    end
+    if tab ~= Tracker.tab then
+        Tracker.scroll, fitted.offset = 0, 0
+    end
     local quests = CollectQuests()
 
     -- Header: the tabs that have something.
@@ -679,7 +698,7 @@ function Tracker:Refresh()
     if tab == "professions" then
         local level = UnitLevel("player")
         local char = PathwrightDB.characters and PathwrightDB.characters[FG:CharacterKey()]
-        for _, p in ipairs(followed.professions) do
+        for _, p in ipairs(followed and followed.professions or {}) do
             local rank, maxRank, name = FG.ProfessionSkill(p.line)
             -- The curve starts when the profession is taken: one taken late (seen just learned
             -- after the route's start level) is followed that many levels later.
@@ -712,7 +731,7 @@ function Tracker:Refresh()
 
     -- Reputations of the guide's goals: points from the bottom of Neutral.
     if tab == "reputation" then
-        for _, g in ipairs(followed.reputations) do
+        for _, g in ipairs(followed and followed.reputations or {}) do
             local r = reputations[g.id]
             local points = r and r.value or 0
             local line = add(24)

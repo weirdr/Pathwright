@@ -202,6 +202,13 @@ function FG.JustDragged(f)
     return d ~= nil and (d.moving or d.dropped == GetTime())
 end
 
+--- Whether the window of `f` is moving under the mouse right now.
+function FG.Dragging(f)
+    local w = Window(f)
+    local d = w and windows[w]
+    return d ~= nil and d.moving
+end
+
 -- A drag ends with the button released over the row: no click on it then.
 local function NoClickOnDrop(f)
     if guarded[f] then return end

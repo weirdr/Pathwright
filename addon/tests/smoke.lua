@@ -7294,6 +7294,58 @@ do
     top = 120
     panel.OnUpdate(panel)
     assert(height <= top - 10, "fitted to the new room: " .. height)
+    -- Dragged by its lowest line towards the bottom of the screen: nothing is fitted until the drop.
+    local lowest
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and rawget(f, "questID") == FG.Tracker.shown[FG.Tracker.last] and f._shown then
+            lowest = f
+        end
+    end
+    local layout = FG.Guide:Layout()
+    local point, moving = layout.trackerPoint, false
+    panel.StartMoving = function() moving = true end
+    panel.StopMovingOrSizing = function() moving = false end
+    panel.GetLeft = function() return 40 end
+    local held, tall, last = titles(), height, FG.Tracker.last
+    lowest.OnDragStart(lowest, "LeftButton")
+    assert(moving, "dragged by a line")
+    top = 80
+    panel.OnUpdate(panel)
+    FG.Tracker:Refresh()
+    panel.OnMouseWheel(panel, 1)
+    assert(titles() == held and height == tall and FG.Tracker.last == last, "nothing moves during the drag")
+    lowest.OnDragStop(lowest)
+    assert(not moving and layout.trackerPoint ~= point, "dropped, its place saved")
+    panel.OnUpdate(panel)
+    assert(height <= top - 10 and height < tall, "fitted where it was dropped: " .. height)
+    layout.trackerPoint, panel.placed = point, nil
+    panel.StartMoving, panel.StopMovingOrSizing, panel.GetLeft = nil, nil, nil
+    -- Another tab clicked in combat on a scrolled, protected panel: it waits for the fight's end.
+    local bankItems, tab = FG.Bank.Items, FG:Get("trackerTab")
+    FG.Bank.Items = function() return { { id = 1, name = "One", bags = 0, need = 1, quests = {} } }, 0 end
+    panel.OnMouseWheel(panel, -1)
+    panel.OnMouseWheel(panel, -1)
+    local protected = { panel }
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and rawget(f, "text") then protected[#protected + 1] = f end
+    end
+    for _, f in ipairs(protected) do
+        f.IsProtected = function() return true end
+    end
+    InCombatLockdown = function() return true end
+    local seen = titles()
+    FG:Set("trackerTab", "items")
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "quests" and titles() == seen, "the tab and its lines stay together")
+    InCombatLockdown = realLockdown
+    for _, f in ipairs(protected) do
+        f.IsProtected = nil
+    end
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "items" and FG.Tracker.first == 1, "shown from its top after the fight")
+    FG.Bank.Items = bankItems
+    FG:Set("trackerTab", tab)
+    FG.Tracker:Refresh()
     -- Everything fits: no scrolling, the wheel is the camera's again.
     top = 900
     panel.OnUpdate(panel)
