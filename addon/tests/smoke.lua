@@ -7228,6 +7228,195 @@ FG:Set("trackerAll", false)
 C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = logEntries, logInfo
 print("quest panel ok")
 
+-- A list longer than the screen: the panel stops above the bottom, the wheel reaches the rest.
+do
+    local entries, info = C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo
+    local realItem, realIndex = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID
+    local realControl, realLockdown = IsControlKeyDown, InCombatLockdown
+    C_QuestLog.GetNumQuestLogEntries = function() return 10 end
+    C_QuestLog.GetInfo = function(i) return { questID = 8200 + i, title = "Long " .. i, level = 1 } end
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8200 end
+    local used -- the log index of the quest with a usable item
+    GetQuestLogSpecialItemInfo = function(i) return i == used and "item:456" or nil, 134 end
+    IsControlKeyDown = function() return false end
+    local panel
+    for _, f in ipairs(frames) do
+        if f:GetName() == "PathwrightTracker" then panel = f end
+    end
+    local height, wheel
+    local top = 150
+    panel.SetHeight = function(_, h) height = h end
+    panel.GetTop = function() return top end
+    panel.EnableMouseWheel = function(_, on) wheel = on end
+    FG:Set("trackerAll", true)
+    FG:Set("trackerQuests", 10)
+    -- The titles of the lines shown, from the top.
+    local function titles()
+        local out = {}
+        for _, f in ipairs(frames) do
+            local n = f._shown and rawget(f, "_parent") == panel and rawget(f, "questID")
+            if n and n > 8200 then out[#out + 1] = n - 8200 end
+        end
+        table.sort(out)
+        return table.concat(out, " ")
+    end
+    local function item()
+        for _, f in ipairs(frames) do
+            if f:GetName() == "PathwrightItemButton1" then return f._shown and f.link == "item:456" end
+        end
+    end
+    FG.Tracker:Refresh()
+    assert(#FG.Tracker.shown == 10, "ten quests listed")
+    used = FG.Tracker.shown[10] - 8200
+    FG.Tracker:Refresh()
+    assert(height <= top - 10, "the panel stays on the screen: " .. height)
+    local shown = FG.Tracker.last
+    assert(FG.Tracker.first == 1 and shown < 10 and wheel == true, "the rest scrolls")
+    assert(not item(), "no button for an item out of view")
+    local before = titles()
+    for _ = 1, 20 do
+        panel.OnMouseWheel(panel, -1)
+    end
+    assert(FG.Tracker.last == 10 and FG.Tracker.first == 11 - shown, "scrolled to the last quest")
+    assert(titles() ~= before and height <= top - 10, "other lines, same cap")
+    assert(item(), "its item button comes with it")
+    -- In combat a protected panel does not move: the wheel applies once the fight is over.
+    panel.IsProtected = function() return true end
+    InCombatLockdown = function() return true end
+    local scrolled, kept = titles(), height
+    panel.OnMouseWheel(panel, 1)
+    assert(titles() == scrolled and height == kept, "nothing moves in combat")
+    InCombatLockdown = realLockdown
+    FG.Tracker:Refresh()
+    assert(titles() ~= scrolled and FG.Tracker.first == 10 - shown, "scrolled after the fight")
+    panel.IsProtected = nil
+    -- The card above grows (docked): fitted again to the room left.
+    top = 120
+    panel.OnUpdate(panel)
+    assert(height <= top - 10, "fitted to the new room: " .. height)
+    -- Dragged by its lowest line towards the bottom of the screen: nothing is fitted until the drop.
+    local lowest
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and rawget(f, "questID") == FG.Tracker.shown[FG.Tracker.last] and f._shown then
+            lowest = f
+        end
+    end
+    local layout = FG.Guide:Layout()
+    local point, moving = layout.trackerPoint, false
+    panel.StartMoving = function() moving = true end
+    panel.StopMovingOrSizing = function() moving = false end
+    panel.GetLeft = function() return 40 end
+    local held, tall, last = titles(), height, FG.Tracker.last
+    local pin, refresh, pins, refreshes = FG.PinTopIfNeeded, FG.Tracker.Refresh, 0, 0
+    FG.PinTopIfNeeded = function(...)
+        pins = pins + 1
+        return pin(...)
+    end
+    lowest.OnDragStart(lowest, "LeftButton")
+    assert(moving, "dragged by a line")
+    top = 80
+    panel.OnUpdate(panel)
+    FG.Tracker:Refresh()
+    panel.OnMouseWheel(panel, 1)
+    assert(titles() == held and height == tall and FG.Tracker.last == last, "nothing moves during the drag")
+    assert(lowest._shown and pins == 0, "the line held stays, the panel is not placed again")
+    lowest.OnDragStop(lowest)
+    assert(not moving and layout.trackerPoint ~= point, "dropped, its place saved")
+    FG.Tracker.Refresh = function(...)
+        refreshes = refreshes + 1
+        return refresh(...)
+    end
+    panel.OnUpdate(panel)
+    panel.OnUpdate(panel)
+    assert(refreshes == 1, "fitted once after the drop, got " .. refreshes)
+    assert(height <= top - 10 and height < tall, "fitted where it was dropped: " .. height)
+    FG.PinTopIfNeeded, FG.Tracker.Refresh = pin, refresh
+    layout.trackerPoint, panel.placed = point, nil
+    panel.StartMoving, panel.StopMovingOrSizing, panel.GetLeft = nil, nil, nil
+    -- Another tab clicked in combat on a scrolled, protected panel: it waits for the fight's end.
+    local bankItems, tab = FG.Bank.Items, FG:Get("trackerTab")
+    FG.Bank.Items = function() return { { id = 1, name = "One", bags = 0, need = 1, quests = {} } }, 0 end
+    panel.OnMouseWheel(panel, -1)
+    panel.OnMouseWheel(panel, -1)
+    local protected = { panel }
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and rawget(f, "text") then protected[#protected + 1] = f end
+    end
+    for _, f in ipairs(protected) do
+        f.IsProtected = function() return true end
+    end
+    InCombatLockdown = function() return true end
+    local seen = titles()
+    FG:Set("trackerTab", "items")
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "quests" and titles() == seen, "the tab and its lines stay together")
+    InCombatLockdown = realLockdown
+    for _, f in ipairs(protected) do
+        f.IsProtected = nil
+    end
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "items" and FG.Tracker.first == 1, "shown from its top after the fight")
+    -- Protected by the item button's anchor alone: the line in view holding it, not the first one.
+    FG:Set("trackerTab", "quests")
+    FG.Tracker:Refresh()
+    for _ = 1, 20 do
+        panel.OnMouseWheel(panel, -1)
+    end
+    assert(FG.Tracker.first > 1 and item(), "scrolled to the item")
+    local holder
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and f._shown and rawget(f, "questID") == FG.Tracker.shown[10] then
+            holder = f
+        end
+    end
+    panel.IsProtected = function() return true end
+    holder.IsProtected = panel.IsProtected
+    InCombatLockdown = function() return true end
+    seen = titles()
+    FG:Set("trackerTab", "items")
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "quests" and titles() == seen, "held for the item's line alone")
+    InCombatLockdown = realLockdown
+    panel.IsProtected, holder.IsProtected = nil, nil
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "items" and FG.Tracker.first == 1, "then shown from its top")
+    FG.Bank.Items = bankItems
+    FG:Set("trackerTab", tab)
+    FG.Tracker:Refresh()
+    -- A place saved anchored by the bottom: the top is read with the whole list's height, saved, and
+    -- the cap measured from it.
+    local saved, anchor = layout.trackerPoint, "BOTTOMLEFT"
+    height = nil
+    panel.GetPoint = function() return anchor end
+    panel.GetLeft = function() return 40 end
+    panel.GetTop = function() return height and (anchor == "BOTTOMLEFT" and 20 + height or top) end
+    local setPoint = panel.SetPoint
+    panel.SetPoint = function(_, p, _, _, _, y)
+        if p == "TOPLEFT" and y then
+            anchor, top = p, y
+        end
+    end
+    FG.Tracker:Refresh()
+    local whole = 20 + 30 + 10 * 16 + 6
+    assert(layout.trackerPoint[5] == whole, "the top of the whole list saved: " .. tostring(layout.trackerPoint[5]))
+    assert(height <= whole - 10, "capped under that top: " .. height)
+    panel.GetPoint, panel.GetLeft, panel.SetPoint = nil, nil, setPoint
+    panel.GetTop = function() return top end
+    layout.trackerPoint, panel.placed = saved, nil
+    -- Everything fits: no scrolling, the wheel is the camera's again.
+    top = 900
+    panel.OnUpdate(panel)
+    assert(FG.Tracker.first == 1 and FG.Tracker.last == 10 and wheel == false, "all shown")
+    panel.SetHeight, panel.GetTop, panel.EnableMouseWheel = nil, nil, nil
+    C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = entries, info
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID = realItem, realIndex
+    IsControlKeyDown = realControl
+    FG:Set("trackerAll", false)
+    FG:Set("trackerQuests", nil)
+    FG.Tracker:Refresh()
+    print("quest panel scroll ok")
+end
+
 -- The windows' size: Ctrl + mouse wheel only, the wheel alone is the camera's.
 local scaleBefore = FG:Get("scale")
 IsControlKeyDown = function() return false end

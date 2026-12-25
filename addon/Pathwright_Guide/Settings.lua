@@ -159,13 +159,16 @@ end
 
 -- Ctrl + mouse wheel over a window changes the size of the windows (`zoom(delta)` instead: its
 -- own size). The wheel is only taken while Ctrl is held, so that it still zooms the camera
--- otherwise.
+-- otherwise; a window with a list to scroll (`FG:Scrolls`) passes it to `scroll(delta)`.
 local zoomable = {}
 
-function FG:Zoomable(frame, zoom)
+function FG:Zoomable(frame, zoom, scroll)
     table.insert(zoomable, frame)
     frame:SetScript("OnMouseWheel", function(_, delta)
-        if IsControlKeyDown and not IsControlKeyDown() then return end
+        if IsControlKeyDown and not IsControlKeyDown() then
+            if scroll then scroll(delta) end
+            return
+        end
         if zoom then return zoom(delta) end
         local v = math.floor((FG:Get("scale") + 0.05 * delta) * 100 + 0.5) / 100
         FG:Save("scale", math.max(SCALE_MIN, math.min(SCALE_MAX, v)))
@@ -197,6 +200,13 @@ function FG.JustDragged(f)
     local w = Window(f)
     local d = w and windows[w]
     return d ~= nil and (d.moving or d.dropped == GetTime())
+end
+
+--- Whether the window of `f` is moving under the mouse right now.
+function FG.Dragging(f)
+    local w = Window(f)
+    local d = w and windows[w]
+    return d ~= nil and d.moving
 end
 
 -- A drag ends with the button released over the row: no click on it then.
@@ -259,8 +269,14 @@ local ctrlDown = false
 local function ApplyWheel()
     if InCombatLockdown() then return end
     for _, frame in ipairs(zoomable) do
-        frame:EnableMouseWheel(ctrlDown)
+        frame:EnableMouseWheel(ctrlDown or frame.scrolls == true)
     end
+end
+
+--- Whether a zoomable window has a list to scroll: it then keeps the wheel without Ctrl.
+function FG:Scrolls(frame, on)
+    frame.scrolls = on
+    if not InCombatLockdown() then frame:EnableMouseWheel(ctrlDown or on) end
 end
 
 FG:On("MODIFIER_STATE_CHANGED", function(key, down)
