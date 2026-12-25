@@ -7356,6 +7356,30 @@ do
     end
     FG.Tracker:Refresh()
     assert(FG.Tracker.tab == "items" and FG.Tracker.first == 1, "shown from its top after the fight")
+    -- Protected by the item button's anchor alone: the line in view holding it, not the first one.
+    FG:Set("trackerTab", "quests")
+    FG.Tracker:Refresh()
+    for _ = 1, 20 do
+        panel.OnMouseWheel(panel, -1)
+    end
+    assert(FG.Tracker.first > 1 and item(), "scrolled to the item")
+    local holder
+    for _, f in ipairs(frames) do
+        if rawget(f, "_parent") == panel and f._shown and rawget(f, "questID") == FG.Tracker.shown[10] then
+            holder = f
+        end
+    end
+    panel.IsProtected = function() return true end
+    holder.IsProtected = panel.IsProtected
+    InCombatLockdown = function() return true end
+    seen = titles()
+    FG:Set("trackerTab", "items")
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "quests" and titles() == seen, "held for the item's line alone")
+    InCombatLockdown = realLockdown
+    panel.IsProtected, holder.IsProtected = nil, nil
+    FG.Tracker:Refresh()
+    assert(FG.Tracker.tab == "items" and FG.Tracker.first == 1, "then shown from its top")
     FG.Bank.Items = bankItems
     FG:Set("trackerTab", tab)
     FG.Tracker:Refresh()

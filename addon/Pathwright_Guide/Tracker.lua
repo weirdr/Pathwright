@@ -572,11 +572,17 @@ function Tracker:Refresh()
     local available = Available(followed, items, later)
     local tab = bankTab or FG:Get("trackerTab")
     if not available[tab] then tab = "quests" end
-    -- Scrolled lines that inherited the protection stay hidden and in place during combat: another
-    -- tab would be written out of view, so the one shown stays until the fight is over.
-    if fitted.offset > 0 and rows[1] and not FG.CanLayout(rows[1]) then
-        tab = Tracker.tab
-        available[tab] = true
+    -- Scrolled lines that inherited the protection stay as they are during combat: another tab would
+    -- be written out of view, or mixed with a line that cannot move, so the one shown stays until the
+    -- fight is over. The lines in view tell: the item buttons, hence the protection, are only theirs.
+    if fitted.offset > 0 then
+        for i = Tracker.first, Tracker.last do
+            if rows[i] and not FG.CanLayout(rows[i]) then
+                tab = Tracker.tab
+                available[tab] = true
+                break
+            end
+        end
     end
     if tab ~= Tracker.tab then
         Tracker.scroll, fitted.offset = 0, 0
