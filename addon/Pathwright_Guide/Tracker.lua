@@ -387,6 +387,7 @@ local function Create()
     frame = CreateFrame("Frame", "PathwrightTracker", FG.UIRoot, "BackdropTemplate")
     frame:SetWidth(WIDTH)
     frame:SetClampedToScreen(true)
+    frame.stale = false -- a refresh that waits for the end of a drag
     -- Its secure quest item buttons make it protected: not moved during combat (FG:Draggable).
     FG:Draggable(frame, Dropped)
     -- Tabs: small words in the header, the one shown in white over a thin line.
@@ -427,7 +428,7 @@ local function Create()
         if FG.Dragging(self) or not FG.CanLayout(self) then return end
         local top = tonumber(self:GetTop())
         if self.stale or (top and fitted.top and math.abs(top - fitted.top) > 0.5) then
-            self.stale = nil
+            self.stale = false
             fitted.top = top
             FG:Try("tracker", Tracker.Refresh, Tracker)
         end
@@ -547,7 +548,7 @@ function Tracker:Refresh()
         frame.stale = true
         return
     end
-    frame.stale = nil
+    frame.stale = false
     -- During combat, a tracker holding quest item buttons (secure) keeps its size and visibility;
     -- its lines and tabs still update, except those that inherited that protection (the newer
     -- clients): they keep their place and visibility too, refreshed after the fight (`FG.CanLayout`).

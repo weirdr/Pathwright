@@ -7307,6 +7307,11 @@ do
     panel.StopMovingOrSizing = function() moving = false end
     panel.GetLeft = function() return 40 end
     local held, tall, last = titles(), height, FG.Tracker.last
+    local pin, refresh, pins, refreshes = FG.PinTopIfNeeded, FG.Tracker.Refresh, 0, 0
+    FG.PinTopIfNeeded = function(...)
+        pins = pins + 1
+        return pin(...)
+    end
     lowest.OnDragStart(lowest, "LeftButton")
     assert(moving, "dragged by a line")
     top = 80
@@ -7314,10 +7319,18 @@ do
     FG.Tracker:Refresh()
     panel.OnMouseWheel(panel, 1)
     assert(titles() == held and height == tall and FG.Tracker.last == last, "nothing moves during the drag")
+    assert(lowest._shown and pins == 0, "the line held stays, the panel is not placed again")
     lowest.OnDragStop(lowest)
     assert(not moving and layout.trackerPoint ~= point, "dropped, its place saved")
+    FG.Tracker.Refresh = function(...)
+        refreshes = refreshes + 1
+        return refresh(...)
+    end
     panel.OnUpdate(panel)
+    panel.OnUpdate(panel)
+    assert(refreshes == 1, "fitted once after the drop, got " .. refreshes)
     assert(height <= top - 10 and height < tall, "fitted where it was dropped: " .. height)
+    FG.PinTopIfNeeded, FG.Tracker.Refresh = pin, refresh
     layout.trackerPoint, panel.placed = point, nil
     panel.StartMoving, panel.StopMovingOrSizing, panel.GetLeft = nil, nil, nil
     -- Another tab clicked in combat on a scrolled, protected panel: it waits for the fight's end.
