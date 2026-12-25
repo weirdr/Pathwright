@@ -7228,6 +7228,86 @@ FG:Set("trackerAll", false)
 C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = logEntries, logInfo
 print("quest panel ok")
 
+-- A list longer than the screen: the panel stops above the bottom, the wheel reaches the rest.
+do
+    local entries, info = C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo
+    local realItem, realIndex = GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID
+    local realControl, realLockdown = IsControlKeyDown, InCombatLockdown
+    C_QuestLog.GetNumQuestLogEntries = function() return 10 end
+    C_QuestLog.GetInfo = function(i) return { questID = 8200 + i, title = "Long " .. i, level = 1 } end
+    C_QuestLog.GetLogIndexForQuestID = function(q) return q - 8200 end
+    local used -- the log index of the quest with a usable item
+    GetQuestLogSpecialItemInfo = function(i) return i == used and "item:456" or nil, 134 end
+    IsControlKeyDown = function() return false end
+    local panel
+    for _, f in ipairs(frames) do
+        if f:GetName() == "PathwrightTracker" then panel = f end
+    end
+    local height, wheel
+    local top = 150
+    panel.SetHeight = function(_, h) height = h end
+    panel.GetTop = function() return top end
+    panel.EnableMouseWheel = function(_, on) wheel = on end
+    FG:Set("trackerAll", true)
+    FG:Set("trackerQuests", 10)
+    -- The titles of the lines shown, from the top.
+    local function titles()
+        local out = {}
+        for _, f in ipairs(frames) do
+            local n = f._shown and rawget(f, "_parent") == panel and rawget(f, "questID")
+            if n and n > 8200 then out[#out + 1] = n - 8200 end
+        end
+        table.sort(out)
+        return table.concat(out, " ")
+    end
+    local function item()
+        for _, f in ipairs(frames) do
+            if f:GetName() == "PathwrightItemButton1" then return f._shown and f.link == "item:456" end
+        end
+    end
+    FG.Tracker:Refresh()
+    assert(#FG.Tracker.shown == 10, "ten quests listed")
+    used = FG.Tracker.shown[10] - 8200
+    FG.Tracker:Refresh()
+    assert(height <= top - 10, "the panel stays on the screen: " .. height)
+    local shown = FG.Tracker.last
+    assert(FG.Tracker.first == 1 and shown < 10 and wheel == true, "the rest scrolls")
+    assert(not item(), "no button for an item out of view")
+    local before = titles()
+    for _ = 1, 20 do
+        panel.OnMouseWheel(panel, -1)
+    end
+    assert(FG.Tracker.last == 10 and FG.Tracker.first == 11 - shown, "scrolled to the last quest")
+    assert(titles() ~= before and height <= top - 10, "other lines, same cap")
+    assert(item(), "its item button comes with it")
+    -- In combat a protected panel does not move: the wheel applies once the fight is over.
+    panel.IsProtected = function() return true end
+    InCombatLockdown = function() return true end
+    local scrolled, kept = titles(), height
+    panel.OnMouseWheel(panel, 1)
+    assert(titles() == scrolled and height == kept, "nothing moves in combat")
+    InCombatLockdown = realLockdown
+    FG.Tracker:Refresh()
+    assert(titles() ~= scrolled and FG.Tracker.first == 10 - shown, "scrolled after the fight")
+    panel.IsProtected = nil
+    -- The card above grows (docked): fitted again to the room left.
+    top = 120
+    panel.OnUpdate(panel)
+    assert(height <= top - 10, "fitted to the new room: " .. height)
+    -- Everything fits: no scrolling, the wheel is the camera's again.
+    top = 900
+    panel.OnUpdate(panel)
+    assert(FG.Tracker.first == 1 and FG.Tracker.last == 10 and wheel == false, "all shown")
+    panel.SetHeight, panel.GetTop, panel.EnableMouseWheel = nil, nil, nil
+    C_QuestLog.GetNumQuestLogEntries, C_QuestLog.GetInfo = entries, info
+    GetQuestLogSpecialItemInfo, C_QuestLog.GetLogIndexForQuestID = realItem, realIndex
+    IsControlKeyDown = realControl
+    FG:Set("trackerAll", false)
+    FG:Set("trackerQuests", nil)
+    FG.Tracker:Refresh()
+    print("quest panel scroll ok")
+end
+
 -- The windows' size: Ctrl + mouse wheel only, the wheel alone is the camera's.
 local scaleBefore = FG:Get("scale")
 IsControlKeyDown = function() return false end

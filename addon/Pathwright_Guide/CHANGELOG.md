@@ -5,6 +5,7 @@ Same rules as the app's CHANGELOG.md: one short line per change, what the player
 under Unreleased; `scripts/release.sh` gives them the release's version.
 
 ## Unreleased
+- A long quest tracker now stops above the bottom of the screen: scroll the rest with the mouse wheel over it.
 - The Poisoned Water and Stormers and Rumblers quests are left out until WoW Forever offers them, and Eye of the Emberseer, which needs both, is left out of the guides with them.
 - New Onyxia Attunement guide (Horde), under Dungeon Guides: from Emberstrife and the Tests of Skulls to the Drakefire Amulet. The quests before Emberstrife are in the Blackrock Spire guide.
 - Plaguelands guides: the Nathanos' Chest step of Nathanos' Ruse now says to turn auto loot off and take the Rotten Apple before the Crusader documents, so the apple is not lost.

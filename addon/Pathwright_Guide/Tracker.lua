@@ -1,7 +1,8 @@
 -- Quest panel replacing Blizzard's tracker: the quests of the log in the route's order (as many as
 -- configured), and tabs for the guide's professions, reputations and items to keep. Blizzard's
 -- tracker (QuestWatchFrame on Classic, ObjectiveTrackerFrame later) is hidden while
--- `replaceTracker` is on (deferred after combat when the frame is protected).
+-- `replaceTracker` is on (deferred after combat when the frame is protected). The panel stops
+-- above the bottom of the screen: the lines past it are reached with the mouse wheel.
 
 local FG = Pathwright
 local T = FG.T
@@ -42,11 +43,19 @@ local PROFESSION_NAMES = {
 local WIDTH = 300
 local Skin = FG.Skin
 local MAX_BUTTONS = 8
+-- Heights: the header above the lines, the border under them, the space kept below the panel, and
+-- the least left to the lines however low the panel is (the tallest line).
+local HEADER, FOOTER, MARGIN, LEAST = 30, 6, 10, 24
 
 local frame, rows, buttons
 local dirty = false
 local blizzardHooked = false
 local regenFrame
+-- The lines as last laid out with the panel's size: the height they had, how many were scrolled
+-- past, the panel's top then.
+local fitted = { offset = 0 }
+--- Lines the player scrolled past, and the most there can be.
+Tracker.scroll, Tracker.maxScroll = 0, 0
 
 -- Blizzard tracker ------------------------------------------------------------
 
@@ -401,13 +410,82 @@ local function Create()
     frame.line:SetHeight(1)
     frame.line:SetPoint("TOPLEFT", 1, -24)
     frame.line:SetPoint("TOPRIGHT", -1, -24)
+    frame.thumb = Skin:Fill(frame, "OVERLAY", "accent", 1)
+    frame.thumb:SetWidth(2)
+    frame.thumb:Hide()
     FG.Skin:Style(frame, "panel")
     rows, buttons = {}, {}
     frame:SetScale(FG:Get("scale"))
     FG:OnSetting("scale", function(v)
         if FG.CanLayout(frame) then frame:SetScale(v) end
     end)
-    FG:Zoomable(frame)
+    FG:Zoomable(frame, nil, function(delta) Tracker:Scroll(delta) end)
+    -- The room under the panel changes without a refresh: the card above it grows or moves, the
+    -- panel is dragged, the windows or the screen change size. Its top tells.
+    frame:SetScript("OnUpdate", function(self)
+        local top = tonumber(self:GetTop())
+        if top and fitted.top and math.abs(top - fitted.top) > 0.5 and FG.CanLayout(self) then
+            fitted.top = top
+            FG:Try("tracker", Tracker.Refresh, Tracker)
+        end
+    end)
+end
+
+-- Height --------------------------------------------------------------------------------
+
+--- The height left to the lines between the panel's top and the bottom of the screen.
+local function Room()
+    -- A panel past the screen is pushed up by the clamping: measured at its smallest, where its
+    -- anchor puts it (under the guide's tabs when docked).
+    frame:SetHeight(HEADER + LEAST + FOOTER)
+    -- In the panel's own units, from the bottom of the screen.
+    local top = tonumber(frame:GetTop())
+    if not top then return math.huge end
+    return math.max(LEAST, top - MARGIN - HEADER - FOOTER)
+end
+
+--- Places the lines that fit in `room` from the scrolled position, hides the others. Returns the
+--- first and last lines shown, their height, and the furthest the list scrolls.
+local function Fit(n, room, offset)
+    local furthest, rest = 0, 0
+    for i = n, 1, -1 do
+        rest = rest + rows[i].tall
+        if rest > room then
+            furthest = math.min(i, n - 1)
+            break
+        end
+    end
+    offset = math.max(0, math.min(offset, furthest))
+    local used, last = 0, offset
+    for i = 1, n do
+        local line = rows[i]
+        local shown = i > offset and last == i - 1 and (used + line.tall <= room or used == 0)
+        -- A line that inherited the quest item buttons' protection (the newer clients) keeps its
+        -- place and visibility in combat.
+        local place = FG.CanLayout(line)
+        if shown then
+            if place then
+                line:ClearAllPoints()
+                line:SetPoint("TOPLEFT", 10, -HEADER - used)
+                line:SetPoint("RIGHT", -10, 0)
+                line:Show()
+            end
+            used, last = used + line.tall, i
+        elseif place then
+            line:Hide()
+        end
+    end
+    return offset + 1, last, used, furthest
+end
+
+--- The mouse wheel over the panel: a line up or down. In combat a panel holding quest item
+--- buttons moves once the fight is over.
+function Tracker:Scroll(delta)
+    local to = math.max(0, math.min(Tracker.maxScroll, Tracker.scroll - delta))
+    if to == Tracker.scroll then return end
+    Tracker.scroll = to
+    GameTooltip:Hide()
+    self:Refresh()
 end
 
 -- Tabs' contents ------------------------------------------------------------------------
@@ -482,6 +560,7 @@ function Tracker:Refresh()
     local available = Available(followed, items, later)
     local tab = bankTab or FG:Get("trackerTab")
     if not available[tab] then tab = "quests" end
+    if tab ~= Tracker.tab then Tracker.scroll = 0 end
     local quests = CollectQuests()
 
     -- Header: the tabs that have something.
@@ -506,7 +585,7 @@ function Tracker:Refresh()
         end
     end
 
-    local n, itemIndex, y = 0, 0, -30
+    local n, itemIndex = 0, 0
     local function add(height)
         if not rows[n + 1] and InCombatLockdown() then
             -- The lines the pool has yet to grow wait for the end of the fight: their text goes
@@ -515,16 +594,11 @@ function Tracker:Refresh()
         end
         n = n + 1
         local line = Line(n)
-        -- A line that inherited the quest item buttons' protection (the newer clients) keeps its
-        -- place and visibility in combat: only its texts change.
-        local place = FG.CanLayout(line)
-        if place then
-            line:ClearAllPoints()
-            line:SetPoint("TOPLEFT", 10, y)
-            line:SetPoint("RIGHT", -10, 0)
-            line:SetHeight(height)
-        end
+        -- Placed once all are written (Fit).
+        line.tall = height
+        if FG.CanLayout(line) then line:SetHeight(height) end
         line.questID, line.itemID, line.tooltip, line.toggleItems = nil, nil, nil, nil
+        line.link, line.linkIcon, line.questIndex = false, nil, nil
         line.icon:Hide()
         line.track:Hide()
         line.fill:Hide()
@@ -535,8 +609,6 @@ function Tracker:Refresh()
         line.right:ClearAllPoints()
         line.right:SetPoint("TOPRIGHT", 0, -2)
         line.right:SetText("")
-        if place then line:Show() end
-        y = y - height
         return line
     end
     local function Bar(line, share, mark, color)
@@ -589,28 +661,15 @@ function Tracker:Refresh()
             end
             if q.complete then table.insert(tip, L.turnIn .. (who and (" • " .. who) or "")) end
             line.tooltip = tip
-            -- Usable quest item, re-assigned only out of combat (secure button).
+            -- Usable quest item: its button is given once the lines are placed.
             local link, icon
             if q.index then
                 link, icon = GetQuestLogSpecialItemInfo(q.index)
             end
-            if link and itemIndex < MAX_BUTTONS then
-                itemIndex = itemIndex + 1
+            if link then
+                line.link, line.linkIcon, line.questIndex = link, icon, q.index
                 line.right:ClearAllPoints()
                 line.right:SetPoint("TOPRIGHT", -18, -2)
-                if canAssign then
-                    -- The button is secure: made, as everything about it, out of combat only.
-                    local b = ItemButton(itemIndex)
-                    b:ClearAllPoints()
-                    b:SetPoint("TOPRIGHT", line, "TOPRIGHT", 0, -1)
-                    b:SetAttribute("type", "item")
-                    b:SetAttribute("item", link)
-                    b.link = link
-                    b.questIndex = q.index
-                    b.icon:SetTexture(icon)
-                    b:Show()
-                    Tracker:Cooldowns()
-                end
             end
         end
     end
@@ -718,16 +777,55 @@ function Tracker:Refresh()
         if FG.CanLayout(rows[i]) then rows[i]:Hide() end
     end
     Tracker.lines, Tracker.tab = n, tab
+
+    -- A panel that keeps its size (in combat) keeps the lines within it, scrolled as it was.
+    local room, offset = fitted.room or math.huge, fitted.offset
+    if resize then
+        -- A position saved anchored by the bottom: from now on the tracker grows downwards.
+        local pinned = FG.PinTopIfNeeded(frame)
+        if pinned then FG.Guide:State().trackerPoint = pinned end
+        room, offset = Room(), Tracker.scroll
+    end
+    local first, last, used, furthest = Fit(n, room, offset)
+
+    -- The secure buttons of the quest items in view (re-assigned only out of combat).
     if canAssign then
+        for i = first, last do
+            local line = rows[i]
+            if line.link and itemIndex < MAX_BUTTONS then
+                itemIndex = itemIndex + 1
+                -- Made, as everything about it, out of combat only.
+                local b = ItemButton(itemIndex)
+                b:ClearAllPoints()
+                b:SetPoint("TOPRIGHT", line, "TOPRIGHT", 0, -1)
+                b:SetAttribute("type", "item")
+                b:SetAttribute("item", line.link)
+                b.link = line.link
+                b.questIndex = line.questIndex
+                b.icon:SetTexture(line.linkIcon)
+                b:Show()
+            end
+        end
         for i = itemIndex + 1, #buttons do
             buttons[i]:Hide()
         end
+        Tracker:Cooldowns()
     end
     if not resize then return end
-    frame:SetHeight(-y + 6)
-    -- A position saved anchored by the bottom: from now on the tracker grows downwards.
-    local pinned = FG.PinTopIfNeeded(frame)
-    if pinned then FG.Guide:State().trackerPoint = pinned end
+    frame:SetHeight(HEADER + used + FOOTER)
+    fitted.room, fitted.offset, fitted.top = used, first - 1, tonumber(frame:GetTop())
+    Tracker.scroll, Tracker.maxScroll = first - 1, furthest
+    Tracker.first, Tracker.last = first, last
+    -- The wheel is the camera's while everything fits.
+    FG:Scrolls(frame, furthest > 0)
+    -- Where the lines shown are in the list.
+    frame.thumb:SetShown(furthest > 0)
+    if furthest > 0 then
+        local height = math.max(8, used * (last - first + 1) / n)
+        frame.thumb:SetHeight(height)
+        frame.thumb:ClearAllPoints()
+        frame.thumb:SetPoint("TOPRIGHT", -3, -HEADER - (used - height) * (first - 1) / furthest)
+    end
 end
 
 --- Show or hide the panel (the guide's button), kept for the next sessions.
